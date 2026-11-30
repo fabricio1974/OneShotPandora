@@ -63,7 +63,7 @@ details.grupo[open]>summary .seta{transform:rotate(180deg)}
 .faixa{display:grid;grid-template-columns:1fr auto auto;gap:6px}
 .faixa>.tocar{justify-content:flex-start;text-align:left;min-width:0;align-items:flex-start}
 .faixa.atual>.tocar{border-color:hsl(var(--h) 55% 60%);background:hsl(var(--h) 35% 22%)}
-.ico{position:relative;width:1.2em;height:1.2em;flex:none;margin-top:.2em;color:hsl(var(--h) 55% 65%)}.ico .ic{position:absolute;left:0;top:0;width:100%;height:100%}.ico .i-eq{display:none}.faixa.atual .ico .i-eq{display:block}.faixa.atual .ico .i-play{display:none}
+.ico{position:relative;width:1.2em;height:1.2em;flex:none;margin-top:.2em;color:hsl(var(--h) 55% 65%)}.ico .ic{position:absolute;left:0;top:0;width:100%;height:100%}
 .faixa .t{min-width:0}
 .faixa .t b{font-weight:500;display:block;overflow-wrap:anywhere}
 .faixa .t span{color:var(--suave);font-size:.82rem}
@@ -393,7 +393,7 @@ function aoMudar(){
   if (est) marcaAtual();
 }
 function marcaAtual(){
-  document.querySelectorAll('#painel .faixa').forEach(li => li.classList.toggle('atual', !!atual && li.dataset.k === atual.k && li.dataset.ctx === atual.ctx));
+  document.querySelectorAll('#painel .faixa').forEach(li => { const on = !!atual && li.dataset.k === atual.k && li.dataset.ctx === atual.ctx; li.classList.toggle('atual', on); const ico = li.querySelector('.ico'); if (ico && ico.dataset.on !== String(on)) { ico.dataset.on = String(on); ico.innerHTML = icoUm(on); } });
   document.querySelectorAll('#painel details.grupo').forEach(d => d.classList.toggle('tocando', !!atual && d.dataset.ctx === atual.ctx));
 }
 function abreGaveta(v){
@@ -405,7 +405,7 @@ function faixaHtml(ctx, k, simples){
   const t = TR.get(k); if (!t) return '';
   const on = atual && atual.k === k && atual.ctx === ctx, ab = aberto.split('|');
   const meu = ab[1] === ctx && ab[2] === k, mEng = meu && ab[0] === 'eng', mPst = meu && ab[0] === 'pst', guardada = emPasta(k);
-  const icone = '<span class="ico">' + ic('play', true, 'i-play') + ic('music', false, 'i-eq') + '</span>';
+  const icone = '<span class="ico" data-on="' + !!on + '">' + icoUm(on) + '</span>';
   let menu = '';
   if (mEng) menu = '<div class="menu">' + (ehPasta(ctx) && ctx !== 'busca' ? '<button type="button" class="perigo" data-a="tirarPasta">' + ic('trash-2') + 'Tirar desta pasta</button>' : '<button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button>') + '<button type="button" data-a="fechar">Fechar</button></div>';
   if (mPst) menu = '<div class="menu"><button type="button" data-a="inpasta" data-p="fav" class="' + (est.fav.includes(k) ? 'on' : '') + '" aria-pressed="' + est.fav.includes(k) + '">' + ic('star') + 'Favoritas</button>' + est.pastas.map(p => '<button type="button" data-a="inpasta" data-p="' + p.id + '" class="' + (p.keys.includes(k) ? 'on' : '') + '" aria-pressed="' + p.keys.includes(k) + '">' + esc(p.nome) + '</button>').join('') + '<button type="button" data-a="fechar">Fechar</button></div>';
@@ -414,6 +414,7 @@ function faixaHtml(ctx, k, simples){
     '<button type="button" class="mini' + (guardada ? ' on' : '') + '" data-a="pst" aria-expanded="' + mPst + '" aria-label="Guardar em pasta: ' + esc(t.nome) + '" title="Guardar em uma pasta">' + ic('star') + '</button>' +
     '<button type="button" class="mini" data-a="eng" aria-expanded="' + mEng + '" aria-label="Opções de ' + esc(t.nome) + '" title="Opções desta música">' + ic('settings-2') + '</button>' + menu + '</li>';
 }
+const icoUm = on => on ? ic('music', false, 'i-eq') : ic('play', true, 'i-play');
 const setaIc = () => ic('chevron-down', false, 'seta');
 function grupoHtml(g){
   const l = lista(g.id), tira = g.keys.filter(k => est.rem.includes(k)), tocandoG = atual && atual.ctx === g.id;
