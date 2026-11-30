@@ -152,7 +152,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .mini-bar .np span{color:var(--suave);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .mini-bar .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--latao);width:0}
 .mini-bar button.ic-b{min-width:44px;border-radius:999px;padding:0}
-#yt{position:fixed;left:-9999px;top:0;width:200px;height:200px}
+#yt,#yt2{position:fixed;left:-9999px;top:0;width:200px;height:200px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000c;border:1px solid var(--linha);border-radius:10px;padding:8px 14px;z-index:6;font-size:.9rem}
 footer{color:var(--suave);font-size:.78rem;text-align:center;margin:30px 0 0}
 [hidden]{display:none!important}
@@ -224,13 +224,14 @@ footer{color:var(--suave);font-size:.78rem;text-align:center;margin:30px 0 0}
   <div class="gaveta" id="gaveta" hidden></div>
   <div class="in">
     <button class="np" id="miniNp" type="button" aria-expanded="false" aria-label="Abrir ou fechar o player completo"><b id="npNome">Nada tocando</b><span id="npSub">Escolha uma lista e toque.</span></button>
+    <button class="ic-b" id="mAmb" type="button" hidden aria-label="Parar o ambiente" title="Parar o ambiente"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></button>
     <button class="ic-b" id="mAbrir" type="button" aria-expanded="false" aria-label="Abrir o player completo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-down" style="transform-origin:center"/></svg></button>
     <button class="ic-b" id="mAnt" type="button" aria-label="Anterior"><svg class="ic cheio" aria-hidden="true"><use href="#i-skip-back"/></svg></button>
     <button class="ic-b" id="mPlay" type="button" aria-label="Tocar ou pausar"><svg class="ic cheio" aria-hidden="true"><use href="#i-play"/></svg></button>
     <button class="ic-b" id="mProx" type="button" aria-label="Próxima"><svg class="ic cheio" aria-hidden="true"><use href="#i-skip-forward"/></svg></button>
   </div>
 </div>
-<div id="yt"></div>
+<div id="yt"></div><div id="yt2"></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
@@ -247,6 +248,7 @@ const MODO = {c:['Combate','swords'], p:['Tranquila','leaf']};
 const bdHtml = t => (t.em || t.md) ? '<span class="bd" style="--he:' + (t.em ? EMO[t.em][1] : 200) + '" title="' + esc((t.em ? EMO[t.em][0] : '') + (t.em && t.md ? ' · ' : '') + (t.md ? MODO[t.md][0] : '')) + '">' + (t.md ? ic(MODO[t.md][1]) : '') + '</span>' : '';
 const LS_ULT = 'musicrpg-ultimo', LS_EST = 'musicrpg-estado-';
 let DADOS = null, TR = new Map(), GRP = new Map(), perfil = null, est = null, aba = 'mus', busca = '';
+let AMB = null, ambAtual = null, ambVi = 0, ambTocando = false, ytp2 = null, ytPronto2 = false, ambPend = false;
 let atual = null, hist = [], vi = 0, erros = 0, aberto = '', confirma = '', tSalva = 0, tToast = 0, ytp = null, ytPronto = false, ytPend = false, tocando = false, tTic = 0, tFade = 0, gavetaAberta = false;
 
 /* ---------- banco ---------- */
@@ -256,7 +258,7 @@ async function rpc(nome, corpo){
   return r.json();
 }
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '').slice(0, 24);
-const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, pastas:null, custom:[], modoG:'', emoF:[], modo:{}});
+const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}});
 const estadoLocal = n => { try { return JSON.parse(localStorage.getItem(LS_EST + n)); } catch (e) { return null; } };
 function status(t, off){ const e = $('estado'); e.textContent = t; e.className = 'estado' + (off ? ' off' : ''); }
 function salvaJa(){
@@ -298,7 +300,7 @@ function novoId(){ return 'p-' + Date.now().toString(36) + Math.floor(Math.rando
 
 /* ---------- perfis ---------- */
 async function mostraPerfis(){
-  pararTudo(); perfil = null; est = null; clearInterval(tTic); fechaGaveta();
+  pararTudo(); ambParar(); perfil = null; est = null; clearInterval(tTic); fechaGaveta();
   $('app').hidden = true; $('miniBar').hidden = true; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
   const lp = $('listaPerfis'); lp.innerHTML = '<span class="estado">carregando perfis…</span>';
   try {
@@ -344,11 +346,35 @@ $('trocar').onclick = () => { if (tSalva) salvaJa(); mostraPerfis(); };
 
 /* ---------- YouTube ---------- */
 function toast(t){ const o = $('toast'); o.textContent = t; o.hidden = false; clearTimeout(tToast); tToast = setTimeout(() => { o.hidden = true; }, 3500); }
-function carregaYT(){
-  if (window.YT && YT.Player) return iniciaYT();
-  window.onYouTubeIframeAPIReady = iniciaYT;
-  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true; document.head.appendChild(s);
+function comAPI(f){
+  if (window.YT && YT.Player) return f();
+  (window._ytq = window._ytq || []).push(f);
+  if (document.getElementById('ytapi')) return;
+  window.onYouTubeIframeAPIReady = () => { const q = window._ytq || []; window._ytq = []; q.forEach(fn => fn()); };
+  const s = document.createElement('script'); s.id = 'ytapi'; s.src = 'https://www.youtube.com/iframe_api'; s.async = true; document.head.appendChild(s);
 }
+const carregaYT = () => comAPI(iniciaYT);
+function iniciaYT2(){
+  if (ytp2) return;
+  ytp2 = new YT.Player('yt2', {height:'200', width:'200', playerVars:{playsinline:1, controls:0, disablekb:1, rel:0}, events:{
+    onReady: () => { ytPronto2 = true; ytp2.setVolume(est ? est.ambVol : 50); if (ambPend) { ambPend = false; ambCarrega(); } },
+    onStateChange: ev => {
+      if (ev.data === 0 && ambAtual) { ytp2.seekTo(0, true); ytp2.playVideo(); }
+      if (ev.data === 1) { ambTocando = true; ambUi(); }
+      if (ev.data === 2) { ambTocando = false; ambUi(); }
+    },
+    onError: () => { ambVi++; const f = ambAtual && ambFaixa(ambAtual.k); if (f && ambVi < (f.videos || [f.k]).length) ambCarrega(); else { ambParar(); toast('Esse ambiente não abriu. Tente outro da lista.'); } }
+  }});
+}
+const ambFaixa = k => { for (const g of AMB.grupos) { const f = g.faixas.find(x => x.k === k); if (f) return f; } return null; };
+function ambCarrega(){ const f = ambAtual && ambFaixa(ambAtual.k); if (!f) return; if (!ytPronto2) { ambPend = true; return; } ytp2.loadVideoById({videoId: (f.videos || [f.k])[ambVi]}); ytp2.setVolume(est.ambVol); }
+function ambTocar(k){ if (!AMB) return; comAPI(iniciaYT2); ambAtual = {k}; ambVi = 0; ambCarrega(); ambUi(); }
+function ambParar(){ ambAtual = null; ambTocando = false; ambPend = false; try { ytp2 && ytPronto2 && ytp2.stopVideo(); } catch (e) {} ambUi(); }
+function ambUi(){
+  const f = ambAtual && AMB && ambFaixa(ambAtual.k); $('mAmb').hidden = !f; if (f) $('mAmb').title = 'Parar o ambiente: ' + f.nome;
+  if (aba === 'cen' && est) desenha();
+}
+$('mAmb').onclick = ambParar;
 function iniciaYT(){
   ytp = new YT.Player('yt', {height:'200', width:'200', playerVars:{playsinline:1, controls:0, disablekb:1, rel:0}, events:{
     onReady: () => { ytPronto = true; ytp.setVolume(est ? est.vol : 70); if (ytPend) { ytPend = false; carrega(); } },
@@ -489,6 +515,17 @@ function mesaHtml(){
     '<details class="tiradas"><summary>Adicionar música do YouTube por link</summary><form class="addlink" id="formLink" autocomplete="off"><input id="linkUrl" placeholder="Cole o link do vídeo" aria-label="Link do YouTube"><input id="linkNome" placeholder="Nome (opcional)" aria-label="Nome da música"><select id="linkPasta" aria-label="Pasta"><option value="fav">Favoritas</option>' + est.pastas.map(p => '<option value="' + p.id + '">' + esc(p.nome) + '</option>').join('') + '</select><button type="submit">Adicionar</button><span class="estado" id="linkMsg" role="status"></span></form></details></div>' +
     pastaHtml('fav', 'Favoritas', true) + est.pastas.map(p => pastaHtml(p.id, p.nome, false)).join('');
 }
+function cenHtml(){
+  if (!AMB) return '<div class="vazio">Carregando ambientes…</div>';
+  const f = ambAtual && ambFaixa(ambAtual.k);
+  const topo = '<div class="mesa-topo"><div class="dica" style="margin:0">Os ambientes tocam num player à parte: você pode manter uma música e um ambiente ao mesmo tempo. Estes são vídeos do YouTube, ainda não conferidos de ouvido.</div>' +
+    (f ? '<div class="lin" style="border:1px solid var(--linha);border-radius:12px;padding:8px 12px"><span>' + ic('leaf') + ' Ambiente: <b>' + esc(f.nome) + '</b>' + (ambTocando ? '' : ' (carregando)') + '</span><button type="button" data-a="ambParar">' + ic('square', true) + 'Parar</button></div><div class="sec" style="justify-content:flex-start">' + ic('volume-2') + '<input type="range" id="ambvol" min="0" max="100" value="' + est.ambVol + '" style="--p:' + est.ambVol + '%" aria-label="Volume do ambiente"></div>' : '') + '</div>';
+  const gr = AMB.grupos.map(g => '<details class="grupo" data-g="' + g.id + '" style="--h:' + g.hue + '"' + (est.abertas.includes(g.id) ? ' open' : '') + '><summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(g.nome) + '</h3></div><span class="n">' + g.faixas.length + '</span>' + setaIc() + '</summary><div class="corpo"><ul class="faixas">' +
+    g.faixas.map(x => { const on = ambAtual && ambAtual.k === x.k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr"><button type="button" class="tocar" data-a="amb" data-k="' + x.k + '"><span class="ico">' + icoUm(on) + '</span><span class="t"><b>' + esc(x.nome) + '</b>' + (x.aviso ? '<span>⚠ ' + esc(x.aviso) + '</span>' : '') + '</span></button></li>'; }).join('') + '</ul></div></details>').join('');
+  const cc0 = '<details class="tiradas"><summary>Efeitos em seleção: ' + AMB.cc0.length + ' sons livres (CC0) para baixar depois</summary><p class="dica">Ainda não tocam aqui: são arquivos que serão guardados no site para formar ambientes com sons que aparecem aos poucos. Cada link abre a página do som, com a licença.</p>' +
+    AMB.cc0.map(c => '<div class="lin"><span>' + esc(c.cat) + ' · ' + esc(c.nome) + '</span><a href="' + esc(c.url) + '" target="_blank" rel="noopener" style="color:var(--latao)">abrir</a></div>').join('') + '</details>';
+  return topo + gr + cc0;
+}
 function desenha(){
   try { desenha2(); } catch (e) { $('painel').innerHTML = '<div class="vazio">Erro ao montar a tela: ' + esc(e.message) + '<br>Recarregue com Ctrl+F5.</div>'; }
 }
@@ -510,7 +547,8 @@ function desenha2(){
     p.dataset.aba = 'mesa'; const foco = document.activeElement && document.activeElement.id; p.innerHTML = mesaHtml();
   } else {
     p.dataset.aba = 'cen';
-    p.innerHTML = '<div class="vazio"><b>Cenários e efeitos estão em preparo.</b><br>Aqui vão ficar os ambientes (taverna, floresta, masmorra) com sons que aparecem aos poucos, e os efeitos avulsos. Estamos reunindo gravações com licença livre; nada será gerado por IA por enquanto.</div>';
+    const sk = document.querySelector('#painel #ambvol') && document.querySelector('#painel #ambvol').dataset.arrasta;
+    if (!sk) p.innerHTML = cenHtml();
   }
 }
 function abas(){ document.querySelectorAll('nav.abas button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.aba === aba))); }
@@ -525,6 +563,7 @@ document.addEventListener('toggle', ev => {
 document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.id === 'vol') { est.vol = +t.value; t.style.setProperty('--p', t.value + '%'); if (ytPronto) ytp.setVolume(est.vol); salva(); }
+  else if (t.id === 'ambvol') { est.ambVol = +t.value; t.style.setProperty('--p', t.value + '%'); if (ytPronto2) ytp2.setVolume(est.ambVol); salva(); }
   else if (t.id === 'seek') { t.dataset.arrasta = '1'; t.style.setProperty('--p', (t.max > 0 ? t.value / t.max * 100 : 0) + '%'); $('tAtual').textContent = fmt(+t.value); }
   else if (t.id === 'busca') { busca = t.value; $('res').innerHTML = resultadoMus(); }
 });
@@ -567,6 +606,8 @@ function clique(ev){
   else if (a === 'renomear') { const p = pastaDe(b.dataset.p), inp = document.querySelector('input[data-nome="' + b.dataset.p + '"]'); if (p && inp && inp.value.trim()) { p.nome = inp.value.trim(); salva(); desenha(); aoMudar(); } }
   else if (a === 'excluirPasta') { if (confirma !== b.dataset.p) { confirma = b.dataset.p; desenha(); } else { est.pastas = est.pastas.filter(p => p.id !== b.dataset.p); est.abertas = est.abertas.filter(x => x !== b.dataset.p); confirma = ''; if (atual && atual.ctx === b.dataset.p) pararTudo(); salva(); desenha(); } }
   else if (a === 'favPl') { const i = est.fav.indexOf(atual.k); if (i < 0) est.fav.push(atual.k); else est.fav.splice(i, 1); salva(); aoMudar(); if (aba === 'mesa') desenha(); }
+  else if (a === 'amb') { if (ambAtual && ambAtual.k === k) ambParar(); else ambTocar(k); }
+  else if (a === 'ambParar') ambParar();
   else if (a === 'play') alterna(); else if (a === 'prox') proxima(); else if (a === 'ant') anterior();
   else if (a === 'menos') pula(-10); else if (a === 'mais') pula(10);
   else if (a === 'aleat') { est.aleat = !est.aleat; salva(); aoMudar(); }
@@ -578,7 +619,8 @@ function clique(ev){
 document.addEventListener('click', ev => { if (ev.target.closest('#painel, #gaveta')) clique(ev); });
 
 /* ---------- início ---------- */
-fetch('catalogo/musicas.json?v=5', {cache:'no-cache'}).then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(e => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas (' + esc(e && e.message || e) + '). Recarregue a página.</span>'; });
+fetch('catalogo/ambientes.json?v=1', {cache:'no-cache'}).then(r => r.json()).then(d => { AMB = d; }).catch(() => {});
+fetch('catalogo/musicas.json?v=6', {cache:'no-cache'}).then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(e => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas (' + esc(e && e.message || e) + '). Recarregue a página.</span>'; });
 })();
 </script>
 </body>
