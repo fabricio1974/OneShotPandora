@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Music RPG</title>
-<meta name="theme-color" content="#10201b">
+<meta name="theme-color" content="#0f1d19">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--fundo:#0f1d19;--painel:#162822; --painel2:#1b312a;--linha:#2c4a40;--texto:#efe6d2;--suave:#a9b8ad;--latao:#d1a85a;--perigo:#e08a7a;--ok:#8fcf9d;
+:root{--fundo:#0f1d19;--painel:#162822;--painel2:#1b312a;--linha:#2c4a40;--texto:#efe6d2;--suave:#a9b8ad;--latao:#d1a85a;--perigo:#e08a7a;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box}
 html{color-scheme:dark}
-body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 var(--sans);padding:0 max(16px,env(safe-area-inset-left)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
-button{font:inherit;color:inherit;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 var(--sans);padding:0 max(16px,env(safe-area-inset-left)) calc(86px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+button{font:inherit;color:inherit;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button:hover{border-color:var(--latao)}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--latao);outline-offset:2px}
 button[disabled]{opacity:.45;cursor:default}
+.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.cheio{fill:currentColor}
 .wrap{max-width:980px;margin:0 auto}
 header.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 8px;flex-wrap:wrap}
 h1{font:700 2.1rem/1 var(--serif);margin:0;letter-spacing:.5px}
@@ -24,68 +26,126 @@ h1 small{font:400 .85rem var(--sans);color:var(--suave);letter-spacing:0;margin-
 .eu .nome{color:var(--latao);font-weight:600}
 .estado{font-size:.8rem;color:var(--suave)}
 .estado.off{color:var(--perigo)}
-nav.abas{display:flex;gap:6px;margin:14px 0 18px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+nav.abas{display:flex;gap:6px;margin:10px 0 18px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
 nav.abas button{border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;background:none;padding:10px 16px}
 nav.abas button[aria-selected=true]{border-bottom-color:var(--latao);color:var(--latao)}
-.tema{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px;color:var(--suave);font-size:.9rem}
-.chip{border:1px solid var(--latao);color:var(--latao);border-radius:999px;padding:3px 12px;font-size:.85rem}
+.chip{border:1px solid var(--latao);color:var(--latao);border-radius:999px;padding:2px 11px;font-size:.8rem;white-space:nowrap}
 /* perfis */
 .perfis{max-width:560px;margin:8vh auto 0}
 .perfis h2{font:700 2.2rem var(--serif);margin:0 0 4px}
 .perfis p{color:var(--suave);margin:0 0 18px}
 .lista-perfis{display:grid;gap:8px;margin-bottom:22px}
-.lista-perfis button{text-align:left;display:flex;justify-content:space-between;gap:10px;padding:12px 16px}
+.lista-perfis button{justify-content:space-between;padding:12px 16px}
 .lista-perfis small{color:var(--suave)}
 .novo{display:flex;gap:8px;flex-wrap:wrap}
 .novo input{flex:1;min-width:180px;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;color:var(--texto);padding:10px 14px;font:inherit}
 .aviso{color:var(--perigo);min-height:1.4em;margin-top:8px;font-size:.9rem}
-/* emoções */
-.barra{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.barra [aria-pressed=true]{border-color:var(--latao);color:var(--latao)}
-.card{--h:200;background:var(--painel2);border:1px solid var(--linha);border-left:6px solid hsl(var(--h) 45% 50%);border-radius:14px;padding:16px 18px;margin-bottom:16px}
-.card.tocando{border-color:hsl(var(--h) 55% 60%)}
-.topo-card{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
-.card h2{font:700 1.55rem/1.1 var(--serif);margin:0}
-.card p{margin:4px 0 0;color:var(--suave);font-size:.92rem}
-.play{background:hsl(var(--h) 40% 30%);border-color:hsl(var(--h) 45% 50%);font-weight:600}
-.faixas{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
-.faixa{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:stretch}
-.faixa>.tocar{text-align:left;display:flex;gap:10px;align-items:baseline;min-width:0}
+/* músicas: listas suspensas */
+.seg{display:inline-flex;border:1px solid var(--linha);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.seg button{border:0;border-radius:0;background:none;min-height:38px;padding:6px 18px}
+.seg button[aria-pressed=true]{background:var(--latao);color:#18150d;font-weight:600}
+details.grupo{--h:200;background:var(--painel2);border:1px solid var(--linha);border-left:6px solid hsl(var(--h) 45% 50%);border-radius:14px;margin-bottom:10px}
+details.grupo.tocando{border-color:hsl(var(--h) 55% 60%)}
+details.grupo>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px}
+details.grupo>summary::-webkit-details-marker{display:none}
+details.grupo>summary .tt{flex:1;min-width:0}
+details.grupo>summary h2{font:700 1.4rem/1.15 var(--serif);margin:0}
+details.grupo>summary p{margin:2px 0 0;color:var(--suave);font-size:.88rem}
+details.grupo>summary .n{color:var(--suave);font-size:.85rem;white-space:nowrap}
+details.grupo>summary .seta{transition:transform .2s}
+details.grupo[open]>summary .seta{transform:rotate(180deg)}
+.corpo{padding:0 16px 16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tags span{font-size:.75rem;border:1px solid var(--linha);border-radius:999px;padding:1px 9px;color:var(--suave)}
+.centro{display:flex;justify-content:center;margin:4px 0 14px}
+.play-grande{background:hsl(var(--h) 40% 30%);border-color:hsl(var(--h) 45% 50%);font-weight:600;padding:10px 26px;border-radius:999px;font-size:1.02rem}
+.faixas{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.faixa{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+.faixa>.tocar{justify-content:flex-start;text-align:left;min-width:0;align-items:flex-start}
 .faixa.atual>.tocar{border-color:hsl(var(--h) 55% 60%);background:hsl(var(--h) 35% 22%)}
-.faixa .ic{width:1.1em;flex:none;color:hsl(var(--h) 55% 65%)}
+.faixa .ic{margin-top:.2em;color:hsl(var(--h) 55% 65%)}
 .faixa .t{min-width:0}
 .faixa .t b{font-weight:500;display:block;overflow-wrap:anywhere}
 .faixa .t span{color:var(--suave);font-size:.82rem}
-.mini{min-width:42px;padding:0 8px}
+.mini{min-width:42px;padding:0 10px}
 .mini.on{color:var(--latao);border-color:var(--latao)}
+.mini.on .ic{fill:currentColor}
 .menu{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;padding:2px 2px 6px}
 .menu .perigo{border-color:var(--perigo);color:var(--perigo)}
 details.tiradas{margin-top:12px;color:var(--suave)}
 details.tiradas summary{cursor:pointer}
 .lin{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linha)}
 .vazio{border:1px dashed var(--linha);border-radius:14px;padding:26px;color:var(--suave);text-align:center}
-/* barra do player */
-.player{position:fixed;left:0;right:0;bottom:0;background:#0b1512;border-top:1px solid var(--linha);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:5}
-.player .in{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.player .np{flex:1;min-width:200px}
-.player .np b{display:block;font-weight:500;overflow-wrap:anywhere}
-.player .np span{color:var(--suave);font-size:.82rem}
-.player label{display:flex;gap:8px;align-items:center;color:var(--suave);font-size:.85rem}
-input[type=range]{accent-color:var(--latao);width:120px}
+.vazio button{margin-top:12px}
+/* aba Player */
+.pl{max-width:640px;margin:0 auto;text-align:center}
+.capa{width:100%;max-width:420px;aspect-ratio:16/9;margin:0 auto 14px;border-radius:14px;border:1px solid var(--linha);background:var(--painel2) center/cover no-repeat;display:grid;place-items:center;color:var(--suave);overflow:hidden}
+.capa .ic{width:3rem;height:3rem}
+.pl h2{font:700 1.7rem/1.15 var(--serif);margin:0 0 2px;overflow-wrap:anywhere}
+.pl .sub{color:var(--suave);margin:0 0 14px;font-size:.92rem}
+.prog{display:flex;gap:10px;align-items:center;margin-bottom:12px;color:var(--suave);font-size:.82rem}
+.prog input{flex:1}
+input[type=range]{accent-color:var(--latao)}
+.ctl{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ctl button{min-width:46px;min-height:46px;border-radius:999px}
+.ctl .grande{min-width:66px;min-height:66px;background:var(--latao);border-color:var(--latao);color:#18150d}
+.ctl .grande .ic{width:1.8em;height:1.8em}
+.ctl .on{color:var(--latao);border-color:var(--latao)}
+.ctl small{font-size:.7rem;margin-left:-4px}
+.sec{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:18px;color:var(--suave);font-size:.88rem}
+.sec input[type=range]{width:140px}
+.fila{text-align:left;margin-top:8px}
+.fila h3{font:700 1.2rem var(--serif);margin:0 0 8px}
+.fila .faixas{max-height:320px;overflow:auto}
+/* mini player */
+.mini-bar{position:fixed;left:0;right:0;bottom:0;background:#0b1512;border-top:1px solid var(--linha);padding:8px max(16px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:5}
+.mini-bar .in{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.mini-bar .np{flex:1;min-width:0;background:none;border:0;padding:4px;justify-content:flex-start;text-align:left;display:block}
+.mini-bar .np b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-bar .np span{color:var(--suave);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.mini-bar .bar{position:absolute;left:0;top:0;height:2px;background:var(--latao);width:0}
+.mini-bar button.ic-b{min-width:44px;border-radius:999px;padding:0}
 #yt{position:fixed;left:-9999px;top:0;width:200px;height:200px}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000c;border:1px solid var(--linha);border-radius:10px;padding:8px 14px;z-index:6;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000c;border:1px solid var(--linha);border-radius:10px;padding:8px 14px;z-index:6;font-size:.9rem}
+footer{color:var(--suave);font-size:.78rem;text-align:center;margin:30px 0 0}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:no-preference){.card{transition:border-color .2s}}
+@media (prefers-reduced-motion:reduce){details.grupo>summary .seta{transition:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+<symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /> <path d="M3 20V4" /></symbol>
+<symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="M21 4v16" /> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></symbol>
+<symbol id="i-rewind" viewBox="0 0 24 24"><path d="M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z" /> <path d="M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z" /></symbol>
+<symbol id="i-fast-forward" viewBox="0 0 24 24"><path d="M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z" /> <path d="M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z" /></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol>
+<symbol id="i-repeat-1" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /> <path d="M11 10h1v4" /></symbol>
+<symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+<symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /> <path d="m16.5 14.5 5-5" /> <path d="m16.5 9.5 5 5" /></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol>
+<symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-list-music" viewBox="0 0 24 24"><path d="M16 5H3" /> <path d="M11 12H3" /> <path d="M11 19H3" /> <path d="M21 16V5" /> <circle cx="18" cy="16" r="3" /></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" /></symbol>
+<symbol id="i-timer-reset" viewBox="0 0 24 24"><path d="M10 2h4" /> <path d="M12 14v-4" /> <path d="M4 13a8 8 0 0 1 8-7 8 8 0 1 1-5.3 14L4 17.6" /> <path d="M9 17H4v5" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol>
+</defs></svg>
 <div class="wrap">
   <header class="topo">
     <h1>Music RPG<small>música e sons para a mesa</small></h1>
     <div class="eu" id="eu" hidden>
       <span>Mesa de <span class="nome" id="euNome"></span></span>
       <span class="estado" id="estado" role="status"></span>
-      <button id="trocar" type="button">Trocar perfil</button>
+      <button id="trocar" type="button"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Trocar perfil</button>
     </div>
   </header>
 
@@ -101,24 +161,24 @@ input[type=range]{accent-color:var(--latao);width:120px}
   </section>
 
   <main id="app" hidden>
-    <div class="tema">Temática <span class="chip">Fantasia medieval</span> <span>(outras temáticas virão depois)</span></div>
     <nav class="abas" role="tablist">
-      <button role="tab" id="aba-emo" aria-selected="true" data-aba="emo">Emoções</button>
+      <button role="tab" id="aba-mus" aria-selected="true" data-aba="mus">Músicas</button>
+      <button role="tab" id="aba-pl" aria-selected="false" data-aba="pl">Player</button>
       <button role="tab" id="aba-mesa" aria-selected="false" data-aba="mesa">Minha mesa</button>
       <button role="tab" id="aba-cen" aria-selected="false" data-aba="cen">Cenários e efeitos</button>
     </nav>
     <section id="painel"></section>
   </main>
+  <footer>Ícones: <a href="https://lucide.dev" style="color:inherit">Lucide</a> (licença ISC, em <a href="LICENSE-lucide.txt" style="color:inherit">LICENSE-lucide.txt</a>). Músicas tocadas pelo YouTube.</footer>
 </div>
 
-<div class="player" id="player" hidden>
+<div class="mini-bar" id="miniBar" hidden>
+  <div class="bar" id="miniProg"></div>
   <div class="in">
-    <div class="np"><b id="npNome">Nada tocando</b><span id="npSub">Escolha uma emoção e toque.</span></div>
-    <button id="bPlay" type="button" aria-label="Pausar ou continuar">⏯</button>
-    <button id="bProx" type="button" aria-label="Próxima música">⏭</button>
-    <button id="bParar" type="button" aria-label="Parar">⏹</button>
-    <button id="bAleat" type="button" aria-pressed="false">Ordem aleatória</button>
-    <label>Volume <input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume"></label>
+    <button class="np" id="miniNp" type="button" aria-label="Abrir o player"><b id="npNome">Nada tocando</b><span id="npSub">Escolha uma lista e toque.</span></button>
+    <button class="ic-b" id="mAnt" type="button" aria-label="Anterior"><svg class="ic cheio" aria-hidden="true"><use href="#i-skip-back"/></svg></button>
+    <button class="ic-b" id="mPlay" type="button" aria-label="Tocar ou pausar"><svg class="ic cheio" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <button class="ic-b" id="mProx" type="button" aria-label="Próxima"><svg class="ic cheio" aria-hidden="true"><use href="#i-skip-forward"/></svg></button>
   </div>
 </div>
 <div id="yt"></div>
@@ -131,10 +191,12 @@ const SB = 'https://bfommmrznwqhxnkpfjla.supabase.co', CH = 'sb_publishable_U3Kw
 const H = {apikey: CH, Authorization: 'Bearer ' + CH, 'Content-Type': 'application/json'};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const HUE = {tristeza:215, saudade:35, esperanca:130, calma:175, maravilha:275, tensao:5, solenidade:25, alegria:50};
+const ic = (n, cheio) => '<svg class="ic' + (cheio ? ' cheio' : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const HUE_EMO = {tristeza:215, saudade:35, esperanca:130, calma:175, maravilha:275, tensao:5, solenidade:25, alegria:50};
+const HUE_TOM = {Grave:8, 'Médio':170, Agudo:45, Extremos:280};
 const LS_ULT = 'musicrpg-ultimo', LS_EST = 'musicrpg-estado-';
-let EMOS = [], perfil = null, est = null, aba = 'emo';
-let atual = null, vi = 0, erros = 0, aberto = '', tSalva = 0, tToast = 0, ytp = null, ytPronto = false, ytPend = false, tocandoAgora = false;
+let DADOS = null, TR = new Map(), GRUPOS = {cena: [], emocao: []}, perfil = null, est = null, aba = 'mus';
+let atual = null, hist = [], vi = 0, erros = 0, aberto = '', tSalva = 0, tToast = 0, ytp = null, ytPronto = false, ytPend = false, tocando = false, tTic = 0, tFade = 0;
 
 /* ---------- banco ---------- */
 async function rpc(nome, corpo){
@@ -143,10 +205,9 @@ async function rpc(nome, corpo){
   return r.json();
 }
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '').slice(0, 24);
-const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, fav:[], rem:[], ult:null});
+const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[]});
 const estadoLocal = n => { try { return JSON.parse(localStorage.getItem(LS_EST + n)); } catch (e) { return null; } };
 function status(t, off){ const e = $('estado'); e.textContent = t; e.className = 'estado' + (off ? ' off' : ''); }
-
 function salvaJa(){
   clearTimeout(tSalva); tSalva = 0; if (!perfil) return;
   try { localStorage.setItem(LS_EST + perfil.nome, JSON.stringify(est)); } catch (e) {}
@@ -154,12 +215,27 @@ function salvaJa(){
   rpc('rpg_perfil_salvar', {p_nome: perfil.nome, p_estado: est}).then(() => status('salvo no perfil'), () => status('só neste aparelho (sem conexão)', true));
 }
 function salva(){ if (!perfil) return; try { localStorage.setItem(LS_EST + perfil.nome, JSON.stringify(est)); } catch (e) {} status('alterado…'); clearTimeout(tSalva); tSalva = setTimeout(salvaJa, 1500); }
-addEventListener('pagehide', () => { if (tSalva) { try { fetch(SB + '/rest/v1/rpc/rpg_perfil_salvar', {method:'POST', headers:H, keepalive:true, body:JSON.stringify({p_nome:perfil.nome, p_estado:est})}); } catch (e) {} } });
+addEventListener('pagehide', () => { if (tSalva && perfil) { try { fetch(SB + '/rest/v1/rpc/rpg_perfil_salvar', {method:'POST', headers:H, keepalive:true, body:JSON.stringify({p_nome:perfil.nome, p_estado:est})}); } catch (e) {} } });
+
+/* ---------- catálogo ---------- */
+function montaCatalogo(d){
+  DADOS = d; TR = new Map(d.faixas.map(t => [t.k, t]));
+  GRUPOS.cena = d.cenas.map(c => ({id:'c-' + c.cod, nome:c.nome, sub:c.sub || (c.rit + ' · ' + c.tom + ' · ' + c.com), tags:[c.rit, c.tom, c.com], hue:HUE_TOM[c.tom] || 200, keys:d.faixas.filter(t => t.cena === c.cod).map(t => t.k)}));
+  const sem = d.faixas.filter(t => !t.cena).map(t => t.k);
+  if (sem.length) GRUPOS.cena.push({id:'c-outras', nome:'Outras músicas', sub:'Ainda sem tipo de cena definido.', tags:[], hue:200, keys:sem});
+  GRUPOS.emocao = d.emocoes.map(e => ({id:'e-' + e.k, nome:e.nome, sub:e.sub, tags:[], hue:HUE_EMO[e.k] || 200, keys:e.faixas}));
+}
+const grupoDe = id => GRUPOS.cena.concat(GRUPOS.emocao).find(g => g.id === id);
+function chavesCtx(id){
+  if (id === 'mesa') { const s = new Set(est.fav); return DADOS.faixas.map(t => t.k).filter(k => s.has(k)); }
+  const g = grupoDe(id); return g ? g.keys : [];
+}
+const lista = id => chavesCtx(id).filter(k => !est.rem.includes(k));
 
 /* ---------- perfis ---------- */
 async function mostraPerfis(){
-  pararTudo(); perfil = null; est = null;
-  $('app').hidden = true; $('player').hidden = true; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
+  pararTudo(); perfil = null; est = null; clearInterval(tTic);
+  $('app').hidden = true; $('miniBar').hidden = true; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
   const lp = $('listaPerfis'); lp.innerHTML = '<span class="estado">carregando perfis…</span>';
   try {
     const l = await rpc('rpg_perfis_listar');
@@ -176,11 +252,13 @@ async function entrar(nome, exibicao){
   perfil = {nome: d.nome, exibicao: d.exibicao};
   const loc = estadoLocal(perfil.nome), srv = d.estado || {};
   est = Object.assign(estadoPadrao(), (offline && loc) ? loc : srv);
+  const mig = a => [...new Set((a || []).map(x => DADOS.legado[x] || x))];   // perfis da versão 1 guardavam ids; agora guardam a chave do vídeo
+  est.fav = mig(est.fav); est.rem = mig(est.rem); est.abertas = est.abertas || [];
   try { localStorage.setItem(LS_ULT, JSON.stringify(perfil)); } catch (e) {}
-  $('euNome').textContent = perfil.exibicao; $('eu').hidden = false; $('telaPerfis').hidden = true; $('app').hidden = false; $('player').hidden = false;
-  $('vol').value = est.vol; $('bAleat').setAttribute('aria-pressed', String(!!est.aleat));
+  $('euNome').textContent = perfil.exibicao; $('eu').hidden = false; $('telaPerfis').hidden = true; $('app').hidden = false; $('miniBar').hidden = false;
   status(offline ? 'só neste aparelho (sem conexão)' : 'salvo no perfil', offline);
-  aba = 'emo'; desenha(); abas();
+  aba = 'mus'; abas(); desenha(); aoMudar();
+  clearInterval(tTic); tTic = setInterval(tic, 500);
 }
 $('listaPerfis').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (b) entrar(b.dataset.p, b.dataset.x); });
 $('formNovo').addEventListener('submit', e => {
@@ -190,9 +268,7 @@ $('formNovo').addEventListener('submit', e => {
 });
 $('trocar').onclick = () => { if (tSalva) salvaJa(); mostraPerfis(); };
 
-/* ---------- música (YouTube) ---------- */
-const emoDe = f => EMOS.find(e => e.faixas.includes(f));
-const lista = e => e.faixas.filter(f => !est.rem.includes(f.id));
+/* ---------- YouTube ---------- */
 function toast(t){ const o = $('toast'); o.textContent = t; o.hidden = false; clearTimeout(tToast); tToast = setTimeout(() => { o.hidden = true; }, 3500); }
 function carregaYT(){
   if (window.YT && YT.Player) return iniciaYT();
@@ -202,83 +278,161 @@ function carregaYT(){
 function iniciaYT(){
   ytp = new YT.Player('yt', {height:'200', width:'200', playerVars:{playsinline:1, controls:0, disablekb:1, rel:0}, events:{
     onReady: () => { ytPronto = true; ytp.setVolume(est ? est.vol : 70); if (ytPend) { ytPend = false; carrega(); } },
-    onStateChange: ev => { if (ev.data === 0) proxima(); if (ev.data === 1) { erros = 0; tocandoAgora = true; } if (ev.data === 2) tocandoAgora = false; },
-    onError: () => { vi++; if (atual && vi < atual.f.videos.length) carrega(); else { erros++; if (erros > 3) { pararTudo(); toast('Nenhum vídeo desta emoção abriu. Verifique a conexão.'); } else proxima(); } }
+    onStateChange: ev => {
+      if (ev.data === 0) fim();
+      if (ev.data === 1) { erros = 0; tocando = true; aoMudar(); }
+      if (ev.data === 2) { tocando = false; aoMudar(); }
+    },
+    onError: () => { vi++; const t = atual && TR.get(atual.k); if (t && vi < t.videos.length) carrega(); else { erros++; if (erros > 3) { pararTudo(); toast('Nenhum vídeo desta lista abriu. Verifique a conexão.'); } else proxima(); } }
   }});
 }
 function carrega(){
-  if (!atual) return; if (!ytPronto) { ytPend = true; return; }
-  ytp.loadVideoById({videoId: atual.f.videos[vi]}); ytp.setVolume(est.vol);
+  const t = atual && TR.get(atual.k); if (!t) return; if (!ytPronto) { ytPend = true; return; }
+  ytp.loadVideoById({videoId: t.videos[vi]}); ytp.setVolume(est.vol);
 }
-function tocar(e, f){
-  if (!ytp && !ytPend) carregaYT();
-  atual = {e, f}; vi = 0; est.ult = {k: e.k, id: f.id}; salva(); carrega(); aoTocar();
-}
-function proxima(){
-  if (!atual) return; const l = lista(atual.e); if (!l.length) { pararTudo(); return; }
-  let f; if (est.aleat && l.length > 1) { do { f = l[Math.floor(Math.random() * l.length)]; } while (f === atual.f); }
-  else f = l[(l.indexOf(atual.f) + 1) % l.length] || l[0];
-  atual = {e: atual.e, f}; vi = 0; carrega(); aoTocar();
-}
-function pararTudo(){ atual = null; tocandoAgora = false; try { ytp && ytPronto && ytp.stopVideo(); } catch (e) {} aoTocar(); }
-function aoTocar(){
-  $('npNome').textContent = atual ? atual.f.nome : 'Nada tocando';
-  $('npSub').textContent = atual ? atual.e.nome + (atual.f.momento ? ' · ' + atual.f.momento : '') : 'Escolha uma emoção e toque.';
-  if (est && !$('app').hidden && (aba === 'emo' || aba === 'mesa')) desenha();
-}
-$('bPlay').onclick = () => { if (!ytPronto || !atual) return; if (tocandoAgora) ytp.pauseVideo(); else ytp.playVideo(); };
-$('bProx').onclick = proxima; $('bParar').onclick = pararTudo;
-$('bAleat').onclick = () => { est.aleat = !est.aleat; $('bAleat').setAttribute('aria-pressed', String(est.aleat)); salva(); };
-$('vol').oninput = ev => { est.vol = +ev.target.value; if (ytPronto) ytp.setVolume(est.vol); salva(); };
 
-/* ---------- telas ---------- */
-function faixaHtml(e, f){
-  const on = atual && atual.f === f, fav = est.fav.includes(f.id), ab = aberto === f.id;
-  return '<li class="faixa' + (on ? ' atual' : '') + '" data-e="' + e.k + '" data-f="' + esc(f.id) + '">' +
-    '<button type="button" class="tocar" data-a="tocar"><span class="ic">' + (on ? '●' : '▶') + '</span><span class="t"><b>' + esc(f.nome) + '</b><span>' + esc(f.momento) + '</span></span></button>' +
-    '<button type="button" class="mini' + (fav ? ' on' : '') + '" data-a="fav" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Tirar de' : 'Pôr em') + ' Minha mesa: ' + esc(f.nome) + '" title="Minha mesa">' + (fav ? '★' : '☆') + '</button>' +
-    '<button type="button" class="mini" data-a="eng" aria-expanded="' + ab + '" aria-label="Opções de ' + esc(f.nome) + '" title="Opções desta música">⚙</button>' +
-    (ab ? '<div class="menu"><button type="button" class="perigo" data-a="tirar">Tirar desta emoção</button><button type="button" data-a="fechar">Fechar</button></div>' : '') + '</li>';
+/* ---------- reprodução ---------- */
+function tocar(ctx, k, semHist){
+  if (!ytp && !ytPend) carregaYT();
+  if (atual && !semHist) hist.push({ctx: atual.ctx, k: atual.k}); if (hist.length > 50) hist.shift();
+  atual = {ctx, k}; vi = 0; est.ult = {ctx, k}; salva(); carrega(); aoMudar(); if (aba === 'mus' || aba === 'mesa') marcaAtual();
 }
+function proxima(auto){
+  if (!atual) return; const l = lista(atual.ctx); if (!l.length) { pararTudo(); return; }
+  const i = l.indexOf(atual.k); let k;
+  if (est.aleat && l.length > 1) { do { k = l[Math.floor(Math.random() * l.length)]; } while (k === atual.k); }
+  else { if (auto && est.rep === 'off' && i === l.length - 1) { pararTudo(); return; } k = l[(i + 1) % l.length]; }
+  tocar(atual.ctx, k);
+}
+function anterior(){
+  if (!atual) return;
+  let seg = 0; try { seg = ytp.getCurrentTime(); } catch (e) {}
+  if (seg > 3 || !hist.length) { if (ytPronto) ytp.seekTo(0, true); return; }
+  const h = hist.pop(); tocar(h.ctx, h.k, true);
+}
+function fim(){ if (est.rep === 'faixa') { ytp.seekTo(0, true); ytp.playVideo(); } else proxima(true); }
+function pararTudo(){ clearInterval(tFade); atual = null; tocando = false; try { ytp && ytPronto && ytp.stopVideo(); } catch (e) {} aoMudar(); if (est && (aba === 'mus' || aba === 'mesa')) marcaAtual(); }
+function alterna(){ if (!ytPronto || !atual) return; if (tocando) ytp.pauseVideo(); else ytp.playVideo(); }
+function pula(s){ if (!ytPronto || !atual) return; try { ytp.seekTo(Math.max(0, ytp.getCurrentTime() + s), true); } catch (e) {} }
+function baixaAosPoucos(){
+  if (!ytPronto || !atual || !tocando) return; clearInterval(tFade); let v = est.vol; const passo = v / 24;   // 6 segundos
+  tFade = setInterval(() => { v -= passo; if (v <= 0) { clearInterval(tFade); ytp.pauseVideo(); ytp.setVolume(est.vol); } else ytp.setVolume(v); }, 250);
+}
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function tic(){
+  if (!ytPronto || !atual) { $('miniProg').style.width = '0'; return; }
+  let c = 0, d = 0; try { c = ytp.getCurrentTime(); d = ytp.getDuration(); } catch (e) {}
+  $('miniProg').style.width = d ? Math.min(100, c / d * 100) + '%' : '0';
+  const r = $('seek'); if (r && !r.dataset.arrasta) { r.max = Math.floor(d) || 1; r.value = Math.floor(c); $('tAtual').textContent = fmt(c); $('tTotal').textContent = fmt(d); }
+}
+
+/* ---------- interface ---------- */
+function aoMudar(){
+  const t = atual && TR.get(atual.k), g = atual && grupoDe(atual.ctx);
+  $('npNome').textContent = t ? t.nome : 'Nada tocando';
+  $('npSub').textContent = t ? (atual.ctx === 'mesa' ? 'Minha mesa' : g ? g.nome : '') : 'Escolha uma lista e toque.';
+  $('mPlay').innerHTML = ic(tocando ? 'pause' : 'play', true);
+  $('mPlay').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
+  if (aba === 'pl' && est) desenha();
+}
+function marcaAtual(){
+  document.querySelectorAll('.faixa').forEach(li => { const on = !!atual && li.dataset.k === atual.k && li.dataset.ctx === atual.ctx; li.classList.toggle('atual', on); const b = li.querySelector('.tocar .ic use'); if (b) b.setAttribute('href', on ? '#i-music' : '#i-play'); });
+  document.querySelectorAll('details.grupo').forEach(d => d.classList.toggle('tocando', !!atual && d.dataset.ctx === atual.ctx));
+}
+function faixaHtml(ctx, k){
+  const t = TR.get(k); if (!t) return '';
+  const on = atual && atual.k === k && atual.ctx === ctx, fav = est.fav.includes(k), ab = aberto === ctx + '|' + k;
+  return '<li class="faixa' + (on ? ' atual' : '') + '" data-ctx="' + ctx + '" data-k="' + k + '">' +
+    '<button type="button" class="tocar" data-a="tocar">' + ic(on ? 'music' : 'play', true) + '<span class="t"><b>' + esc(t.nome) + '</b>' + (t.momento ? '<span>' + esc(t.momento) + '</span>' : '') + '</span></button>' +
+    '<button type="button" class="mini' + (fav ? ' on' : '') + '" data-a="fav" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Tirar de' : 'Pôr em') + ' Minha mesa: ' + esc(t.nome) + '" title="Minha mesa">' + ic('star') + '</button>' +
+    '<button type="button" class="mini" data-a="eng" aria-expanded="' + ab + '" aria-label="Opções de ' + esc(t.nome) + '" title="Opções desta música">' + ic('settings-2') + '</button>' +
+    (ab ? '<div class="menu"><button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button><button type="button" data-a="fechar">Fechar</button></div>' : '') + '</li>';
+}
+function grupoHtml(g){
+  const l = lista(g.id), tira = g.keys.filter(k => est.rem.includes(k)), tocandoG = atual && atual.ctx === g.id;
+  return '<details class="grupo' + (tocandoG ? ' tocando' : '') + '" data-g="' + g.id + '" data-ctx="' + g.id + '" style="--h:' + g.hue + '"' + (est.abertas.includes(g.id) ? ' open' : '') + '>' +
+    '<summary><div class="tt"><h2>' + esc(g.nome) + '</h2><p>' + esc(g.sub) + '</p>' + (g.tags.length ? '<div class="tags">' + g.tags.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div><span class="n">' + l.length + ' músicas</span>' + ic('chevron-down').replace('class="ic"', 'class="ic seta"') + '</summary>' +
+    '<div class="corpo"><div class="centro"><button type="button" class="play-grande" data-a="lista" data-ctx="' + g.id + '"' + (l.length ? '' : ' disabled') + '>' + ic('play', true) + (tocandoG ? 'Pular para a próxima desta lista' : 'Tocar esta lista') + '</button></div>' +
+    '<ul class="faixas">' + l.map(k => faixaHtml(g.id, k)).join('') + '</ul>' +
+    (tira.length ? '<details class="tiradas"><summary>Tiradas (' + tira.length + ')</summary>' + tira.map(k => '<div class="lin"><span>' + esc(TR.get(k).nome) + '</span><button type="button" data-a="volta" data-k="' + k + '">' + ic('rotate-ccw') + 'Restaurar</button></div>').join('') + '</details>' : '') + '</div></details>';
+}
+function desenhaPlayer(){
+  const t = atual && TR.get(atual.k);
+  if (!t) return '<div class="vazio">Nada tocando ainda.<br>Escolha uma lista em Músicas e toque.<br><button type="button" data-aba-ir="mus">Ir para Músicas</button></div>';
+  const l = lista(atual.ctx), g = grupoDe(atual.ctx), fav = est.fav.includes(atual.k);
+  const b = (a, n, lab, extra) => '<button type="button" data-a="' + a + '" aria-label="' + lab + '"' + (extra || '') + '>';
+  return '<div class="pl"><div class="capa" id="capa" style="background-image:url(https://i.ytimg.com/vi/' + t.videos[vi] + '/mqdefault.jpg)"></div>' +
+    '<h2>' + esc(t.nome) + '</h2><p class="sub">' + esc((g ? g.nome : 'Minha mesa') + (t.momento ? ' · ' + t.momento : '')) + '</p>' +
+    '<div class="prog"><span id="tAtual">0:00</span><input type="range" id="seek" min="0" max="1" value="0" aria-label="Posição da música"><span id="tTotal">0:00</span></div>' +
+    '<div class="ctl">' +
+      b('aleat', 0, 'Ordem aleatória', ' aria-pressed="' + est.aleat + '" class="' + (est.aleat ? 'on' : '') + '"') + ic('shuffle') + '</button>' +
+      b('ant', 0, 'Anterior') + ic('skip-back', true) + '</button>' +
+      b('menos', 0, 'Voltar 10 segundos') + ic('rewind', true) + '<small>10</small></button>' +
+      b('play', 0, tocando ? 'Pausar' : 'Tocar', ' class="grande"') + ic(tocando ? 'pause' : 'play', true) + '</button>' +
+      b('mais', 0, 'Avançar 10 segundos') + ic('fast-forward', true) + '<small>10</small></button>' +
+      b('prox', 0, 'Próxima') + ic('skip-forward', true) + '</button>' +
+      b('rep', 0, 'Repetir: ' + ({lista:'esta lista', faixa:'só esta música', off:'desligado'})[est.rep], ' class="' + (est.rep === 'off' ? '' : 'on') + '"') + ic(est.rep === 'faixa' ? 'repeat-1' : 'repeat') + '</button></div>' +
+    '<div class="sec"><button type="button" data-a="mudo" aria-label="Silenciar ou voltar o som" id="bMudo">' + ic(est.vol ? 'volume-2' : 'volume-x') + '</button><input type="range" id="vol" min="0" max="100" value="' + est.vol + '" aria-label="Volume">' +
+      '<button type="button" data-a="fade">' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="parar">' + ic('square', true) + 'Parar</button>' +
+      '<button type="button" data-a="favPl" class="mini' + (fav ? ' on' : '') + '" aria-pressed="' + fav + '" aria-label="Minha mesa" title="Minha mesa">' + ic('star') + '</button></div>' +
+    '<div class="fila"><h3>Fila (' + l.length + ')</h3><ul class="faixas" style="--h:' + (g ? g.hue : 45) + '">' + l.map(k => faixaFila(atual.ctx, k)).join('') + '</ul></div></div>';
+}
+function faixaFila(ctx, k){ const t = TR.get(k), on = atual && atual.k === k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr" data-ctx="' + ctx + '" data-k="' + k + '"><button type="button" class="tocar" data-a="tocar">' + ic(on ? 'music' : 'play', true) + '<span class="t"><b>' + esc(t.nome) + '</b></span></button></li>'; }
 function desenha(){
   const p = $('painel');
-  if (aba === 'emo') {
-    p.innerHTML = EMOS.map(e => {
-      const l = lista(e), tira = e.faixas.filter(f => est.rem.includes(f.id)), tocando = atual && atual.e === e;
-      return '<article class="card' + (tocando ? ' tocando' : '') + '" style="--h:' + (HUE[e.k] || 200) + '" data-e="' + e.k + '"><div class="topo-card"><div><h2>' + esc(e.nome) + '</h2><p>' + esc(e.sub) + ' · ' + l.length + ' músicas</p></div>' +
-        '<button type="button" class="play" data-a="emo"' + (l.length ? '' : ' disabled') + '>' + (tocando ? '⏭ Próxima desta emoção' : '▶ Tocar esta emoção') + '</button></div>' +
-        '<ul class="faixas">' + l.map(f => faixaHtml(e, f)).join('') + '</ul>' +
-        (tira.length ? '<details class="tiradas"><summary>Tiradas (' + tira.length + ')</summary>' + tira.map(f => '<div class="lin"><span>' + esc(f.nome) + '</span><button type="button" data-a="volta" data-e="' + e.k + '" data-f="' + esc(f.id) + '">Restaurar</button></div>').join('') + '</details>' : '') + '</article>';
-    }).join('');
+  if (aba === 'mus') {
+    const v = est.visao;
+    p.innerHTML = '<div class="seg" role="group" aria-label="Organizar por"><button type="button" data-visao="cena" aria-pressed="' + (v === 'cena') + '">Por tipo de cena</button><button type="button" data-visao="emocao" aria-pressed="' + (v === 'emocao') + '">Por emoção</button></div>' + GRUPOS[v].map(grupoHtml).join('');
+  } else if (aba === 'pl') {
+    const arrasta = $('seek') && $('seek').dataset.arrasta; if (!arrasta) p.innerHTML = desenhaPlayer();
   } else if (aba === 'mesa') {
-    const itens = []; EMOS.forEach(e => e.faixas.forEach(f => { if (est.fav.includes(f.id) && !est.rem.includes(f.id)) itens.push([e, f]); }));
-    p.innerHTML = itens.length ? '<div class="card" style="--h:45"><h2>Minha mesa</h2><p>As músicas que você marcou com ★.</p><ul class="faixas">' + itens.map(x => faixaHtml(x[0], x[1])).join('') + '</ul></div>'
-      : '<div class="vazio">Nada na sua mesa ainda. Toque na ☆ de uma música, na aba Emoções, para deixá-la aqui.</div>';
+    const l = lista('mesa');
+    p.innerHTML = l.length ? '<div class="centro"><button type="button" class="play-grande" style="--h:45" data-a="lista" data-ctx="mesa">' + ic('play', true) + 'Tocar Minha mesa</button></div><ul class="faixas" style="--h:45">' + l.map(k => faixaHtml('mesa', k)).join('') + '</ul>'
+      : '<div class="vazio">Nada na sua mesa ainda. Toque na estrela de uma música, na aba Músicas, para deixá-la aqui.</div>';
   } else {
     p.innerHTML = '<div class="vazio"><b>Cenários e efeitos estão em preparo.</b><br>Aqui vão ficar os ambientes (taverna, floresta, masmorra) com sons que aparecem aos poucos, e os efeitos avulsos. Estamos reunindo gravações com licença livre; nada será gerado por IA por enquanto.</div>';
   }
 }
 function abas(){ document.querySelectorAll('nav.abas button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.aba === aba))); }
-document.querySelector('nav.abas').addEventListener('click', e => { const b = e.target.closest('button[data-aba]'); if (b) { aba = b.dataset.aba; aberto = ''; abas(); desenha(); } });
+function vaiPara(a){ aba = a; aberto = ''; abas(); desenha(); tic(); }
+document.querySelector('nav.abas').addEventListener('click', e => { const b = e.target.closest('button[data-aba]'); if (b) vaiPara(b.dataset.aba); });
+$('miniNp').onclick = () => vaiPara('pl');
+$('mPlay').onclick = alterna; $('mProx').onclick = () => proxima(); $('mAnt').onclick = anterior;
+$('painel').addEventListener('toggle', ev => {
+  const d = ev.target; if (!d.classList || !d.classList.contains('grupo')) return;
+  const i = est.abertas.indexOf(d.dataset.g); if (d.open && i < 0) { est.abertas.push(d.dataset.g); salva(); } else if (!d.open && i >= 0) { est.abertas.splice(i, 1); salva(); }
+}, true);
+$('painel').addEventListener('input', ev => {
+  if (ev.target.id === 'vol') { est.vol = +ev.target.value; if (ytPronto) ytp.setVolume(est.vol); salva(); }
+  if (ev.target.id === 'seek') { ev.target.dataset.arrasta = '1'; $('tAtual').textContent = fmt(+ev.target.value); }
+});
+$('painel').addEventListener('change', ev => { if (ev.target.id === 'seek') { if (ytPronto) ytp.seekTo(+ev.target.value, true); delete ev.target.dataset.arrasta; } });
 $('painel').addEventListener('click', ev => {
-  const b = ev.target.closest('button[data-a]'); if (!b) return;
-  const li = b.closest('[data-e]'), e = EMOS.find(x => x.k === (b.dataset.e || (li && li.dataset.e))); if (!e) return;
-  const fid = b.dataset.f || (li && li.dataset.f), f = e.faixas.find(x => x.id === fid), a = b.dataset.a;
-  if (a === 'emo') { if (atual && atual.e === e) proxima(); else { const l = lista(e); tocar(e, est.aleat ? l[Math.floor(Math.random() * l.length)] : l[0]); } }
-  else if (a === 'tocar') tocar(e, f);
-  else if (a === 'fav') { const i = est.fav.indexOf(f.id); if (i < 0) est.fav.push(f.id); else est.fav.splice(i, 1); salva(); desenha(); }
-  else if (a === 'eng') { aberto = aberto === f.id ? '' : f.id; desenha(); }
+  const ir = ev.target.closest('[data-aba-ir]'); if (ir) return vaiPara(ir.dataset.abaIr);
+  const vs = ev.target.closest('button[data-visao]'); if (vs) { est.visao = vs.dataset.visao; salva(); return desenha(); }
+  const b = ev.target.closest('button[data-a]'); if (!b) return; const a = b.dataset.a, li = b.closest('li.faixa'), ctx = b.dataset.ctx || (li && li.dataset.ctx), k = b.dataset.k || (li && li.dataset.k);
+  if (a === 'lista') { if (atual && atual.ctx === ctx) proxima(); else { const l = lista(ctx); if (l.length) tocar(ctx, est.aleat ? l[Math.floor(Math.random() * l.length)] : l[0]); } desenha(); }
+  else if (a === 'tocar') { tocar(ctx, k); if (aba === 'pl') desenha(); }
+  else if (a === 'fav' || a === 'favPl') { const kk = a === 'favPl' ? atual.k : k, i = est.fav.indexOf(kk); if (i < 0) est.fav.push(kk); else est.fav.splice(i, 1); salva(); desenha(); }
+  else if (a === 'eng') { const id = ctx + '|' + k; aberto = aberto === id ? '' : id; desenha(); }
   else if (a === 'fechar') { aberto = ''; desenha(); }
   else if (a === 'tirar') {
-    const l = lista(e), prox = l[l.indexOf(f) + 1] || l[l.indexOf(f) - 1], era = atual && atual.f === f;
-    est.rem.push(f.id); aberto = ''; salva();
-    if (era) { if (prox) tocar(e, prox); else pararTudo(); } else desenha();
+    const l = lista(ctx), prox = l[l.indexOf(k) + 1] || l[l.indexOf(k) - 1], era = atual && atual.k === k;
+    est.rem.push(k); aberto = ''; salva();
+    if (era) { if (prox) tocar(ctx, prox, true); else pararTudo(); } desenha();
   }
-  else if (a === 'volta') { est.rem = est.rem.filter(x => x !== f.id); salva(); desenha(); }
+  else if (a === 'volta') { est.rem = est.rem.filter(x => x !== k); salva(); desenha(); }
+  else if (a === 'play') alterna(); else if (a === 'prox') proxima(); else if (a === 'ant') anterior();
+  else if (a === 'menos') pula(-10); else if (a === 'mais') pula(10);
+  else if (a === 'aleat') { est.aleat = !est.aleat; salva(); desenha(); }
+  else if (a === 'rep') { est.rep = ({lista:'faixa', faixa:'off', off:'lista'})[est.rep] || 'lista'; salva(); desenha(); }
+  else if (a === 'mudo') { est.vol = est.vol ? 0 : 70; if (ytPronto) ytp.setVolume(est.vol); salva(); desenha(); }
+  else if (a === 'fade') baixaAosPoucos();
+  else if (a === 'parar') pararTudo();
 });
 
 /* ---------- início ---------- */
-fetch('catalogo/musicas.json').then(r => r.json()).then(d => { EMOS = d; mostraPerfis(); }).catch(() => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas. Recarregue a página.</span>'; });
+fetch('catalogo/musicas.json').then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(() => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas. Recarregue a página.</span>'; });
 })();
 </script>
 </body>
