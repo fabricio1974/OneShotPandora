@@ -152,7 +152,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .mini-bar .np span{color:var(--suave);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .mini-bar .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--latao);width:0}
 .mini-bar button.ic-b{min-width:44px;border-radius:999px;padding:0}
-#yt,#yt2{position:fixed;left:-9999px;top:0;width:200px;height:200px}
+#yt,#yt2,#yt3,#yt4,#yt5{position:fixed;left:-9999px;top:0;width:200px;height:200px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000c;border:1px solid var(--linha);border-radius:10px;padding:8px 14px;z-index:6;font-size:.9rem}
 footer{color:var(--suave);font-size:.78rem;text-align:center;margin:30px 0 0}
 [hidden]{display:none!important}
@@ -192,6 +192,19 @@ footer{color:var(--suave);font-size:.78rem;text-align:center;margin:30px 0 0}
 kbd{font:600 .78rem var(--sans);background:var(--painel2);border:1px solid var(--linha);border-radius:6px;padding:1px 7px}
 .atalhos{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin:10px 0 0;font-size:.9rem}
 .mini-bar button.pill{min-width:60px;font-size:.8rem;padding:0 8px;border-color:var(--latao);color:var(--latao)}
+#mixer h3 .chip{font:600 .75rem var(--sans);vertical-align:middle;margin-left:6px}
+.mix-topo{margin:2px 0 10px}
+.camadas{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.camada{border:1px solid var(--linha);border-radius:12px;padding:8px 10px;background:var(--painel2);display:grid;gap:6px}
+.camada.alvo{border-color:var(--latao)}
+.cam-nome{min-width:0}.cam-nome b{display:block;font-weight:600;overflow-wrap:anywhere}.cam-nome span{color:var(--suave);font-size:.8rem}
+.cam-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cam-ctl .camvol{flex:1 1 120px;min-width:90px}
+.cam-ctl button.on{border-color:var(--latao);color:var(--latao)}
+.cena[draggable=true]{cursor:grab}
+.cena.arrasta{opacity:.45}
+.cena.alvo .cena-btn{outline:2px dashed var(--latao);outline-offset:2px}
+.mini-bar button.ic-b small{font-size:.7rem;margin-left:-4px}
 @media (max-width:480px){.mini-bar .in{gap:4px}.mini-bar button.ic-b{min-width:40px}.mini-bar button.pill{min-width:54px}}
 </style>
 </head>
@@ -269,7 +282,7 @@ kbd{font:600 .78rem var(--sans);background:var(--painel2);border:1px solid var(-
     <button class="ic-b" id="mProx" type="button" aria-label="Próxima"><svg class="ic cheio" aria-hidden="true"><use href="#i-skip-forward"/></svg></button>
   </div>
 </div>
-<div id="yt"></div><div id="yt2"></div>
+<div id="yt"></div><div id="yt2"></div><div id="yt3"></div><div id="yt4"></div><div id="yt5"></div>
 <input type="file" id="bkFile" accept=".json,application/json" hidden aria-label="Arquivo de backup para importar">
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -280,7 +293,7 @@ kbd{font:600 .78rem var(--sans);background:var(--painel2);border:1px solid var(-
    1 banco (Supabase)          5 reprodução (fila, atalhos de estado)
    2 catálogo e pastas          6 interface (abas, listas, cenas)
    3 perfis                     7 cenas: ordenar, renomear, prontas, backup, link
-   4 YouTube (2 players, fade)  8 Media Session, cliques, atalhos de teclado, início */
+   4 YouTube (música + mixer de até 4 camadas, fade)  8 Media Session, cliques, atalhos de teclado, início */
 const SB = 'https://bfommmrznwqhxnkpfjla.supabase.co', CH = 'sb_publishable_U3KwXKnyb92OQyEjYwSBHA_qs9nfImW';
 const H = {apikey: CH, Authorization: 'Bearer ' + CH, 'Content-Type': 'application/json'};
 const $ = id => document.getElementById(id);
@@ -292,8 +305,8 @@ const MODO = {c:['Combate','swords'], p:['Tranquila','leaf']};
 const bdHtml = t => (t.em || t.md) ? '<span class="bd" role="img" aria-label="' + esc((t.em ? EMO[t.em][0] : '') + (t.em && t.md ? ' · ' : '') + (t.md ? MODO[t.md][0] : '')) + '" style="--he:' + (t.em ? EMO[t.em][1] : 200) + '" title="' + esc((t.em ? EMO[t.em][0] : '') + (t.em && t.md ? ' · ' : '') + (t.md ? MODO[t.md][0] : '')) + '">' + (t.md ? ic(MODO[t.md][1]) : '') + '</span>' : '';
 const LS_ULT = 'musicrpg-ultimo', LS_EST = 'musicrpg-estado-';
 let DADOS = null, TR = new Map(), GRP = new Map(), perfil = null, est = null, aba = 'mus', busca = '';
-let RAMPA = {}, ambSobe = false, musSobe = false, tempAte = 0, volAntes = 70;
-let AMB = null, ambAtual = null, ambVi = 0, ambTocando = false, ytp2 = null, ytPronto2 = false, ambPend = false;
+let RAMPA = {}, musSobe = false, tempAte = 0, volAntes = 70;
+let AMB = null, AMBERRO = false, ambBuscaTxt = '', ambSoFav = false, arrastando = '';
 let cenaEd = '', linkCena = null, recebida = null, hashPend = location.hash;
 let atual = null, hist = [], vi = 0, erros = 0, aberto = '', confirma = '', tSalva = 0, tToast = 0, ytp = null, ytPronto = false, ytPend = false, tocando = false, tTic = 0, tFade = 0, gavetaAberta = false;
 
@@ -304,7 +317,7 @@ async function rpc(nome, corpo){
   return r.json();
 }
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '').slice(0, 24);
-const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4});
+const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[]});
 const estadoLocal = n => { try { return JSON.parse(localStorage.getItem(LS_EST + n)); } catch (e) { return null; } };
 function status(t, off){ const e = $('estado'); e.textContent = t; e.className = 'estado' + (off ? ' off' : ''); }
 function salvaJa(){
@@ -374,6 +387,9 @@ async function entrar(nome, exibicao){
   est.cenas = (Array.isArray(est.cenas) ? est.cenas : []).filter(c => c && typeof c.id === 'string' && typeof c.nome === 'string').slice(0, 40);
   est.recentes = (Array.isArray(est.recentes) ? est.recentes : []).filter(r => r && typeof r.k === 'string' && typeof r.ctx === 'string').slice(0, 12);
   if (![0, 2, 4, 8].includes(est.trans)) est.trans = 4;
+  est.vol = VOL(est.vol, 70); est.ambVol = VOL(est.ambVol, 50); if (!['add', 'um'].includes(est.ambModo)) est.ambModo = 'add';
+  est.ambFav = [...new Set((Array.isArray(est.ambFav) ? est.ambFav : []).filter(CH11))].slice(0, 100);
+  est.cenas.forEach(c => { if (Array.isArray(c.ambs)) { c.ambs = ambsLimpa(c.ambs); if (!c.ambs.length) delete c.ambs; } else delete c.ambs; });
   est.custom.forEach(c => { if (!TR.has(c.k)) TR.set(c.k, {k:c.k, nome:c.nome, momento:'Adicionada por você', videos:[c.k], cena:'', custom:1}); });
   if (!Array.isArray(est.pastas)) { est.pastas = DADOS.presets.map(p => ({id:p.id, nome:p.nome, keys:p.keys.slice()})); salva(); }
   if (est.presetsVer !== DADOS.versao) {   // catálogo novo: completa as pastas pré-configuradas sem apagar o que a pessoa fez
@@ -405,41 +421,88 @@ function comAPI(f){
   const s = document.createElement('script'); s.id = 'ytapi'; s.src = 'https://www.youtube.com/iframe_api'; s.async = true; document.head.appendChild(s);
 }
 const carregaYT = () => comAPI(iniciaYT);
-function iniciaYT2(){
-  if (ytp2) return;
-  ytp2 = new YT.Player('yt2', {height:'200', width:'200', playerVars:{playsinline:1, controls:0, disablekb:1, rel:0}, events:{
-    onReady: () => { ytPronto2 = true; ytp2.setVolume(est ? est.ambVol : 50); if (ambPend) { ambPend = false; ambCarrega(ambSobe); } },
+/* ---------- ambientes: mixer de até 4 camadas (um player do YouTube por camada) ----------
+   Cada camada ocupa um "slot" fixo (#yt2 a #yt5), criado só quando é usado pela primeira vez e depois reaproveitado
+   (o iframe fica pronto e não perde a permissão de som). Volume final da camada = volume geral × volume da camada. */
+const MAXC = 4, SLOTS = ['yt2', 'yt3', 'yt4', 'yt5'];
+const SL = SLOTS.map(id => ({id, p:null, pronto:false, criando:false, ocupado:false, saindo:false}));
+let CAM = [], camAlvo = -1;
+const ambTocando = () => CAM.some(c => c.tocando);
+const camDe = i => CAM.find(c => c.i === i);
+const camEf = c => c.mudo ? 0 : Math.max(0, Math.min(100, Math.round(est.ambVol * c.vol / 100)));
+const ambFaixa = k => { if (!AMB) return null; for (const g of AMB.grupos) { const f = g.faixas.find(x => x.k === k); if (f) return f; } return null; };
+function aplicaVolCam(c){ const s = SL[c.i]; if (s.pronto && !RAMPA['a' + c.i]) { try { s.p.setVolume(camEf(c)); } catch (e) {} } }
+function iniciaSlot(i){
+  const s = SL[i]; if (s.p || s.criando) return; s.criando = true;
+  s.p = new YT.Player(s.id, {height:'200', width:'200', playerVars:{playsinline:1, controls:0, disablekb:1, rel:0}, events:{
+    onReady: () => { s.pronto = true; const c = camDe(i); if (c && c.pend) { c.pend = false; camCarrega(c, c.sobe); } else { try { s.p.setVolume(c && est ? camEf(c) : 0); } catch (e) {} } },
     onStateChange: ev => {
-      if (ev.data === 0 && ambAtual) { ytp2.seekTo(0, true); ytp2.playVideo(); }
-      if (ev.data === 1) { ambTocando = true; if (ambSobe) { ambSobe = false; rampa('a', 0, est.ambVol, transMs() / 2); } ambUi(); }
-      if (ev.data === 2) { ambTocando = false; ambUi(); }
+      const c = camDe(i); if (!c) return;
+      if (ev.data === 0) { try { s.p.seekTo(0, true); s.p.playVideo(); } catch (e) {} }   // repete a camada
+      if (ev.data === 1) { c.tocando = true; if (c.sobe) { c.sobe = false; rampa('a' + i, 0, camEf(c), transMs() / 2, () => aplicaVolCam(c)); } ambUi(); }
+      if (ev.data === 2) { c.tocando = false; ambUi(); }
     },
-    onError: () => { ambVi++; const f = ambAtual && ambFaixa(ambAtual.k); if (f && ambVi < (f.videos || [f.k]).length) ambCarrega(); else { ambParar(); toast('Esse ambiente não abriu. Tente outro da lista.'); } }
+    onError: () => {
+      const c = camDe(i); if (!c) return; c.vi++; const f = ambFaixa(c.k);
+      if (f && c.vi < (f.videos || [f.k]).length) camCarrega(c, c.sobe);   // tenta o próximo vídeo da mesma camada
+      else { const nome = f ? f.nome : 'ambiente'; camTira(c, false); toast('Esse ambiente não abriu e saiu do mixer: ' + nome + '. Tente outro da lista.'); }
+    }
   }});
 }
-const ambFaixa = k => { for (const g of AMB.grupos) { const f = g.faixas.find(x => x.k === k); if (f) return f; } return null; };
-function ambCarrega(sobe){
-  const f = ambAtual && ambFaixa(ambAtual.k); if (!f) return; if (!ytPronto2) { ambPend = true; ambSobe = !!sobe; return; }
-  paraRampa('a'); ytp2.loadVideoById({videoId: (f.videos || [f.k])[ambVi]});
-  if (sobe && transMs() > 0) { ambSobe = true; ytp2.setVolume(0); } else { ambSobe = false; ytp2.setVolume(est.ambVol); }
+function camCarrega(c, sobe){
+  const f = ambFaixa(c.k), s = SL[c.i]; if (!f) return;
+  if (!s.pronto) { c.pend = true; c.sobe = !!sobe; return; }
+  paraRampa('a' + c.i); s.p.loadVideoById({videoId: (f.videos || [f.k])[c.vi]});
+  if (sobe && transMs() > 0) { c.sobe = true; s.p.setVolume(0); } else { c.sobe = false; s.p.setVolume(camEf(c)); }
 }
-function ambTocar(k){
-  if (!AMB) return; comAPI(iniciaYT2);
-  const ms = transMs(), saindo = ambTocando && ytPronto2 && ms > 0 && est.ambVol > 0;
-  ambAtual = {k}; ambVi = 0; ambUi();
-  if (saindo) rampa('a', ytp2.getVolume(), 0, ms / 2, () => ambCarrega(true)); else ambCarrega(true);
+function slotLibera(i){ const s = SL[i]; paraRampa('a' + i); try { if (s.pronto) s.p.stopVideo(); } catch (e) {} s.ocupado = false; s.saindo = false; }
+function camAdiciona(k, o){
+  o = o || {}; if (!AMB || !ambFaixa(k) || CAM.some(c => c.k === k) || CAM.length >= MAXC) return null;
+  let i = SL.findIndex(s => !s.ocupado);
+  if (i < 0) { i = SL.findIndex(s => s.saindo); if (i < 0) return null; slotLibera(i); }   // reaproveita um slot que ainda estava baixando
+  SL[i].ocupado = true; comAPI(() => iniciaSlot(i));
+  const c = {k, i, vol: VOL(o.vol, 100), mudo: !!o.mudo, vi: 0, tocando: false, pend: false, sobe: false};
+  CAM.push(c); camCarrega(c, true); ambUi(); return c;
 }
-function ambParar(suave){
-  const tinha = ambTocando; ambAtual = null; ambTocando = false; ambPend = false; ambSobe = false; ambUi();
-  if (!ytp2 || !ytPronto2) return;
-  const fim = () => { try { ytp2.stopVideo(); ytp2.setVolume(est ? est.ambVol : 50); } catch (e) {} };
-  if (suave === true && tinha && transMs() > 0) rampa('a', ytp2.getVolume(), 0, transMs() / 2, fim); else { paraRampa('a'); fim(); }
+function camTira(c, suave){
+  const i = c.i, s = SL[i], x = CAM.indexOf(c); if (x < 0) return; CAM.splice(x, 1); if (camAlvo === i) camAlvo = -1;
+  const era = c.tocando; c.pend = false; c.sobe = false; c.tocando = false;
+  if (suave && era && s.pronto && transMs() > 0 && camEf(c) > 0) { s.saindo = true; rampa('a' + i, s.p.getVolume(), 0, transMs() / 2, () => slotLibera(i)); }
+  else slotLibera(i);
+  ambUi();
 }
-/* rampas de volume (fade) por player: 'm' = música, 'a' = ambiente */
+function camTroca(c, k, o){
+  o = o || {}; if (!CAM.includes(c) || !ambFaixa(k)) return;
+  const s = SL[c.i], ms = transMs(), saindo = c.tocando && s.pronto && ms > 0 && camEf(c) > 0;
+  c.k = k; c.vi = 0; c.tocando = false; c.pend = false; c.sobe = false; if ('vol' in o) c.vol = VOL(o.vol, 100); if ('mudo' in o) c.mudo = !!o.mudo;
+  if (saindo) rampa('a' + c.i, s.p.getVolume(), 0, ms / 2, () => { if (CAM.includes(c) && c.k === k) camCarrega(c, true); }); else camCarrega(c, true);
+  ambUi();
+}
+/* tocar um ambiente da lista: "Somar camada" adiciona (ou tira, se já está no mixer); "Só um" troca tudo por ele. Se uma camada está marcada com "Trocar", ela é substituída. */
+function ambClica(k){
+  if (!AMB || !ambFaixa(k)) return; const ja = CAM.find(c => c.k === k), alvo = camAlvo >= 0 ? camDe(camAlvo) : null; camAlvo = -1;
+  if (alvo) { if (ja) { toast(ja === alvo ? 'Troca cancelada.' : 'Esse ambiente já está em outra camada.'); ambUi(); } else camTroca(alvo, k); return; }
+  if (ja) { const outros = est.ambModo === 'um' ? CAM.filter(c => c !== ja) : []; if (outros.length) { outros.forEach(c => camTira(c, true)); ambUi(); } else camTira(ja, true); return; }
+  if (est.ambModo === 'um' && CAM.length) { const [c0, ...resto] = CAM; resto.forEach(c => camTira(c, true)); camTroca(c0, k); return; }
+  if (CAM.length >= MAXC) { toast('Mixer cheio: no máximo ' + MAXC + ' camadas. Tire uma ou use “Trocar” numa camada.'); return; }
+  camAdiciona(k);
+}
+function ambParar(suave){ CAM.slice().forEach(c => camTira(c, suave === true)); camAlvo = -1; ambUi(); }
+/* aplica uma lista de camadas [{k,v,m}] (cena): mantém as que já tocam, troca as que sobram pelas novas, tira ou soma o resto */
+function camAplica(L){
+  const ja = CAM.filter(c => L.some(x => x.k === c.k)), sobra = CAM.filter(c => !ja.includes(c)), novas = L.filter(x => !CAM.some(c => c.k === x.k));
+  L.forEach(x => { const c = CAM.find(y => y.k === x.k); if (c) { c.vol = VOL(x.v, 100); c.mudo = !!x.m; aplicaVolCam(c); if (!c.tocando && SL[c.i].pronto) { try { SL[c.i].p.playVideo(); } catch (e) {} } } });
+  novas.forEach((x, j) => { const o = {vol: VOL(x.v, 100), mudo: !!x.m}; if (sobra[j]) camTroca(sobra[j], x.k, o); else camAdiciona(x.k, o); });
+  sobra.slice(novas.length).forEach(c => camTira(c, true)); ambUi();
+}
+const camadasDe = c => (Array.isArray(c.ambs) && c.ambs.length) ? c.ambs : (c.amb ? [{k: c.amb, v: 100, m: 0}] : []);
+const camadasValidas = c => { const v = []; camadasDe(c).forEach(x => { if (x && AMB && ambFaixa(x.k) && !v.some(y => y.k === x.k) && v.length < MAXC) v.push(x); }); return v; };
+const nomesAmb = L => L.map(x => { const f = ambFaixa(x.k); return f ? f.nome : ''; }).filter(Boolean);
+/* rampas de volume (fade) por player: 'm' = música, 'a0'..'a3' = camadas de ambiente */
 const transMs = () => est ? est.trans * 1000 : 0;
 function paraRampa(q){ clearInterval(RAMPA[q]); RAMPA[q] = 0; }
 function rampa(q, de, para, ms, fim){
-  const p = q === 'm' ? ytp : ytp2, ok = q === 'm' ? ytPronto : ytPronto2; paraRampa(q);
+  const mus = q === 'm', s = mus ? null : SL[+q.slice(1)], p = mus ? ytp : s.p, ok = mus ? ytPronto : s.pronto; paraRampa(q);
   if (!p || !ok || ms <= 0) { try { ok && p.setVolume(para); } catch (e) {} if (fim) fim(); return; }
   const t0 = Date.now(); try { p.setVolume(de); } catch (e) {}
   RAMPA[q] = setInterval(() => {
@@ -448,8 +511,10 @@ function rampa(q, de, para, ms, fim){
   }, 100);
 }
 function ambUi(){
-  const f = ambAtual && AMB && ambFaixa(ambAtual.k); $('mAmb').hidden = !f; if (f) $('mAmb').title = 'Parar o ambiente: ' + f.nome;
-  if ((aba === 'cen' || aba === 'cenas') && est) redesenha();
+  const n = CAM.length, b = $('mAmb'); b.hidden = !n;
+  if (n) { const t = (n > 1 ? 'Parar as ' + n + ' camadas de ambiente: ' : 'Parar o ambiente: ') + nomesAmb(CAM).join(', '); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('leaf') + (n > 1 ? '<small>' + n + '</small>' : ''); }
+  if (est && aba === 'cen') { const ae = document.activeElement; if (ae && $('painel').contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) { mixAtualiza(); } else redesenha(); }
+  else if (est && aba === 'cenas') redesenha();
   mediaSessao();
 }
 $('mAmb').onclick = () => ambParar(true);
@@ -524,7 +589,7 @@ function aoMudar(){
   mediaSessao();
 }
 function marcaAtual(){
-  document.querySelectorAll('#painel .faixa').forEach(li => { const on = !!atual && li.dataset.k === atual.k && li.dataset.ctx === atual.ctx; li.classList.toggle('atual', on); const ico = li.querySelector('.ico'); if (ico && ico.dataset.on !== String(on)) { ico.dataset.on = String(on); ico.innerHTML = icoUm(on); } });
+  document.querySelectorAll('#painel .faixa:not(.amb)').forEach(li => { const on = !!atual && li.dataset.k === atual.k && li.dataset.ctx === atual.ctx; li.classList.toggle('atual', on); const ico = li.querySelector('.ico'); if (ico && ico.dataset.on !== String(on)) { ico.dataset.on = String(on); ico.innerHTML = icoUm(on); } });
   document.querySelectorAll('#painel details.grupo').forEach(d => d.classList.toggle('tocando', !!atual && d.dataset.ctx === atual.ctx));
 }
 function abreGaveta(v){
@@ -603,16 +668,52 @@ function mesaHtml(){
     '<details class="tiradas"><summary>Adicionar música do YouTube por link</summary><form class="addlink" id="formLink" autocomplete="off"><input id="linkUrl" placeholder="Cole o link do vídeo" aria-label="Link do YouTube"><input id="linkNome" placeholder="Nome (opcional)" aria-label="Nome da música"><select id="linkPasta" aria-label="Pasta"><option value="fav">Favoritas</option>' + est.pastas.map(p => '<option value="' + p.id + '">' + esc(p.nome) + '</option>').join('') + '</select><button type="submit">Adicionar</button><span class="estado" id="linkMsg" role="status"></span></form></details></div>' +
     pastaHtml('fav', 'Favoritas', true) + est.pastas.map(p => pastaHtml(p.id, p.nome, false)).join('');
 }
+const ambCasa = (g, f, q) => !q.length || q.every(w => norm(g.nome + ' ' + f.nome).includes(w));
+function ambLinhaHtml(x){
+  const on = CAM.some(c => c.k === x.k), fav = est.ambFav.includes(x.k);
+  return '<li class="faixa amb' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr auto"><button type="button" class="tocar" data-a="amb" data-k="' + x.k + '" aria-pressed="' + on + '"><span class="ico">' + icoUm(on) + '</span><span class="t"><b>' + esc(x.nome) + '</b>' + (x.aviso ? '<span>⚠ ' + esc(x.aviso) + '</span>' : '') + '</span></button>' +
+    '<button type="button" class="mini' + (fav ? ' on' : '') + '" data-a="ambFav" data-k="' + x.k + '" aria-pressed="' + fav + '" aria-label="Favoritar ambiente: ' + esc(x.nome) + '" title="Favoritar">' + ic('star') + '</button></li>';
+}
+function ambListaHtml(){
+  const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean), busca = q.length > 0, vistos = new Set();
+  const grupo = (id, nome, hue, fx, forca) => '<details class="grupo" ' + (busca || ambSoFav ? 'data-gb' : 'data-g') + '="' + id + '" style="--h:' + hue + '"' + ((busca || ambSoFav || est.abertas.includes(id)) ? ' open' : '') + '><summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(nome) + '</h3></div><span class="n">' + fx.length + '</span>' + setaIc() + '</summary><div class="corpo"><ul class="faixas">' + fx.map(ambLinhaHtml).join('') + '</ul></div></details>';
+  const todas = []; AMB.grupos.forEach(g => g.faixas.forEach(f => { if (!todas.some(x => x.k === f.k)) todas.push(f); }));
+  const favs = est.ambFav.map(k => todas.find(f => f.k === k)).filter(Boolean).filter(f => ambCasa({nome:'Favoritos'}, f, q));
+  let h = favs.length ? grupo('amb-fav', 'Favoritos', 45, favs) : '';
+  if (!ambSoFav) AMB.grupos.forEach(g => { const fx = g.faixas.filter(f => ambCasa(g, f, q)); if (fx.length) h += grupo(g.id, g.nome, g.hue, fx); });
+  const cc = busca ? AMB.cc0.filter(c => q.every(w => norm(c.cat + ' ' + c.nome).includes(w))) : AMB.cc0;
+  if (!h && (busca || ambSoFav)) h = '<div class="vazio">' + (ambSoFav && !busca ? 'Nenhum ambiente favorito ainda. Toque na estrela de um ambiente.' : 'Nenhum ambiente encontrado para “' + esc(ambBuscaTxt.trim()) + '”.') + '</div>';
+  const cc0 = ambSoFav ? '' : '<details class="tiradas"' + (busca && cc.length ? ' open' : '') + '><summary>Efeitos em seleção: ' + cc.length + (busca ? ' de ' + AMB.cc0.length : '') + ' sons livres (CC0) para baixar depois</summary><p class="dica">Ainda não tocam aqui: são arquivos que serão guardados no site para formar ambientes com sons que aparecem aos poucos. Cada link abre a página do som, com a licença.</p>' +
+    cc.map(c => '<div class="lin"><span>' + esc(c.cat) + ' · ' + esc(c.nome) + '</span><a href="' + esc(c.url) + '" target="_blank" rel="noopener" style="color:var(--latao)">abrir</a></div>').join('') + '</details>';
+  return h + cc0;
+}
+function mixerInner(){
+  const n = CAM.length, um = est.ambModo === 'um';
+  const modo = '<div class="seg modo" style="margin:0" role="group" aria-label="Ao tocar um ambiente da lista">' + [['add', 'Somar camada'], ['um', 'Só um (trocar)']].map(m => '<button type="button" data-a="ambModo" data-m="' + m[0] + '" aria-pressed="' + ((m[0] === 'um') === um) + '">' + m[1] + '</button>').join('') + '</div>';
+  const linhas = CAM.map(c => {
+    const f = ambFaixa(c.k), alvo = camAlvo === c.i, nome = f ? f.nome : c.k;
+    const st = c.mudo ? 'mudo' : c.tocando ? 'tocando' : 'carregando…';
+    return '<li class="camada' + (alvo ? ' alvo' : '') + '" data-i="' + c.i + '"><div class="cam-nome"><b>' + esc(nome) + '</b><span>' + st + (alvo ? ' · escolha na lista o ambiente que entra no lugar' : '') + '</span></div><div class="cam-ctl">' +
+      '<button type="button" class="mini' + (c.mudo ? ' on' : '') + '" data-a="camMudo" data-i="' + c.i + '" aria-pressed="' + c.mudo + '" aria-label="Silenciar camada: ' + esc(nome) + '" title="Silenciar">' + ic(c.mudo ? 'volume-x' : 'volume-2') + '</button>' +
+      '<input type="range" class="camvol" data-i="' + c.i + '" min="0" max="100" value="' + c.vol + '" style="--p:' + c.vol + '%" aria-label="Volume da camada: ' + esc(nome) + '">' +
+      '<button type="button" class="' + (alvo ? 'on' : '') + '" data-a="camTroca" data-i="' + c.i + '" aria-pressed="' + alvo + '" aria-label="Trocar o ambiente da camada: ' + esc(nome) + '">' + ic('rotate-ccw') + (alvo ? 'Cancelar troca' : 'Trocar') + '</button>' +
+      '<button type="button" class="mini" data-a="camTira" data-i="' + c.i + '" aria-label="Tirar camada: ' + esc(nome) + '" title="Tirar do mixer">' + ic('x') + '</button></div></li>';
+  }).join('');
+  return '<h3>Mixer de ambientes <span class="chip">' + n + ' de ' + MAXC + '</span></h3><div class="mix-topo">' + modo + '</div>' +
+    (n ? '<ul class="camadas">' + linhas + '</ul><div class="vols"><label>' + ic('leaf') + '<span style="min-width:72px">Geral</span><input type="range" id="ambvol" min="0" max="100" value="' + est.ambVol + '" style="--p:' + est.ambVol + '%" aria-label="Volume geral dos ambientes"></label></div><div class="acoes"><button type="button" data-a="ambParar">' + ic('square', true) + 'Parar todas as camadas</button></div>' :
+      '<p class="dica" style="margin:8px 0 0">Nenhuma camada tocando. Toque num ambiente abaixo para começar; no modo “Somar camada” cada toque põe mais uma (chuva + taverna + fogo, por exemplo).</p>') +
+    '<p class="dica" style="margin:10px 0 0">Limites: até ' + MAXC + ' camadas, cada uma é um vídeo do YouTube a mais, então em celular simples use poucas. O navegador pode pedir um toque na tela para liberar o som. Vídeos ainda não conferidos de ouvido.</p>';
+}
+function mixAtualiza(){
+  const m = $('mixer'); if (!m || !est) return; const ae = document.activeElement;
+  if (!(ae && m.contains(ae) && ae.tagName === 'INPUT')) m.innerHTML = mixerInner();
+  const r = $('ambRes'); if (r && AMB) r.innerHTML = ambListaHtml();
+}
 function cenHtml(){
-  if (!AMB) return '<div class="vazio">Carregando ambientes…</div>';
-  const f = ambAtual && ambFaixa(ambAtual.k);
-  const topo = '<div class="mesa-topo"><div class="dica" style="margin:0">Os ambientes tocam num player à parte: você pode manter uma música e um ambiente ao mesmo tempo. Estes são vídeos do YouTube, ainda não conferidos de ouvido.</div>' +
-    (f ? '<div class="lin" style="border:1px solid var(--linha);border-radius:12px;padding:8px 12px"><span>' + ic('leaf') + ' Ambiente: <b>' + esc(f.nome) + '</b>' + (ambTocando ? '' : ' (carregando)') + '</span><button type="button" data-a="ambParar">' + ic('square', true) + 'Parar</button></div><div class="sec" style="justify-content:flex-start">' + ic('volume-2') + '<input type="range" id="ambvol" min="0" max="100" value="' + est.ambVol + '" style="--p:' + est.ambVol + '%" aria-label="Volume do ambiente"></div>' : '') + '</div>';
-  const gr = AMB.grupos.map(g => '<details class="grupo" data-g="' + g.id + '" style="--h:' + g.hue + '"' + (est.abertas.includes(g.id) ? ' open' : '') + '><summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(g.nome) + '</h3></div><span class="n">' + g.faixas.length + '</span>' + setaIc() + '</summary><div class="corpo"><ul class="faixas">' +
-    g.faixas.map(x => { const on = ambAtual && ambAtual.k === x.k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr"><button type="button" class="tocar" data-a="amb" data-k="' + x.k + '"><span class="ico">' + icoUm(on) + '</span><span class="t"><b>' + esc(x.nome) + '</b>' + (x.aviso ? '<span>⚠ ' + esc(x.aviso) + '</span>' : '') + '</span></button></li>'; }).join('') + '</ul></div></details>').join('');
-  const cc0 = '<details class="tiradas"><summary>Efeitos em seleção: ' + AMB.cc0.length + ' sons livres (CC0) para baixar depois</summary><p class="dica">Ainda não tocam aqui: são arquivos que serão guardados no site para formar ambientes com sons que aparecem aos poucos. Cada link abre a página do som, com a licença.</p>' +
-    AMB.cc0.map(c => '<div class="lin"><span>' + esc(c.cat) + ' · ' + esc(c.nome) + '</span><a href="' + esc(c.url) + '" target="_blank" rel="noopener" style="color:var(--latao)">abrir</a></div>').join('') + '</details>';
-  return topo + gr + cc0;
+  if (!AMB) return '<div class="vazio">' + (AMBERRO ? 'Não consegui carregar os ambientes. Verifique a conexão e recarregue a página.' : 'Carregando ambientes…') + '</div>';
+  return '<div class="card" id="mixer">' + mixerInner() + '</div>' +
+    '<div class="barra" style="margin-top:14px"><input type="search" id="ambBusca" placeholder="Buscar ambiente ou efeito (chuva, taverna, fogo…)" aria-label="Buscar ambientes e efeitos" value="' + esc(ambBuscaTxt) + '"><button type="button" class="tg" data-a="ambSoFav" aria-pressed="' + ambSoFav + '">' + ic('star') + 'Só favoritos</button></div>' +
+    '<div id="ambRes">' + ambListaHtml() + '</div>';
 }
 function seletorFoco(ae){
   const q = v => '"' + String(v).replace(/(["\\])/g, '\\$1') + '"';
@@ -639,48 +740,50 @@ function desenha(){
 }
 /* redesenho automático (por mudança de estado do player): não mexe se a pessoa está digitando ou arrastando algo */
 function redesenha(){
+  if (arrastando) return;
   const ae = document.activeElement;
   if (ae && $('painel').contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) return;
   desenha();
 }
 const nomeMus = () => { const t = atual && TR.get(atual.k); return t ? t.nome : ''; };
-const nomeAmb = () => { const f = ambAtual && AMB && ambFaixa(ambAtual.k); return f ? f.nome : ''; };
+const nomeAmb = () => nomesAmb(CAM).join(' + ');
 function cenasHtml(){
-  const m = nomeMus(), a = nomeAmb(), algo = !!(m || a), tem = tocando || ambTocando;
+  const m = nomeMus(), a = nomeAmb(), algo = !!(m || a), tem = tocando || ambTocando();
   const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
   const agora = '<div class="card"><h3>Agora na mesa</h3><div class="agora"><div class="lin"><span>' + ic('music') + ' Música: <b>' + (m ? esc(m) : 'nada tocando') + '</b></span></div><div class="lin"><span>' + ic('leaf') + ' Ambiente: <b>' + (a ? esc(a) : 'nenhum') + '</b></span></div></div>' +
-    '<div class="vols">' + vol('cvol', est.vol ? 'volume-2' : 'volume-x', 'Música', est.vol) + vol('cambvol', 'leaf', 'Ambiente', est.ambVol) + '</div>' +
+    '<div class="vols">' + vol('cvol', est.vol ? 'volume-2' : 'volume-x', 'Música', est.vol) + vol('cambvol', 'leaf', 'Ambientes', est.ambVol) + '</div>' +
     '<div class="acoes"><button type="button" data-a="pausaTudo"' + (algo ? '' : ' disabled') + '>' + ic(tem ? 'pause' : 'play', true) + (tem ? 'Pausar tudo' : 'Continuar tudo') + '</button>' +
     '<button type="button" data-a="baixaTudo"' + (tem ? '' : ' disabled') + '>' + ic('timer-reset') + 'Baixar tudo aos poucos</button>' +
     '<button type="button" data-a="paraTudo"' + (algo ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div></div>';
   const cs = est.cenas.map((c, i) => {
-    const t = c.k && TR.get(c.k), f = c.amb && AMB && ambFaixa(c.amb), conf = confirma === 'c-' + c.id, n = est.cenas.length;
+    const t = c.k && TR.get(c.k), LA = nomesAmb(camadasValidas(c)), conf = confirma === 'c-' + c.id, n = est.cenas.length;
     const mb = (ac, ico, lab, off) => '<button type="button" class="mini" data-a="' + ac + '" data-id="' + c.id + '" aria-label="' + lab + ': ' + esc(c.nome) + '" title="' + lab + '"' + (off ? ' aria-disabled="true"' : '') + '>' + ic(ico) + '</button>';
     const tools = cenaEd === c.id ? '<form class="campo" id="formRen" data-id="' + c.id + '"><input type="text" id="cenaRen" maxlength="40" value="' + esc(c.nome) + '" aria-label="Novo nome da cena"><button type="submit">Salvar</button><button type="button" data-a="renCancel">Cancelar</button></form>' :
       mb('cenaAntes', 'arrow-left', 'Mover para antes', i === 0) + mb('cenaDepois', 'arrow-right', 'Mover para depois', i === n - 1) + mb('cenaRen', 'pencil', 'Renomear') + mb('cenaLink', 'link', 'Link para compartilhar') +
       '<button type="button" class="mini" data-a="cenaDel" data-id="' + c.id + '" aria-label="' + (conf ? 'Confirmar exclusão da cena ' : 'Excluir a cena ') + esc(c.nome) + '" title="' + (conf ? 'Toque de novo para confirmar' : 'Excluir cena') + '"' + (conf ? ' style="border-color:var(--perigo);color:var(--perigo)"' : '') + '>' + ic(conf ? 'x' : 'trash-2') + '</button>';
-    return '<div class="cena"><button type="button" class="cena-btn" data-a="cena" data-id="' + c.id + '"><b>' + esc(c.nome) + '</b><span>' + (t ? ic('music') + ' ' + esc(t.nome) : '') + '</span><span>' + (f ? ic('leaf') + ' ' + esc(f.nome) : '') + '</span>' + (i < 9 ? '<kbd>tecla ' + (i + 1) + '</kbd>' : '') + '</button><div class="cena-tools">' + tools + '</div></div>';
+    return '<div class="cena" data-cid="' + c.id + '"' + (cenaEd === c.id ? '' : ' draggable="true"') + '><button type="button" class="cena-btn" data-a="cena" data-id="' + c.id + '"><b>' + esc(c.nome) + '</b><span>' + (t ? ic('music') + ' ' + esc(t.nome) : '') + '</span><span>' + (LA.length ? ic('leaf') + ' ' + esc(LA[0]) + (LA.length > 1 ? ' + ' + (LA.length - 1) + (LA.length > 2 ? ' camadas' : ' camada') : '') : '') + '</span>' + (i < 9 ? '<kbd>tecla ' + (i + 1) + '</kbd>' : '') + '</button><div class="cena-tools">' + tools + '</div></div>';
   }).join('');
   const lk = linkCena ? '<div class="linkbox"><label for="linkCopia" style="width:100%;font-size:.88rem;color:var(--suave)">Link da cena “' + esc(linkCena.nome) + '”' + (linkCena.aviso ? ' (' + esc(linkCena.aviso) + ')' : '') + ':</label><input type="text" id="linkCopia" readonly value="' + esc(linkCena.url) + '" aria-label="Link para compartilhar a cena"><button type="button" data-a="linkCopiar">' + ic('link') + 'Copiar</button><button type="button" data-a="linkFecha">Fechar</button></div>' : '';
   const cenas = '<div class="card"><h3>Cenas salvas</h3>' + lk + (cs ? '<div class="cenas-grid">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena ainda. Deixe tocando o que você quer (uma música, um ambiente ou os dois), dê um nome e salve. Depois é um toque só para voltar a esse clima.</p>') +
     '<form class="campo" id="formCena" autocomplete="off"><input type="text" id="cenaNome" maxlength="40" placeholder="Nome da cena (ex.: Taverna, Chefe final)" aria-label="Nome da nova cena"><button type="submit"' + (algo ? '' : ' disabled') + '>' + ic('star') + 'Salvar o que está tocando</button></form>' +
-    '<div class="dica" style="margin:8px 0 0">A cena guarda só o que estiver tocando agora (música, ambiente e os dois volumes). O que não estiver tocando fica como está ao aplicar a cena.</div></div>';
+    '<div class="dica" style="margin:8px 0 0">A cena guarda só o que estiver tocando agora (música, as camadas de ambiente com o volume de cada uma, e os volumes gerais). O que não estiver tocando fica como está ao aplicar a cena. No computador, arraste uma cena para mudar a ordem; no celular use as setas.</div></div>';
   const tr = '<div class="card"><h3>Transição e temporizador</h3><div class="campo"><label for="transSel">Troca suave:</label><select id="transSel">' + [[0, 'desligada'], [2, 'curta (2 s)'], [4, 'média (4 s)'], [8, 'longa (8 s)']].map(o => '<option value="' + o[0] + '"' + (est.trans === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
-    '<div class="dica" style="margin:6px 0 10px">Ao trocar de música ou de ambiente, o som atual baixa e o novo sobe. É uma descida seguida de subida, não um cruzamento verdadeiro, porque cada tipo de som usa um único player do YouTube.</div>' +
+    '<div class="dica" style="margin:6px 0 10px">Ao trocar de música ou de ambiente, o som atual baixa e o novo sobe. É uma descida seguida de subida, não um cruzamento verdadeiro: cada camada tem o seu player do YouTube, mas a troca acontece na mesma camada.</div>' +
     '<div class="campo">' + (tempAte ? '<span>' + ic('timer-reset') + ' Baixando tudo em <b class="tempRest">' + fmt((tempAte - Date.now()) / 1000) + '</b></span><button type="button" data-a="tempCancel">Cancelar</button>' :
       '<label for="tempMin">Temporizador de sono:</label><select id="tempMin">' + [15, 30, 45, 60, 90].map(n => '<option value="' + n + '">' + n + ' minutos</option>').join('') + '</select><button type="button" data-a="tempIni">' + ic('timer-reset') + 'Iniciar</button>') + '</div></div>';
   const rec = est.recentes.filter(r => TR.has(r.k));
   const hi = '<div class="card"><h3>Tocadas há pouco</h3>' + (rec.length ? '<ul class="rec">' + rec.map(r => '<li class="faixa" style="grid-template-columns:1fr;--h:' + ctxHue(r.ctx) + '" data-ctx="' + esc(r.ctx) + '" data-k="' + esc(r.k) + '"><button type="button" class="tocar" data-a="tocar"><span class="ico">' + icoUm(false) + '</span><span class="t"><b>' + esc(TR.get(r.k).nome) + '</b><span>' + esc(ctxNome(r.ctx)) + '</span></span></button></li>').join('') + '</ul>' : '<p class="dica" style="margin:0">As músicas que você tocar aparecem aqui, para voltar a elas rápido.</p>') + '</div>';
-  const at = [['Espaço', 'tocar ou pausar a música'], ['N / P', 'próxima / anterior'], ['J / L', 'voltar / avançar 10 s'], ['+ / −', 'volume da música'], ['M', 'silenciar a música'], ['A', 'parar o ambiente'], ['1 a 9', 'aplicar a cena de mesmo número'], ['?', 'mostrar esta lista']];
+  const at = [['Espaço', 'tocar ou pausar a música'], ['N / P', 'próxima / anterior'], ['J / L', 'voltar / avançar 10 s'], ['+ / −', 'volume da música'], ['M', 'silenciar a música'], ['A', 'parar todas as camadas de ambiente'], ['1 a 9', 'aplicar a cena de mesmo número'], ['?', 'mostrar esta lista']];
   const atalhos = '<details class="tiradas"><summary>Atalhos de teclado</summary><dl class="atalhos">' + at.map(x => '<dt><kbd>' + x[0] + '</kbd></dt><dd style="margin:0">' + x[1] + '</dd>').join('') + '</dl></details>';
   return '<div class="rapido">' + recebidaHtml() + agora + cenas + prontasHtml() + backupHtml() + tr + hi + atalhos + '</div>';
 }
 const novoIdCena = () => 'c-' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36) + Math.floor(Math.random() * 1000).toString(36);
 function salvaCena(nome){
-  const m = atual && TR.get(atual.k) ? atual : null, a = ambAtual && AMB && ambFaixa(ambAtual.k) ? ambAtual : null; if (!m && !a) { toast('Deixe algo tocando para salvar a cena.'); return false; }
+  const m = atual && TR.get(atual.k) ? atual : null, A = CAM.filter(c => ambFaixa(c.k)); if (!m && !A.length) { toast('Deixe algo tocando para salvar a cena.'); return false; }
   if (est.cenas.length >= 40) { toast('Limite de 40 cenas. Apague alguma para salvar outra.'); return false; }
   let ctx = m ? m.ctx : null; if (ctx === 'busca') ctx = null;
-  est.cenas.push({id: novoIdCena(), nome: nome || ('Cena ' + (est.cenas.length + 1)), ctx, k: m ? m.k : null, amb: a ? a.k : null, vol: est.vol, ambVol: est.ambVol});
+  const ambs = A.map(c => ({k: c.k, v: c.vol, m: c.mudo ? 1 : 0}));
+  est.cenas.push({id: novoIdCena(), nome: nome || ('Cena ' + (est.cenas.length + 1)), ctx, k: m ? m.k : null, amb: ambs.length ? ambs[0].k : null, ambs: ambs.length ? ambs : undefined, vol: est.vol, ambVol: est.ambVol});
   salva(); toast('Cena salva: ' + est.cenas[est.cenas.length - 1].nome); return true;
 }
 function ctxDe(k, ctx){
@@ -696,10 +799,11 @@ function aplicaObj(c){
     if (!TR.has(c.k)) aviso.push('uma música da cena não existe mais');
     else { const cx = ctxDe(c.k, c.ctx); if (atual && atual.k === c.k) { if (ytPronto) { ytp.setVolume(est.vol); if (!tocando) ytp.playVideo(); } } else tocar(cx, c.k); }
   } else if (ytPronto && tocando) { try { ytp.setVolume(est.vol); } catch (e) {} }
-  if (c.amb) {
-    if (!AMB || !ambFaixa(c.amb)) aviso.push('o ambiente da cena não existe mais');
-    else if (ambAtual && ambAtual.k === c.amb) { if (ytPronto2) { ytp2.setVolume(est.ambVol); if (!ambTocando) ytp2.playVideo(); } } else ambTocar(c.amb);
-  } else if (ytPronto2 && ambTocando) { try { ytp2.setVolume(est.ambVol); } catch (e) {} }
+  const L = camadasDe(c);
+  if (L.length) {
+    const ok = camadasValidas(c);
+    if (!ok.length) aviso.push('o ambiente da cena não existe mais'); else { if (ok.length < Math.min(L.length, MAXC)) aviso.push('alguma camada de ambiente não existe mais'); camAplica(ok); }
+  } else CAM.forEach(x => aplicaVolCam(x));
   salva(); toast('Cena: ' + c.nome + (aviso.length ? ' (' + aviso.join('; ') + ')' : '')); desenha();
 }
 
@@ -708,6 +812,16 @@ function moveCena(id, d){
   const i = est.cenas.findIndex(c => c.id === id), j = i + d; if (i < 0 || j < 0 || j >= est.cenas.length) return;
   const [c] = est.cenas.splice(i, 1); est.cenas.splice(j, 0, c); salva(); desenha();
 }
+function moveCenaPara(de, para){
+  const i = est.cenas.findIndex(c => c.id === de), j = est.cenas.findIndex(c => c.id === para); if (i < 0 || j < 0 || i === j) return;
+  const [c] = est.cenas.splice(i, 1); est.cenas.splice(j, 0, c); salva(); desenha();
+}
+/* arrastar e soltar cenas (mouse/caneta; no toque as setas continuam) */
+const cenaEl = ev => ev.target && ev.target.closest ? ev.target.closest('.cena[data-cid]') : null;
+document.addEventListener('dragstart', ev => { const c = cenaEl(ev); if (!c || !est) return; arrastando = c.dataset.cid; try { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', arrastando); } catch (e) {} c.classList.add('arrasta'); });
+document.addEventListener('dragover', ev => { if (!arrastando) return; const c = cenaEl(ev); if (!c) return; ev.preventDefault(); try { ev.dataTransfer.dropEffect = 'move'; } catch (e) {} document.querySelectorAll('.cena.alvo').forEach(x => { if (x !== c) x.classList.remove('alvo'); }); if (c.dataset.cid !== arrastando) c.classList.add('alvo'); });
+document.addEventListener('drop', ev => { if (!arrastando) return; const c = cenaEl(ev), de = arrastando; arrastando = ''; if (!c) return; ev.preventDefault(); moveCenaPara(de, c.dataset.cid); });
+document.addEventListener('dragend', () => { arrastando = ''; document.querySelectorAll('.cena.arrasta,.cena.alvo').forEach(x => x.classList.remove('arrasta', 'alvo')); });
 function moveFaixa(ctx, k, d){
   const arr = ctx === 'fav' ? est.fav : (pastaDe(ctx) || {}).keys; if (!arr) return;
   const l = lista(ctx), iv = l.indexOf(k), nk = l[iv + d]; if (iv < 0 || nk === undefined) return;   // vizinho visível (respeita o filtro da pasta)
@@ -720,35 +834,36 @@ function renomeiaCena(id, nome){
 }
 /* cenas prontas (medievais). Só IDs que já existem nos catálogos musicas.json e ambientes.json; não conferidas de ouvido. */
 const PRONTAS = [
-  {id:'taverna', nome:'Taverna', k:'qQ0HZpR1giQ', amb:'_P2O9ZXpKD8', vol:65, ambVol:40},
-  {id:'estrada', nome:'Viagem na estrada', k:'b9lMREucSGg', amb:'6Em9tLXbhfo', vol:60, ambVol:35},
-  {id:'combate', nome:'Combate', k:'uOmathIK2_M', amb:'ks03fM48Pcc', vol:70, ambVol:30},
-  {id:'masmorra', nome:'Masmorra', k:'jUaPwTL5vL8', amb:'1nS7vjVUjBg', vol:55, ambVol:45},
-  {id:'cidade', nome:'Cidade', k:'dMafFIP-Les', amb:'USQ_HtP0XYM', vol:60, ambVol:40},
-  {id:'floresta', nome:'Floresta', k:'DS0IRxtWH3g', amb:'-L9YokiUoTQ', vol:55, ambVol:45},
-  {id:'cripta', nome:'Cripta', k:'HyO9Qt4QNQM', amb:'q7f8SZVBZQg', vol:50, ambVol:45},
-  {id:'batalha', nome:'Batalha final', k:'xZfIUz1S97U', amb:'iI7AtxC1fk0', vol:75, ambVol:30}
+  {id:'taverna', nome:'Taverna', k:'qQ0HZpR1giQ', amb:'_P2O9ZXpKD8', vol:65, ambVol:40, extra:[['kX4I_q8cQXk', 30]]},            // + chuva lá fora
+  {id:'estrada', nome:'Viagem na estrada', k:'b9lMREucSGg', amb:'6Em9tLXbhfo', vol:60, ambVol:35, extra:[['rlAZfQZhpNE', 30]]},   // + vento
+  {id:'combate', nome:'Combate', k:'uOmathIK2_M', amb:'ks03fM48Pcc', vol:70, ambVol:30, extra:[['rlAZfQZhpNE', 30]]},          // + vento
+  {id:'masmorra', nome:'Masmorra', k:'jUaPwTL5vL8', amb:'1nS7vjVUjBg', vol:55, ambVol:45, extra:[['EBzmXH6duSc', 25]]},        // + tochas
+  {id:'cidade', nome:'Cidade', k:'dMafFIP-Les', amb:'USQ_HtP0XYM', vol:60, ambVol:40, extra:[['n4xnCuMkm-w', 25]]},             // + porto
+  {id:'floresta', nome:'Floresta', k:'DS0IRxtWH3g', amb:'-L9YokiUoTQ', vol:55, ambVol:45, extra:[['kX4I_q8cQXk', 25]]},        // + chuva leve
+  {id:'cripta', nome:'Cripta', k:'HyO9Qt4QNQM', amb:'q7f8SZVBZQg', vol:50, ambVol:45, extra:[['1nS7vjVUjBg', 40]]},            // + gotas de caverna
+  {id:'batalha', nome:'Batalha final', k:'xZfIUz1S97U', amb:'iI7AtxC1fk0', vol:75, ambVol:30, extra:[['ks03fM48Pcc', 60]]}      // + campo de batalha
 ];
 function adicionaPronta(id, calado){
   const p = PRONTAS.find(x => x.id === id); if (!p || est.cenas.some(c => c.pre === id)) return false;
   if (!AMB) { if (!calado) toast('Os ambientes ainda estão carregando. Tente de novo em instantes.'); return false; }
   if (est.cenas.length >= 40) { if (!calado) toast('Limite de 40 cenas.'); return false; }
-  const k = TR.has(p.k) ? p.k : null, amb = ambFaixa(p.amb) ? p.amb : null; if (!k && !amb) return false;
-  est.cenas.push({id: novoIdCena(), nome: p.nome, ctx: k ? ctxDe(k, null) : null, k, amb, vol: p.vol, ambVol: p.ambVol, pre: p.id}); return true;
+  const k = TR.has(p.k) ? p.k : null, ambs = [[p.amb, 100]].concat(p.extra || []).filter(x => ambFaixa(x[0])).map(x => ({k: x[0], v: x[1], m: 0})), amb = ambs.length ? ambs[0].k : null; if (!k && !amb) return false;
+  est.cenas.push({id: novoIdCena(), nome: p.nome, ctx: k ? ctxDe(k, null) : null, k, amb, ambs: ambs.length ? ambs : undefined, vol: p.vol, ambVol: p.ambVol, pre: p.id}); return true;
 }
 function prontasHtml(){
   const ab = est.abertas.includes('pre-cenas') || !est.cenas.length;
   const rows = PRONTAS.map(p => {
-    const t = TR.get(p.k), f = AMB && ambFaixa(p.amb), tem = est.cenas.some(c => c.pre === p.id);
-    return '<div class="pronta"><div class="t"><b>' + esc(p.nome) + '</b><span>' + (t ? esc(t.nome) : '') + '</span><span>' + (f ? esc(f.nome) : '') + '</span></div>' + (tem ? '<span class="chip">adicionada</span>' : '<button type="button" data-a="preAdd" data-id="' + p.id + '">' + ic('star') + 'Adicionar</button>') + '</div>';
+    const t = TR.get(p.k), f = AMB && ambFaixa(p.amb), nx = (p.extra || []).filter(x => AMB && ambFaixa(x[0])).length, tem = est.cenas.some(c => c.pre === p.id);
+    return '<div class="pronta"><div class="t"><b>' + esc(p.nome) + '</b><span>' + (t ? esc(t.nome) : '') + '</span><span>' + (f ? esc(f.nome) + (nx ? ' + ' + nx + (nx > 1 ? ' camadas' : ' camada') : '') : '') + '</span></div>' + (tem ? '<span class="chip">adicionada</span>' : '<button type="button" data-a="preAdd" data-id="' + p.id + '">' + ic('star') + 'Adicionar</button>') + '</div>';
   }).join('');
-  return '<details class="tiradas card' + (est.cenas.length ? '' : ' destaque') + '" data-g="pre-cenas"' + (ab ? ' open' : '') + '><summary><b>Cenas prontas medievais</b> (' + PRONTAS.length + ')</summary><p class="dica" style="margin:8px 0">' + (est.cenas.length ? 'Pontos de partida: música e ambiente já escolhidos do catálogo. Depois de adicionar você pode renomear e trocar a ordem.' : 'Você ainda não tem cenas. Comece por estas: música e ambiente já escolhidos do catálogo, prontos para tocar com um toque.') + ' Foram escolhidas pelo nome e pelo clima, sem ouvir: se alguma não combinar, salve a sua por cima.</p>' + rows +
+  return '<details class="tiradas card' + (est.cenas.length ? '' : ' destaque') + '" data-g="pre-cenas"' + (ab ? ' open' : '') + '><summary><b>Cenas prontas medievais</b> (' + PRONTAS.length + ')</summary><p class="dica" style="margin:8px 0">' + (est.cenas.length ? 'Pontos de partida: música e ambiente (com uma camada extra, como chuva ou vento) já escolhidos do catálogo. Depois de adicionar você pode renomear e trocar a ordem.' : 'Você ainda não tem cenas. Comece por estas: música e ambiente já escolhidos do catálogo, prontos para tocar com um toque.') + ' Foram escolhidas pelo nome e pelo clima, sem ouvir: se alguma não combinar, salve a sua por cima.</p>' + rows +
     '<div class="acoes"><button type="button" data-a="preTodas">' + ic('star') + 'Adicionar todas</button></div></details>';
 }
 /* backup em JSON: gera e importa (mescla, nunca apaga o que você já tem) */
 const CH11 = s => typeof s === 'string' && /^[\w-]{11}$/.test(s);
 const TXT = (s, n) => typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : '';
 const VOL = (v, d) => typeof v === 'number' && isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : d;
+function ambsLimpa(a){ const v = []; (Array.isArray(a) ? a : []).slice(0, 8).forEach(x => { if (x && CH11(x.k) && !v.some(y => y.k === x.k) && v.length < MAXC) v.push({k: x.k, v: VOL(x.v, 100), m: x.m ? 1 : 0}); }); return v; }
 function backupGera(){ return {formato:'musicrpg-backup', versao:1, exportadoEm:new Date().toISOString(), perfil:perfil.exibicao, cenas:est.cenas, pastas:est.pastas, fav:est.fav, custom:est.custom}; }
 function backupBaixa(){
   const blob = new Blob([JSON.stringify(backupGera(), null, 1)], {type:'application/json'}), u = URL.createObjectURL(blob), a = document.createElement('a');
@@ -774,11 +889,12 @@ function backupImporta(texto){
   });
   (Array.isArray(d.cenas) ? d.cenas : []).slice(0, 60).forEach(c => {
     if (!c || typeof c !== 'object') { r.ign++; return; }
-    const k = CH11(c.k) && TR.has(c.k) ? c.k : null, amb = CH11(c.amb) && AMB && ambFaixa(c.amb) ? c.amb : null, nome = TXT(c.nome, 40) || 'Cena importada';
+    const ambs = ambsLimpa(c.ambs).filter(x => AMB && ambFaixa(x.k)), amb = ambs.length ? ambs[0].k : (CH11(c.amb) && AMB && ambFaixa(c.amb) ? c.amb : null);
+    const k = CH11(c.k) && TR.has(c.k) ? c.k : null, nome = TXT(c.nome, 40) || 'Cena importada', sig = ambs.map(x => x.k).join(',');
     if (!k && !amb) { r.ign++; return; }
-    if (est.cenas.some(x => x.nome === nome && x.k === k && x.amb === amb)) return;
+    if (est.cenas.some(x => x.nome === nome && x.k === k && x.amb === amb && camadasDe(x).map(y => y.k).join(',') === (sig || amb || ''))) return;
     if (est.cenas.length >= 40) { r.ign++; return; }
-    const o = {id: typeof c.id === 'string' && /^[\w-]{1,40}$/.test(c.id) && !est.cenas.some(x => x.id === c.id) ? c.id : novoIdCena(), nome, ctx: typeof c.ctx === 'string' && /^[\w-]{1,40}$/.test(c.ctx) ? c.ctx : null, k, amb, vol: VOL(c.vol, 70), ambVol: VOL(c.ambVol, 50)};
+    const o = {id: typeof c.id === 'string' && /^[\w-]{1,40}$/.test(c.id) && !est.cenas.some(x => x.id === c.id) ? c.id : novoIdCena(), nome, ctx: typeof c.ctx === 'string' && /^[\w-]{1,40}$/.test(c.ctx) ? c.ctx : null, k, amb, vol: VOL(c.vol, 70), ambVol: VOL(c.ambVol, 50)}; if (ambs.length) o.ambs = ambs;
     if (typeof c.pre === 'string' && PRONTAS.some(x => x.id === c.pre)) o.pre = c.pre;
     est.cenas.push(o); r.cenas++;
   });
@@ -787,7 +903,7 @@ function backupImporta(texto){
 }
 const backupHtml = () => '<div class="card"><h3>Backup das cenas e pastas</h3><p class="dica" style="margin:0 0 8px">Baixe um arquivo com suas cenas, pastas, favoritas e músicas adicionadas por link. Ao importar, o que está no arquivo é somado ao que você já tem; nada é apagado. O perfil já guarda tudo no banco, então isto serve de cópia de segurança ou para levar para outro perfil.</p><div class="acoes" style="margin-top:0"><button type="button" data-a="bkExp">' + ic('download') + 'Baixar backup (JSON)</button><button type="button" data-a="bkImp">' + ic('upload') + 'Importar backup</button></div></div>';
 /* link de compartilhamento: só letras, números e hífens no hash.
-   Os IDs do YouTube têm "_" e "-", então cada ID (66 bits) vai em base 62. Formato: #cena-1-<música|x>-<ambiente|x>-<vol>-<volamb>-<nome em hex|x> */
+   Os IDs do YouTube têm "_" e "-", então cada ID (66 bits) vai em base 62. Formato 1: #cena-1-<música|x>-<ambiente|x>-<vol>-<volamb>-<nome em hex|x>. Formato 2 (várias camadas): #cena-2-<música|x>-<vol>-<volamb>-<nome em hex|x>(-<ambiente>-<[m]vol da camada>){1,4} */
 const B64A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', B62A = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 function idParaB62(id){ if (!CH11(id)) return null; let n = 0n; for (const c of id) n = n * 64n + BigInt(B64A.indexOf(c)); let o = ''; do { o = B62A[Number(n % 62n)] + o; n /= 62n; } while (n > 0n); return o; }
 function b62ParaId(t){
@@ -797,16 +913,24 @@ function b62ParaId(t){
 const hexDe = t => Array.from(new TextEncoder().encode(t)).map(b => b.toString(16).padStart(2, '0')).join('');
 const deHex = h => { try { return new TextDecoder().decode(Uint8Array.from(h.match(/../g), x => parseInt(x, 16))); } catch (e) { return ''; } };
 function codigoCena(c){
-  const t = c.k && TR.get(c.k), mus = t && !t.custom ? idParaB62(c.k) : null, amb = c.amb && AMB && ambFaixa(c.amb) ? idParaB62(c.amb) : null;
-  if (!mus && !amb) return null;
-  return 'cena-1-' + (mus || 'x') + '-' + (amb || 'x') + '-' + VOL(c.vol, 70) + '-' + VOL(c.ambVol, 50) + '-' + (c.nome ? hexDe(TXT(c.nome, 30)) : 'x');
+  const t = c.k && TR.get(c.k), mus = t && !t.custom ? idParaB62(c.k) : null, L = camadasValidas(c);
+  if (!mus && !L.length) return null;
+  const nome = c.nome ? hexDe(TXT(c.nome, 30)) : 'x';
+  if (L.length <= 1 && (!L.length || (VOL(L[0].v, 100) === 100 && !L[0].m)))   // formato 1: um ambiente com volume padrão (compatível com links antigos)
+    return 'cena-1-' + (mus || 'x') + '-' + (L.length ? idParaB62(L[0].k) : 'x') + '-' + VOL(c.vol, 70) + '-' + VOL(c.ambVol, 50) + '-' + nome;
+  return 'cena-2-' + (mus || 'x') + '-' + VOL(c.vol, 70) + '-' + VOL(c.ambVol, 50) + '-' + nome + L.map(x => '-' + idParaB62(x.k) + '-' + (x.m ? 'm' : '') + VOL(x.v, 100)).join('');
 }
 function cenaDeCodigo(cod){
-  const m = /^cena-1-([0-9A-Za-z]{1,12}|x)-([0-9A-Za-z]{1,12}|x)-(\d{1,3})-(\d{1,3})-((?:[0-9a-f]{2}){1,120}|x)$/.exec(cod); if (!m) return null;
-  const k = m[1] === 'x' ? null : b62ParaId(m[1]), amb = m[2] === 'x' ? null : b62ParaId(m[2]);
-  const kok = k && TR.has(k) && !TR.get(k).custom ? k : null, aok = amb && AMB && ambFaixa(amb) ? amb : null;   // só o que existe nos catálogos do site
-  if ((m[1] !== 'x' && !kok) || (m[2] !== 'x' && !aok) || (!kok && !aok)) return null;
-  return {nome: (m[5] === 'x' ? '' : TXT(deHex(m[5]), 40)) || 'Cena compartilhada', ctx: null, k: kok, amb: aok, vol: VOL(+m[3], 70), ambVol: VOL(+m[4], 50)};
+  const m = /^cena-1-([0-9A-Za-z]{1,12}|x)-([0-9A-Za-z]{1,12}|x)-(\d{1,3})-(\d{1,3})-((?:[0-9a-f]{2}){1,120}|x)$/.exec(cod), m2 = !m && /^cena-2-([0-9A-Za-z]{1,12}|x)-(\d{1,3})-(\d{1,3})-((?:[0-9a-f]{2}){1,120}|x)((?:-[0-9A-Za-z]{1,12}-m?\d{1,3}){0,4})$/.exec(cod);
+  if (!m && !m2) return null;
+  const mk = m ? m[1] : m2[1], nm = m ? m[5] : m2[4], vm = m ? m[3] : m2[2], va = m ? m[4] : m2[3];
+  const k = mk === 'x' ? null : b62ParaId(mk), kok = k && TR.has(k) && !TR.get(k).custom ? k : null;   // só o que existe nos catálogos do site
+  let ambs = [];
+  if (m) { const a = m[2] === 'x' ? null : b62ParaId(m[2]); if (m[2] !== 'x') { if (!(a && AMB && ambFaixa(a))) return null; ambs = [{k: a, v: 100, m: 0}]; } }
+  else { const t = m2[5].split('-').filter(Boolean); for (let i = 0; i < t.length; i += 2) { const a = b62ParaId(t[i]); if (!(a && AMB && ambFaixa(a)) || ambs.some(x => x.k === a)) return null; ambs.push({k: a, v: VOL(parseInt(t[i + 1].replace('m', ''), 10), 100), m: t[i + 1][0] === 'm' ? 1 : 0}); } }
+  if ((mk !== 'x' && !kok) || (!kok && !ambs.length)) return null;
+  const o = {nome: (nm === 'x' ? '' : TXT(deHex(nm), 40)) || 'Cena compartilhada', ctx: null, k: kok, amb: ambs.length ? ambs[0].k : null, vol: VOL(+vm, 70), ambVol: VOL(+va, 50)};
+  if (m2 && ambs.length) o.ambs = ambs; return o;
 }
 const urlBase = () => location.href.split('#')[0];
 function compartilhaCena(id){
@@ -823,8 +947,8 @@ function copiaLink(silencio){
 }
 function recebidaHtml(){
   if (!recebida) return '';
-  const t = recebida.k && TR.get(recebida.k), f = recebida.amb && AMB && ambFaixa(recebida.amb);
-  return '<div class="card destaque" id="cartaoRecebida"><h3>Cena recebida: ' + esc(recebida.nome) + '</h3><div class="agora"><div class="lin"><span>' + ic('music') + ' Música: <b>' + (t ? esc(t.nome) : 'nenhuma') + '</b></span></div><div class="lin"><span>' + ic('leaf') + ' Ambiente: <b>' + (f ? esc(f.nome) : 'nenhum') + '</b></span></div></div><div class="acoes"><button type="button" data-a="recTocar">' + ic('play', true) + 'Tocar agora</button><button type="button" data-a="recSalvar">' + ic('star') + 'Salvar nas minhas cenas</button><button type="button" data-a="recDispensa">Dispensar</button></div></div>';
+  const t = recebida.k && TR.get(recebida.k), f = nomesAmb(camadasValidas(recebida)).join(' + ');
+  return '<div class="card destaque" id="cartaoRecebida"><h3>Cena recebida: ' + esc(recebida.nome) + '</h3><div class="agora"><div class="lin"><span>' + ic('music') + ' Música: <b>' + (t ? esc(t.nome) : 'nenhuma') + '</b></span></div><div class="lin"><span>' + ic('leaf') + ' Ambiente: <b>' + (f ? esc(f) : 'nenhum') + '</b></span></div></div><div class="acoes"><button type="button" data-a="recTocar">' + ic('play', true) + 'Tocar agora</button><button type="button" data-a="recSalvar">' + ic('star') + 'Salvar nas minhas cenas</button><button type="button" data-a="recDispensa">Dispensar</button></div></div>';
 }
 function limpaHash(){ try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
 function procuraHash(){
@@ -847,13 +971,18 @@ function tempTick(){
 function baixaTudo(ms, fimTudo){
   if (!est) return;
   if (tocando && ytPronto) rampa('m', ytp.getVolume(), 0, ms, () => { if (fimTudo) pararTudo(); else { try { ytp.pauseVideo(); ytp.setVolume(est.vol); } catch (e) {} } });
-  if (ambTocando && ytPronto2) rampa('a', ytp2.getVolume(), 0, ms, () => { if (fimTudo) ambParar(); else { try { ytp2.pauseVideo(); ytp2.setVolume(est.ambVol); } catch (e) {} } });
+  else if (fimTudo && atual) pararTudo();   // música ainda carregando ou pausada: o temporizador também a encerra
+  CAM.slice().forEach(c => {   // vale para todas as camadas do mixer
+    const s = SL[c.i];
+    if (c.tocando && s.pronto) rampa('a' + c.i, s.p.getVolume(), 0, ms, () => { if (fimTudo) camTira(c, false); else { try { s.p.pauseVideo(); } catch (e) {} aplicaVolCam(c); } });
+    else if (fimTudo) camTira(c, false);
+  });
 }
 function tempDispara(){ tempAte = 0; $('mTemp').hidden = true; toast('Temporizador: baixando o som até parar.'); baixaTudo(20000, true); if (aba === 'cenas') redesenha(); }
 $('mTemp').onclick = () => { tempCancela(); toast('Temporizador cancelado.'); if (aba === 'cenas') desenha(); };
 function pausaTudo(){
-  if (tocando || ambTocando) { try { if (tocando) ytp.pauseVideo(); if (ambTocando) ytp2.pauseVideo(); } catch (e) {} }
-  else { try { if (atual && ytPronto) ytp.playVideo(); if (ambAtual && ytPronto2) ytp2.playVideo(); } catch (e) {} }
+  if (tocando || ambTocando()) { try { if (tocando) ytp.pauseVideo(); CAM.forEach(c => { if (c.tocando) SL[c.i].p.pauseVideo(); }); } catch (e) {} }
+  else { try { if (atual && ytPronto) ytp.playVideo(); CAM.forEach(c => { if (SL[c.i].pronto) SL[c.i].p.playVideo(); }); } catch (e) {} }
 }
 function setVol(v){
   est.vol = Math.max(0, Math.min(100, Math.round(v))); if (ytPronto && !RAMPA.m) ytp.setVolume(est.vol); salva();
@@ -878,9 +1007,7 @@ function desenha2(){
   } else if (aba === 'cenas') {
     p.dataset.aba = 'cenas'; p.innerHTML = cenasHtml(); tempTick();
   } else {
-    p.dataset.aba = 'cen';
-    const sk = document.querySelector('#painel #ambvol') && document.querySelector('#painel #ambvol').dataset.arrasta;
-    if (!sk) p.innerHTML = cenHtml();
+    p.dataset.aba = 'cen'; p.innerHTML = cenHtml();
   }
 }
 function abas(){
@@ -892,7 +1019,7 @@ document.querySelector('nav.abas').addEventListener('keydown', e => {
   let j = -1; if (e.key === 'ArrowRight') j = (i + 1) % bs.length; else if (e.key === 'ArrowLeft') j = (i - 1 + bs.length) % bs.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = bs.length - 1;
   if (j < 0) return; e.preventDefault(); vaiPara(bs[j].dataset.aba); bs[j].focus();
 });
-function vaiPara(a){ aba = a; aberto = ''; confirma = ''; cenaEd = ''; $('painel').dataset.aba = ''; abas(); desenha(); tic(); }
+function vaiPara(a){ aba = a; aberto = ''; confirma = ''; cenaEd = ''; camAlvo = -1; $('painel').dataset.aba = ''; abas(); desenha(); tic(); }
 document.querySelector('nav.abas').addEventListener('click', e => { const b = e.target.closest('button[data-aba]'); if (b) vaiPara(b.dataset.aba); });
 $('miniNp').onclick = () => abreGaveta(!gavetaAberta); $('mAbrir').onclick = () => abreGaveta(!gavetaAberta);
 $('mPlay').onclick = alterna; $('mProx').onclick = () => proxima(); $('mAnt').onclick = anterior;
@@ -903,7 +1030,9 @@ document.addEventListener('toggle', ev => {
 document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.id === 'vol' || t.id === 'cvol') { setVol(+t.value); t.style.setProperty('--p', t.value + '%'); }
-  else if (t.id === 'ambvol' || t.id === 'cambvol') { est.ambVol = +t.value; t.style.setProperty('--p', t.value + '%'); if (ytPronto2 && !RAMPA.a) ytp2.setVolume(est.ambVol); salva(); const o = $(t.id === 'ambvol' ? 'cambvol' : 'ambvol'); if (o) { o.value = est.ambVol; o.style.setProperty('--p', est.ambVol + '%'); } }
+  else if (t.id === 'ambvol' || t.id === 'cambvol') { est.ambVol = +t.value; t.style.setProperty('--p', t.value + '%'); CAM.forEach(aplicaVolCam); salva(); const o = $(t.id === 'ambvol' ? 'cambvol' : 'ambvol'); if (o) { o.value = est.ambVol; o.style.setProperty('--p', est.ambVol + '%'); } }
+  else if (t.classList && t.classList.contains('camvol')) { const c = camDe(+t.dataset.i); if (c) { c.vol = +t.value; t.style.setProperty('--p', t.value + '%'); aplicaVolCam(c); } }
+  else if (t.id === 'ambBusca') { ambBuscaTxt = t.value; $('ambRes').innerHTML = ambListaHtml(); }
   else if (t.id === 'seek') { t.dataset.arrasta = '1'; t.style.setProperty('--p', (t.max > 0 ? t.value / t.max * 100 : 0) + '%'); $('tAtual').textContent = fmt(+t.value); }
   else if (t.id === 'busca') { busca = t.value; $('res').innerHTML = resultadoMus(); }
 });
@@ -957,7 +1086,13 @@ function clique(ev){
   else if (a === 'renomear') { const p = pastaDe(b.dataset.p), inp = document.querySelector('input[data-nome="' + b.dataset.p + '"]'); if (p && inp && inp.value.trim()) { p.nome = inp.value.trim(); salva(); desenha(); aoMudar(); } }
   else if (a === 'excluirPasta') { if (confirma !== b.dataset.p) { confirma = b.dataset.p; desenha(); } else { est.pastas = est.pastas.filter(p => p.id !== b.dataset.p); est.abertas = est.abertas.filter(x => x !== b.dataset.p); confirma = ''; if (atual && atual.ctx === b.dataset.p) pararTudo(); salva(); desenha(); } }
   else if (a === 'favPl') { const i = est.fav.indexOf(atual.k); if (i < 0) est.fav.push(atual.k); else est.fav.splice(i, 1); salva(); aoMudar(); if (aba === 'mesa') desenha(); }
-  else if (a === 'amb') { if (ambAtual && ambAtual.k === k) ambParar(); else ambTocar(k); }
+  else if (a === 'amb') ambClica(k);
+  else if (a === 'ambFav') { const i = est.ambFav.indexOf(k); if (i < 0) { if (est.ambFav.length >= 100) { toast('Limite de 100 ambientes favoritos.'); return; } est.ambFav.push(k); } else est.ambFav.splice(i, 1); salva(); desenha(); }
+  else if (a === 'ambSoFav') { ambSoFav = !ambSoFav; desenha(); }
+  else if (a === 'ambModo') { est.ambModo = b.dataset.m === 'um' ? 'um' : 'add'; salva(); desenha(); }
+  else if (a === 'camMudo') { const c = camDe(+b.dataset.i); if (c) { c.mudo = !c.mudo; aplicaVolCam(c); desenha(); } }
+  else if (a === 'camTira') { const c = camDe(+b.dataset.i); if (c) camTira(c, true); }
+  else if (a === 'camTroca') { const i = +b.dataset.i; camAlvo = camAlvo === i ? -1 : i; desenha(); }
   else if (a === 'ambParar') ambParar(true);
   else if (a === 'cena') aplicaCena(b.dataset.id);
   else if (a === 'cenaAntes' || a === 'cenaDepois') moveCena(b.dataset.id, a === 'cenaAntes' ? -1 : 1);
@@ -1000,14 +1135,14 @@ function mediaSessao(){
     const titulo = t ? t.nome : a, sub = t ? ctxNome(atual.ctx) : 'Ambiente', cap = t ? 'https://i.ytimg.com/vi/' + t.videos[Math.min(vi, t.videos.length - 1)] + '/mqdefault.jpg' : '';
     const ch = titulo + '|' + sub + '|' + cap;
     if (ch !== msChave) { msChave = ch; ms.metadata = new MediaMetadata({title: titulo, artist: sub, album: 'Music RPG', artwork: cap ? [{src: cap, sizes: '320x180', type: 'image/jpeg'}] : []}); }
-    ms.playbackState = (tocando || ambTocando) ? 'playing' : 'paused';
+    ms.playbackState = (tocando || ambTocando()) ? 'playing' : 'paused';
   } catch (e) {}
 }
 function mediaAcoes(){
   if (!('mediaSession' in navigator)) return;
   const h = (n, f) => { try { navigator.mediaSession.setActionHandler(n, f); } catch (e) {} };
-  h('play', () => { if (!est) return; if (atual && !tocando && ytPronto) ytp.playVideo(); if (ambAtual && !ambTocando && ytPronto2) ytp2.playVideo(); });
-  h('pause', () => { if (!est) return; try { if (tocando) ytp.pauseVideo(); if (ambTocando) ytp2.pauseVideo(); } catch (e) {} });
+  h('play', () => { if (!est) return; try { if (atual && !tocando && ytPronto) ytp.playVideo(); CAM.forEach(c => { if (!c.tocando && SL[c.i].pronto) SL[c.i].p.playVideo(); }); } catch (e) {} });
+  h('pause', () => { if (!est) return; try { if (tocando) ytp.pauseVideo(); CAM.forEach(c => { if (c.tocando) SL[c.i].p.pauseVideo(); }); } catch (e) {} });
   h('previoustrack', () => { if (est) anterior(); }); h('nexttrack', () => { if (est) proxima(); });
   h('seekbackward', () => { if (est) pula(-10); }); h('seekforward', () => { if (est) pula(10); });
   h('seekto', d => { if (est && ytPronto && atual && d && typeof d.seekTime === 'number') try { ytp.seekTo(d.seekTime, true); } catch (e) {} });
@@ -1028,14 +1163,14 @@ document.addEventListener('keydown', ev => {
   else if (k === 'j') pula(-10); else if (k === 'l') pula(10);
   else if (k === '+' || k === '=') { setVol(est.vol + 5); toast('Volume da música: ' + est.vol + '%'); }
   else if (k === '-' || k === '_') { setVol(est.vol - 5); toast('Volume da música: ' + est.vol + '%'); }
-  else if (k === 'a') { if (ambAtual) { ambParar(true); toast('Ambiente parado'); } }
+  else if (k === 'a') { if (CAM.length) { const n = CAM.length; ambParar(true); toast(n > 1 ? 'Ambientes parados (' + n + ' camadas)' : 'Ambiente parado'); } }
   else if (/^[1-9]$/.test(k)) { if (est.cenas[+k - 1]) aplicaCena(est.cenas[+k - 1].id); }
   else if (k === '?') { toast('Atalhos: Espaço, N, P, J, L, + e −, M, A, 1 a 9. Lista completa na aba Cenas.'); }
   else return;
 });
 
 /* ---------- início ---------- */
-const ambP = fetch('catalogo/ambientes.json?v=1', {cache:'no-cache'}).then(r => r.json()).then(d => { AMB = d; }).catch(() => {});
+const ambP = fetch('catalogo/ambientes.json?v=1', {cache:'no-cache'}).then(r => r.json()).then(d => { AMB = d; if (est && aba === 'cen') redesenha(); }).catch(() => { AMBERRO = true; if (est && aba === 'cen') redesenha(); });
 fetch('catalogo/musicas.json?v=7', {cache:'no-cache'}).then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(e => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas (' + esc(e && e.message || e) + '). Recarregue a página.</span>'; });
 })();
 </script>

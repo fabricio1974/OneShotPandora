@@ -1,6 +1,6 @@
 # Music RPG: paridade com sites e apps de áudio para mesa
 
-Pesquisa feita em 30/11/2026 (loop 1). Só entra o que é viável em **site estático, sem áudio gerado por IA, com players do YouTube** (música em `#yt`, ambiente em `#yt2`) e foco **medieval/fantasia**. Ninguém ouviu nada: a tabela compara funcionalidades, não qualidade de som.
+Pesquisa feita em 30/11/2026 (loop 1; loop 3 atualizou o mixer). Só entra o que é viável em **site estático, sem áudio gerado por IA, com players do YouTube** (música em `#yt`, ambientes em `#yt2` a `#yt5`, uma camada por player) e foco **medieval/fantasia**. Ninguém ouviu nada: a tabela compara funcionalidades, não qualidade de som.
 
 ## Fontes consultadas
 - Tabletop Audio, página "about": https://tabletopaudio.com/about.html (playlists, SoundPads, ferramenta de SoundPad personalizado, links de compartilhamento).
@@ -22,7 +22,7 @@ Legenda de esforço: P = pequeno (horas), M = médio (um dia), G = grande (vári
 | Biblioteca por clima/cena/emoção, busca | Tabletop Audio, Syrinscape, Ambient Mixer | Sim (visões Tipo de cena, Emoção, Temática; busca; filtros combate/tranquila) | , | , |
 | Playlists/pastas do usuário, favoritas | Tabletop Audio (salvas só no aparelho), Foundry, Roll20, Kenku FM | Sim, e salvas no perfil (Supabase) | , | , |
 | Adicionar música própria por link | Kenku FM (navegador embutido, YouTube), Foundry/Roll20 (arquivo/URL) | Sim (link do YouTube) | , | , |
-| Ambiente tocando junto com a música | Tabletop Audio (música + SoundPad), Syrinscape | Sim (dois players) | , | , |
+| Ambiente tocando junto com a música | Tabletop Audio (música + SoundPad), Syrinscape | Sim (música + até 4 camadas de ambiente) | , | , |
 | Volume separado música/ambiente | quase todos | Sim | , | , |
 | **Cenas salvas** (música + ambiente + volumes com um clique) | Syrinscape ("cena com um clique"), Tabletop Audio (SoundPad salvo), Foundry (cenas ligadas a playlists) | **Sim, nesta rodada** (aba Cenas) | M | feito |
 | **Tela de uso rápido na mesa** (botões grandes, controle de tudo) | Syrinscape, Stream Deck com Kenku FM | **Sim, nesta rodada** (aba Cenas) | M | feito |
@@ -31,7 +31,7 @@ Legenda de esforço: P = pequeno (horas), M = médio (um dia), G = grande (vári
 | **Temporizador de sono** com fade | Moodist | **Sim, nesta rodada** (15 a 90 min, fade de 20 s) | P | feito |
 | **Atalhos de teclado** | Kenku FM/Stream Deck (hardware), Roll20/Foundry (parcial) (?) | **Sim, nesta rodada** | P | feito |
 | **Histórico de tocadas** | Foundry/Roll20 (?) | **Sim, nesta rodada** (12 últimas) | P | feito |
-| Mixer de várias camadas de ambiente ao mesmo tempo | Ambient Mixer, Moodist, Tabletop Audio SoundPad (até 40 sons), Syrinscape | Não. Com 1 player de ambiente é inviável. Só viraria possível com arquivos próprios (CC0) tocados por Web Audio | G | B (depende de hospedar áudio) |
+| Mixer de várias camadas de ambiente ao mesmo tempo | Ambient Mixer, Moodist, Tabletop Audio SoundPad (até 40 sons), Syrinscape | **Sim, loop 3, parcial**: até 4 camadas (um player do YouTube cada), volume, mudo, trocar e remover por camada. Não são 40 sons, e não há one-shots nem sons aleatórios (isso segue dependendo de arquivos próprios) | G | feito (limite de 4) |
 | Sons pontuais ("one-shots": espada, porta, trovão) | Tabletop Audio SoundPads, Syrinscape, Kenku FM soundboard | Não. Precisa de arquivos locais; a lista CC0 em "Cenários e efeitos" é o começo | G | B |
 | Sons aleatórios que aparecem aos poucos (corvo, passos, gota) | Syrinscape, Ambient Mixer, Tabletop Audio | Não (mesma dependência de arquivos locais) | G | B |
 | Link de compartilhamento (cena) | Tabletop Audio, Moodist | **Sim, loop 2** (botão de link na cena; abre num cartão "Cena recebida") | M | feito |
@@ -42,7 +42,7 @@ Legenda de esforço: P = pequeno (horas), M = médio (um dia), G = grande (vári
 | Transmitir para o Discord | Kenku FM | Não. Exige app de desktop | G | X |
 | Integração com VTT (Foundry/Roll20) | Foundry, Roll20 | Não aplicável | , | X |
 | Zonas/música generativa original | Tabletop Audio Zones | Não. Proibido (sem áudio gerado) | , | X |
-| Reordenar cenas e faixas de pasta; renomear cena | Foundry, Roll20 (?) | **Sim, loop 2** (botões, sem arrastar) | M | feito (arrastar: C) |
+| Reordenar cenas e faixas de pasta; renomear cena | Foundry, Roll20 (?) | **Sim, loop 2** (botões) e **loop 3** (arrastar cenas com o mouse; no toque só as setas; faixas de pasta seguem só com botões) | M | feito |
 | Estimativa de duração/loop de faixa ("repetir faixa", A-B) | Tabletop Audio (loop) | Parcial (repetir faixa sim, trecho A-B não) | P | C |
 | Acessibilidade (teclado, leitor de tela) | variável | Melhorou nesta rodada (ver abaixo) | P | contínuo |
 
@@ -64,11 +64,27 @@ Por que estas e não outras: são as que dão sensação de "app de mesa" (cena 
 6. **Foco (t41)**: causa achada. O `<details>` dispara `toggle` depois do clique; um redesenho nesse intervalo fechava o grupo e o foco ia para o body. Agora o estado aberto é lido do DOM antes de redesenhar (`guardaAbertas`), e há teste determinístico (clique e foco no mesmo tick).
 Outros bugs: histórico guardava o contexto "busca" (fila quebrada ao reabrir); painel antigo vazava para o perfil seguinte ao trocar; `ev.key` indefinido (autofill) quebrava o atalho; cena salva sem limite de 40.
 
+## O que entrou no loop 3
+1. **Mixer de ambientes** (aba "Cenários e efeitos", topo): até **4 camadas** ao mesmo tempo. Cada camada é um player próprio (`#yt2` a `#yt5`), criado só quando é usado pela primeira vez e depois reaproveitado (o iframe já liberado pelo navegador não é refeito). Por camada: volume, mudo, **Trocar** (marca a camada e o próximo ambiente clicado entra no lugar, com troca suave), remover (com descida suave) e repetição do vídeo ao acabar. Volume final da camada = volume geral × volume da camada. Se um vídeo não abre, a camada tenta o próximo vídeo do mesmo ambiente (`videos`); se nenhum abre, ela sai do mixer com aviso e as outras seguem.
+2. **Modo de clique**: "Somar camada" (padrão: cada ambiente clicado vira uma camada; clicar de novo nele o tira) ou "Só um (trocar)" (o clique troca tudo por esse ambiente, como era antes). Guardado no perfil (`ambModo`).
+3. **Resumo na barra inferior**: o botão da folha mostra o número de camadas e o título lista os nomes; tocar nele para todas.
+4. **Parar tudo, Pausar/Continuar tudo, Baixar tudo aos poucos, temporizador de sono, tecla A e Media Session** valem para todas as camadas. Correção junto: o temporizador antes deixava de fora o que ainda estava carregando; agora encerra tudo.
+5. **Cenas guardam camadas**: campo novo `ambs: [{k, v (0 a 100), m (mudo 0/1)}]`; o campo antigo `amb` continua sendo a primeira camada, então cenas antigas (só `amb`) e perfis antigos funcionam sem migração. Aplicar uma cena mantém as camadas que já tocam, troca as que sobram pelas novas (reaproveitando o player) e soma ou tira o resto.
+6. **Link de cena**: um ambiente com volume padrão continua em `#cena-1-...` (iguais aos links antigos). Com mais de uma camada, volume diferente ou mudo, usa `#cena-2-<música|x>-<vol>-<volamb>-<nome em hex|x>` seguido de até 4 pares `-<ambiente em base 62>-<[m]volume da camada>` (`m` = mudo). Só letras, números e hífens. Link inválido, com ID fora do catálogo, repetido ou com mais de 4 camadas é recusado.
+7. **Backup JSON**: as cenas exportam `ambs` (versão do arquivo segue 1: o campo é só um acréscimo). Ao importar, `ambs` é higienizado (até 4, IDs que existem em `ambientes.json`, sem repetição, volume 0 a 100); arquivo antigo, só com `amb`, continua valendo.
+8. **8 cenas prontas ganham 1 camada extra** (IDs já existentes em `ambientes.json`, escolhidos pelo nome e sem ouvir): Taverna + chuva; Viagem na estrada + vento; Combate + vento; Masmorra + fogueira (tochas); Cidade + porto; Floresta + chuva leve; Cripta + caverna gotejando; Batalha final + campo de batalha. Quem já adicionou as prontas antes continua com a versão de 1 ambiente (não é reescrita).
+9. **Busca e favoritos em Cenários e efeitos**: busca por texto (grupo ou nome, sem acento, todas as palavras), também na lista CC0; estrela em cada ambiente, grupo "Favoritos" no topo e botão "Só favoritos" (`ambFav`, até 100, guardado no perfil). Durante a busca os grupos que casam ficam abertos sem gravar isso como preferência.
+10. **Arrastar e soltar cenas** (HTML5, mouse): soltar sobre outra cena toma a posição dela. As setas seguem, e são o único jeito no toque.
+
+Bugs achados na revisão e corrigidos: (a) a marcação "tocando" dos ambientes sumia ao mudar a música com a aba de ambientes aberta (`marcaAtual` mexia nas linhas de ambiente); (b) o temporizador de sono não encerrava um ambiente ainda carregando; (c) se `ambientes.json` falhasse, a aba ficava em "Carregando…" para sempre; (d) `vol`/`ambVol` vindos do banco não eram validados (valor sujo quebrava o volume); (e) o redesenho automático durante o arraste de uma cena cancelaria o arraste.
+
+Limites assumidos: 4 camadas + 1 música = **5 iframes do YouTube**; cada camada baixa e decodifica um vídeo, então em celular fraco o ideal é 2 ou 3. O navegador pode bloquear som que começa sem toque: o primeiro ambiente nasce de um clique, mas players criados depois ainda dependem de o navegador manter a permissão da página. Não é crossfade verdadeiro, e o loop é só "voltar ao início quando o vídeo acaba" (pode haver um pequeno silêncio na emenda).
+
 ## Próximos loops (ordem sugerida)
 1. Testar em celular real: Media Session com iframes do YouTube, link de cena no WhatsApp, importação de arquivo no iOS.
 2. Áudio hospedado próprio (CC0) para mixer, one-shots e sons aleatórios (ver abaixo, depende de decisão).
-3. Arrastar e soltar; renomear música adicionada por link; reordenar pastas.
-4. Cenas com mais de um ambiente só se houver áudio próprio.
+3. Arrastar no toque (pointer events); arrastar faixas dentro de pastas; renomear música adicionada por link; reordenar pastas; "salvar mixer" sem criar cena (presets só de ambiente); medir CPU/memória de 4 camadas em celular real.
+4. (feito no loop 3, com vídeos do YouTube) Cenas com várias camadas. Falta o que depende de áudio próprio: one-shots e sons aleatórios.
 5. Crossfade real só se a medição mostrar que o YouTube aguenta dois players por tipo.
 
 ## Itens antigos (loop 1), ainda válidos
