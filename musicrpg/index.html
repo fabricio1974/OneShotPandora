@@ -253,7 +253,7 @@ async function entrar(nome, exibicao){
   const loc = estadoLocal(perfil.nome), srv = d.estado || {};
   est = Object.assign(estadoPadrao(), (offline && loc) ? loc : srv);
   const mig = a => [...new Set((a || []).map(x => DADOS.legado[x] || x))];   // perfis da versão 1 guardavam ids; agora guardam a chave do vídeo
-  est.fav = mig(est.fav); est.rem = mig(est.rem); est.abertas = est.abertas || [];
+  est.fav = mig(est.fav); est.rem = mig(est.rem); est.abertas = Array.isArray(est.abertas) ? est.abertas : []; if (est.visao !== 'cena' && est.visao !== 'emocao') est.visao = 'cena';
   try { localStorage.setItem(LS_ULT, JSON.stringify(perfil)); } catch (e) {}
   $('euNome').textContent = perfil.exibicao; $('eu').hidden = false; $('telaPerfis').hidden = true; $('app').hidden = false; $('miniBar').hidden = false;
   status(offline ? 'só neste aparelho (sem conexão)' : 'salvo no perfil', offline);
@@ -379,6 +379,9 @@ function desenhaPlayer(){
 }
 function faixaFila(ctx, k){ const t = TR.get(k), on = atual && atual.k === k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr" data-ctx="' + ctx + '" data-k="' + k + '"><button type="button" class="tocar" data-a="tocar">' + ic(on ? 'music' : 'play', true) + '<span class="t"><b>' + esc(t.nome) + '</b></span></button></li>'; }
 function desenha(){
+  try { desenha2(); } catch (e) { $('painel').innerHTML = '<div class="vazio">Erro ao montar a tela: ' + esc(e.message) + '<br>Recarregue com Ctrl+F5.</div>'; }
+}
+function desenha2(){
   const p = $('painel');
   if (aba === 'mus') {
     const v = est.visao;
@@ -432,7 +435,7 @@ $('painel').addEventListener('click', ev => {
 });
 
 /* ---------- início ---------- */
-fetch('catalogo/musicas.json').then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(() => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas. Recarregue a página.</span>'; });
+fetch('catalogo/musicas.json?v=2', {cache:'no-cache'}).then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(() => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas. Recarregue a página.</span>'; });
 })();
 </script>
 </body>
