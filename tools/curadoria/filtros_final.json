@@ -774,7 +774,7 @@
   },
   {
    "k": "ETF_uEgACuo",
-   "em": "tensao",
+   "em": "maravilha",
    "md": "c",
    "cena": "RGM",
    "tm_ajuste": [],
@@ -1116,7 +1116,7 @@
   },
   {
    "k": "ilj52QW1Tdk",
-   "em": "tensao",
+   "em": "calma",
    "md": "p",
    "cena": "LMF",
    "tm_ajuste": [],
@@ -1721,7 +1721,7 @@
   },
   {
    "k": "c7O91GDWGPU",
-   "em": "tensao",
+   "em": "esperanca",
    "md": "c",
    "cena": "RAM",
    "tm_ajuste": [],
@@ -2226,7 +2226,7 @@
   {
    "k": "DaaFzHueoQ8",
    "em": "tensao",
-   "md": "c",
+   "md": "p",
    "cena": "RGM",
    "tm_ajuste": [],
    "conf": "baixa",
@@ -2703,192 +2703,50 @@
    "motivo": ""
   }
  ],
- "mudancas_vs_r1": [
+ "mudancas_vs_r2": [
   {
-   "k": "fwRDom8n5Rc",
+   "k": "c7O91GDWGPU",
    "campo": "em",
    "de": "tensao",
-   "para": "solenidade",
-   "motivo": "drone ritualistico nordico: rito, nao suspense (incerto)"
-  },
-  {
-   "k": "I8A4vyLvO4M",
-   "campo": "md",
-   "de": "c",
-   "para": "p",
-   "motivo": "passacaglia sacra e majestosa, nao e luta"
-  },
-  {
-   "k": "Nnuq9PXbywA",
-   "campo": "md",
-   "de": "c",
-   "para": "p",
-   "motivo": "entrada dramatica de vilao/organo gotico; nao e luta nem corrida"
-  },
-  {
-   "k": "Nnuq9PXbywA",
-   "campo": "cena",
-   "de": "RGM",
-   "para": "LGM",
-   "motivo": "entrada dramatica de vilao/organo gotico; nao e luta nem corrida"
-  },
-  {
-   "k": "HyO9Qt4QNQM",
-   "campo": "cena",
-   "de": "LMF",
-   "para": "LGF",
-   "motivo": "solene e grave (organo/coro): LGF; incerto"
-  },
-  {
-   "k": "0YhYfgmRNoA",
-   "campo": "cena",
-   "de": "RGM",
-   "para": "RAM",
-   "motivo": "toccata triunfal de cerimonia (md p): virada festiva, nao ameaca fisica"
-  },
-  {
-   "k": "DU6ail8qOS4",
-   "campo": "cena",
-   "de": "RAM",
-   "para": "RMM",
-   "motivo": "festival: medio-marcado como as outras 24 dancas"
-  },
-  {
-   "k": "mKOpTUezXeM",
-   "campo": "cena",
-   "de": "RAF",
-   "para": "RAM",
-   "motivo": "luta de chefe com esforco agudo: virada, nao esforco heroico/descoberta (incerto)"
-  },
-  {
-   "k": "3bqLGebDRIY",
-   "campo": "cena",
-   "de": "LGF",
-   "para": "LGM",
-   "motivo": "tema de chefe lento e trágico: imponencia (c)"
-  },
-  {
-   "k": "j2cRjiC4ODI",
-   "campo": "em",
-   "de": "tensao",
-   "para": "solenidade",
-   "motivo": "texto sacro (Lux Aeterna), coral estatico: o sagrado que assusta; Kyrie fica em tensao"
-  },
-  {
-   "k": "lvuHvXsZPrk",
-   "campo": "md",
-   "de": "c",
-   "para": "p",
-   "motivo": "provavel tema de infiltracao (palacio), vocal medio, nao luta (incerto)"
-  },
-  {
-   "k": "lvuHvXsZPrk",
-   "campo": "cena",
-   "de": "RGM",
-   "para": "LMM",
-   "motivo": "provavel tema de infiltracao (palacio), vocal medio, nao luta (incerto)"
-  },
-  {
-   "k": "vlBBwAVleg4",
-   "campo": "em",
-   "de": "tristeza",
-   "para": "saudade",
-   "motivo": "jazz nostalgico de memoria, nao luto"
-  },
-  {
-   "k": "mNFD6igIhDw",
-   "campo": "cena",
-   "de": "LMF",
-   "para": "RMF",
-   "motivo": "alegria em movimento, nao calma lenta"
-  },
-  {
-   "k": "PbTmTN6y288",
-   "campo": "em",
-   "de": "tensao",
-   "para": "saudade",
-   "motivo": "melancolia vazia de estrada, sem ameaca; nao e tensao"
-  },
-  {
-   "k": "IMUskzgFGN8",
-   "campo": "em",
-   "de": "esperanca",
-   "para": "saudade",
-   "motivo": "tema terno e agridoce (Mipha ja morta): saudade, nao esperanca"
-  },
-  {
-   "k": "hKRUPYrAQoE",
-   "campo": "md",
-   "de": "c",
-   "para": "p",
-   "motivo": "marcha de vitoria = depois da luta, nao serve de combate"
-  },
-  {
-   "k": "3uhWP_EaQ_k",
-   "campo": "cena",
-   "de": "RAM",
-   "para": "RAF",
-   "motivo": "violino virtuose agudo e fluido; RAM (virada) nao serve a md p"
-  },
-  {
-   "k": "ghh09xhRvSM",
-   "campo": "cena",
-   "de": "RMM",
-   "para": "LMM",
-   "motivo": "tensao em castelo com taiko: fundo com pulso, nao aventura leve (arranjo incerto)"
-  },
-  {
-   "k": "bSKLz0lgfQA",
-   "campo": "em",
-   "de": "saudade",
-   "para": "alegria",
-   "motivo": "tango de salao vigoroso em RMM: alegria de baile (a faixa tambem e agridoce; incerto)"
-  },
-  {
-   "k": "0xyxdtuDJk0",
-   "campo": "md",
-   "de": "c",
-   "para": "p",
-   "motivo": "cavalgada heroica alegre, nao luta"
-  },
-  {
-   "k": "qZleZ9bHJEM",
-   "campo": "tm_ajuste",
-   "de": [],
-   "para": [
-    "+nr"
-   ],
-   "motivo": "Skellige = nordico"
-  },
-  {
-   "k": "8mlny-duG4c",
-   "campo": "em",
-   "de": "alegria",
    "para": "esperanca",
-   "motivo": "provavel tema final/epilogo suave da trilogia, nao combate (incerto)"
+   "motivo": "Guilherme Tell final: carga de cavalaria heroica, nao suspense (conf media)"
   },
   {
-   "k": "8mlny-duG4c",
-   "campo": "cena",
-   "de": "RAM",
-   "para": "LAF",
-   "motivo": "provavel tema final/epilogo suave da trilogia, nao combate (incerto)"
+   "k": "ETF_uEgACuo",
+   "campo": "em",
+   "de": "tensao",
+   "para": "maravilha",
+   "motivo": "Urano, o Mago: scherzo magico e bombastico, tensao e rotulo fraco (conf media)"
+  },
+  {
+   "k": "ilj52QW1Tdk",
+   "campo": "em",
+   "de": "tensao",
+   "para": "calma",
+   "motivo": "Kino no Tabi: trilha contemplativa de viagem, sem suspense (conf media-baixa)"
+  },
+  {
+   "k": "DaaFzHueoQ8",
+   "campo": "md",
+   "de": "c",
+   "para": "p",
+   "motivo": "Libertango e danca de tango (cena de taverna/baile), nao luta; tensao mantida (conf baixa)"
   }
  ],
  "estatisticas": {
   "por_emocao": {
    "saudade": 37,
-   "maravilha": 25,
-   "tensao": 93,
+   "maravilha": 26,
+   "tensao": 90,
    "solenidade": 28,
    "alegria": 52,
-   "calma": 29,
-   "esperanca": 16,
+   "calma": 30,
+   "esperanca": 17,
    "tristeza": 18
   },
   "por_md": {
-   "p": 215,
-   "c": 83
+   "p": 216,
+   "c": 82
   },
   "por_cena_md": {
    "LGF": {
@@ -2900,8 +2758,8 @@
     "p": 70
    },
    "RGM": {
-    "c": 45,
-    "p": 0
+    "c": 44,
+    "p": 1
    },
    "LEF": {
     "c": 2,
@@ -2949,11 +2807,11 @@
    }
   },
   "tensao_por_md": {
-   "c": 75,
+   "c": 72,
    "p": 18
   },
-  "n_mudancas_registros": 24,
-  "n_faixas_alteradas": 21,
+  "n_mudancas_registros": 4,
+  "n_faixas_alteradas": 4,
   "por_campo": {
    "em": 7,
    "md": 5,
@@ -2963,6 +2821,7 @@
   "nota_tensao": "Das faixas em tensao, a maioria e md c (ameaca direta); o conjunto de 8 emocoes nao tem categoria de acao, entao tensao em c = ameaca, nao suspense. Em md p restam apenas horror/suspense reais."
  },
  "duvidas_restantes": [
+  "MvF8XWr17nw Asturias (violao): c/RGM e discutivel, pode ser p; mantido (baixa)",
   "lvuHvXsZPrk Rivers in the Desert: decisao p/LMM, mas pode ser luta (incerto)",
   "8mlny-duG4c One Day (Piratas 3): decidido esperanca/LAF p; se for a versao epica de batalha, voltar a RAM c",
   "Expedition 33 (t-0mhtjEATE, fIMY_3rwFzQ, Mo8OvFEdxGA, anD2aeIrMOs, STNAvpNtGF0): mantidos c; contexto de jogo incerto",
@@ -2974,20 +2833,5 @@
   "ghh09xhRvSM Sakura: arranjo desconhecido",
   "Tradicionais (irlandes/chines/arabe/indiano): genero identificado, nao a execucao",
   "265/266 Morricone (RGM c): podem ser tensao de duelo (p) em vez de luta; 245 Libertango e 193 Asturias idem; mantidos c com baixa confianca"
- ],
- "incoerencias_corrigidas": [
-  "Nnuq9PXbywA, I8A4vyLvO4M: c que eram so dramaticas -> p",
-  "0YhYfgmRNoA: RGM com p -> RAM",
-  "mKOpTUezXeM: RAF com c -> RAM",
-  "3bqLGebDRIY: chefe lento em LGF c -> LGM",
-  "3uhWP_EaQ_k: RAM p tensao -> RAF",
-  "0xyxdtuDJk0: RAM c alegria -> p",
-  "hKRUPYrAQoE: marcha de vitoria c -> p",
-  "mNFD6igIhDw: alegria em LMF -> RMF",
-  "ghh09xhRvSM: tensao em RMM -> LMM",
-  "DU6ail8qOS4: festival RAM -> RMM",
-  "bSKLz0lgfQA: saudade em RMM -> alegria",
-  "HyO9Qt4QNQM: solene em LMF -> LGF"
- ],
- "auditoria_tm": "9 tm_ajuste da r1 (8 Hildegard +med, Shiver +jp) confirmados; +nr em Witcher Fields of Ard Skellig (qZleZ9bHJEM). ru=leste europeu (Dvorak, Smetana, Ligeti, Penderecki incluidos), inv=investigacao/noir/misterio: coerentes; nenhuma outra faixa de cena alterada exigiu mudar tm."
+ ]
 }

@@ -620,7 +620,7 @@ document.addEventListener('click', ev => { if (ev.target.closest('#painel, #gave
 
 /* ---------- início ---------- */
 fetch('catalogo/ambientes.json?v=1', {cache:'no-cache'}).then(r => r.json()).then(d => { AMB = d; }).catch(() => {});
-fetch('catalogo/musicas.json?v=6', {cache:'no-cache'}).then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(e => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas (' + esc(e && e.message || e) + '). Recarregue a página.</span>'; });
+fetch('catalogo/musicas.json?v=7', {cache:'no-cache'}).then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(e => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas (' + esc(e && e.message || e) + '). Recarregue a página.</span>'; });
 })();
 </script>
 </body>
