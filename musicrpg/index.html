@@ -169,12 +169,21 @@ footer{color:var(--suave);font-size:.78rem;text-align:center;margin:30px 0 0}
 .vols input[type=range]{flex:1}
 .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .cenas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:12px}
-.cena{display:grid;grid-template-columns:1fr auto;gap:4px}
+.cena{display:grid;grid-template-columns:1fr;gap:4px}
 .cena-btn{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;min-height:84px;padding:10px 14px;border-radius:14px;background:var(--painel2);border-color:var(--latao)}
 .cena-btn b{font:700 1.15rem/1.15 var(--serif);overflow-wrap:anywhere}
 .cena-btn span{color:var(--suave);font-size:.8rem;overflow-wrap:anywhere}
 .cena-btn kbd{font:600 .72rem var(--sans);border:1px solid var(--linha);border-radius:6px;padding:0 6px;color:var(--latao)}
-.cena .mini{align-self:start}
+.cena-tools{display:flex;gap:4px;flex-wrap:wrap}
+.cena-tools .mini{flex:1 1 34px;min-width:34px;padding:0 4px}
+.cena-tools form{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.cena-tools input{flex:1;min-width:0;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;color:var(--texto);padding:8px 10px;font:inherit}
+.mini[aria-disabled=true]{opacity:.4;cursor:default}
+.linkbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px;padding:10px 12px;border:1px solid var(--latao);border-radius:12px}
+.linkbox input{flex:1;min-width:0;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;color:var(--texto);padding:8px 12px;font:inherit}
+.card.destaque{border-color:var(--latao)}
+.pronta{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linha)}
+.pronta .t{min-width:0}.pronta .t b{display:block;font-weight:600}.pronta .t span{display:block;color:var(--suave);font-size:.8rem;overflow-wrap:anywhere}
 .campo{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .campo input[type=text],.campo select{background:var(--painel2);border:1px solid var(--linha);border-radius:10px;color:var(--texto);padding:9px 12px;font:inherit;min-width:0}
 .campo input[type=text]{flex:1;min-width:160px}
@@ -212,7 +221,7 @@ kbd{font:600 .78rem var(--sans);background:var(--painel2);border:1px solid var(-
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
 <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol>
-<symbol id="i-swords" viewBox="0 0 24 24"><path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></symbol></defs></svg>
+<symbol id="i-swords" viewBox="0 0 24 24"><path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></symbol></defs></svg>
 <div class="wrap">
   <header class="topo">
     <h1>Music RPG<small>música e sons para a mesa</small></h1>
@@ -232,6 +241,7 @@ kbd{font:600 .78rem var(--sans);background:var(--painel2);border:1px solid var(-
       <button type="submit">Criar e entrar</button>
     </form>
     <div class="aviso" id="avisoPerfil" role="alert"></div>
+    <div class="dica" id="notaLink" hidden>Você abriu um link de cena. Escolha seu perfil (ou crie um) e a cena aparece na aba Cenas, pronta para tocar.</div>
   </section>
 
   <main id="app" hidden>
@@ -260,11 +270,17 @@ kbd{font:600 .78rem var(--sans);background:var(--painel2);border:1px solid var(-
   </div>
 </div>
 <div id="yt"></div><div id="yt2"></div>
+<input type="file" id="bkFile" accept=".json,application/json" hidden aria-label="Arquivo de backup para importar">
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
 (() => {
 'use strict';
+/* Índice das seções deste script (arquivo único, sem build):
+   1 banco (Supabase)          5 reprodução (fila, atalhos de estado)
+   2 catálogo e pastas          6 interface (abas, listas, cenas)
+   3 perfis                     7 cenas: ordenar, renomear, prontas, backup, link
+   4 YouTube (2 players, fade)  8 Media Session, cliques, atalhos de teclado, início */
 const SB = 'https://bfommmrznwqhxnkpfjla.supabase.co', CH = 'sb_publishable_U3KwXKnyb92OQyEjYwSBHA_qs9nfImW';
 const H = {apikey: CH, Authorization: 'Bearer ' + CH, 'Content-Type': 'application/json'};
 const $ = id => document.getElementById(id);
@@ -278,6 +294,7 @@ const LS_ULT = 'musicrpg-ultimo', LS_EST = 'musicrpg-estado-';
 let DADOS = null, TR = new Map(), GRP = new Map(), perfil = null, est = null, aba = 'mus', busca = '';
 let RAMPA = {}, ambSobe = false, musSobe = false, tempAte = 0, volAntes = 70;
 let AMB = null, ambAtual = null, ambVi = 0, ambTocando = false, ytp2 = null, ytPronto2 = false, ambPend = false;
+let cenaEd = '', linkCena = null, recebida = null, hashPend = location.hash;
 let atual = null, hist = [], vi = 0, erros = 0, aberto = '', confirma = '', tSalva = 0, tToast = 0, ytp = null, ytPronto = false, ytPend = false, tocando = false, tTic = 0, tFade = 0, gavetaAberta = false;
 
 /* ---------- banco ---------- */
@@ -331,6 +348,7 @@ function novoId(){ return 'p-' + Date.now().toString(36) + Math.floor(Math.rando
 async function mostraPerfis(){
   pararTudo(); ambParar(); tempCancela(); hist = []; perfil = null; est = null; clearInterval(tTic); fechaGaveta();
   $('app').hidden = true; $('miniBar').hidden = true; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
+  $('painel').innerHTML = ''; $('painel').dataset.aba = ''; cenaEd = ''; linkCena = null; recebida = null; $('notaLink').hidden = !/^#cena-/.test(hashPend);
   const lp = $('listaPerfis'); lp.innerHTML = '<span class="estado">carregando perfis…</span>';
   try {
     const l = await rpc('rpg_perfis_listar');
@@ -367,6 +385,7 @@ async function entrar(nome, exibicao){
   status(offline ? 'só neste aparelho (sem conexão)' : 'salvo no perfil', offline);
   aba = 'mus'; busca = ''; abas(); desenha(); aoMudar();
   clearInterval(tTic); tTic = setInterval(tic, 500);
+  procuraHash();
 }
 $('listaPerfis').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (b) entrar(b.dataset.p, b.dataset.x); });
 $('formNovo').addEventListener('submit', e => {
@@ -431,6 +450,7 @@ function rampa(q, de, para, ms, fim){
 function ambUi(){
   const f = ambAtual && AMB && ambFaixa(ambAtual.k); $('mAmb').hidden = !f; if (f) $('mAmb').title = 'Parar o ambiente: ' + f.nome;
   if ((aba === 'cen' || aba === 'cenas') && est) redesenha();
+  mediaSessao();
 }
 $('mAmb').onclick = () => ambParar(true);
 function iniciaYT(){
@@ -455,8 +475,9 @@ function tocar(ctx, k, semHist, auto){
   if (!ytp && !ytPend) carregaYT();
   if (atual && !semHist) { hist.push({ctx: atual.ctx, k: atual.k}); if (hist.length > 50) hist.shift(); }
   const ms = transMs(), saindo = !auto && tocando && ytPronto && ms > 0 && est.vol > 0;
-  atual = {ctx, k}; vi = 0; est.ult = {ctx, k};
-  est.recentes = [{ctx, k}].concat(est.recentes.filter(r => r.k !== k)).slice(0, 12);
+  const rc = ctx === 'busca' ? ctxDe(k, null) : ctx;
+  atual = {ctx, k}; vi = 0; est.ult = {ctx: rc, k};
+  est.recentes = [{ctx: rc, k}].concat(est.recentes.filter(r => r.k !== k)).slice(0, 12);
   salva(); aoMudar();
   if (saindo) rampa('m', ytp.getVolume(), 0, ms / 2, () => carrega(true)); else carrega(true);
 }
@@ -500,6 +521,7 @@ function aoMudar(){
   $('mPlay').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
   if (gavetaAberta && est) { const r = $('seek'); if (!(r && r.dataset.arrasta)) $('gaveta').innerHTML = desenhaGaveta(); }
   if (est) { marcaAtual(); if (aba === 'cenas') redesenha(); }
+  mediaSessao();
 }
 function marcaAtual(){
   document.querySelectorAll('#painel .faixa').forEach(li => { const on = !!atual && li.dataset.k === atual.k && li.dataset.ctx === atual.ctx; li.classList.toggle('atual', on); const ico = li.querySelector('.ico'); if (ico && ico.dataset.on !== String(on)) { ico.dataset.on = String(on); ico.innerHTML = icoUm(on); } });
@@ -516,7 +538,8 @@ function faixaHtml(ctx, k, simples){
   const meu = ab[1] === ctx && ab[2] === k, mEng = meu && ab[0] === 'eng', mPst = meu && ab[0] === 'pst', guardada = emPasta(k);
   const icone = '<span class="ico" data-on="' + !!on + '">' + icoUm(on) + '</span>';
   let menu = '';
-  if (mEng) menu = '<div class="menu">' + (ehPasta(ctx) && ctx !== 'busca' ? '<button type="button" class="perigo" data-a="tirarPasta">' + ic('trash-2') + 'Tirar desta pasta</button>' : '<button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button>') + '<button type="button" data-a="fechar">Fechar</button></div>';
+  if (mEng) { const lv = ehPasta(ctx) && ctx !== 'busca' ? lista(ctx) : [], ix = lv.indexOf(k);
+    menu = '<div class="menu">' + (ehPasta(ctx) && ctx !== 'busca' ? '<button type="button" data-a="sobe"' + (ix <= 0 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-up') + 'Subir</button><button type="button" data-a="desce"' + (ix < 0 || ix >= lv.length - 1 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-down') + 'Descer</button><button type="button" class="perigo" data-a="tirarPasta">' + ic('trash-2') + 'Tirar desta pasta</button>' : '<button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button>') + '<button type="button" data-a="fechar">Fechar</button></div>'; }
   if (mPst) menu = '<div class="menu"><button type="button" data-a="inpasta" data-p="fav" class="' + (est.fav.includes(k) ? 'on' : '') + '" aria-pressed="' + est.fav.includes(k) + '">' + ic('star') + 'Favoritas</button>' + est.pastas.map(p => '<button type="button" data-a="inpasta" data-p="' + p.id + '" class="' + (p.keys.includes(k) ? 'on' : '') + '" aria-pressed="' + p.keys.includes(k) + '">' + esc(p.nome) + '</button>').join('') + '<button type="button" data-a="fechar">Fechar</button></div>';
   return '<li class="faixa' + (on ? ' atual' : '') + '" data-ctx="' + ctx + '" data-k="' + k + '">' +
     '<button type="button" class="tocar" data-a="tocar">' + icone + '<span class="t"><b>' + esc(t.nome) + '</b>' + (t.momento || t.aviso ? '<span>' + esc((t.momento || '') + (t.aviso ? (t.momento ? ' ' : '') + '⚠ Não conferida de ouvido: ' + t.aviso : '')) + '</span>' : '') + '</span>' + bdHtml(t) + '</button>' +
@@ -601,8 +624,15 @@ function seletorFoco(ae){
   const at = Object.keys(ae.dataset).map(n => '[data-' + n.replace(/[A-Z]/g, c => '-' + c.toLowerCase()) + '=' + q(ae.dataset[n]) + ']').join('');
   return at ? pre + ae.tagName.toLowerCase() + at : null;
 }
+/* o evento 'toggle' do <details> chega depois do clique; se um redesenho acontecer nesse intervalo, o grupo
+   fecharia sozinho e o foco se perderia. Por isso o estado aberto/fechado é lido do DOM antes de redesenhar. */
+function guardaAbertas(p){
+  if (!est) return; let mudou = false;
+  p.querySelectorAll('details[data-g]').forEach(d => { const g = d.dataset.g, i = est.abertas.indexOf(g); if (d.open && i < 0) { est.abertas.push(g); mudou = true; } else if (!d.open && i >= 0) { est.abertas.splice(i, 1); mudou = true; } });
+  if (mudou) salva();
+}
 function desenha(){
-  const p = $('painel'), ae = document.activeElement; let sel = null;
+  const p = $('painel'), ae = document.activeElement; let sel = null; guardaAbertas(p);
   try { if (ae && ae !== document.body && p.contains(ae)) sel = seletorFoco(ae); } catch (e) {}
   try { desenha2(); } catch (e) { p.innerHTML = '<div class="vazio">Erro ao montar a tela: ' + esc(e.message) + '<br>Recarregue com Ctrl+F5.</div>'; }
   if (sel) { const volta = () => { try { const el = p.querySelector(sel); if (el && el !== document.activeElement) el.focus({preventScroll:true}); } catch (e) {} }; volta(); requestAnimationFrame(() => { if (document.activeElement === document.body) volta(); }); }
@@ -624,11 +654,15 @@ function cenasHtml(){
     '<button type="button" data-a="baixaTudo"' + (tem ? '' : ' disabled') + '>' + ic('timer-reset') + 'Baixar tudo aos poucos</button>' +
     '<button type="button" data-a="paraTudo"' + (algo ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div></div>';
   const cs = est.cenas.map((c, i) => {
-    const t = c.k && TR.get(c.k), f = c.amb && AMB && ambFaixa(c.amb), conf = confirma === 'c-' + c.id;
-    return '<div class="cena"><button type="button" class="cena-btn" data-a="cena" data-id="' + c.id + '"><b>' + esc(c.nome) + '</b><span>' + (t ? ic('music') + ' ' + esc(t.nome) : '') + '</span><span>' + (f ? ic('leaf') + ' ' + esc(f.nome) : '') + '</span>' + (i < 9 ? '<kbd>tecla ' + (i + 1) + '</kbd>' : '') + '</button>' +
-      '<button type="button" class="mini" data-a="cenaDel" data-id="' + c.id + '" aria-label="' + (conf ? 'Confirmar exclusão da cena ' : 'Excluir a cena ') + esc(c.nome) + '" title="' + (conf ? 'Toque de novo para confirmar' : 'Excluir cena') + '"' + (conf ? ' style="border-color:var(--perigo);color:var(--perigo)"' : '') + '>' + ic(conf ? 'x' : 'trash-2') + '</button></div>';
+    const t = c.k && TR.get(c.k), f = c.amb && AMB && ambFaixa(c.amb), conf = confirma === 'c-' + c.id, n = est.cenas.length;
+    const mb = (ac, ico, lab, off) => '<button type="button" class="mini" data-a="' + ac + '" data-id="' + c.id + '" aria-label="' + lab + ': ' + esc(c.nome) + '" title="' + lab + '"' + (off ? ' aria-disabled="true"' : '') + '>' + ic(ico) + '</button>';
+    const tools = cenaEd === c.id ? '<form class="campo" id="formRen" data-id="' + c.id + '"><input type="text" id="cenaRen" maxlength="40" value="' + esc(c.nome) + '" aria-label="Novo nome da cena"><button type="submit">Salvar</button><button type="button" data-a="renCancel">Cancelar</button></form>' :
+      mb('cenaAntes', 'arrow-left', 'Mover para antes', i === 0) + mb('cenaDepois', 'arrow-right', 'Mover para depois', i === n - 1) + mb('cenaRen', 'pencil', 'Renomear') + mb('cenaLink', 'link', 'Link para compartilhar') +
+      '<button type="button" class="mini" data-a="cenaDel" data-id="' + c.id + '" aria-label="' + (conf ? 'Confirmar exclusão da cena ' : 'Excluir a cena ') + esc(c.nome) + '" title="' + (conf ? 'Toque de novo para confirmar' : 'Excluir cena') + '"' + (conf ? ' style="border-color:var(--perigo);color:var(--perigo)"' : '') + '>' + ic(conf ? 'x' : 'trash-2') + '</button>';
+    return '<div class="cena"><button type="button" class="cena-btn" data-a="cena" data-id="' + c.id + '"><b>' + esc(c.nome) + '</b><span>' + (t ? ic('music') + ' ' + esc(t.nome) : '') + '</span><span>' + (f ? ic('leaf') + ' ' + esc(f.nome) : '') + '</span>' + (i < 9 ? '<kbd>tecla ' + (i + 1) + '</kbd>' : '') + '</button><div class="cena-tools">' + tools + '</div></div>';
   }).join('');
-  const cenas = '<div class="card"><h3>Cenas salvas</h3>' + (cs ? '<div class="cenas-grid">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena ainda. Deixe tocando o que você quer (uma música, um ambiente ou os dois), dê um nome e salve. Depois é um toque só para voltar a esse clima.</p>') +
+  const lk = linkCena ? '<div class="linkbox"><label for="linkCopia" style="width:100%;font-size:.88rem;color:var(--suave)">Link da cena “' + esc(linkCena.nome) + '”' + (linkCena.aviso ? ' (' + esc(linkCena.aviso) + ')' : '') + ':</label><input type="text" id="linkCopia" readonly value="' + esc(linkCena.url) + '" aria-label="Link para compartilhar a cena"><button type="button" data-a="linkCopiar">' + ic('link') + 'Copiar</button><button type="button" data-a="linkFecha">Fechar</button></div>' : '';
+  const cenas = '<div class="card"><h3>Cenas salvas</h3>' + lk + (cs ? '<div class="cenas-grid">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena ainda. Deixe tocando o que você quer (uma música, um ambiente ou os dois), dê um nome e salve. Depois é um toque só para voltar a esse clima.</p>') +
     '<form class="campo" id="formCena" autocomplete="off"><input type="text" id="cenaNome" maxlength="40" placeholder="Nome da cena (ex.: Taverna, Chefe final)" aria-label="Nome da nova cena"><button type="submit"' + (algo ? '' : ' disabled') + '>' + ic('star') + 'Salvar o que está tocando</button></form>' +
     '<div class="dica" style="margin:8px 0 0">A cena guarda só o que estiver tocando agora (música, ambiente e os dois volumes). O que não estiver tocando fica como está ao aplicar a cena.</div></div>';
   const tr = '<div class="card"><h3>Transição e temporizador</h3><div class="campo"><label for="transSel">Troca suave:</label><select id="transSel">' + [[0, 'desligada'], [2, 'curta (2 s)'], [4, 'média (4 s)'], [8, 'longa (8 s)']].map(o => '<option value="' + o[0] + '"' + (est.trans === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
@@ -639,12 +673,14 @@ function cenasHtml(){
   const hi = '<div class="card"><h3>Tocadas há pouco</h3>' + (rec.length ? '<ul class="rec">' + rec.map(r => '<li class="faixa" style="grid-template-columns:1fr;--h:' + ctxHue(r.ctx) + '" data-ctx="' + esc(r.ctx) + '" data-k="' + esc(r.k) + '"><button type="button" class="tocar" data-a="tocar"><span class="ico">' + icoUm(false) + '</span><span class="t"><b>' + esc(TR.get(r.k).nome) + '</b><span>' + esc(ctxNome(r.ctx)) + '</span></span></button></li>').join('') + '</ul>' : '<p class="dica" style="margin:0">As músicas que você tocar aparecem aqui, para voltar a elas rápido.</p>') + '</div>';
   const at = [['Espaço', 'tocar ou pausar a música'], ['N / P', 'próxima / anterior'], ['J / L', 'voltar / avançar 10 s'], ['+ / −', 'volume da música'], ['M', 'silenciar a música'], ['A', 'parar o ambiente'], ['1 a 9', 'aplicar a cena de mesmo número'], ['?', 'mostrar esta lista']];
   const atalhos = '<details class="tiradas"><summary>Atalhos de teclado</summary><dl class="atalhos">' + at.map(x => '<dt><kbd>' + x[0] + '</kbd></dt><dd style="margin:0">' + x[1] + '</dd>').join('') + '</dl></details>';
-  return '<div class="rapido">' + agora + cenas + tr + hi + atalhos + '</div>';
+  return '<div class="rapido">' + recebidaHtml() + agora + cenas + prontasHtml() + backupHtml() + tr + hi + atalhos + '</div>';
 }
+const novoIdCena = () => 'c-' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36) + Math.floor(Math.random() * 1000).toString(36);
 function salvaCena(nome){
   const m = atual && TR.get(atual.k) ? atual : null, a = ambAtual && AMB && ambFaixa(ambAtual.k) ? ambAtual : null; if (!m && !a) { toast('Deixe algo tocando para salvar a cena.'); return false; }
+  if (est.cenas.length >= 40) { toast('Limite de 40 cenas. Apague alguma para salvar outra.'); return false; }
   let ctx = m ? m.ctx : null; if (ctx === 'busca') ctx = null;
-  est.cenas.push({id:'c-' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36), nome: nome || ('Cena ' + (est.cenas.length + 1)), ctx, k: m ? m.k : null, amb: a ? a.k : null, vol: est.vol, ambVol: est.ambVol});
+  est.cenas.push({id: novoIdCena(), nome: nome || ('Cena ' + (est.cenas.length + 1)), ctx, k: m ? m.k : null, amb: a ? a.k : null, vol: est.vol, ambVol: est.ambVol});
   salva(); toast('Cena salva: ' + est.cenas[est.cenas.length - 1].nome); return true;
 }
 function ctxDe(k, ctx){
@@ -652,8 +688,8 @@ function ctxDe(k, ctx){
   for (const g of GRP.values()) if (g.keys.includes(k)) return g.id;
   const p = est.pastas.find(x => x.keys.includes(k)); return p ? p.id : 'fav';
 }
-function aplicaCena(id){
-  const c = est.cenas.find(x => x.id === id); if (!c) return;
+const aplicaCena = id => { const c = est.cenas.find(x => x.id === id); if (c) aplicaObj(c); };
+function aplicaObj(c){
   if (typeof c.vol === 'number') est.vol = Math.max(0, Math.min(100, c.vol)); if (typeof c.ambVol === 'number') est.ambVol = Math.max(0, Math.min(100, c.ambVol));
   const aviso = [];
   if (c.k) {
@@ -666,6 +702,140 @@ function aplicaCena(id){
   } else if (ytPronto2 && ambTocando) { try { ytp2.setVolume(est.ambVol); } catch (e) {} }
   salva(); toast('Cena: ' + c.nome + (aviso.length ? ' (' + aviso.join('; ') + ')' : '')); desenha();
 }
+
+/* ========== 7. CENAS: ordenar, renomear, prontas, backup, link ========== */
+function moveCena(id, d){
+  const i = est.cenas.findIndex(c => c.id === id), j = i + d; if (i < 0 || j < 0 || j >= est.cenas.length) return;
+  const [c] = est.cenas.splice(i, 1); est.cenas.splice(j, 0, c); salva(); desenha();
+}
+function moveFaixa(ctx, k, d){
+  const arr = ctx === 'fav' ? est.fav : (pastaDe(ctx) || {}).keys; if (!arr) return;
+  const l = lista(ctx), iv = l.indexOf(k), nk = l[iv + d]; if (iv < 0 || nk === undefined) return;   // vizinho visível (respeita o filtro da pasta)
+  arr.splice(arr.indexOf(k), 1); arr.splice(arr.indexOf(nk) + (d > 0 ? 1 : 0), 0, k);
+  salva(); desenha(); if (gavetaAberta) aoMudar();
+}
+function renomeiaCena(id, nome){
+  const c = est.cenas.find(x => x.id === id), n = String(nome).trim().slice(0, 40); if (!c || !n) return false;
+  c.nome = n; cenaEd = ''; salva(); desenha(); toast('Cena renomeada: ' + n); return true;
+}
+/* cenas prontas (medievais). Só IDs que já existem nos catálogos musicas.json e ambientes.json; não conferidas de ouvido. */
+const PRONTAS = [
+  {id:'taverna', nome:'Taverna', k:'qQ0HZpR1giQ', amb:'_P2O9ZXpKD8', vol:65, ambVol:40},
+  {id:'estrada', nome:'Viagem na estrada', k:'b9lMREucSGg', amb:'6Em9tLXbhfo', vol:60, ambVol:35},
+  {id:'combate', nome:'Combate', k:'uOmathIK2_M', amb:'ks03fM48Pcc', vol:70, ambVol:30},
+  {id:'masmorra', nome:'Masmorra', k:'jUaPwTL5vL8', amb:'1nS7vjVUjBg', vol:55, ambVol:45},
+  {id:'cidade', nome:'Cidade', k:'dMafFIP-Les', amb:'USQ_HtP0XYM', vol:60, ambVol:40},
+  {id:'floresta', nome:'Floresta', k:'DS0IRxtWH3g', amb:'-L9YokiUoTQ', vol:55, ambVol:45},
+  {id:'cripta', nome:'Cripta', k:'HyO9Qt4QNQM', amb:'q7f8SZVBZQg', vol:50, ambVol:45},
+  {id:'batalha', nome:'Batalha final', k:'xZfIUz1S97U', amb:'iI7AtxC1fk0', vol:75, ambVol:30}
+];
+function adicionaPronta(id, calado){
+  const p = PRONTAS.find(x => x.id === id); if (!p || est.cenas.some(c => c.pre === id)) return false;
+  if (!AMB) { if (!calado) toast('Os ambientes ainda estão carregando. Tente de novo em instantes.'); return false; }
+  if (est.cenas.length >= 40) { if (!calado) toast('Limite de 40 cenas.'); return false; }
+  const k = TR.has(p.k) ? p.k : null, amb = ambFaixa(p.amb) ? p.amb : null; if (!k && !amb) return false;
+  est.cenas.push({id: novoIdCena(), nome: p.nome, ctx: k ? ctxDe(k, null) : null, k, amb, vol: p.vol, ambVol: p.ambVol, pre: p.id}); return true;
+}
+function prontasHtml(){
+  const ab = est.abertas.includes('pre-cenas') || !est.cenas.length;
+  const rows = PRONTAS.map(p => {
+    const t = TR.get(p.k), f = AMB && ambFaixa(p.amb), tem = est.cenas.some(c => c.pre === p.id);
+    return '<div class="pronta"><div class="t"><b>' + esc(p.nome) + '</b><span>' + (t ? esc(t.nome) : '') + '</span><span>' + (f ? esc(f.nome) : '') + '</span></div>' + (tem ? '<span class="chip">adicionada</span>' : '<button type="button" data-a="preAdd" data-id="' + p.id + '">' + ic('star') + 'Adicionar</button>') + '</div>';
+  }).join('');
+  return '<details class="tiradas card' + (est.cenas.length ? '' : ' destaque') + '" data-g="pre-cenas"' + (ab ? ' open' : '') + '><summary><b>Cenas prontas medievais</b> (' + PRONTAS.length + ')</summary><p class="dica" style="margin:8px 0">' + (est.cenas.length ? 'Pontos de partida: música e ambiente já escolhidos do catálogo. Depois de adicionar você pode renomear e trocar a ordem.' : 'Você ainda não tem cenas. Comece por estas: música e ambiente já escolhidos do catálogo, prontos para tocar com um toque.') + ' Foram escolhidas pelo nome e pelo clima, sem ouvir: se alguma não combinar, salve a sua por cima.</p>' + rows +
+    '<div class="acoes"><button type="button" data-a="preTodas">' + ic('star') + 'Adicionar todas</button></div></details>';
+}
+/* backup em JSON: gera e importa (mescla, nunca apaga o que você já tem) */
+const CH11 = s => typeof s === 'string' && /^[\w-]{11}$/.test(s);
+const TXT = (s, n) => typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : '';
+const VOL = (v, d) => typeof v === 'number' && isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : d;
+function backupGera(){ return {formato:'musicrpg-backup', versao:1, exportadoEm:new Date().toISOString(), perfil:perfil.exibicao, cenas:est.cenas, pastas:est.pastas, fav:est.fav, custom:est.custom}; }
+function backupBaixa(){
+  const blob = new Blob([JSON.stringify(backupGera(), null, 1)], {type:'application/json'}), u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = 'musicrpg-' + perfil.nome + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 2000); toast('Backup baixado: cenas, pastas, favoritas e músicas por link.');
+}
+function backupImporta(texto){
+  if (typeof texto !== 'string' || texto.length > 600000) throw new Error('arquivo grande demais');
+  let d; try { d = JSON.parse(texto); } catch (e) { throw new Error('não é um JSON válido'); }
+  if (!d || d.formato !== 'musicrpg-backup' || d.versao !== 1) throw new Error('não é um backup do Music RPG');
+  const r = {cenas:0, pastas:0, faixas:0, custom:0, ign:0};
+  (Array.isArray(d.custom) ? d.custom : []).slice(0, 200).forEach(c => {
+    if (!c || !CH11(c.k)) { r.ign++; return; } if (TR.has(c.k)) return;
+    const nome = TXT(c.nome, 120) || 'Música do YouTube (' + c.k + ')'; est.custom.push({k:c.k, nome}); TR.set(c.k, {k:c.k, nome, momento:'Adicionada por você', videos:[c.k], cena:'', custom:1}); r.custom++;
+  });
+  const chaves = a => [...new Set((Array.isArray(a) ? a : []).slice(0, 400).filter(k => CH11(k) && TR.has(k)))];
+  chaves(d.fav).forEach(k => { if (!est.fav.includes(k)) { est.fav.push(k); r.faixas++; } });
+  (Array.isArray(d.pastas) ? d.pastas : []).slice(0, 40).forEach(p => {
+    if (!p || typeof p.id !== 'string' || !/^p-[\w-]{1,30}$/.test(p.id)) { r.ign++; return; }
+    let dest = pastaDe(p.id); const ks = chaves(p.keys);
+    if (!dest) { if (est.pastas.length >= 60) { r.ign++; return; } dest = {id:p.id, nome:TXT(p.nome, 40) || 'Pasta importada', keys:[]}; est.pastas.push(dest); r.pastas++; }
+    ks.forEach(k => { if (!dest.keys.includes(k)) { dest.keys.push(k); r.faixas++; } });
+  });
+  (Array.isArray(d.cenas) ? d.cenas : []).slice(0, 60).forEach(c => {
+    if (!c || typeof c !== 'object') { r.ign++; return; }
+    const k = CH11(c.k) && TR.has(c.k) ? c.k : null, amb = CH11(c.amb) && AMB && ambFaixa(c.amb) ? c.amb : null, nome = TXT(c.nome, 40) || 'Cena importada';
+    if (!k && !amb) { r.ign++; return; }
+    if (est.cenas.some(x => x.nome === nome && x.k === k && x.amb === amb)) return;
+    if (est.cenas.length >= 40) { r.ign++; return; }
+    const o = {id: typeof c.id === 'string' && /^[\w-]{1,40}$/.test(c.id) && !est.cenas.some(x => x.id === c.id) ? c.id : novoIdCena(), nome, ctx: typeof c.ctx === 'string' && /^[\w-]{1,40}$/.test(c.ctx) ? c.ctx : null, k, amb, vol: VOL(c.vol, 70), ambVol: VOL(c.ambVol, 50)};
+    if (typeof c.pre === 'string' && PRONTAS.some(x => x.id === c.pre)) o.pre = c.pre;
+    est.cenas.push(o); r.cenas++;
+  });
+  if (r.cenas || r.pastas || r.faixas || r.custom) { salva(); desenha(); }
+  return r;
+}
+const backupHtml = () => '<div class="card"><h3>Backup das cenas e pastas</h3><p class="dica" style="margin:0 0 8px">Baixe um arquivo com suas cenas, pastas, favoritas e músicas adicionadas por link. Ao importar, o que está no arquivo é somado ao que você já tem; nada é apagado. O perfil já guarda tudo no banco, então isto serve de cópia de segurança ou para levar para outro perfil.</p><div class="acoes" style="margin-top:0"><button type="button" data-a="bkExp">' + ic('download') + 'Baixar backup (JSON)</button><button type="button" data-a="bkImp">' + ic('upload') + 'Importar backup</button></div></div>';
+/* link de compartilhamento: só letras, números e hífens no hash.
+   Os IDs do YouTube têm "_" e "-", então cada ID (66 bits) vai em base 62. Formato: #cena-1-<música|x>-<ambiente|x>-<vol>-<volamb>-<nome em hex|x> */
+const B64A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', B62A = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+function idParaB62(id){ if (!CH11(id)) return null; let n = 0n; for (const c of id) n = n * 64n + BigInt(B64A.indexOf(c)); let o = ''; do { o = B62A[Number(n % 62n)] + o; n /= 62n; } while (n > 0n); return o; }
+function b62ParaId(t){
+  if (!/^[0-9A-Za-z]{1,12}$/.test(t)) return null; let n = 0n; for (const c of t) n = n * 62n + BigInt(B62A.indexOf(c)); if (n >= (1n << 66n)) return null;
+  let o = ''; for (let i = 0; i < 11; i++) { o = B64A[Number(n % 64n)] + o; n /= 64n; } return o;
+}
+const hexDe = t => Array.from(new TextEncoder().encode(t)).map(b => b.toString(16).padStart(2, '0')).join('');
+const deHex = h => { try { return new TextDecoder().decode(Uint8Array.from(h.match(/../g), x => parseInt(x, 16))); } catch (e) { return ''; } };
+function codigoCena(c){
+  const t = c.k && TR.get(c.k), mus = t && !t.custom ? idParaB62(c.k) : null, amb = c.amb && AMB && ambFaixa(c.amb) ? idParaB62(c.amb) : null;
+  if (!mus && !amb) return null;
+  return 'cena-1-' + (mus || 'x') + '-' + (amb || 'x') + '-' + VOL(c.vol, 70) + '-' + VOL(c.ambVol, 50) + '-' + (c.nome ? hexDe(TXT(c.nome, 30)) : 'x');
+}
+function cenaDeCodigo(cod){
+  const m = /^cena-1-([0-9A-Za-z]{1,12}|x)-([0-9A-Za-z]{1,12}|x)-(\d{1,3})-(\d{1,3})-((?:[0-9a-f]{2}){1,120}|x)$/.exec(cod); if (!m) return null;
+  const k = m[1] === 'x' ? null : b62ParaId(m[1]), amb = m[2] === 'x' ? null : b62ParaId(m[2]);
+  const kok = k && TR.has(k) && !TR.get(k).custom ? k : null, aok = amb && AMB && ambFaixa(amb) ? amb : null;   // só o que existe nos catálogos do site
+  if ((m[1] !== 'x' && !kok) || (m[2] !== 'x' && !aok) || (!kok && !aok)) return null;
+  return {nome: (m[5] === 'x' ? '' : TXT(deHex(m[5]), 40)) || 'Cena compartilhada', ctx: null, k: kok, amb: aok, vol: VOL(+m[3], 70), ambVol: VOL(+m[4], 50)};
+}
+const urlBase = () => location.href.split('#')[0];
+function compartilhaCena(id){
+  const c = est.cenas.find(x => x.id === id); if (!c) return;
+  const cod = codigoCena(c); if (!cod) { toast('Esta cena não tem nada que possa ir num link (só músicas e ambientes do catálogo).'); return; }
+  const custom = c.k && TR.get(c.k) && TR.get(c.k).custom;
+  linkCena = {id, nome: c.nome, url: urlBase() + '#' + cod, aviso: custom ? 'a música que você adicionou por link não vai junto' : ''};
+  desenha(); const i = $('linkCopia'); if (i) { i.focus(); i.select(); } copiaLink(true);
+}
+function copiaLink(silencio){
+  if (!linkCena) return; const i = $('linkCopia');
+  const ok = () => toast('Link copiado.'), falha = () => { if (i) { i.focus(); i.select(); } toast(silencio ? 'Selecione o link abaixo e copie.' : 'Não consegui copiar sozinho: selecione o link e copie.'); };
+  try { navigator.clipboard.writeText(linkCena.url).then(ok, falha); } catch (e) { falha(); }
+}
+function recebidaHtml(){
+  if (!recebida) return '';
+  const t = recebida.k && TR.get(recebida.k), f = recebida.amb && AMB && ambFaixa(recebida.amb);
+  return '<div class="card destaque" id="cartaoRecebida"><h3>Cena recebida: ' + esc(recebida.nome) + '</h3><div class="agora"><div class="lin"><span>' + ic('music') + ' Música: <b>' + (t ? esc(t.nome) : 'nenhuma') + '</b></span></div><div class="lin"><span>' + ic('leaf') + ' Ambiente: <b>' + (f ? esc(f.nome) : 'nenhum') + '</b></span></div></div><div class="acoes"><button type="button" data-a="recTocar">' + ic('play', true) + 'Tocar agora</button><button type="button" data-a="recSalvar">' + ic('star') + 'Salvar nas minhas cenas</button><button type="button" data-a="recDispensa">Dispensar</button></div></div>';
+}
+function limpaHash(){ try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+function procuraHash(){
+  const h = hashPend; hashPend = ''; $('notaLink').hidden = true; if (!/^#cena-/.test(h) || !est) return;
+  ambP.then(() => {
+    const r = cenaDeCodigo(h.slice(1)); limpaHash();
+    if (!r) { toast('Link de cena inválido, incompleto ou com algo que não existe mais no catálogo.'); return; }
+    recebida = r; aba = 'cenas'; abas(); desenha(); toast('Você recebeu uma cena. Ela está na aba Cenas.');
+  });
+}
+addEventListener('hashchange', () => { if (/^#cena-/.test(location.hash)) { hashPend = location.hash; if (est) procuraHash(); } });
 /* temporizador de sono */
 function tempIni(min){ tempAte = Date.now() + min * 60000; toast('Temporizador: tudo baixa em ' + min + ' minutos.'); tempTick(); desenha(); }
 function tempCancela(){ if (!tempAte) return; tempAte = 0; $('mTemp').hidden = true; }
@@ -704,7 +874,7 @@ function desenha2(){
     $('dicaInstr').textContent = est.soInstr ? ocultas + ' músicas com voz ou coral estão ocultas. Desligue “Só instrumental” para vê-las (óperas e corais entram aí).' : 'Mostrando também as músicas com voz.';
     $('res').innerHTML = resultadoMus();
   } else if (aba === 'mesa') {
-    p.dataset.aba = 'mesa'; const foco = document.activeElement && document.activeElement.id; p.innerHTML = mesaHtml();
+    p.dataset.aba = 'mesa'; p.innerHTML = mesaHtml();
   } else if (aba === 'cenas') {
     p.dataset.aba = 'cenas'; p.innerHTML = cenasHtml(); tempTick();
   } else {
@@ -722,7 +892,7 @@ document.querySelector('nav.abas').addEventListener('keydown', e => {
   let j = -1; if (e.key === 'ArrowRight') j = (i + 1) % bs.length; else if (e.key === 'ArrowLeft') j = (i - 1 + bs.length) % bs.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = bs.length - 1;
   if (j < 0) return; e.preventDefault(); vaiPara(bs[j].dataset.aba); bs[j].focus();
 });
-function vaiPara(a){ aba = a; aberto = ''; confirma = ''; $('painel').dataset.aba = ''; abas(); desenha(); tic(); }
+function vaiPara(a){ aba = a; aberto = ''; confirma = ''; cenaEd = ''; $('painel').dataset.aba = ''; abas(); desenha(); tic(); }
 document.querySelector('nav.abas').addEventListener('click', e => { const b = e.target.closest('button[data-aba]'); if (b) vaiPara(b.dataset.aba); });
 $('miniNp').onclick = () => abreGaveta(!gavetaAberta); $('mAbrir').onclick = () => abreGaveta(!gavetaAberta);
 $('mPlay').onclick = alterna; $('mProx').onclick = () => proxima(); $('mAnt').onclick = anterior;
@@ -737,10 +907,19 @@ document.addEventListener('input', ev => {
   else if (t.id === 'seek') { t.dataset.arrasta = '1'; t.style.setProperty('--p', (t.max > 0 ? t.value / t.max * 100 : 0) + '%'); $('tAtual').textContent = fmt(+t.value); }
   else if (t.id === 'busca') { busca = t.value; $('res').innerHTML = resultadoMus(); }
 });
-document.addEventListener('change', ev => { if (ev.target.id === 'transSel') { est.trans = +ev.target.value; salva(); } if (ev.target.id === 'seek') { if (ytPronto) ytp.seekTo(+ev.target.value, true); delete ev.target.dataset.arrasta; } });
+document.addEventListener('change', async ev => {
+  if (ev.target.id === 'bkFile') {
+    const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f || !est) return;
+    try { if (f.size > 600000) throw new Error('arquivo grande demais'); const r = backupImporta(await f.text()); toast(r.cenas || r.pastas || r.faixas || r.custom ? 'Importado: ' + r.cenas + ' cena(s), ' + r.pastas + ' pasta(s), ' + r.faixas + ' faixa(s) em pastas, ' + r.custom + ' música(s) por link' + (r.ign ? ' (' + r.ign + ' item(ns) ignorado(s))' : '') + '.' : 'Nada novo para importar' + (r.ign ? ' (' + r.ign + ' item(ns) ignorado(s))' : '') + '.'); }
+    catch (e) { toast('Não consegui importar: ' + (e.message || 'arquivo inválido') + '.'); }
+    return;
+  }
+  if (ev.target.id === 'transSel') { est.trans = +ev.target.value; salva(); } if (ev.target.id === 'seek') { if (ytPronto) ytp.seekTo(+ev.target.value, true); delete ev.target.dataset.arrasta; }
+});
 function ytId(u){ const m = String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || String(u).trim().match(/^([\w-]{11})$/); return m ? m[1] : null; }
 document.addEventListener('submit', async ev => {
-  const f = ev.target; if (f.id !== 'formPasta' && f.id !== 'formLink' && f.id !== 'formCena') return; ev.preventDefault();
+  const f = ev.target; if (f.id !== 'formPasta' && f.id !== 'formLink' && f.id !== 'formCena' && f.id !== 'formRen') return; ev.preventDefault();
+  if (f.id === 'formRen') { renomeiaCena(f.dataset.id, $('cenaRen').value); return; }
   if (f.id === 'formCena') { if (salvaCena($('cenaNome').value.trim())) desenha(); return; }
   if (f.id === 'formPasta') { const n = $('novaPasta').value.trim(); if (!n) return; est.pastas.push({id:novoId(), nome:n, keys:[]}); salva(); desenha(); return; }
   const id = ytId($('linkUrl').value), msg = $('linkMsg'); if (!id) { msg.textContent = 'Não reconheci esse link do YouTube.'; return; }
@@ -757,6 +936,7 @@ function clique(ev){
   const mp = ev.target.closest('button[data-modop]'); if (mp) { const [pid, v] = mp.dataset.modop.split('|'); if (v) est.modo[pid] = v; else delete est.modo[pid]; salva(); return desenha(); }
   const vs = ev.target.closest('button[data-visao]'); if (vs) { est.visao = vs.dataset.visao; salva(); return desenha(); }
   const b = ev.target.closest('button[data-a]'); if (!b) return; const a = b.dataset.a, li = b.closest('li.faixa'), ctx = b.dataset.ctx || (li && li.dataset.ctx), k = b.dataset.k || (li && li.dataset.k);
+  if (b.getAttribute('aria-disabled') === 'true') return;
   const aqui = () => { if (gavetaAberta) aoMudar(); desenha(); };
   if (a === 'instr') { est.soInstr = !est.soInstr; salva(); aqui(); }
   else if (a === 'lista') { if (atual && atual.ctx === ctx) proxima(); else { const l = lista(ctx); if (l.length) tocar(ctx, est.aleat ? l[Math.floor(Math.random() * l.length)] : l[0]); } desenha(); }
@@ -780,6 +960,20 @@ function clique(ev){
   else if (a === 'amb') { if (ambAtual && ambAtual.k === k) ambParar(); else ambTocar(k); }
   else if (a === 'ambParar') ambParar(true);
   else if (a === 'cena') aplicaCena(b.dataset.id);
+  else if (a === 'cenaAntes' || a === 'cenaDepois') moveCena(b.dataset.id, a === 'cenaAntes' ? -1 : 1);
+  else if (a === 'cenaRen') { cenaEd = b.dataset.id; desenha(); const i = $('cenaRen'); if (i) { i.focus(); i.select(); } }
+  else if (a === 'renCancel') { cenaEd = ''; desenha(); }
+  else if (a === 'cenaLink') compartilhaCena(b.dataset.id);
+  else if (a === 'linkCopiar') copiaLink();
+  else if (a === 'linkFecha') { linkCena = null; desenha(); }
+  else if (a === 'sobe' || a === 'desce') moveFaixa(ctx, k, a === 'sobe' ? -1 : 1);
+  else if (a === 'preAdd') { if (adicionaPronta(b.dataset.id)) { salva(); desenha(); toast('Cena adicionada.'); } }
+  else if (a === 'preTodas') { let n = 0; PRONTAS.forEach(p => { if (adicionaPronta(p.id, true)) n++; }); if (n) { salva(); desenha(); toast(n + ' cena(s) adicionada(s).'); } else toast(AMB ? 'Todas já estão nas suas cenas.' : 'Os ambientes ainda estão carregando.'); }
+  else if (a === 'bkExp') backupBaixa();
+  else if (a === 'bkImp') $('bkFile').click();
+  else if (a === 'recTocar') { const r = recebida; recebida = null; if (r) aplicaObj(r); }
+  else if (a === 'recSalvar') { if (recebida && est.cenas.length < 40) { est.cenas.push(Object.assign({id: novoIdCena()}, recebida)); toast('Cena salva: ' + recebida.nome); recebida = null; salva(); desenha(); } else toast('Limite de 40 cenas. Apague alguma antes.'); }
+  else if (a === 'recDispensa') { recebida = null; desenha(); }
   else if (a === 'cenaDel') { const id = 'c-' + b.dataset.id; if (confirma !== id) { confirma = id; desenha(); } else { est.cenas = est.cenas.filter(c => c.id !== b.dataset.id); confirma = ''; salva(); desenha(); } }
   else if (a === 'pausaTudo') { pausaTudo(); }
   else if (a === 'baixaTudo') baixaTudo(8000, false);
@@ -796,12 +990,38 @@ function clique(ev){
 }
 document.addEventListener('click', ev => { if (ev.target.closest('#painel, #gaveta')) clique(ev); });
 
+/* ---------- Media Session (título e controles no sistema) ---------- */
+let msChave = '';
+function mediaSessao(){
+  if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+  const ms = navigator.mediaSession, t = atual && TR.get(atual.k), a = nomeAmb();
+  try {
+    if (!t && !a) { if (msChave) { ms.metadata = null; msChave = ''; } ms.playbackState = 'none'; return; }
+    const titulo = t ? t.nome : a, sub = t ? ctxNome(atual.ctx) : 'Ambiente', cap = t ? 'https://i.ytimg.com/vi/' + t.videos[Math.min(vi, t.videos.length - 1)] + '/mqdefault.jpg' : '';
+    const ch = titulo + '|' + sub + '|' + cap;
+    if (ch !== msChave) { msChave = ch; ms.metadata = new MediaMetadata({title: titulo, artist: sub, album: 'Music RPG', artwork: cap ? [{src: cap, sizes: '320x180', type: 'image/jpeg'}] : []}); }
+    ms.playbackState = (tocando || ambTocando) ? 'playing' : 'paused';
+  } catch (e) {}
+}
+function mediaAcoes(){
+  if (!('mediaSession' in navigator)) return;
+  const h = (n, f) => { try { navigator.mediaSession.setActionHandler(n, f); } catch (e) {} };
+  h('play', () => { if (!est) return; if (atual && !tocando && ytPronto) ytp.playVideo(); if (ambAtual && !ambTocando && ytPronto2) ytp2.playVideo(); });
+  h('pause', () => { if (!est) return; try { if (tocando) ytp.pauseVideo(); if (ambTocando) ytp2.pauseVideo(); } catch (e) {} });
+  h('previoustrack', () => { if (est) anterior(); }); h('nexttrack', () => { if (est) proxima(); });
+  h('seekbackward', () => { if (est) pula(-10); }); h('seekforward', () => { if (est) pula(10); });
+  h('seekto', d => { if (est && ytPronto && atual && d && typeof d.seekTime === 'number') try { ytp.seekTo(d.seekTime, true); } catch (e) {} });
+  h('stop', () => { if (est) { pararSuave(); ambParar(true); } });
+}
+mediaAcoes();
+
 /* ---------- atalhos de teclado ---------- */
 document.addEventListener('keydown', ev => {
   if (!est || ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented) return;
   const t = ev.target, tag = t && t.tagName;
+  if (t && t.id === 'cenaRen' && ev.key === 'Escape') { cenaEd = ''; desenha(); return; }
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (t && t.isContentEditable)) return;
-  const k = ev.key.toLowerCase(), botao = /^(BUTTON|SUMMARY|A)$/.test(tag);
+  const k = (ev.key || '').toLowerCase(), botao = /^(BUTTON|SUMMARY|A)$/.test(tag);
   if (k === ' ') { if (botao) return; ev.preventDefault(); alterna(); return; }
   if (k === 'escape') { if (gavetaAberta) fechaGaveta(); return; }
   if (k === 'n') proxima(); else if (k === 'p') anterior(); else if (k === 'm') { if (est.vol) { volAntes = est.vol; setVol(0); } else setVol(volAntes || 70); aoMudar(); toast(est.vol ? 'Música com som' : 'Música silenciada'); }
@@ -815,7 +1035,7 @@ document.addEventListener('keydown', ev => {
 });
 
 /* ---------- início ---------- */
-fetch('catalogo/ambientes.json?v=1', {cache:'no-cache'}).then(r => r.json()).then(d => { AMB = d; }).catch(() => {});
+const ambP = fetch('catalogo/ambientes.json?v=1', {cache:'no-cache'}).then(r => r.json()).then(d => { AMB = d; }).catch(() => {});
 fetch('catalogo/musicas.json?v=7', {cache:'no-cache'}).then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(e => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas (' + esc(e && e.message || e) + '). Recarregue a página.</span>'; });
 })();
 </script>
