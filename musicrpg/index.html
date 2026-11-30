@@ -121,7 +121,19 @@ input[type=range]{accent-color:var(--latao)}
 .fila .faixas{max-height:320px;overflow:auto}
 /* mini player */
 .mini-bar{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;background:#0b1512;border-top:1px solid var(--linha);padding:8px max(16px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:5}
-.mini-bar .gaveta{max-height:68vh;overflow:auto;padding:14px 0 10px;border-bottom:1px solid var(--linha);margin-bottom:8px}
+.mini-bar .gaveta{width:100%;max-width:980px;margin:0 auto 8px;max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linha) transparent;padding:12px 4px 12px 0;border-bottom:1px solid var(--linha)}
+.gaveta::-webkit-scrollbar{width:8px}.gaveta::-webkit-scrollbar-thumb{background:var(--linha);border-radius:8px}.gaveta::-webkit-scrollbar-track{background:transparent}
+input[type=range]{-webkit-appearance:none;appearance:none;height:24px;background:transparent;cursor:pointer;min-width:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--latao) var(--p,0%),var(--linha) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:var(--latao);border:0}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--linha)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--latao)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--latao);border:0}
+.pl{display:grid;gap:4px 24px;max-width:none;text-align:center}
+.pl .capa{margin:0 auto 10px;max-width:300px}
+.pl .fila{grid-column:1/-1}
+.pl .fila .faixas{max-height:200px}
+@media (min-width:820px){.pl{grid-template-columns:300px 1fr;text-align:left;align-items:start}.pl .capa{margin:0}.pl .ctl,.pl .sec{justify-content:flex-start}.pl .pl-ctl{min-width:0}}
 .mini-bar .in{width:100%;max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center}
 .mini-bar .np{flex:1;min-width:0;background:none;border:0;padding:4px;justify-content:flex-start;text-align:left;display:block}
 .mini-bar .np b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -197,7 +209,7 @@ footer{color:var(--suave);font-size:.78rem;text-align:center;margin:30px 0 0}
 
 <div class="mini-bar" id="miniBar" hidden>
   <div class="bar" id="miniProg"></div>
-  <div class="gaveta wrap" id="gaveta" hidden></div>
+  <div class="gaveta" id="gaveta" hidden></div>
   <div class="in">
     <button class="np" id="miniNp" type="button" aria-expanded="false" aria-label="Abrir ou fechar o player completo"><b id="npNome">Nada tocando</b><span id="npSub">Escolha uma lista e toque.</span></button>
     <button class="ic-b" id="mAbrir" type="button" aria-expanded="false" aria-label="Abrir o player completo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-down" style="transform-origin:center"/></svg></button>
@@ -363,7 +375,7 @@ function tic(){
   if (!ytPronto || !atual) { $('miniProg').style.width = '0'; return; }
   let c = 0, d = 0; try { c = ytp.getCurrentTime(); d = ytp.getDuration(); } catch (e) {}
   $('miniProg').style.width = d ? Math.min(100, c / d * 100) + '%' : '0';
-  const r = $('seek'); if (r && !r.dataset.arrasta) { r.max = Math.floor(d) || 1; r.value = Math.floor(c); $('tAtual').textContent = fmt(c); $('tTotal').textContent = fmt(d); }
+  const r = $('seek'); if (r && !r.dataset.arrasta) { r.max = Math.floor(d) || 1; r.value = Math.floor(c); r.style.setProperty('--p', (d ? c / d * 100 : 0) + '%'); $('tAtual').textContent = fmt(c); $('tTotal').textContent = fmt(d); }
 }
 
 /* ---------- interface ---------- */
@@ -417,7 +429,7 @@ function desenhaGaveta(){
   const l = lista(atual.ctx), fav = est.fav.includes(atual.k), h = ctxHue(atual.ctx);
   const b = (a, lab, cls, ex) => '<button type="button" data-a="' + a + '" aria-label="' + lab + '"' + (cls ? ' class="' + cls + '"' : '') + (ex || '') + '>';
   return '<div class="pl"><div class="capa" style="background-image:url(https://i.ytimg.com/vi/' + t.videos[Math.min(vi, t.videos.length - 1)] + '/mqdefault.jpg)"></div>' +
-    '<h2>' + esc(t.nome) + '</h2><p class="sub">' + esc(ctxNome(atual.ctx) + (t.momento ? ' · ' + t.momento : '')) + '</p>' +
+    '<div class="pl-ctl"><h2>' + esc(t.nome) + '</h2><p class="sub">' + esc(ctxNome(atual.ctx) + (t.momento ? ' · ' + t.momento : '')) + '</p>' +
     '<div class="prog"><span id="tAtual">0:00</span><input type="range" id="seek" min="0" max="1" value="0" aria-label="Posição da música"><span id="tTotal">0:00</span></div>' +
     '<div class="ctl">' +
       b('aleat', 'Ordem aleatória', est.aleat ? 'on' : '', ' aria-pressed="' + est.aleat + '"') + ic('shuffle') + '</button>' +
@@ -427,9 +439,9 @@ function desenhaGaveta(){
       b('mais', 'Avançar 10 segundos') + ic('fast-forward', true) + '<small>10</small></button>' +
       b('prox', 'Próxima') + ic('skip-forward', true) + '</button>' +
       b('rep', 'Repetir: ' + ({lista:'esta lista', faixa:'só esta música', off:'desligado'})[est.rep], est.rep === 'off' ? '' : 'on') + ic(est.rep === 'faixa' ? 'repeat-1' : 'repeat') + '</button></div>' +
-    '<div class="sec"><button type="button" data-a="mudo" aria-label="Silenciar ou voltar o som">' + ic(est.vol ? 'volume-2' : 'volume-x') + '</button><input type="range" id="vol" min="0" max="100" value="' + est.vol + '" aria-label="Volume">' +
+    '<div class="sec"><button type="button" data-a="mudo" aria-label="Silenciar ou voltar o som">' + ic(est.vol ? 'volume-2' : 'volume-x') + '</button><input type="range" id="vol" min="0" max="100" value="' + est.vol + '" style="--p:' + est.vol + '%" aria-label="Volume">' +
       '<button type="button" data-a="fade">' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="parar">' + ic('square', true) + 'Parar</button>' +
-      '<button type="button" data-a="favPl" class="mini' + (fav ? ' on' : '') + '" aria-pressed="' + fav + '" aria-label="Favoritar" title="Favoritar">' + ic('star') + '</button></div>' +
+      '<button type="button" data-a="favPl" class="mini' + (fav ? ' on' : '') + '" aria-pressed="' + fav + '" aria-label="Favoritar" title="Favoritar">' + ic('star') + '</button></div></div>' +
     '<div class="fila"><h3>Fila: ' + esc(ctxNome(atual.ctx)) + ' (' + l.length + ')</h3><ul class="faixas" style="--h:' + h + '">' + l.map(k => faixaFila(atual.ctx, k)).join('') + '</ul></div></div>';
 }
 function faixaFila(ctx, k){ const t = TR.get(k), on = atual && atual.k === k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr" data-ctx="' + ctx + '" data-k="' + k + '"><button type="button" class="tocar" data-a="tocar"><span class="ico">' + ic('play', true, 'i-play') + ic('music', true, 'i-eq') + '</span><span class="t"><b>' + esc(t.nome) + '</b></span></button></li>'; }
@@ -487,8 +499,8 @@ document.addEventListener('toggle', ev => {
 }, true);
 document.addEventListener('input', ev => {
   const t = ev.target;
-  if (t.id === 'vol') { est.vol = +t.value; if (ytPronto) ytp.setVolume(est.vol); salva(); }
-  else if (t.id === 'seek') { t.dataset.arrasta = '1'; $('tAtual').textContent = fmt(+t.value); }
+  if (t.id === 'vol') { est.vol = +t.value; t.style.setProperty('--p', t.value + '%'); if (ytPronto) ytp.setVolume(est.vol); salva(); }
+  else if (t.id === 'seek') { t.dataset.arrasta = '1'; t.style.setProperty('--p', (t.max > 0 ? t.value / t.max * 100 : 0) + '%'); $('tAtual').textContent = fmt(+t.value); }
   else if (t.id === 'busca') { busca = t.value; $('res').innerHTML = resultadoMus(); }
 });
 document.addEventListener('change', ev => { if (ev.target.id === 'seek') { if (ytPronto) ytp.seekTo(+ev.target.value, true); delete ev.target.dataset.arrasta; } });
