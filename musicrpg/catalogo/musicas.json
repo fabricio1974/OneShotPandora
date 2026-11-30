@@ -1,0 +1,812 @@
+[
+ {
+  "k": "tristeza",
+  "nome": "Tristeza e luto",
+  "sub": "Perda, despedida, o peso de uma morte.",
+  "faixas": [
+   {
+    "id": "emo-tristeza-via-porco",
+    "nome": "Joe Hisaishi — “The Bygone Days” (Porco Rosso)",
+    "momento": "",
+    "videos": [
+     "vlBBwAVleg4",
+     "M3hQTptAIcg",
+     "VlLj5s6JGk8"
+    ]
+   },
+   {
+    "id": "emo-tristeza-via-violet",
+    "nome": "Evan Call — “Violet Snow” (Violet Evergarden)",
+    "momento": "",
+    "videos": [
+     "4LP8ALU5Xxc",
+     "Aliy0iqDfrg",
+     "lllu4TZ_-M4"
+    ]
+   },
+   {
+    "id": "emo-tristeza-mom-stabat",
+    "nome": "Pergolesi — “Stabat Mater”, primeiro movimento",
+    "momento": "",
+    "videos": [
+     "A588x5mDL8w",
+     "44d7tnEyAgk",
+     "D-VhAU_YGxY",
+     "wje7QYAgV-E"
+    ]
+   },
+   {
+    "id": "emo-tristeza-mom-dido",
+    "nome": "Purcell — “Lamento de Dido”",
+    "momento": "",
+    "videos": [
+     "jq1K_cnVo6Q",
+     "-VzxRaHhF2U",
+     "f00nKLzCRrI",
+     "xaWglMNo1ro"
+    ]
+   },
+   {
+    "id": "emo-tristeza-mom-lacrimosa",
+    "nome": "Mozart — Réquiem, “Lacrimosa”",
+    "momento": "",
+    "videos": [
+     "G-kJVmEWWV8",
+     "xzvvpHASXt4",
+     "j-Cy4DqZelo",
+     "UZalR6UcfPk"
+    ]
+   },
+   {
+    "id": "emo-tristeza-mom-departure",
+    "nome": "Max Richter — “The Departure”",
+    "momento": "",
+    "videos": [
+     "kB0ie1ZGE6s",
+     "PCYLMpKKt-A",
+     "bM8BvWaWtdI",
+     "O1H0SIPFvaQ"
+    ]
+   },
+   {
+    "id": "emo-tristeza-schindler",
+    "nome": "John Williams — Tema de “A Lista de Schindler” (violino)",
+    "momento": "Luto sereno, sem fúria",
+    "videos": [
+     "5Ah3iPXdLn8",
+     "057A1RdssoU"
+    ]
+   },
+   {
+    "id": "emo-tristeza-albinoni",
+    "nome": "Albinoni/Giazotto — Adagio em Sol menor",
+    "momento": "Dor lenta, cordas e órgão",
+    "videos": [
+     "4SRAlF_JYS4",
+     "_eLU5W1vc8Y"
+    ]
+   },
+   {
+    "id": "emo-tristeza-chopin4",
+    "nome": "Chopin — Prelúdio nº 4 em Mi menor",
+    "momento": "Piano curto, quase um cortejo fúnebre",
+    "videos": [
+     "CU9RgI9j7Do",
+     "1VNKqZzPLDg"
+    ]
+   },
+   {
+    "id": "emo-tristeza-vocalise",
+    "nome": "Rachmaninoff — Vocalise",
+    "momento": "Lamento sem palavras",
+    "videos": [
+     "vTFngQBB3uQ",
+     "4qcSPwMyFRQ"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "saudade",
+  "nome": "Saudade e nostalgia",
+  "sub": "Lembrar de quem ou do que ficou para trás, com ternura.",
+  "faixas": [
+   {
+    "id": "emo-saudade-via-frieren-time",
+    "nome": "Evan Call — “Time Flows Ever Onward” (Frieren)",
+    "momento": "",
+    "videos": [
+     "es9MQweZzvc",
+     "H6amqrRuKT4",
+     "Xdk-CGYqlG8"
+    ]
+   },
+   {
+    "id": "emo-saudade-via-spirited",
+    "nome": "Joe Hisaishi — “One Summer’s Day” (A Viagem de Chihiro)",
+    "momento": "",
+    "videos": [
+     "-ZleCZAeINY",
+     "eDfp0wEa5EA",
+     "1Ne1QxE5tqE"
+    ]
+   },
+   {
+    "id": "emo-saudade-via-natsume",
+    "nome": "Natsume Yūjin-chō — trilha (Makoto Yoshimori)",
+    "momento": "",
+    "videos": [
+     "OjpG8yElRN0",
+     "1HYqPqomK-s",
+     "I1ih0QcvomY"
+    ]
+   },
+   {
+    "id": "emo-saudade-nuvole",
+    "nome": "Einaudi — “Nuvole Bianche”",
+    "momento": "Piano de lembrança doce",
+    "videos": [
+     "CQ8zglIXZi8",
+     "PhXEL2FRSag"
+    ]
+   },
+   {
+    "id": "emo-saudade-clair",
+    "nome": "Debussy — “Clair de Lune”",
+    "momento": "Noite, lua, memória",
+    "videos": [
+     "-Bxpm0EmOMU",
+     "oYMmm6XckDI"
+    ]
+   },
+   {
+    "id": "emo-saudade-gnoss",
+    "nome": "Satie — “Gnossienne nº 1”",
+    "momento": "Melancolia estranha e suspensa",
+    "videos": [
+     "lqZehFAwoTM",
+     "0DvEzVhdbmY"
+    ]
+   },
+   {
+    "id": "emo-saudade-itsumo",
+    "nome": "Hisaishi/Kimura — “Itsumo Nando Demo” (Viagem de Chihiro)",
+    "momento": "Saudade que consola",
+    "videos": [
+     "oK3J0xI_KaY",
+     "tBSthP5LTZU"
+    ]
+   },
+   {
+    "id": "emo-saudade-paradiso",
+    "nome": "Morricone — Tema de Amor de “Cinema Paradiso”",
+    "momento": "Nostalgia de um tempo que passou",
+    "videos": [
+     "6lRqY7eu0BU",
+     "kKPcytAG_7s"
+    ]
+   },
+   {
+    "id": "emo-saudade-comptine",
+    "nome": "Yann Tiersen — “Comptine d’un autre été”",
+    "momento": "Infância ao piano",
+    "videos": [
+     "NvryolGa19A",
+     "znfYwABeSZ0"
+    ]
+   },
+   {
+    "id": "emo-saudade-valse",
+    "nome": "Sibelius — “Valse Triste”",
+    "momento": "Valsa de despedida, agridoce",
+    "videos": [
+     "5Ls8-pk4IS4",
+     "0bVY70dWHhI"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "esperanca",
+  "nome": "Esperança e consolo",
+  "sub": "Luz depois da perda; recomeço, cuidado, coragem tranquila.",
+  "faixas": [
+   {
+    "id": "emo-esperanca-via-kiki",
+    "nome": "Joe Hisaishi — “A Town with an Ocean View” (Kiki)",
+    "momento": "",
+    "videos": [
+     "j0-bAeVWkWI",
+     "XoPi-f5Ld7M",
+     "OVEY0vFPGys"
+    ]
+   },
+   {
+    "id": "emo-esperanca-via-mipha",
+    "nome": "Zelda: Breath of the Wild — “Mipha’s Theme”",
+    "momento": "",
+    "videos": [
+     "IMUskzgFGN8",
+     "S6LRtGtBygI"
+    ]
+   },
+   {
+    "id": "emo-esperanca-ban-nowfree",
+    "nome": "Hans Zimmer e Lisa Gerrard — “Now We Are Free”",
+    "momento": "",
+    "videos": [
+     "mQQKZ5cgybU",
+     "PV4GKu_A10U"
+    ]
+   },
+   {
+    "id": "emo-esperanca-ban-time",
+    "nome": "Hans Zimmer — “Time” (A Origem)",
+    "momento": "",
+    "videos": [
+     "c56t7upa8Bk",
+     "va1oiojnGrA"
+    ]
+   },
+   {
+    "id": "emo-esperanca-ban-onelast",
+    "nome": "Evan Call — “One Last Adventure” (Frieren)",
+    "momento": "",
+    "videos": [
+     "q5cw38y5Ajo"
+    ]
+   },
+   {
+    "id": "emo-esperanca-via-laputa",
+    "nome": "Joe Hisaishi — “Carrying You” (O Castelo no Céu)",
+    "momento": "",
+    "videos": [
+     "Ld02uYVAW18",
+     "gdpEnkcT7Io",
+     "2yvVn9PAS8E"
+    ]
+   },
+   {
+    "id": "emo-esperanca-via-frieren-journey",
+    "nome": "Evan Call — “Journey of a Lifetime ~ Frieren Main Theme”",
+    "momento": "",
+    "videos": [
+     "sSmK6-O-0gk",
+     "2I0vfQ-v1J0",
+     "kn4i4jiZrks"
+    ]
+   },
+   {
+    "id": "emo-esperanca-gabriel",
+    "nome": "Morricone — “Gabriel’s Oboe” (A Missão)",
+    "momento": "Consolo sereno, oboé e cordas",
+    "videos": [
+     "lArnKBTe82I",
+     "nEG4QFKBe4o"
+    ]
+   },
+   {
+    "id": "emo-esperanca-nimrod",
+    "nome": "Elgar — “Nimrod” (Variações Enigma)",
+    "momento": "Dignidade e abraço, crescendo suave",
+    "videos": [
+     "7iM5dymBBI4",
+     "mQTi0cr3Zz0"
+    ]
+   },
+   {
+    "id": "emo-esperanca-dawn",
+    "nome": "Marianelli — “Dawn” (Orgulho e Preconceito)",
+    "momento": "Amanhecer, piano leve",
+    "videos": [
+     "ouVXykPJqvI",
+     "P6kfKxRbhLY"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "calma",
+  "nome": "Calma e acolhimento",
+  "sub": "Fogueira, estalagem, descanso, conversa baixa.",
+  "faixas": [
+   {
+    "id": "emo-calma-via-konosuba-sleeps",
+    "nome": "Masato Kōda — “The Town Sleeps” (Konosuba)",
+    "momento": "",
+    "videos": [
+     "3UF-Mh5PnoY",
+     "vI9pMndcyAQ"
+    ]
+   },
+   {
+    "id": "emo-calma-via-totoro",
+    "nome": "Joe Hisaishi — “The Path of the Wind” (Meu Vizinho Totoro)",
+    "momento": "",
+    "videos": [
+     "F4kH-usK3hg",
+     "LW3yamXZWLM",
+     "NEbllP2KKWE"
+    ]
+   },
+   {
+    "id": "emo-calma-via-flyingwitch",
+    "nome": "Flying Witch — trilha original (Makoto Kowata)",
+    "momento": "",
+    "videos": [
+     "Cl7SlhXnkJg",
+     "PXF4YjekiNU",
+     "FhlyKxz0fM4"
+    ]
+   },
+   {
+    "id": "emo-calma-via-yokohama",
+    "nome": "Yokohama Kaidashi Kikō — “Café Alpha”",
+    "momento": "",
+    "videos": [
+     "nNvZ2cFlWuE",
+     "wT3FLVDUoic",
+     "8BUQLjzxDAc"
+    ]
+   },
+   {
+    "id": "emo-calma-ban-gymnopedie",
+    "nome": "Satie — “Gymnopédie nº 1”",
+    "momento": "",
+    "videos": [
+     "2WfaotSK3mI",
+     "S-Xm7s9eGxU"
+    ]
+   },
+   {
+    "id": "emo-calma-via-kikujiro",
+    "nome": "Joe Hisaishi — “Summer” (Kikujiro)",
+    "momento": "",
+    "videos": [
+     "B4iH9T__FJU",
+     "o5Q3BYUw-Tc",
+     "iLGVIhIVNpU"
+    ]
+   },
+   {
+    "id": "emo-calma-reverie",
+    "nome": "Debussy — “Rêverie”",
+    "momento": "Devaneio calmo ao piano",
+    "videos": [
+     "fSToaUbll7k",
+     "3OpBHpBsEE8"
+    ]
+   },
+   {
+    "id": "emo-calma-nearlight",
+    "nome": "Ólafur Arnalds — “Near Light”",
+    "momento": "Piano e cordas bem baixinho",
+    "videos": [
+     "-M9PnC6uJVs",
+     "0kYc55bXJFI"
+    ]
+   },
+   {
+    "id": "emo-calma-clair",
+    "nome": "Debussy — “Clair de Lune”",
+    "momento": "Noite tranquila",
+    "videos": [
+     "-Bxpm0EmOMU",
+     "oYMmm6XckDI"
+    ]
+   },
+   {
+    "id": "emo-calma-nuvole",
+    "nome": "Einaudi — “Nuvole Bianche”",
+    "momento": "Piano lento e macio",
+    "videos": [
+     "CQ8zglIXZi8",
+     "PhXEL2FRSag"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "maravilha",
+  "nome": "Maravilha e descoberta",
+  "sub": "Ver algo imenso ou mágico pela primeira vez; a estrada se abre.",
+  "faixas": [
+   {
+    "id": "emo-maravilha-via-frieren-journey",
+    "nome": "Evan Call — “Journey of a Lifetime ~ Frieren Main Theme”",
+    "momento": "",
+    "videos": [
+     "sSmK6-O-0gk",
+     "2I0vfQ-v1J0",
+     "kn4i4jiZrks"
+    ]
+   },
+   {
+    "id": "emo-maravilha-via-windrises",
+    "nome": "Joe Hisaishi — “A Journey (A Dream of Flight)” (Vidas ao Vento)",
+    "momento": "",
+    "videos": [
+     "LARDVXh757w",
+     "f7ijtDZUfSI",
+     "BKmDWxXHvAc"
+    ]
+   },
+   {
+    "id": "emo-maravilha-ban-moldau",
+    "nome": "Smetana — “O Moldava”",
+    "momento": "",
+    "videos": [
+     "l6kqu2mk-Kw"
+    ]
+   },
+   {
+    "id": "emo-maravilha-ban-hebrides",
+    "nome": "Mendelssohn — Abertura “As Hébridas”",
+    "momento": "",
+    "videos": [
+     "zcogD-hHEYs",
+     "MdQyN7MYSN8"
+    ]
+   },
+   {
+    "id": "emo-maravilha-ban-arabesque",
+    "nome": "Debussy — “Arabesque nº 1”",
+    "momento": "",
+    "videos": [
+     "cVYH-7QGE-A",
+     "JCTQTp1PdnA"
+    ]
+   },
+   {
+    "id": "emo-maravilha-ban-romanticflight",
+    "nome": "John Powell — “Romantic Flight” (Como Treinar o Seu Dragão)",
+    "momento": "",
+    "videos": [
+     "ZJR8tuO-mIU",
+     "imb7I9AzRZk"
+    ]
+   },
+   {
+    "id": "emo-maravilha-ban-laputa",
+    "nome": "Joe Hisaishi — “The Girl Who Fell from the Sky” (Laputa)",
+    "momento": "",
+    "videos": [
+     "m6uCJ0DNUWE",
+     "Yy8MEO_2AYo"
+    ]
+   },
+   {
+    "id": "emo-maravilha-via-howl",
+    "nome": "Joe Hisaishi — “Merry-Go-Round of Life” (O Castelo Animado)",
+    "momento": "",
+    "videos": [
+     "_mIJ3AqUNdo",
+     "NfoNr7dBuls",
+     "4iWT_j9uY0k"
+    ]
+   },
+   {
+    "id": "emo-maravilha-via-kiki",
+    "nome": "Joe Hisaishi — “A Town with an Ocean View” (Kiki)",
+    "momento": "",
+    "videos": [
+     "j0-bAeVWkWI",
+     "XoPi-f5Ld7M",
+     "OVEY0vFPGys"
+    ]
+   },
+   {
+    "id": "emo-maravilha-cornfield",
+    "nome": "Hans Zimmer — “Cornfield Chase” (Interestelar)",
+    "momento": "Campo aberto, órgão e crescendo",
+    "videos": [
+     "7GlsxNI4LVI",
+     "JuSsvM8B4Jc"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "tensao",
+  "nome": "Tensão e suspense",
+  "sub": "Algo está errado, ainda sem luta. Medo que acumula, silêncio estranho.",
+  "faixas": [
+   {
+    "id": "emo-tensao-via-kino",
+    "nome": "Kino no Tabi — “I See You” (trilha)",
+    "momento": "",
+    "videos": [
+     "ilj52QW1Tdk",
+     "1e0EkT9ja-g",
+     "-IqwbVwo434"
+    ]
+   },
+   {
+    "id": "emo-tensao-via-girlslast",
+    "nome": "Shōjo Shūmatsu Ryokō — trilha original",
+    "momento": "",
+    "videos": [
+     "PbTmTN6y288",
+     "uIoZymsd1sI",
+     "sVJHUzIjBs0"
+    ]
+   },
+   {
+    "id": "emo-tensao-via-mushishi",
+    "nome": "Lucy Rose — “Shiver” (Mushishi)",
+    "momento": "",
+    "videos": [
+     "1YoYbpBGaJM",
+     "HeGOII4mKjA",
+     "VZyJDN_dC20"
+    ]
+   },
+   {
+    "id": "emo-tensao-ban-beast",
+    "nome": "Jóhann Jóhannsson — “The Beast” (Sicario)",
+    "momento": "",
+    "videos": [
+     "k4zh8RwhjZ0",
+     "sN9gcEZMZO8"
+    ]
+   },
+   {
+    "id": "emo-tensao-ban-baldmountain",
+    "nome": "Mussorgsky — “Uma Noite no Monte Calvo”",
+    "momento": "",
+    "videos": [
+     "52iOdAVU4C8",
+     "iCEDfZgDPS8"
+    ]
+   },
+   {
+    "id": "emo-tensao-ban-supermarine",
+    "nome": "Hans Zimmer — “Supermarine” (Dunkirk)",
+    "momento": "",
+    "videos": [
+     "n1VJ39nVIBk",
+     "P_wDEQn_DhU"
+    ]
+   },
+   {
+    "id": "emo-tensao-ban-psycho",
+    "nome": "Bernard Herrmann — “The Murder” (Psicose)",
+    "momento": "",
+    "videos": [
+     "gcQVMhL-PgY",
+     "AMk3IYxErGE"
+    ]
+   },
+   {
+    "id": "emo-tensao-ban-polymorphia",
+    "nome": "Penderecki — “Polymorphia”",
+    "momento": "",
+    "videos": [
+     "Wtq5iCxCIdU",
+     "cgAVtI6g4zg"
+    ]
+   },
+   {
+    "id": "emo-tensao-ban-bolero",
+    "nome": "Ravel — “Boléro”",
+    "momento": "",
+    "videos": [
+     "Dh9bUD-hC0A",
+     "LwLABSm0yYc"
+    ]
+   },
+   {
+    "id": "emo-tensao-lux",
+    "nome": "Clint Mansell — “Lux Aeterna”",
+    "momento": "Cordas que sobem sem parar",
+    "videos": [
+     "oc3Cq89P97Y",
+     "CZMuDbaXbC8"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "solenidade",
+  "nome": "Solenidade e reverência",
+  "sub": "Rito, juramento, o sagrado, o momento que pede silêncio dos jogadores.",
+  "faixas": [
+   {
+    "id": "emo-solenidade-ban-chevaliers",
+    "nome": "Hans Zimmer — “Chevaliers de Sangreal” (O Código Da Vinci)",
+    "momento": "",
+    "videos": [
+     "aAi5FHSkUAQ",
+     "pAL6sGxOWEs"
+    ]
+   },
+   {
+    "id": "emo-solenidade-ban-finlandia",
+    "nome": "Sibelius — “Finlândia”",
+    "momento": "",
+    "videos": [
+     "fE0RbPsC9uE",
+     "F5zg_af9b8c"
+    ]
+   },
+   {
+    "id": "emo-solenidade-ban-dream",
+    "nome": "Hans Zimmer — “Dream Is Collapsing” (A Origem)",
+    "momento": "",
+    "videos": [
+     "OzLhXesNkCI",
+     "jvT9Sq97mhg"
+    ]
+   },
+   {
+    "id": "emo-solenidade-mom-miserere",
+    "nome": "Allegri — “Miserere mei, Deus”",
+    "momento": "",
+    "videos": [
+     "H3v9unphfi0",
+     "36Y_ztEW1NE",
+     "XNknz7PrmoU",
+     "4lC7V8hG198"
+    ]
+   },
+   {
+    "id": "emo-solenidade-gabriel",
+    "nome": "Morricone — “Gabriel’s Oboe” (A Missão)",
+    "momento": "Reverência calma",
+    "videos": [
+     "lArnKBTe82I",
+     "nEG4QFKBe4o"
+    ]
+   },
+   {
+    "id": "emo-solenidade-nimrod",
+    "nome": "Elgar — “Nimrod” (Variações Enigma)",
+    "momento": "Cerimônia e homenagem",
+    "videos": [
+     "7iM5dymBBI4",
+     "mQTi0cr3Zz0"
+    ]
+   },
+   {
+    "id": "emo-solenidade-spem",
+    "nome": "Tallis — “Spem in alium” (40 vozes)",
+    "momento": "Coro enorme, sagrado",
+    "videos": [
+     "CkL1hdL40i0",
+     "3YdZYYZ11Wg"
+    ]
+   },
+   {
+    "id": "emo-solenidade-paradisum",
+    "nome": "Fauré — “In Paradisum” (Réquiem)",
+    "momento": "Coro suave, despedida luminosa",
+    "videos": [
+     "kG8MojbMyWw",
+     "JwRZsT2Umh0"
+    ]
+   },
+   {
+    "id": "emo-solenidade-agnus",
+    "nome": "Barber — “Agnus Dei” (coro)",
+    "momento": "Coro lento e grave",
+    "videos": [
+     "jGQ68JIXVWQ",
+     "-uLH27DWWZE"
+    ]
+   },
+   {
+    "id": "emo-solenidade-magnum",
+    "nome": "Lauridsen — “O Magnum Mysterium”",
+    "momento": "Coro luminoso e quieto",
+    "videos": [
+     "9ZsnQDRNjrc",
+     "I9zqc1YyaFg"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "alegria",
+  "nome": "Alegria e leveza",
+  "sub": "Festa, riso, comida na mesa, dia bom de estrada.",
+  "faixas": [
+   {
+    "id": "emo-alegria-via-konosuba-town",
+    "nome": "Masato Kōda — “The Town of Beginnings” (Konosuba)",
+    "momento": "",
+    "videos": [
+     "RZY8dFxleWo",
+     "vcjveHDZ1G4",
+     "6dKEdykmUaQ"
+    ]
+   },
+   {
+    "id": "emo-alegria-via-konosuba-chiisana",
+    "nome": "“Chiisana Bōkensha” (Konosuba, versão instrumental)",
+    "momento": "",
+    "videos": [
+     "GOSMTajo8dc",
+     "KE3R8vsxut4",
+     "5-XrrWnhuI0"
+    ]
+   },
+   {
+    "id": "emo-alegria-via-howl",
+    "nome": "Joe Hisaishi — “Merry-Go-Round of Life” (O Castelo Animado)",
+    "momento": "",
+    "videos": [
+     "_mIJ3AqUNdo",
+     "NfoNr7dBuls",
+     "4iWT_j9uY0k"
+    ]
+   },
+   {
+    "id": "emo-alegria-via-kikujiro",
+    "nome": "Joe Hisaishi — “Summer” (Kikujiro)",
+    "momento": "",
+    "videos": [
+     "B4iH9T__FJU",
+     "o5Q3BYUw-Tc",
+     "iLGVIhIVNpU"
+    ]
+   },
+   {
+    "id": "emo-alegria-via-shire",
+    "nome": "Howard Shore — “Concerning Hobbits”",
+    "momento": "",
+    "videos": [
+     "b9lMREucSGg",
+     "CL_3mlOPnGI",
+     "aFIZ7t27HAg"
+    ]
+   },
+   {
+    "id": "emo-alegria-via-spice",
+    "nome": "“Tabi no Tochuu” (Spice and Wolf, abertura)",
+    "momento": "",
+    "videos": [
+     "mNFD6igIhDw",
+     "SpYXISeKFPg",
+     "9ydC2pUQpNQ"
+    ]
+   },
+   {
+    "id": "emo-alegria-via-totoro",
+    "nome": "Joe Hisaishi — “The Path of the Wind” (Meu Vizinho Totoro)",
+    "momento": "",
+    "videos": [
+     "F4kH-usK3hg",
+     "LW3yamXZWLM",
+     "NEbllP2KKWE"
+    ]
+   },
+   {
+    "id": "emo-alegria-sanpo",
+    "nome": "Hisaishi — “Sanpo” (Meu Vizinho Totoro, piano)",
+    "momento": "Passeio alegre",
+    "videos": [
+     "cHmIJ8ZiMa4",
+     "wDM7eQBKi9U"
+    ]
+   },
+   {
+    "id": "emo-alegria-kiki",
+    "nome": "Hisaishi — Tema de “Kiki” (LSO)",
+    "momento": "Voo e manhã de sol",
+    "videos": [
+     "BAtLdmalqhg",
+     "0FqSkUuyF58"
+    ]
+   },
+   {
+    "id": "emo-alegria-kleine",
+    "nome": "Mozart — “Eine kleine Nachtmusik”, 1º mov.",
+    "momento": "Elegância animada",
+    "videos": [
+     "UhPBT0dA_oA",
+     "fyQ8PWa9b_A"
+    ]
+   }
+  ]
+ }
+]
