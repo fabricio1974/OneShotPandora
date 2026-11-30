@@ -401,7 +401,7 @@ function faixaHtml(ctx, k, simples){
   const t = TR.get(k); if (!t) return '';
   const on = atual && atual.k === k && atual.ctx === ctx, ab = aberto.split('|');
   const meu = ab[1] === ctx && ab[2] === k, mEng = meu && ab[0] === 'eng', mPst = meu && ab[0] === 'pst', guardada = emPasta(k);
-  const icone = '<span class="ico">' + ic('play', true, 'i-play') + ic('music', true, 'i-eq') + '</span>';
+  const icone = '<span class="ico">' + ic('play', true, 'i-play') + ic('music', false, 'i-eq') + '</span>';
   let menu = '';
   if (mEng) menu = '<div class="menu">' + (ehPasta(ctx) && ctx !== 'busca' ? '<button type="button" class="perigo" data-a="tirarPasta">' + ic('trash-2') + 'Tirar desta pasta</button>' : '<button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button>') + '<button type="button" data-a="fechar">Fechar</button></div>';
   if (mPst) menu = '<div class="menu"><button type="button" data-a="inpasta" data-p="fav" class="' + (est.fav.includes(k) ? 'on' : '') + '" aria-pressed="' + est.fav.includes(k) + '">' + ic('star') + 'Favoritas</button>' + est.pastas.map(p => '<button type="button" data-a="inpasta" data-p="' + p.id + '" class="' + (p.keys.includes(k) ? 'on' : '') + '" aria-pressed="' + p.keys.includes(k) + '">' + esc(p.nome) + '</button>').join('') + '<button type="button" data-a="fechar">Fechar</button></div>';
@@ -444,7 +444,7 @@ function desenhaGaveta(){
       '<button type="button" data-a="favPl" class="mini' + (fav ? ' on' : '') + '" aria-pressed="' + fav + '" aria-label="Favoritar" title="Favoritar">' + ic('star') + '</button></div></div>' +
     '<div class="fila"><h3>Fila: ' + esc(ctxNome(atual.ctx)) + ' (' + l.length + ')</h3><ul class="faixas" style="--h:' + h + '">' + l.map(k => faixaFila(atual.ctx, k)).join('') + '</ul></div></div>';
 }
-function faixaFila(ctx, k){ const t = TR.get(k), on = atual && atual.k === k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr" data-ctx="' + ctx + '" data-k="' + k + '"><button type="button" class="tocar" data-a="tocar"><span class="ico">' + ic('play', true, 'i-play') + ic('music', true, 'i-eq') + '</span><span class="t"><b>' + esc(t.nome) + '</b></span></button></li>'; }
+function faixaFila(ctx, k){ const t = TR.get(k), on = atual && atual.k === k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr" data-ctx="' + ctx + '" data-k="' + k + '"><button type="button" class="tocar" data-a="tocar"><span class="ico">' + ic('play', true, 'i-play') + ic('music', false, 'i-eq') + '</span><span class="t"><b>' + esc(t.nome) + '</b></span></button></li>'; }
 const VISOES = [['cena', 'Tipo de cena'], ['emocao', 'Emoção'], ['tema', 'Temática']];
 function resultadoMus(){
   const q = busca.trim();
