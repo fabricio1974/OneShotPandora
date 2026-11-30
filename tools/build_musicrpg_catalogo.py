@@ -46,6 +46,19 @@ for n in CUR['faixas']:
     if n.get('voc'): t['voc']=1
     if n.get('status')=='manter_com_aviso': t['aviso']=n.get('aviso','não conferida de ouvido')
     F.append(t); have.add(n['k'])
+import os,sys
+FIL=os.environ.get('FILTROS','/home/claude/oneshotpandora/tools/curadoria/filtros_final.json')
+if os.path.exists(FIL):
+    fl={x['k']:x for x in json.load(open(FIL))['faixas']}
+    for t in F:
+        x=fl.get(t['k'])
+        if not x: continue
+        t['em']=x['em']; t['md']=x['md']
+        c=x.get('cena') or (x.get('cena_sugerida') if x.get('cena_ok') is False else None)
+        if c: t['cena']=c
+        for a in x.get('tm_ajuste',[]) or []:
+            if a[0]=='+' and a[1:] not in t['tm']: t['tm'].append(a[1:])
+            elif a[0]=='-' and a[1:] in t['tm']: t['tm'].remove(a[1:])
 for t in F:
     if t.get('k') in ('Hxh0Lv-krHc',): pass
 CAT_T=[('Lugares e culturas',[('fr','França','Acordeão, musette, Amélie e piano impressionista',215),('it','Itália','Mandolim, tarantela, Nino Rota e Morricone',20),('es','Espanha','Violão flamenco e guitarra clássica',5),('ir','Irlanda e Escócia','Gaita, violino e flauta celta',140),('de','Alemanha e Áustria','Valsa vienense, polca e barroco',45),('ru','Rússia e Leste Europeu','Balalaica, cossaco e sinfonias',280),('gr','Grécia e Mediterrâneo','Bouzouki e sirtaki',195),('ar','Oriente Médio','Oud, qanun e ney',30),('ia','Índia','Sitar, tabla e ragas',25),('cn','China','Erhu, guzheng e pipa',355),('jp','Japão','Koto, shakuhachi, taiko, anime e games',350),('br','Brasil instrumental','Choro, violão e bandolim',120),('mx','México e América Latina','Mariachi, tango e violão',15),('nr','Nórdico e ancestral','Frio, ritual e paisagem',200),('ca','Ásia Central e Mongólia','Estepes e cavalaria',35)]),
@@ -64,10 +77,10 @@ for nome,h,cods,sub in CAT_C:
     vistas['cena'].append({'id':'cc-'+cods[0],'nome':nome,'sub':sub,'hue':h,'grupos':[{'id':'c-'+c,'nome':C[c]['nome'],'sub':C[c]['sub'] or '','tags':[C[c]['rit'],C[c]['tom'],C[c]['com']],'hue':h,'keys':[t['k'] for t in F if t['cena']==c]} for c in cods]})
 sem=[t['k'] for t in F if not t['cena']]
 vistas['cena'].append({'id':'cc-outras','nome':'Outras músicas','sub':'ainda sem tipo de cena definido','hue':200,'grupos':[{'id':'c-outras','nome':'Sem tipo definido','sub':'','tags':[],'hue':200,'keys':sem}]})
-HUE={'tristeza':215,'saudade':35,'esperanca':130,'calma':175,'maravilha':275,'tensao':5,'solenidade':25,'alegria':50}
+HUE={'tristeza':215,'saudade':320,'esperanca':135,'calma':180,'maravilha':270,'tensao':0,'solenidade':38,'alegria':55}
 E={e['k']:e for e in d['emocoes']}
 for nome,ks,sub in [('Dor e perda',['tristeza','saudade'],'luto e memória'),('Luz e conforto',['esperanca','calma','alegria'],'consolo, descanso e leveza'),('Mistério e grandeza',['maravilha','tensao','solenidade'],'o que impressiona ou inquieta')]:
-    vistas['emocao'].append({'id':'ec-'+ks[0],'nome':nome,'sub':sub,'hue':HUE[ks[0]],'grupos':[{'id':'e-'+k,'nome':E[k]['nome'],'sub':E[k]['sub'],'tags':[],'hue':HUE[k],'keys':[x for x in E[k]['faixas'] if x in {t['k'] for t in F}]} for k in ks]})
+    vistas['emocao'].append({'id':'ec-'+ks[0],'nome':nome,'sub':sub,'hue':HUE[ks[0]],'grupos':[{'id':'e-'+k,'nome':E[k]['nome'],'sub':E[k]['sub'],'tags':[],'hue':HUE[k],'keys':[t['k'] for t in F if (t.get('em')==k if 'em' in t else t['k'] in E[k]['faixas'])]} for k in ks]})
 for nome,gs in CAT_T:
     vistas['tema'].append({'id':'tc-'+gs[0][0],'nome':nome,'sub':'','hue':gs[0][3],'grupos':[{'id':'t-'+i,'nome':n,'sub':s,'tags':[],'hue':h,'keys':keys_t(i)} for i,n,s,h in gs]})
 # pastas pré-configuradas

@@ -1,0 +1,3117 @@
+{
+ "faixas": [
+  {
+   "k": "_Kvv_tNaXC0",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "H1poWuu8MpI",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "BKeDseoUZXg",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "jM8dCGIm6yc",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "v4xZUr0BEfE",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "DD65K4VR6Lw",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "oFWjOD0duuA",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "4-D3wYNR8DM",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "4s741gfV79k",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "icPhDK3PTqc",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "rAQsFN64rEQ",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "3aguZjkVLaE",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "DnTGWHeldyo",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "9tjdswqGGVg",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RAF",
+   "motivo": "tema heroico de corrida/descoberta em agudos, nao grave",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "8OeMbWq0xKo",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "xPCcEHao8Nw",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "fwRDom8n5Rc",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "NPpS5QxqGT0",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LEF",
+   "motivo": "organo lento e sagrado que assusta, nao e luto nem marcado",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "G7bdwarV6SQ",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "I8A4vyLvO4M",
+   "em": "solenidade",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "Nnuq9PXbywA",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "m3zvVGJrTP8",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "1wZnq7S3LPg",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "HyO9Qt4QNQM",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "YvmyEY9N4j4",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "VacF-ppEp5w",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "0YhYfgmRNoA",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "1S3b5tfrDFA",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "SSypujlLlNI",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "4_BmRekeJ8A",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "zucBfXpCA6s",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "g1uLrHq9TDg",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "gZjdAWgjLx8",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "e2wBXUEz_sQ",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "71fZhMXlGT4",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "3cqOTcW-upA",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "DU6ail8qOS4",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RAM",
+   "motivo": "musica de festival, brilhante; nao e ameaca fisica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "sjRYUr4HQyc",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "tVames7B5P8",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "VZZjSb393L4",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "4A3tP6Ium80",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "HVw_1RZncec",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LGF",
+   "motivo": "canto lento e fluido, sem pulso marcado",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "1SlL-hBeSA4",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [
+    "+med"
+   ],
+   "conf": "media"
+  },
+  {
+   "k": "hLQ0s03-950",
+   "em": "esperanca",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [
+    "+med"
+   ],
+   "conf": "media"
+  },
+  {
+   "k": "q8piailwbCY",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [
+    "+med"
+   ],
+   "conf": "media"
+  },
+  {
+   "k": "vwDWXltH7KU",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [
+    "+med"
+   ],
+   "conf": "baixa"
+  },
+  {
+   "k": "5zdUZ9WEyfM",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [
+    "+med"
+   ],
+   "conf": "media"
+  },
+  {
+   "k": "T9cZv9A8h50",
+   "em": "esperanca",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [
+    "+med"
+   ],
+   "conf": "media"
+  },
+  {
+   "k": "puAOTgq3Wkc",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [
+    "+med"
+   ],
+   "conf": "baixa"
+  },
+  {
+   "k": "zUMlhtoGTzY",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [
+    "+med"
+   ],
+   "conf": "baixa"
+  },
+  {
+   "k": "JONpdQyvl88",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": false,
+   "cena_sugerida": "RGM",
+   "motivo": "duelo rapido; ritmo marcado de luta",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "Ic2KJjSZumw",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "NjzF3XWrDdA",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "yCEEVbqS-K8",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": false,
+   "cena_sugerida": "LGM",
+   "motivo": "tema de chefe lento, coral e imponente",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "W3SWV8tvu18",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "mKOpTUezXeM",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "3bqLGebDRIY",
+   "em": "tristeza",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "D136DTaMCx8",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "SkD5Ceo8KAo",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "dJ-QLl5qjLg",
+   "em": "esperanca",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "GXFSK0ogeg4",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "j2cRjiC4ODI",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "SAZRM3my10A",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "Pu371CDZ0ws",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LEF",
+   "motivo": "clusters sustentados, sem pulso rapido; horror que se aproxima",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "KzaqrQuwr1k",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "60mRj_9Rybc",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "g5fg8-VWNo0",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "InyT9Gyoz_o",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "WAoLJ8GbA4Y",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "oEtmFgonY3E",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LAF",
+   "motivo": "balada vocal emotiva, nao e combate",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "iXk35ubUgY8",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LAF",
+   "motivo": "cancao tema emotiva, nao e combate",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "XVIVOoeocMY",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "t-0mhtjEATE",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "HF11KimKdFo",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "Mo8OvFEdxGA",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "fIMY_3rwFzQ",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "anD2aeIrMOs",
+   "em": "esperanca",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "STNAvpNtGF0",
+   "em": "esperanca",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "FsofBSMZZgY",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "FpYzRZKu5tw",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "lvuHvXsZPrk",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "FP4duz43t_A",
+   "em": "tristeza",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "USGZ-yCc4f8",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LGF",
+   "motivo": "lento e fluido (sinos, velhice), sem pulso marcado",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "xZfIUz1S97U",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "ETF_uEgACuo",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "pcyfAgnlO-8",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "dK-QO3v41a0",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "jUaPwTL5vL8",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "OtOd3Aa-xqg",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "C2T97GsY0nI",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "jmRU6cJeVDs",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "KzVDpdKgLS4",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "uOmathIK2_M",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "Vl2kOqy_Uc4",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "jVDofBFtvwA",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "iwIvS4yIThU",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "GGU1P6lBW6Q",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "mUQHGpxrz-8",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "Nx5c_JZIM6M",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "81ZMz3I5CNU",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "TzIZPZN5K60",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "kB0ie1ZGE6s",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "A588x5mDL8w",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "jq1K_cnVo6Q",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "G-kJVmEWWV8",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "H3v9unphfi0",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "sSmK6-O-0gk",
+   "em": "esperanca",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "es9MQweZzvc",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "RZY8dFxleWo",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "GOSMTajo8dc",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "3UF-Mh5PnoY",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "F4kH-usK3hg",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "j0-bAeVWkWI",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "-ZleCZAeINY",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "_mIJ3AqUNdo",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMF",
+   "motivo": "valsa em movimento, fluida",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "B4iH9T__FJU",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "vlBBwAVleg4",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "Ld02uYVAW18",
+   "em": "esperanca",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "LARDVXh757w",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "b9lMREucSGg",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "mNFD6igIhDw",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "Cl7SlhXnkJg",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "ilj52QW1Tdk",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "OjpG8yElRN0",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "4LP8ALU5Xxc",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "nNvZ2cFlWuE",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "PbTmTN6y288",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "IMUskzgFGN8",
+   "em": "esperanca",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "1YoYbpBGaJM",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "emocao corrigida (era tensao)",
+   "tm_ajuste": [
+    "+jp"
+   ],
+   "conf": "media"
+  },
+  {
+   "k": "7S3eJG-8v_E",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "__dQcNsxhTI",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "K2iC1aCPbKA",
+   "em": "esperanca",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "hKRUPYrAQoE",
+   "em": "esperanca",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "x5Q_TSNk-p4",
+   "em": "esperanca",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "BuYf0taXoNw",
+   "em": "alegria",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "IpPIK4T068s",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "vsMWVW4xtwI",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "OzLhXesNkCI",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "emocao corrigida (era solenidade)",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "k4zh8RwhjZ0",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "D_2bluVPsb0",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "akggf50-mRI",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "c56t7upa8Bk",
+   "em": "esperanca",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "q5cw38y5Ajo",
+   "em": "esperanca",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "mQQKZ5cgybU",
+   "em": "esperanca",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "52iOdAVU4C8",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "n1VJ39nVIBk",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "l6kqu2mk-Kw",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "zcogD-hHEYs",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "cVYH-7QGE-A",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "ZJR8tuO-mIU",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "m6uCJ0DNUWE",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "gcQVMhL-PgY",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "Wtq5iCxCIdU",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LEF",
+   "motivo": "clusters/glissandi sem pulso; horror se aproximando",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "aAi5FHSkUAQ",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "fE0RbPsC9uE",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "2WfaotSK3mI",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "Dh9bUD-hC0A",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "5Ah3iPXdLn8",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "4SRAlF_JYS4",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "CU9RgI9j7Do",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "vTFngQBB3uQ",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "CQ8zglIXZi8",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "-Bxpm0EmOMU",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "lqZehFAwoTM",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LMF",
+   "motivo": "lento, fluido, medio",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "oK3J0xI_KaY",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LMF",
+   "motivo": "balada lenta, medio",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "6lRqY7eu0BU",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "NvryolGa19A",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "5Ls8-pk4IS4",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "lArnKBTe82I",
+   "em": "esperanca",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "7iM5dymBBI4",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "ouVXykPJqvI",
+   "em": "esperanca",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "fSToaUbll7k",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "-M9PnC6uJVs",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LMF",
+   "motivo": "piano lento, medio",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "7GlsxNI4LVI",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LAF",
+   "motivo": "arpejo lento que cresce, agudo e fluido",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "oc3Cq89P97Y",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": false,
+   "cena_sugerida": "RGF",
+   "motivo": "cordas agitadas e implacaveis, fluidas",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "CkL1hdL40i0",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LAF",
+   "motivo": "coro polifonico lento",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "kG8MojbMyWw",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LAF",
+   "motivo": "coro suave e luminoso",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "jGQ68JIXVWQ",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LGF",
+   "motivo": "coro lento e grave",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "9ZsnQDRNjrc",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LAF",
+   "motivo": "coro luminoso e quieto",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "cHmIJ8ZiMa4",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMF",
+   "motivo": "passeio animado, fluido",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "BAtLdmalqhg",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMF",
+   "motivo": "tema leve e animado",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "UhPBT0dA_oA",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMF",
+   "motivo": "elegancia animada",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "Ep0_KTp8ofU",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "NJCLYpgZQdg",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "0jHCQSlGqaM",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "v15cfwcjPuk",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "qKclNgUa0dA",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LMF",
+   "motivo": "jazz cool de tom medio, nao horror",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "8CYOqnN8ueo",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "T1ygjowGaPo",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "c7O91GDWGPU",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "dqj1oyPwOKU",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "dp-CUciYccQ",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "PZeTKfpFfOI",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "MvF8XWr17nw",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "3uhWP_EaQ_k",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "EjO_4c8QLag",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "RL69holjacc",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "Dm3EpfuxuG0",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "nn2_wIKW4wY",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "4w1Ts52EAm0",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "9HHbijDEHd8",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "fHzhDKwYP2s",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "1iNv57Slgjk",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "-zoBsHolsbE",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "E2j-frfK-yg",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "p-vdnPUQB1s",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "x9nTTU-pMX8",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "x85lDFtWKBg",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "lgh68Swuak0",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "VVXznPtd6qU",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "FLUQ7REEHII",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "-EiDCi1T0wo",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "y3Nz87N1Cds",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "clZ9t9zDcfc",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "6CvVgTPygt0",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "g4gV84CwM7c",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LMM",
+   "motivo": "fundo de taverna com pulso, nao chefe",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "GsikDYoIdHY",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "nq0jE512XUk",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "DcH3NMvXFI8",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "brEzFM8m__A",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LMF",
+   "motivo": "taqsim de oud fluido, nao horror",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "3bgxx3MnOTc",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LMF",
+   "motivo": "taqsim de oud fluido, nao horror",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "5Thvk4h_25g",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "vCoamCcB8XM",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "CcZw2yeKZho",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "jJJqJhyG750",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "p-ijCe1xRWQ",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "V7NisVEE0oM",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "rQphif7Lh8E",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "AIN-igA2jMI",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "kTUWpTrPCpQ",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "0gJGV56NVIg",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "ehvRAQeDdnQ",
+   "em": "tristeza",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "ffCKlqWOewo",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "JDzO50i74B8",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "18nrzwJ1AsI",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "ghh09xhRvSM",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "P-FjnA22FNI",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "wcHgl0WDRWA",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "vP8Uo5iLNNM",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "M_7Im_Ds0Dw",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "NbEoSCp6RxM",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "7zyWKsHps-w",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "Vkp0vV8dZVY",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "QQTSNF27Gq0",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "_XJg1atNA9k",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "DaaFzHueoQ8",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "bSKLz0lgfQA",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "xhYGqp2tDhc",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "AibjpArWl40",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "js1wkxze-M0",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "w4F9hC6LnVo",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "DyzopylT-Yg",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "h6cMS165MZQ",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "rNL70HVRgqw",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "ImlR4HNTLPc",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "aAq7sUBdBKY",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "GEs0lZacuFE",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "cDG9g62nOlw",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "ohFg6O9r8U4",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "I2ZWcwy12lk",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "Bx4aK-YsPeU",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LMF",
+   "motivo": "sax noir de tom medio",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "mTrhmhAQnsM",
+   "em": "tensao",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "DY7jd_T7LQ0",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "0xyxdtuDJk0",
+   "em": "alegria",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "Fj7l6xZj400",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "yyV_eb3p3Zw",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "HjjDOdaFZg0",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "lCCkWi0gDoM",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "xfHLvHhaA2E",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "LAF",
+   "motivo": "tema lirico de soprano, luz e nostalgia",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "PQ_KEVA9Hvs",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "dMafFIP-Les",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "qQ0HZpR1giQ",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "xC-oWY6iUA8",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "OCpF2cwm_04",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "qZleZ9bHJEM",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "LV7n4MLTBm4",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "9UfT0jVzNkw",
+   "em": "tensao",
+   "md": "c",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "8mlny-duG4c",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "baixa"
+  },
+  {
+   "k": "IFSqjyigczU",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "1a6VgkE7Sjw",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "dL33KfrYalE",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "gQfsSHunNl0",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "OSRYcUBtlU0",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "vblbilRoJlQ",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "DS0IRxtWH3g",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "kxnmtHQy0-Y",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "k3PqqcmWYas",
+   "em": "maravilha",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "HVEUmSjJK5o",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "NdKuyi1zXpk",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "RKuO-KGwQ3M",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "tncemB-TdQ8",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "M6wJK9pAEyE",
+   "em": "saudade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "_KNvaKNSHvw",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "0oBS10g5F3Y",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "nWqI45o-7Y0",
+   "em": "alegria",
+   "md": "p",
+   "cena_ok": false,
+   "cena_sugerida": "RMM",
+   "motivo": "danca de festa; tom medio/marcado, nao virada heroica",
+   "tm_ajuste": [],
+   "conf": "alta"
+  },
+  {
+   "k": "guJHiF2RSyo",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "t1fzJE7Ns_k",
+   "em": "calma",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  },
+  {
+   "k": "DmwgAuTatjk",
+   "em": "solenidade",
+   "md": "p",
+   "cena_ok": true,
+   "cena_sugerida": "",
+   "motivo": "",
+   "tm_ajuste": [],
+   "conf": "media"
+  }
+ ],
+ "desajustes": [
+  "128: Shiver (Mushishi) esta em tensao mas e cancao folk suave; corrigido para saudade",
+  "126: Shojo Shumatsu Ryoko em tensao: e melancolia vazia, mais proxima de saudade/calma",
+  "137: Dream Is Collapsing em solenidade: e pesada e ameacadora; corrigido para tensao",
+  "127: Mipha's Theme em esperanca: tom e terno-triste, pode migrar para saudade/tristeza",
+  "116: Bygone Days (Porco Rosso) em tristeza: soa mais nostalgico (saudade)",
+  "144/145: Noite no Monte Calvo e Supermarine estao em tensao ('sem luta') mas sao RGF urgentes (md c)",
+  "156: Boléro em tensao com LMM: ok como crescente, mas nao ha tensao sem luta tipica; revisar",
+  "112/106: duplas esperanca+maravilha na lista antiga; decidir uma so",
+  "168/169: Gabriel's Oboe e Nimrod estao em esperanca e solenidade ao mesmo tempo; manter so uma por faixa",
+  "13: Promentory marcada RGM mas e tema heroico agudo (RAF)",
+  "36: Yatai-Bayashi (festival) em RGM; deveria ser RAM/RMM e md p",
+  "53: Aldrich em RGM; e tema lento e imponente (LGM)",
+  "69,70: Expedition 33 baladas vocais em RGM; sao LAF/p",
+  "82: Saturno em LGM; e fluido (LGF)",
+  "63,152: Trenodia e Polymorphia em REF; sem pulso rapido, sao LEF",
+  "17: Apparition de l'eglise eternelle em LGF; e LEF (sagrado que assusta)",
+  "186,260: jazz noir em LEF; tom medio, LMF",
+  "219,220: taqsim de oud em LEF; nao e horror, LMF",
+  "215: Zeibekiko em LGM (imponencia/chefe); e fundo de taverna LMM",
+  "24 faixas de danca de festa em RAM (virada heroica) sem luta; sugerido RMM (md p)",
+  "174: Lux Aeterna Mansell sem cena; agitada (RGF) mas esta na lista tensao 'sem luta'",
+  "23: Annum per annum em LMF; solene e grave, pode ser LGF/LAF; revisar",
+  "235: Sakura com taiko em RMM; incerto, 'tensao em castelo' pede LMM/LGM"
+ ],
+ "estatisticas": {
+  "por_emocao": {
+   "saudade": 35,
+   "maravilha": 25,
+   "tensao": 96,
+   "solenidade": 26,
+   "alegria": 52,
+   "calma": 29,
+   "esperanca": 16,
+   "tristeza": 19
+  },
+  "por_md": {
+   "p": 210,
+   "c": 88
+  },
+  "por_cena_md": {
+   "LGF": {
+    "c": 1,
+    "p": 23
+   },
+   "LMF": {
+    "c": 0,
+    "p": 72
+   },
+   "RGM": {
+    "c": 47,
+    "p": 1
+   },
+   "LEF": {
+    "c": 2,
+    "p": 10
+   },
+   "RAF": {
+    "c": 1,
+    "p": 4
+   },
+   "LGM": {
+    "c": 7,
+    "p": 5
+   },
+   "RAM": {
+    "c": 18,
+    "p": 5
+   },
+   "RGF": {
+    "c": 11,
+    "p": 0
+   },
+   "LMM": {
+    "c": 0,
+    "p": 9
+   },
+   "LAF": {
+    "c": 0,
+    "p": 20
+   },
+   "LAM": {
+    "c": 0,
+    "p": 5
+   },
+   "RMM": {
+    "c": 0,
+    "p": 45
+   },
+   "RMF": {
+    "c": 0,
+    "p": 11
+   },
+   "REF": {
+    "c": 1,
+    "p": 0
+   }
+  },
+  "cena_ok_false": 54,
+  "emocao_corrigida": [
+   "1YoYbpBGaJM",
+   "OzLhXesNkCI"
+  ]
+ },
+ "duvidas": [
+  "lvuHvXsZPrk: Rivers in the Desert (Persona 5): nao tenho certeza do contexto (batalha?)",
+  "Lorien Testard Expedition 33 (t-0mhtjEATE Lost Voice, STNAvpNtGF0 Our Drafts Unite, fIMY_3rwFzQ Battling Breeze): obra recente, andamento incerto",
+  "8mlny-duG4c: One Day (Piratas 3): incerto se e combate ou tema lento",
+  "ghh09xhRvSM: Sakura (koto, shakuhachi, taiko): arranjo desconhecido",
+  "Hildegard (1SlL-hBeSA4 ... zUMlhtoGTzY): emocao distinguida so por afinidade, nao pela obra individual",
+  "kB0ie1ZGE6s e 7S3eJG-8v_E etc: ok; Danheim Kala (fwRDom8n5Rc) e Heilung Traust (HVw_1RZncec): andamento incerto",
+  "Alash, Yat-Kha, Huun-Huur-Tu (H1poWuu8MpI, BKeDseoUZXg, _Kvv_tNaXC0): faixas especificas incertas",
+  "Adai dombra (aAq7sUBdBKY, GEs0lZacuFE): emocao incerta",
+  "Tradicionais irlandeses/chineses/arabes: identifico o genero, nao a execucao"
+ ]
+}

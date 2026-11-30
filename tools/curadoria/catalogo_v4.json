@@ -1,0 +1,3827 @@
+{
+"emocoes": {
+"tristeza": {
+"nome": "Tristeza e luto",
+"sub": "Perda, despedida, o peso de uma morte."
+},
+"saudade": {
+"nome": "Saudade e nostalgia",
+"sub": "Lembrar de quem ou do que ficou para trás, com ternura."
+},
+"esperanca": {
+"nome": "Esperança e consolo",
+"sub": "Luz depois da perda; recomeço, cuidado, coragem tranquila."
+},
+"calma": {
+"nome": "Calma e acolhimento",
+"sub": "Fogueira, estalagem, descanso, conversa baixa."
+},
+"alegria": {
+"nome": "Alegria e leveza",
+"sub": "Festa, riso, comida na mesa, dia bom de estrada."
+},
+"maravilha": {
+"nome": "Maravilha e descoberta",
+"sub": "Ver algo imenso ou mágico pela primeira vez; a estrada se abre."
+},
+"tensao": {
+"nome": "Tensão e suspense",
+"sub": "Algo está errado, ainda sem luta. Medo que acumula, silêncio estranho."
+},
+"solenidade": {
+"nome": "Solenidade e reverência",
+"sub": "Rito, juramento, o sagrado, o momento que pede silêncio dos jogadores."
+}
+},
+"cenas": {
+"RGM": {
+"nome": "Ameaça física",
+"sub": "vocês estão perdendo",
+"tags": [
+"Rápido",
+"Grave",
+"Marcado"
+]
+},
+"RGF": {
+"nome": "Pânico e fuga",
+"sub": "",
+"tags": [
+"Rápido",
+"Grave",
+"Fluido"
+]
+},
+"LGM": {
+"nome": "Imponência",
+"sub": "o chefe chega",
+"tags": [
+"Lento",
+"Grave",
+"Marcado"
+]
+},
+"LGF": {
+"nome": "Pavor, luto e drama sombrio",
+"sub": "",
+"tags": [
+"Lento",
+"Grave",
+"Fluido"
+]
+},
+"REF": {
+"nome": "Horror em ação",
+"sub": "",
+"tags": [
+"Rápido",
+"Extremos",
+"Fluido"
+]
+},
+"LEF": {
+"nome": "Horror que se aproxima",
+"sub": "o sagrado que assusta",
+"tags": [
+"Lento",
+"Extremos",
+"Fluido"
+]
+},
+"RAM": {
+"nome": "Virada",
+"sub": "os jogadores brilham",
+"tags": [
+"Rápido",
+"Agudo",
+"Marcado"
+]
+},
+"RAF": {
+"nome": "Esforço heroico ou descoberta urgente",
+"sub": "",
+"tags": [
+"Rápido",
+"Agudo",
+"Fluido"
+]
+},
+"LAM": {
+"nome": "Determinação solene",
+"sub": "",
+"tags": [
+"Lento",
+"Agudo",
+"Marcado"
+]
+},
+"LAF": {
+"nome": "Luz e esperança",
+"sub": "cura, prece, revelação",
+"tags": [
+"Lento",
+"Agudo",
+"Fluido"
+]
+},
+"RMM": {
+"nome": "Aventura leve, estrada animada",
+"sub": "",
+"tags": [
+"Rápido",
+"Médio",
+"Marcado"
+]
+},
+"RMF": {
+"nome": "Leveza em movimento",
+"sub": "",
+"tags": [
+"Rápido",
+"Médio",
+"Fluido"
+]
+},
+"LMM": {
+"nome": "Fundo calmo com pulso",
+"sub": "",
+"tags": [
+"Lento",
+"Médio",
+"Marcado"
+]
+},
+"LMF": {
+"nome": "Calma, conversa e viagem",
+"sub": "",
+"tags": [
+"Lento",
+"Médio",
+"Fluido"
+]
+},
+"outras": {
+"nome": "Sem tipo definido",
+"sub": "",
+"tags": []
+}
+},
+"faixas": [
+{
+"k": "_Kvv_tNaXC0",
+"nome": "Huun-Huur-Tu — “Kongurei”",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"ca"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "H1poWuu8MpI",
+"nome": "Alash Ensemble — “Kara Duruyaa”",
+"momento": "",
+"cena": "LMF",
+"tm": [
+"ca"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "BKeDseoUZXg",
+"nome": "Yat-Kha — “Kaa-Khem”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "jM8dCGIm6yc",
+"nome": "The HU — “Wolf Totem”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "v4xZUr0BEfE",
+"nome": "The HU — “Yuve Yuve Yu”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "DD65K4VR6Lw",
+"nome": "Wardruna — “Helvegen”",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"nr"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "oFWjOD0duuA",
+"nome": "Heitor Pereira — tema da Morte, o Lobo (Gato de Botas 2)",
+"momento": "",
+"cena": "LEF",
+"tm": [
+"cin",
+"fa"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "4-D3wYNR8DM",
+"nome": "Tengger Cavalry — “Ancient Call”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "4s741gfV79k",
+"nome": "Tengger Cavalry — “Dance With the Wolf”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "icPhDK3PTqc",
+"nome": "Tengger Cavalry — “War Horse”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "rAQsFN64rEQ",
+"nome": "Nine Treasures — “Wisdom Eyes”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "3aguZjkVLaE",
+"nome": "The HU — “Black Thunder”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "DnTGWHeldyo",
+"nome": "James Horner — “Tapir Hunt” (Apocalypto)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "9tjdswqGGVg",
+"nome": "Trevor Jones — “Promentory” (O Último dos Moicanos)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"cin",
+"ir"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "8OeMbWq0xKo",
+"nome": "Junkie XL — “Blood Bag” (Mad Max)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"cin",
+"per"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "xPCcEHao8Nw",
+"nome": "Heilung — “In Maidjan”",
+"momento": "",
+"cena": "LGM",
+"tm": [
+"nr"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "fwRDom8n5Rc",
+"nome": "Danheim — “Kala”",
+"momento": "",
+"cena": "LGM",
+"tm": [
+"nr"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "NPpS5QxqGT0",
+"nome": "Messiaen — “Apparition de l’église éternelle”",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"fr",
+"sac",
+"exp"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "G7bdwarV6SQ",
+"nome": "Ligeti — “Volumina”",
+"momento": "",
+"cena": "LEF",
+"tm": [
+"ru",
+"exp",
+"inv"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "I8A4vyLvO4M",
+"nome": "Bach — Passacaglia em Dó menor, BWV 582",
+"momento": "",
+"cena": "LGM",
+"tm": [
+"de",
+"cla",
+"sac"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "Nnuq9PXbywA",
+"nome": "Bach — Tocata e Fuga em Ré menor, BWV 565",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "m3zvVGJrTP8",
+"nome": "Hans Zimmer — “No Time for Caution” (Interstellar)",
+"momento": "",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "1wZnq7S3LPg",
+"nome": "Messiaen — “Dieu parmi nous”",
+"momento": "",
+"cena": "RAM",
+"tm": [
+"fr",
+"sac",
+"exp"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "HyO9Qt4QNQM",
+"nome": "Arvo Pärt — “Annum per annum”",
+"momento": "",
+"cena": "LMF",
+"tm": [
+"sac"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "YvmyEY9N4j4",
+"nome": "Philip Glass — “Koyaanisqatsi”",
+"momento": "",
+"cena": "LGM",
+"tm": [
+"exp",
+"inv"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "VacF-ppEp5w",
+"nome": "Boëllmann — “Toccata” (Suíte Gótica)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"fr",
+"sac"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "0YhYfgmRNoA",
+"nome": "Widor — “Toccata” (Sinfonia nº 5 para órgão)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"fr",
+"sac"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "1S3b5tfrDFA",
+"nome": "Vierne — Sinfonia nº 1, Finale (órgão)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"fr",
+"sac"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "SSypujlLlNI",
+"nome": "Beethoven — Sinfonia nº 5, 1º movimento",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "4_BmRekeJ8A",
+"nome": "Schubert/Liszt — “Erlkönig” (piano)",
+"momento": "",
+"cena": "RGF",
+"tm": [
+"de",
+"cla",
+"pia"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "zucBfXpCA6s",
+"nome": "Beethoven — Sonata “Ao Luar”, 3º movimento (Presto agitato)",
+"momento": "",
+"cena": "RGF",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "g1uLrHq9TDg",
+"nome": "Chopin — Estudo “Revolucionário” (Op. 10 nº 12)",
+"momento": "",
+"cena": "RGF",
+"tm": [
+"cla",
+"pia"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "gZjdAWgjLx8",
+"nome": "Chopin — Estudo “Vento de Inverno” (Op. 25 nº 11)",
+"momento": "",
+"cena": "RGF",
+"tm": [
+"cla",
+"pia"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "e2wBXUEz_sQ",
+"nome": "Vivaldi — “Inverno”, 1º movimento (As Quatro Estações)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"it",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "71fZhMXlGT4",
+"nome": "Saint-Saëns — “Dança Macabra”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"fr",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "3cqOTcW-upA",
+"nome": "Kodo — “O-Daiko”",
+"momento": "",
+"cena": "LGM",
+"tm": [
+"jp",
+"per"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "DU6ail8qOS4",
+"nome": "Kodo — “Yatai-Bayashi”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"jp",
+"per"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "sjRYUr4HQyc",
+"nome": "Kodo — “Monochrome”",
+"momento": "",
+"cena": "LMM",
+"tm": [
+"jp",
+"per"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "tVames7B5P8",
+"nome": "Yamato — “The Drummers of Japan”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"jp",
+"per"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "VZZjSb393L4",
+"nome": "Heilung — “Krigsgaldr”",
+"momento": "",
+"cena": "LGM",
+"tm": [
+"nr"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "4A3tP6Ium80",
+"nome": "Hans Zimmer — “The Battle” (Gladiador)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "HVw_1RZncec",
+"nome": "Heilung — “Traust”",
+"momento": "",
+"cena": "LGM",
+"tm": [
+"nr"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "1SlL-hBeSA4",
+"nome": "“O vis aeternitatis”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "hLQ0s03-950",
+"nome": "“Spiritus Sanctus vivificans vitam”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "q8piailwbCY",
+"nome": "“O vos angeli”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "vwDWXltH7KU",
+"nome": "“Ave generosa”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "5zdUZ9WEyfM",
+"nome": "“O ignis Spiritus Paracliti”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "T9cZv9A8h50",
+"nome": "“O virtus Sapientiae”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "puAOTgq3Wkc",
+"nome": "“Columba aspexit”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "zUMlhtoGTzY",
+"nome": "“Ordo Virtutum”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "JONpdQyvl88",
+"nome": "Jeremy Zuckerman — “The Last Agni Kai” (Avatar)",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"cin",
+"ani"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "Ic2KJjSZumw",
+"nome": "Yuki Kitamura — “Sister Friede” (Dark Souls III)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "NjzF3XWrDdA",
+"nome": "“Ludwig, the Holy Blade” (Bloodborne)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "yCEEVbqS-K8",
+"nome": "Motoi Sakuraba — “Aldrich, Devourer of Gods” (Dark Souls III)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "W3SWV8tvu18",
+"nome": "Yuki Kitamura — “Malenia, Blade of Miquella” (Elden Ring)",
+"momento": "",
+"cena": "RGF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "mKOpTUezXeM",
+"nome": "Yuki Kitamura — “Rennala, Queen of the Full Moon” (Elden Ring)",
+"momento": "",
+"cena": "RAF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "3bqLGebDRIY",
+"nome": "Motoi Sakuraba — “Gwyn, Lord of Cinder” (Dark Souls)",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "D136DTaMCx8",
+"nome": "“Ebrietas, Daughter of the Cosmos” (Bloodborne)",
+"momento": "",
+"cena": "LEF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "SkD5Ceo8KAo",
+"nome": "Christopher Larkin — “The Radiance” (Hollow Knight)",
+"momento": "",
+"cena": "RAM",
+"tm": [
+"gam",
+"inv"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "dJ-QLl5qjLg",
+"nome": "Two Steps From Hell — “Archangel”",
+"momento": "",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "GXFSK0ogeg4",
+"nome": "Carl Orff — “O Fortuna” (Carmina Burana)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"de"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "j2cRjiC4ODI",
+"nome": "Ligeti — “Lux Aeterna”",
+"momento": "",
+"cena": "LEF",
+"tm": [
+"ru",
+"exp",
+"inv"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "SAZRM3my10A",
+"nome": "Ligeti — Réquiem, “Kyrie”",
+"momento": "",
+"cena": "LEF",
+"tm": [
+"ru",
+"sac",
+"exp",
+"inv"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "Pu371CDZ0ws",
+"nome": "Penderecki — “Trenodia”",
+"momento": "",
+"cena": "REF",
+"tm": [
+"ru",
+"exp",
+"inv"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "KzaqrQuwr1k",
+"nome": "Jóhann Jóhannsson — “Heptapod B” (A Chegada)",
+"momento": "",
+"cena": "LEF",
+"tm": [
+"nr",
+"cin",
+"exp",
+"inv"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "60mRj_9Rybc",
+"nome": "Verdi — Réquiem, “Dies Irae”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"it",
+"sac"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "g5fg8-VWNo0",
+"nome": "Górecki — Sinfonia nº 3, 2º movimento",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"ru",
+"exp"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "InyT9Gyoz_o",
+"nome": "Max Richter — “On the Nature of Daylight”",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"exp",
+"inv"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "WAoLJ8GbA4Y",
+"nome": "Barber — “Adágio para Cordas”",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "oEtmFgonY3E",
+"nome": "Lorien Testard — “Une vie à t’aimer” (Expedition 33)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "iXk35ubUgY8",
+"nome": "Lorien Testard — “Une vie à peindre” (Expedition 33)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam",
+"lar"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "XVIVOoeocMY",
+"nome": "Lorien Testard — “Paintress” (Expedition 33)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "t-0mhtjEATE",
+"nome": "Lorien Testard — “Lost Voice” (Expedition 33)",
+"momento": "",
+"cena": "RGF",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "HF11KimKdFo",
+"nome": "Lorien Testard — “Forgotten Battlefield” (Expedition 33)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "Mo8OvFEdxGA",
+"nome": "Lorien Testard — “Poème d’Amour” (Sirène) (Expedition 33)",
+"momento": "",
+"cena": "RAM",
+"tm": [
+"fr",
+"gam",
+"lar"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "fIMY_3rwFzQ",
+"nome": "Lorien Testard — “Battling Breeze” (Spring Meadows) (Expedition 33)",
+"momento": "",
+"cena": "RAM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "anD2aeIrMOs",
+"nome": "Lorien Testard — “Get Up! For Lumière!” (Expedition 33)",
+"momento": "",
+"cena": "RAM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "STNAvpNtGF0",
+"nome": "Lorien Testard — “Our Drafts Unite” (Expedition 33)",
+"momento": "",
+"cena": "RAM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "FsofBSMZZgY",
+"nome": "Lorien Testard — tema de batalha do mapa-múndi (Expedition 33)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "FpYzRZKu5tw",
+"nome": "Lorien Testard — “Verso” (Expedition 33)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "lvuHvXsZPrk",
+"nome": "Lyn — “Rivers in the Desert” (Persona 5)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "FP4duz43t_A",
+"nome": "MONACA — “Kainé / Salvation” (NieR)",
+"momento": "",
+"cena": "RGF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "USGZ-yCc4f8",
+"nome": "Holst — “Saturno, o Portador da Velhice”",
+"momento": "",
+"cena": "LGM",
+"tm": [
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "xZfIUz1S97U",
+"nome": "Holst — “Marte, o Portador da Guerra”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "ETF_uEgACuo",
+"nome": "Holst — “Urano, o Mágico”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "pcyfAgnlO-8",
+"nome": "Holst — “Netuno, o Místico”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"cla"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "dK-QO3v41a0",
+"nome": "Richard Strauss — “Assim Falou Zaratustra” (abertura)",
+"momento": "",
+"cena": "LAM",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "jUaPwTL5vL8",
+"nome": "Ligeti — “Atmosphères”",
+"momento": "",
+"cena": "LEF",
+"tm": [
+"ru",
+"exp",
+"inv"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "OtOd3Aa-xqg",
+"nome": "Hans Zimmer — “Mountains” (Interstellar)",
+"momento": "",
+"cena": "LGM",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "C2T97GsY0nI",
+"nome": "Shostakovich — Sinfonia nº 10, 2º movimento",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "jmRU6cJeVDs",
+"nome": "Stravinsky — “Dança Infernal do Rei Kastchei” (O Pássaro de Fogo)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "KzVDpdKgLS4",
+"nome": "Stravinsky — “Dança Sacrificial” (A Sagração da Primavera)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "uOmathIK2_M",
+"nome": "Prokofiev — “A Batalha no Gelo” (Alexandre Nevsky)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "Vl2kOqy_Uc4",
+"nome": "Mozart — Réquiem, “Confutatis”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"de",
+"cla",
+"sac"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "jVDofBFtvwA",
+"nome": "Dvořák — Sinfonia nº 9, 4º movimento",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "iwIvS4yIThU",
+"nome": "Beethoven — Sinfonia nº 9, 2º movimento (Scherzo)",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "GGU1P6lBW6Q",
+"nome": "Wagner — “A Cavalgada das Valquírias”",
+"momento": "",
+"cena": "RGM",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "mUQHGpxrz-8",
+"nome": "Khachaturian — “Dança do Sabre”",
+"momento": "",
+"cena": "RAM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "Nx5c_JZIM6M",
+"nome": "Vivaldi — “Verão”, Presto (As Quatro Estações)",
+"momento": "",
+"cena": "RGF",
+"tm": [
+"it",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "81ZMz3I5CNU",
+"nome": "Arvo Pärt — “Spiegel im Spiegel”",
+"momento": "",
+"cena": "LMF",
+"tm": [
+"sac"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "TzIZPZN5K60",
+"nome": "Arvo Pärt — “Für Alina”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "kB0ie1ZGE6s",
+"nome": "Max Richter — “The Departure”",
+"momento": "",
+"cena": "LMF",
+"tm": [
+"exp",
+"inv"
+],
+"voc": 0,
+"emocao_atual": [
+"tristeza"
+]
+},
+{
+"k": "A588x5mDL8w",
+"nome": "Pergolesi — “Stabat Mater”, primeiro movimento",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"it",
+"sac"
+],
+"voc": 1,
+"emocao_atual": [
+"tristeza"
+]
+},
+{
+"k": "jq1K_cnVo6Q",
+"nome": "Purcell — “Lamento de Dido”",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"cla"
+],
+"voc": 1,
+"emocao_atual": [
+"tristeza"
+]
+},
+{
+"k": "G-kJVmEWWV8",
+"nome": "Mozart — Réquiem, “Lacrimosa”",
+"momento": "",
+"cena": "LGF",
+"tm": [
+"de",
+"cla",
+"sac"
+],
+"voc": 1,
+"emocao_atual": [
+"tristeza"
+]
+},
+{
+"k": "H3v9unphfi0",
+"nome": "Allegri — “Miserere mei, Deus”",
+"momento": "",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1,
+"emocao_atual": [
+"solenidade"
+]
+},
+{
+"k": "sSmK6-O-0gk",
+"nome": "Evan Call — “Journey of a Lifetime ~ Frieren Main Theme”",
+"momento": "Saída da vila, primeiro dia de estrada",
+"cena": "RMM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"esperanca",
+"maravilha"
+]
+},
+{
+"k": "es9MQweZzvc",
+"nome": "Evan Call — “Time Flows Ever Onward” (Frieren)",
+"momento": "Longa caminhada, conversa mansa na carroça",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"saudade"
+]
+},
+{
+"k": "RZY8dFxleWo",
+"nome": "Masato Kōda — “The Town of Beginnings” (Konosuba)",
+"momento": "Chegada a uma vila no meio do caminho",
+"cena": "RMM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"alegria"
+]
+},
+{
+"k": "GOSMTajo8dc",
+"nome": "“Chiisana Bōkensha” (Konosuba, versão instrumental)",
+"momento": "Grupo andando junto, clima leve de aventura",
+"cena": "RMM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"alegria"
+]
+},
+{
+"k": "3UF-Mh5PnoY",
+"nome": "Masato Kōda — “The Town Sleeps” (Konosuba)",
+"momento": "Acampamento ou estalagem à noite",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"calma"
+]
+},
+{
+"k": "F4kH-usK3hg",
+"nome": "Joe Hisaishi — “The Path of the Wind” (Meu Vizinho Totoro)",
+"momento": "Estrada de terra, vento nos campos",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"calma",
+"alegria"
+]
+},
+{
+"k": "j0-bAeVWkWI",
+"nome": "Joe Hisaishi — “A Town with an Ocean View” (Kiki)",
+"momento": "Primeira visão do mar e de Maré-Alta",
+"cena": "RMM",
+"tm": [
+"jp",
+"ani",
+"fr"
+],
+"voc": 0,
+"emocao_atual": [
+"esperanca",
+"maravilha"
+]
+},
+{
+"k": "-ZleCZAeINY",
+"nome": "Joe Hisaishi — “One Summer’s Day” (A Viagem de Chihiro)",
+"momento": "Pausa à beira da estrada, saudade",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"saudade"
+]
+},
+{
+"k": "_mIJ3AqUNdo",
+"nome": "Joe Hisaishi — “Merry-Go-Round of Life” (O Castelo Animado)",
+"momento": "Cena de apresentação dos viajantes",
+"cena": "LMM",
+"tm": [
+"jp",
+"ani",
+"cor"
+],
+"voc": 0,
+"emocao_atual": [
+"alegria",
+"maravilha"
+]
+},
+{
+"k": "B4iH9T__FJU",
+"nome": "Joe Hisaishi — “Summer” (Kikujiro)",
+"momento": "Caminhada leve em dia de sol",
+"cena": "RMM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"calma",
+"alegria"
+]
+},
+{
+"k": "vlBBwAVleg4",
+"nome": "Joe Hisaishi — “The Bygone Days” (Porco Rosso)",
+"momento": "Conversa sobre o passado, memórias do luto",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani",
+"it",
+"mar"
+],
+"voc": 0,
+"emocao_atual": [
+"tristeza"
+]
+},
+{
+"k": "Ld02uYVAW18",
+"nome": "Joe Hisaishi — “Carrying You” (O Castelo no Céu)",
+"momento": "Amanhecer na estrada",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"esperanca"
+]
+},
+{
+"k": "LARDVXh757w",
+"nome": "Joe Hisaishi — “A Journey (A Dream of Flight)” (Vidas ao Vento)",
+"momento": "Paisagem aberta, viagem longa",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"maravilha"
+]
+},
+{
+"k": "b9lMREucSGg",
+"nome": "Howard Shore — “Concerning Hobbits”",
+"momento": "Partida animada, comida e cantoria",
+"cena": "RMM",
+"tm": [
+"cin",
+"ir",
+"lar"
+],
+"voc": 0,
+"emocao_atual": [
+"alegria"
+]
+},
+{
+"k": "mNFD6igIhDw",
+"nome": "“Tabi no Tochuu” (Spice and Wolf, abertura)",
+"momento": "Viajantes na carroça, conversa entre os dois",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 1,
+"emocao_atual": [
+"alegria"
+]
+},
+{
+"k": "Cl7SlhXnkJg",
+"nome": "Flying Witch — trilha original (Makoto Kowata)",
+"momento": "Tarde calma na estalagem ou na beira do rio",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"calma"
+]
+},
+{
+"k": "ilj52QW1Tdk",
+"nome": "Kino no Tabi — “I See You” (trilha)",
+"momento": "Passando por um lugar estranho e silencioso",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"tensao"
+]
+},
+{
+"k": "OjpG8yElRN0",
+"nome": "Natsume Yūjin-chō — trilha (Makoto Yoshimori)",
+"momento": "",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"saudade"
+]
+},
+{
+"k": "4LP8ALU5Xxc",
+"nome": "Evan Call — “Violet Snow” (Violet Evergarden)",
+"momento": "",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"tristeza"
+]
+},
+{
+"k": "nNvZ2cFlWuE",
+"nome": "Yokohama Kaidashi Kikō — “Café Alpha”",
+"momento": "Parada em um café ou na estalagem",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"calma"
+]
+},
+{
+"k": "PbTmTN6y288",
+"nome": "Shōjo Shūmatsu Ryokō — trilha original",
+"momento": "Silêncio da estrada, o mundo vazio",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"tensao"
+]
+},
+{
+"k": "IMUskzgFGN8",
+"nome": "Zelda: Breath of the Wild — “Mipha’s Theme”",
+"momento": "",
+"cena": "LMF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 0,
+"emocao_atual": [
+"esperanca"
+]
+},
+{
+"k": "1YoYbpBGaJM",
+"nome": "Lucy Rose — “Shiver” (Mushishi)",
+"momento": "Noite de chuva, floresta, tensão baixa",
+"cena": "LMF",
+"tm": [
+"ani"
+],
+"voc": 1,
+"emocao_atual": [
+"tensao"
+]
+},
+{
+"k": "7S3eJG-8v_E",
+"nome": "Evan Call — “Zoltraak” (Frieren)",
+"momento": "Virada: o golpe que muda a luta",
+"cena": "RAM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "__dQcNsxhTI",
+"nome": "Evan Call — “Dragon Smasher” (Frieren)",
+"momento": "Virada: o grupo encurrala o inimigo",
+"cena": "RAM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "K2iC1aCPbKA",
+"nome": "Two Steps From Hell — “Heart of Courage”",
+"momento": "Virada épica, coro e percussão",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "hKRUPYrAQoE",
+"nome": "Two Steps From Hell — “Victory”",
+"momento": "Virada final: a vitória está ao alcance",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "x5Q_TSNk-p4",
+"nome": "Two Steps From Hell — “Protectors of the Earth”",
+"momento": "Virada: todos juntos contra o chefe",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "BuYf0taXoNw",
+"nome": "Klaus Badelt — “He’s a Pirate”",
+"momento": "Virada com ousadia e bom humor",
+"cena": "RAM",
+"tm": [
+"cin",
+"mar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "IpPIK4T068s",
+"nome": "John Powell — “Test Drive” (Como Treinar o Seu Dragão)",
+"momento": "Esforço heroico fora da luta: voo, fuga ousada, salto impossível",
+"cena": "RAF",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "vsMWVW4xtwI",
+"nome": "John Williams — “A Marcha Imperial”",
+"momento": "Imponência: algo maior que os jogadores chega",
+"cena": "LGM",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "OzLhXesNkCI",
+"nome": "Hans Zimmer — “Dream Is Collapsing” (A Origem)",
+"momento": "Imponência: o mundo desaba ao redor",
+"cena": "LGM",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": [
+"solenidade"
+]
+},
+{
+"k": "k4zh8RwhjZ0",
+"nome": "Jóhann Jóhannsson — “The Beast” (Sicario)",
+"momento": "Perigo que se aproxima devagar, tensão sem luta",
+"cena": "LGM",
+"tm": [
+"nr",
+"cin",
+"exp",
+"inv"
+],
+"voc": 0,
+"emocao_atual": [
+"tensao"
+]
+},
+{
+"k": "D_2bluVPsb0",
+"nome": "John Williams — “Duel of the Fates”",
+"momento": "Combate pesado, coro e urgência",
+"cena": "RGM",
+"tm": [
+"cin"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "akggf50-mRI",
+"nome": "Junkie XL — “Brothers in Arms” (Mad Max)",
+"momento": "Combate em movimento, perseguição",
+"cena": "RGM",
+"tm": [
+"cin",
+"per"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "c56t7upa8Bk",
+"nome": "Hans Zimmer — “Time” (A Origem)",
+"momento": "Determinação: a decisão antes do último esforço",
+"cena": "LAM",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": [
+"esperanca"
+]
+},
+{
+"k": "q5cw38y5Ajo",
+"nome": "Evan Call — “One Last Adventure” (Frieren)",
+"momento": "Determinação: partir para a última luta juntos",
+"cena": "LAM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"esperanca"
+]
+},
+{
+"k": "mQQKZ5cgybU",
+"nome": "Hans Zimmer e Lisa Gerrard — “Now We Are Free”",
+"momento": "Esperança depois da luta, despedida",
+"cena": "LAF",
+"tm": [
+"cin"
+],
+"voc": 1,
+"emocao_atual": [
+"esperanca"
+]
+},
+{
+"k": "52iOdAVU4C8",
+"nome": "Mussorgsky — “Uma Noite no Monte Calvo”",
+"momento": "Pânico e fuga: o perigo vem de todos os lados",
+"cena": "RGF",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": [
+"tensao"
+]
+},
+{
+"k": "n1VJ39nVIBk",
+"nome": "Hans Zimmer — “Supermarine” (Dunkirk)",
+"momento": "Pânico e fuga: o tempo acabando, a tensão que não para de subir",
+"cena": "RGF",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": [
+"tensao"
+]
+},
+{
+"k": "l6kqu2mk-Kw",
+"nome": "Smetana — “O Moldava”",
+"momento": "Leveza em movimento: viagem pelo rio, estrada que corre",
+"cena": "RMF",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": [
+"maravilha"
+]
+},
+{
+"k": "zcogD-hHEYs",
+"nome": "Mendelssohn — Abertura “As Hébridas”",
+"momento": "Leveza em movimento: travessia pelo mar e pela costa",
+"cena": "RMF",
+"tm": [
+"de",
+"cla",
+"ir"
+],
+"voc": 0,
+"emocao_atual": [
+"maravilha"
+]
+},
+{
+"k": "cVYH-7QGE-A",
+"nome": "Debussy — “Arabesque nº 1”",
+"momento": "Leveza em movimento: algo mágico e delicado acontecendo",
+"cena": "RMF",
+"tm": [
+"fr",
+"pia"
+],
+"voc": 0,
+"emocao_atual": [
+"maravilha"
+]
+},
+{
+"k": "ZJR8tuO-mIU",
+"nome": "John Powell — “Romantic Flight” (Como Treinar o Seu Dragão)",
+"momento": "Esforço heroico: voo, descoberta, o mundo visto do alto",
+"cena": "RAF",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": [
+"maravilha"
+]
+},
+{
+"k": "m6uCJ0DNUWE",
+"nome": "Joe Hisaishi — “The Girl Who Fell from the Sky” (Laputa)",
+"momento": "Esforço heroico: alguém cai do céu, é preciso agir já",
+"cena": "RAF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"maravilha"
+]
+},
+{
+"k": "gcQVMhL-PgY",
+"nome": "Bernard Herrmann — “The Murder” (Psicose)",
+"momento": "Horror em ação: o golpe de surpresa, o grito",
+"cena": "REF",
+"tm": [
+"cin",
+"exp",
+"inv"
+],
+"voc": 0,
+"emocao_atual": [
+"tensao"
+]
+},
+{
+"k": "Wtq5iCxCIdU",
+"nome": "Penderecki — “Polymorphia”",
+"momento": "Horror em ação: algo antinatural se mexe",
+"cena": "REF",
+"tm": [
+"ru",
+"exp",
+"inv"
+],
+"voc": 0,
+"emocao_atual": [
+"tensao"
+]
+},
+{
+"k": "aAi5FHSkUAQ",
+"nome": "Hans Zimmer — “Chevaliers de Sangreal” (O Código Da Vinci)",
+"momento": "Determinação solene: a revelação que dá coragem",
+"cena": "LAM",
+"tm": [
+"cin"
+],
+"voc": 1,
+"emocao_atual": [
+"solenidade"
+]
+},
+{
+"k": "fE0RbPsC9uE",
+"nome": "Sibelius — “Finlândia”",
+"momento": "Determinação solene: o hino antes da última batalha",
+"cena": "LAM",
+"tm": [
+"nr",
+"cla"
+],
+"voc": 0,
+"emocao_atual": [
+"solenidade"
+]
+},
+{
+"k": "2WfaotSK3mI",
+"nome": "Satie — “Gymnopédie nº 1”",
+"momento": "Fundo calmo com pulso: taverna, conversa, descanso",
+"cena": "LMF",
+"tm": [
+"fr",
+"pia",
+"lar"
+],
+"voc": 0,
+"emocao_atual": [
+"calma"
+]
+},
+{
+"k": "Dh9bUD-hC0A",
+"nome": "Ravel — “Boléro”",
+"momento": "Fundo com pulso que cresce: preparação, tensão que acumula",
+"cena": "LMM",
+"tm": [
+"fr",
+"es",
+"cla"
+],
+"voc": 0,
+"emocao_atual": [
+"tensao"
+]
+},
+{
+"k": "5Ah3iPXdLn8",
+"nome": "John Williams — Tema de “A Lista de Schindler” (violino)",
+"momento": "Luto sereno, sem fúria",
+"cena": "LGF",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": [
+"tristeza"
+]
+},
+{
+"k": "4SRAlF_JYS4",
+"nome": "Albinoni/Giazotto — Adagio em Sol menor",
+"momento": "Dor lenta, cordas e órgão",
+"cena": "LGF",
+"tm": [
+"it",
+"cla"
+],
+"voc": 0,
+"emocao_atual": [
+"tristeza"
+]
+},
+{
+"k": "CU9RgI9j7Do",
+"nome": "Chopin — Prelúdio nº 4 em Mi menor",
+"momento": "Piano curto, quase um cortejo fúnebre",
+"cena": "LGF",
+"tm": [
+"cla",
+"pia"
+],
+"voc": 0,
+"emocao_atual": [
+"tristeza"
+]
+},
+{
+"k": "vTFngQBB3uQ",
+"nome": "Rachmaninoff — Vocalise",
+"momento": "Lamento sem palavras",
+"cena": "LGF",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 1,
+"emocao_atual": [
+"tristeza"
+]
+},
+{
+"k": "CQ8zglIXZi8",
+"nome": "Einaudi — “Nuvole Bianche”",
+"momento": "Piano de lembrança doce",
+"cena": "LMF",
+"tm": [
+"it",
+"pia",
+"lar"
+],
+"voc": 0,
+"emocao_atual": [
+"saudade",
+"calma"
+]
+},
+{
+"k": "-Bxpm0EmOMU",
+"nome": "Debussy — “Clair de Lune”",
+"momento": "Noite, lua, memória",
+"cena": "LMF",
+"tm": [
+"fr",
+"pia"
+],
+"voc": 0,
+"emocao_atual": [
+"saudade",
+"calma"
+]
+},
+{
+"k": "lqZehFAwoTM",
+"nome": "Satie — “Gnossienne nº 1”",
+"momento": "Melancolia estranha e suspensa",
+"cena": "",
+"tm": [
+"fr",
+"pia",
+"inv",
+"lar"
+],
+"voc": 0,
+"emocao_atual": [
+"saudade"
+]
+},
+{
+"k": "oK3J0xI_KaY",
+"nome": "Hisaishi/Kimura — “Itsumo Nando Demo” (Viagem de Chihiro)",
+"momento": "Saudade que consola",
+"cena": "",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 1,
+"emocao_atual": [
+"saudade"
+]
+},
+{
+"k": "6lRqY7eu0BU",
+"nome": "Morricone — Tema de Amor de “Cinema Paradiso”",
+"momento": "Nostalgia de um tempo que passou",
+"cena": "LMF",
+"tm": [
+"it",
+"cin"
+],
+"voc": 0,
+"emocao_atual": [
+"saudade"
+]
+},
+{
+"k": "NvryolGa19A",
+"nome": "Yann Tiersen — “Comptine d’un autre été”",
+"momento": "Infância ao piano",
+"cena": "LMF",
+"tm": [
+"fr",
+"pia",
+"lar"
+],
+"voc": 0,
+"emocao_atual": [
+"saudade"
+]
+},
+{
+"k": "5Ls8-pk4IS4",
+"nome": "Sibelius — “Valse Triste”",
+"momento": "Valsa de despedida, agridoce",
+"cena": "LGF",
+"tm": [
+"nr",
+"cla"
+],
+"voc": 0,
+"emocao_atual": [
+"saudade"
+]
+},
+{
+"k": "lArnKBTe82I",
+"nome": "Morricone — “Gabriel’s Oboe” (A Missão)",
+"momento": "Consolo sereno, oboé e cordas",
+"cena": "LAF",
+"tm": [
+"it",
+"cin"
+],
+"voc": 0,
+"emocao_atual": [
+"esperanca",
+"solenidade"
+]
+},
+{
+"k": "7iM5dymBBI4",
+"nome": "Elgar — “Nimrod” (Variações Enigma)",
+"momento": "Dignidade e abraço, crescendo suave",
+"cena": "LGF",
+"tm": [
+"cla",
+"lar"
+],
+"voc": 0,
+"emocao_atual": [
+"esperanca",
+"solenidade"
+]
+},
+{
+"k": "ouVXykPJqvI",
+"nome": "Marianelli — “Dawn” (Orgulho e Preconceito)",
+"momento": "Amanhecer, piano leve",
+"cena": "LMF",
+"tm": [
+"cin",
+"lar"
+],
+"voc": 0,
+"emocao_atual": [
+"esperanca"
+]
+},
+{
+"k": "fSToaUbll7k",
+"nome": "Debussy — “Rêverie”",
+"momento": "Devaneio calmo ao piano",
+"cena": "LMF",
+"tm": [
+"fr",
+"pia",
+"lar"
+],
+"voc": 0,
+"emocao_atual": [
+"calma"
+]
+},
+{
+"k": "-M9PnC6uJVs",
+"nome": "Ólafur Arnalds — “Near Light”",
+"momento": "Piano e cordas bem baixinho",
+"cena": "",
+"tm": [
+"nr",
+"pia",
+"inv"
+],
+"voc": 0,
+"emocao_atual": [
+"calma"
+]
+},
+{
+"k": "7GlsxNI4LVI",
+"nome": "Hans Zimmer — “Cornfield Chase” (Interestelar)",
+"momento": "Campo aberto, órgão e crescendo",
+"cena": "",
+"tm": [
+"cin"
+],
+"voc": 0,
+"emocao_atual": [
+"maravilha"
+]
+},
+{
+"k": "oc3Cq89P97Y",
+"nome": "Clint Mansell — “Lux Aeterna”",
+"momento": "Cordas que sobem sem parar",
+"cena": "",
+"tm": [
+"cin",
+"exp",
+"inv"
+],
+"voc": 0,
+"emocao_atual": [
+"tensao"
+]
+},
+{
+"k": "CkL1hdL40i0",
+"nome": "Tallis — “Spem in alium” (40 vozes)",
+"momento": "Coro enorme, sagrado",
+"cena": "",
+"tm": [
+"cla",
+"sac"
+],
+"voc": 1,
+"emocao_atual": [
+"solenidade"
+]
+},
+{
+"k": "kG8MojbMyWw",
+"nome": "Fauré — “In Paradisum” (Réquiem)",
+"momento": "Coro suave, despedida luminosa",
+"cena": "",
+"tm": [
+"fr",
+"sac"
+],
+"voc": 1,
+"emocao_atual": [
+"solenidade"
+]
+},
+{
+"k": "jGQ68JIXVWQ",
+"nome": "Barber — “Agnus Dei” (coro)",
+"momento": "Coro lento e grave",
+"cena": "",
+"tm": [
+"cla"
+],
+"voc": 1,
+"emocao_atual": [
+"solenidade"
+]
+},
+{
+"k": "9ZsnQDRNjrc",
+"nome": "Lauridsen — “O Magnum Mysterium”",
+"momento": "Coro luminoso e quieto",
+"cena": "",
+"tm": [
+"sac"
+],
+"voc": 1,
+"emocao_atual": [
+"solenidade"
+]
+},
+{
+"k": "cHmIJ8ZiMa4",
+"nome": "Hisaishi — “Sanpo” (Meu Vizinho Totoro, piano)",
+"momento": "Passeio alegre",
+"cena": "LMF",
+"tm": [
+"jp",
+"pia",
+"ani",
+"lar"
+],
+"voc": 0,
+"emocao_atual": [
+"alegria"
+]
+},
+{
+"k": "BAtLdmalqhg",
+"nome": "Hisaishi — Tema de “Kiki” (LSO)",
+"momento": "Voo e manhã de sol",
+"cena": "",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0,
+"emocao_atual": [
+"alegria"
+]
+},
+{
+"k": "UhPBT0dA_oA",
+"nome": "Mozart — “Eine kleine Nachtmusik”, 1º mov.",
+"momento": "Elegância animada",
+"cena": "",
+"tm": [
+"de",
+"cla",
+"cor"
+],
+"voc": 0,
+"emocao_atual": [
+"alegria"
+]
+},
+{
+"k": "Ep0_KTp8ofU",
+"nome": "Tradicional (França) — “French Accordion Waltz & Cancan” (acordeão)",
+"momento": "Valsa musette e cancan numa praça parisiense em dia de feira.",
+"cena": "RAM",
+"tm": [
+"fr"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "NJCLYpgZQdg",
+"nome": "Yann Tiersen — “La Valse d’Amélie”",
+"momento": "Valsa de acordeão e piano para um bairro encantado e nostálgico.",
+"cena": "RMF",
+"tm": [
+"fr",
+"lar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "0jHCQSlGqaM",
+"nome": "Offenbach — “Can-Can” (Orfeu no Inferno)",
+"momento": "Cancan de cabaré: taverna animada, baile e confusão.",
+"cena": "RAM",
+"tm": [
+"fr",
+"cla",
+"cor"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "v15cfwcjPuk",
+"nome": "Louiguy — “La Vie en Rose” (versão instrumental)",
+"momento": "Acordeão romântico num café à beira do Sena.",
+"cena": "LMF",
+"tm": [
+"fr",
+"lar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "qKclNgUa0dA",
+"nome": "Miles Davis — “Générique” (Ascenseur pour l’échafaud)",
+"momento": "Trompete noir sob chuva fina: investigação noturna em cidade grande.",
+"cena": "LEF",
+"tm": [
+"inv",
+"fr"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "8CYOqnN8ueo",
+"nome": "Tradicional (Nápoles) — “Tarantella Napoletana” (bandolim)",
+"momento": "Tarantela de bandolim: festa de rua e vinho numa vila italiana.",
+"cena": "RAM",
+"tm": [
+"it"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "T1ygjowGaPo",
+"nome": "Nino Rota — “The Godfather Waltz / Love Theme”",
+"momento": "Valsa siciliana de mandolim e cordas: intriga familiar e salão.",
+"cena": "LMF",
+"tm": [
+"it",
+"cor",
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "c7O91GDWGPU",
+"nome": "Rossini — Abertura de “Guilherme Tell” (Final)",
+"momento": "Galope orquestral: perseguição a cavalo e carga heroica.",
+"cena": "RAM",
+"tm": [
+"it",
+"cla",
+"fa"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "dqj1oyPwOKU",
+"nome": "Nino Rota — “A Time for Us” (Romeu e Julieta), piano",
+"momento": "Tema de amor terno para reencontro e confidências.",
+"cena": "LMF",
+"tm": [
+"it",
+"lar",
+"pia"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "dp-CUciYccQ",
+"nome": "Paco de Lucía — “Entre dos aguas” (Ben Woods, violão flamenco)",
+"momento": "Rumba flamenca de violão: noite andaluza em pátio de taverna.",
+"cena": "RMM",
+"tm": [
+"es"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "PZeTKfpFfOI",
+"nome": "Tárrega — “Recuerdos de la Alhambra” (Goran Krivokapić)",
+"momento": "Tremolo de violão clássico: palácio mouro ao entardecer.",
+"cena": "LMF",
+"tm": [
+"es",
+"lar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "MvF8XWr17nw",
+"nome": "Albéniz — “Asturias (Leyenda)”, violão",
+"momento": "Ostinato espanhol tenso: duelo ou perseguição noturna.",
+"cena": "RGM",
+"tm": [
+"es"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "3uhWP_EaQ_k",
+"nome": "Sarasate — “Zigeunerweisen” (Op. 20)",
+"momento": "Violino virtuoso de inspiração cigana: festa e paixão.",
+"cena": "RAM",
+"tm": [
+"es",
+"cig",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "EjO_4c8QLag",
+"nome": "Tradicional (Irlanda) — “Port na bPúcaí” (slow air, gaita uilleann, Patrick D’Arcy)",
+"momento": "Lamento irlandês de gaita: neblina, luto e charneca.",
+"cena": "LGF",
+"tm": [
+"ir"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "RL69holjacc",
+"nome": "Tradicional (Irlanda) — “An Bonnán Buí” (gaita uilleann, Chris McMullan)",
+"momento": "Ária lenta de gaita: viagem pelo campo irlandês.",
+"cena": "LMF",
+"tm": [
+"ir"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "Dm3EpfuxuG0",
+"nome": "Tradicional (Irlanda) — “The Limerick Lament” (slow air, gaita uilleann)",
+"momento": "Lamento de gaita para despedidas.",
+"cena": "LGF",
+"tm": [
+"ir"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "nn2_wIKW4wY",
+"nome": "Tradicional (Irlanda) — “Mourne Silent Valley” (instrumental celta)",
+"momento": "Vale silencioso, flauta e cordas celtas.",
+"cena": "LMF",
+"tm": [
+"ir"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "4w1Ts52EAm0",
+"nome": "Tradicional (Escócia) — “The Skye Boat Song” (Leyna Robinson-Stone)",
+"momento": "Travessia calma de barco entre ilhas escocesas.",
+"cena": "LMF",
+"tm": [
+"ir"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "9HHbijDEHd8",
+"nome": "Tradicional (Escócia) — “Skye Boat Song” (gaita de foles)",
+"momento": "Gaita de foles solene para cortejo ou lembrança.",
+"cena": "LGF",
+"tm": [
+"ir"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "fHzhDKwYP2s",
+"nome": "Johann Strauss II — “O Danúbio Azul” (Mehta, Filarmônica de Viena)",
+"momento": "Valsa vienense: grande baile de salão.",
+"cena": "RMF",
+"tm": [
+"de",
+"cor",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "1iNv57Slgjk",
+"nome": "Handel — “Alla Hornpipe” (Water Music, Suíte nº 2)",
+"momento": "Fanfarra barroca de corte: entrada triunfal num banquete.",
+"cena": "RAM",
+"tm": [
+"de",
+"cor",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "-zoBsHolsbE",
+"nome": "J. S. Bach — Concerto de Brandemburgo nº 3, Allegro",
+"momento": "Cordas barrocas em movimento: salão de nobres e intriga.",
+"cena": "RAM",
+"tm": [
+"de",
+"cor",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "E2j-frfK-yg",
+"nome": "J. S. Bach — “Ária na Corda Sol” (orquestra de cordas)",
+"momento": "Cordas serenas: recepção solene ou capela.",
+"cena": "LMF",
+"tm": [
+"de",
+"cor",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "p-vdnPUQB1s",
+"nome": "Brahms — Dança Húngara nº 5 (instrumental)",
+"momento": "Dança rápida e voluptuosa de taverna.",
+"cena": "RAM",
+"tm": [
+"de",
+"cig",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "x9nTTU-pMX8",
+"nome": "Norbert Gälle — “Böhmischer Traum” (polca)",
+"momento": "Polca de banda de metais: festa de aldeia e cerveja.",
+"cena": "RAM",
+"tm": [
+"de"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "x85lDFtWKBg",
+"nome": "Tchaikovsky — “Valsa das Flores” (Quebra-Nozes)",
+"momento": "Valsa de salão encantado.",
+"cena": "RMF",
+"tm": [
+"cor",
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "lgh68Swuak0",
+"nome": "Pachelbel — “Cânone em Ré”",
+"momento": "Cerimônia, casamento ou entrada solene.",
+"cena": "LMF",
+"tm": [
+"cor",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "VVXznPtd6qU",
+"nome": "Tradicional (Rússia) — “Kalinka” (Orquestra de Balalaicas Ossipov)",
+"momento": "Dança russa acelerada: taverna de inverno e vodka.",
+"cena": "RAM",
+"tm": [
+"ru"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "FLUQ7REEHII",
+"nome": "Rimsky-Korsakov — “O Voo do Besouro”",
+"momento": "Enxame ou perseguição frenética.",
+"cena": "RAM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "-EiDCi1T0wo",
+"nome": "Tchaikovsky — Abertura 1812",
+"momento": "Batalha e vitória: canhões e sinos.",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "y3Nz87N1Cds",
+"nome": "Borodin — “Danças Polovtsianas” (Allegro con spirito)",
+"momento": "Danças de acampamento nômade das estepes.",
+"cena": "RAM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "clZ9t9zDcfc",
+"nome": "Tchaikovsky — “O Lago dos Cisnes”",
+"momento": "Tema de cisnes: lago nevoento e melancolia.",
+"cena": "LGF",
+"tm": [
+"ru",
+"cor",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "6CvVgTPygt0",
+"nome": "Theodorakis — “Dança de Zorba” (sirtaki)",
+"momento": "Sirtaki que acelera: festa à beira do mar Egeu.",
+"cena": "RAM",
+"tm": [
+"gr"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "g4gV84CwM7c",
+"nome": "Tradicional (Grécia) — “To Zeibekiko tis Evdokias” (bouzouki)",
+"momento": "Zeibekiko solitário: taverna grega à noite.",
+"cena": "LGM",
+"tm": [
+"gr"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "GsikDYoIdHY",
+"nome": "Tradicional (Grécia) — “Aponi Zoi” (hasapiko, bouzouki)",
+"momento": "Hasapiko cadenciado de porto.",
+"cena": "RMM",
+"tm": [
+"gr"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "nq0jE512XUk",
+"nome": "Theodorakis — “Zorba” (sirtaki, bouzouki)",
+"momento": "Variação de bouzouki da mesma dança.",
+"cena": "RAM",
+"tm": [
+"gr"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "DcH3NMvXFI8",
+"nome": "Tradicional (Grécia) — “Taximi e Zeibekiko” (bouzouki)",
+"momento": "Improviso de bouzouki em taverna.",
+"cena": "LMM",
+"tm": [
+"gr"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "brEzFM8m__A",
+"nome": "Marcel Khalifé — “Taqasim” (oud)",
+"momento": "Taqsim de oud: bazar, deserto, mistério.",
+"cena": "LEF",
+"tm": [
+"ar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "3bgxx3MnOTc",
+"nome": "Tradicional (mundo árabe) — “Oud Taqsim” (oud solo)",
+"momento": "Improviso de oud ao entardecer.",
+"cena": "LEF",
+"tm": [
+"ar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "5Thvk4h_25g",
+"nome": "Naseer Shamma — “Taqsim em maqam Rast” (oud)",
+"momento": "Oud solo contemplativo.",
+"cena": "LMF",
+"tm": [
+"ar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "vCoamCcB8XM",
+"nome": "Marcel Khalifa — “Caress” (Oud Quartet)",
+"momento": "Quarteto de oud: pátio de palácio.",
+"cena": "LMF",
+"tm": [
+"ar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "CcZw2yeKZho",
+"nome": "Naseer Shamma — “Master of Oud” (oud)",
+"momento": "Oud virtuoso para cenas de cidade antiga.",
+"cena": "LMF",
+"tm": [
+"ar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "jJJqJhyG750",
+"nome": "Ravi Shankar e Alla Rakha — “Raga Yaman Manj” (sitar)",
+"momento": "Sitar e tabla: templo e mercado.",
+"cena": "LMM",
+"tm": [
+"ia"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "p-ijCe1xRWQ",
+"nome": "Ravi Shankar — “Raga Yaman Kalyan” (sitar, 1974)",
+"momento": "Sitar crescente, de alap a gat.",
+"cena": "LMM",
+"tm": [
+"ia"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "V7NisVEE0oM",
+"nome": "Ravi Shankar e Kumar Bose — “Raga Sindhi Bhairavi” (sitar)",
+"momento": "Sitar e tabla de tom devocional.",
+"cena": "LMF",
+"tm": [
+"ia"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "rQphif7Lh8E",
+"nome": "Ravi Shankar — “Morning Meditation Ragas” (sitar)",
+"momento": "Sitar matinal: amanhecer em santuário.",
+"cena": "LMF",
+"tm": [
+"ia"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "AIN-igA2jMI",
+"nome": "Huang Haihuai — “Sai Ma” (Corrida de Cavalos), erhu e piano (Adam Liu)",
+"momento": "Cavalgada de erhu: festival na estepe.",
+"cena": "RAM",
+"tm": [
+"cn"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "kTUWpTrPCpQ",
+"nome": "Tradicional (China) — “Shi Mian Mai Fu” (Emboscada pelos Dez Lados), pipa",
+"momento": "Batalha de pipa: emboscada e cerco.",
+"cena": "RGM",
+"tm": [
+"cn"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "0gJGV56NVIg",
+"nome": "Tradicional (China) — “Chun Jiang Hua Yue Ye” (Luar sobre o Rio na Primavera)",
+"momento": "Luar sobre o rio: contemplação e viagem.",
+"cena": "LMF",
+"tm": [
+"cn"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "ehvRAQeDdnQ",
+"nome": "Abing (Hua Yanjun) — “Er Quan Ying Yue” (erhu, Zhu Changyao)",
+"momento": "Erhu de lamento: despedida e saudade.",
+"cena": "LGF",
+"tm": [
+"cn"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "ffCKlqWOewo",
+"nome": "Tradicional (China) — “Gao Shan Liu Shui” (guzheng)",
+"momento": "Montanhas e águas: jardim ou mosteiro.",
+"cena": "LMF",
+"tm": [
+"cn"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "JDzO50i74B8",
+"nome": "Tradicional (Japão) — “Sakura Sakura” (koto)",
+"momento": "Koto tradicional: jardim em flor.",
+"cena": "LMF",
+"tm": [
+"jp"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "18nrzwJ1AsI",
+"nome": "Yatsuhashi Kengyō — “Rokudan no Shirabe” (koto)",
+"momento": "Koto clássico de corte.",
+"cena": "LMF",
+"tm": [
+"jp"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "ghh09xhRvSM",
+"nome": "Tradicional (Japão) — “Sakura” (koto, shakuhachi, cordas e taiko)",
+"momento": "Cena de tensão em castelo japonês.",
+"cena": "RMM",
+"tm": [
+"jp"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "P-FjnA22FNI",
+"nome": "Pixinguinha — “Cochichando” (Choro da Gávea)",
+"momento": "Roda de choro: festa de rua.",
+"cena": "RAM",
+"tm": [
+"br"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "wcHgl0WDRWA",
+"nome": "Pixinguinha — “Abelardo” (choro)",
+"momento": "Choro suave de cavaquinho e flauta.",
+"cena": "RMM",
+"tm": [
+"br"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "vP8Uo5iLNNM",
+"nome": "Pixinguinha — “Teu Aniversário” (Jacob do Bandolim)",
+"momento": "Bandolim brilhante de comemoração.",
+"cena": "RMF",
+"tm": [
+"br",
+"lar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "M_7Im_Ds0Dw",
+"nome": "Pixinguinha — “Lamentos” (Jacob do Bandolim, 1951)",
+"momento": "Choro lamentoso e tranquilo.",
+"cena": "LMF",
+"tm": [
+"br"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "NbEoSCp6RxM",
+"nome": "Pixinguinha — “Um a Zero” (versão de Garoto, 1949)",
+"momento": "Choro ligeiro: corrida e travessura.",
+"cena": "RAM",
+"tm": [
+"br"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "7zyWKsHps-w",
+"nome": "Baden Powell — “Samba em Prelúdio” (violão)",
+"momento": "Violão brasileiro noturno.",
+"cena": "LMF",
+"tm": [
+"br"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "Vkp0vV8dZVY",
+"nome": "Tradicional (México) — “Jarabe Tapatío” (mariachi)",
+"momento": "Mariachi de festa.",
+"cena": "RAM",
+"tm": [
+"mx"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "QQTSNF27Gq0",
+"nome": "Tradicional (México) — “Cielito Lindo” (mariachi, instrumental)",
+"momento": "Mariachi suave de praça.",
+"cena": "RMM",
+"tm": [
+"mx"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "_XJg1atNA9k",
+"nome": "Piazzolla — “Oblivion” (bandoneón solo)",
+"momento": "Tango melancólico: milonga vazia.",
+"cena": "LGF",
+"tm": [
+"mx"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "DaaFzHueoQ8",
+"nome": "Astor Piazzolla — “Libertango”",
+"momento": "Tango tenso e rítmico: duelo de salão.",
+"cena": "RGM",
+"tm": [
+"mx"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "bSKLz0lgfQA",
+"nome": "Juan D’Arienzo — “La Cumparsita” (instrumental, 1971)",
+"momento": "Tango clássico de salão.",
+"cena": "RAM",
+"tm": [
+"mx"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "xhYGqp2tDhc",
+"nome": "Tradicional (Suécia) — “Palidorian” (nyckelharpa)",
+"momento": "Harpa de chave sueca: floresta de bétulas.",
+"cena": "LMF",
+"tm": [
+"nr"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "AibjpArWl40",
+"nome": "Grieg — “Morning Mood” (Peer Gynt)",
+"momento": "Amanhecer nórdico.",
+"cena": "LMF",
+"tm": [
+"nr",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "js1wkxze-M0",
+"nome": "Grieg — “Dança de Anitra” (Peer Gynt)",
+"momento": "Dança de salão fechado.",
+"cena": "RMM",
+"tm": [
+"nr",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "w4F9hC6LnVo",
+"nome": "Tradicional (Suécia) — “Polska efter Wesslén” (nyckelharpa)",
+"momento": "Polska de aldeia.",
+"cena": "RMM",
+"tm": [
+"nr"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "DyzopylT-Yg",
+"nome": "Tradicional (Suécia) — “Trollpolska”",
+"momento": "Polska sueca para taverna ou floresta.",
+"cena": "RMM",
+"tm": [
+"nr"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "h6cMS165MZQ",
+"nome": "Trevor Morris — “Ragnar’s Theme” (Vikings)",
+"momento": "Tema de saga viking.",
+"cena": "RGM",
+"tm": [
+"nr",
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "rNL70HVRgqw",
+"nome": "Tradicional (Mongólia) — “Galloping Horses” (morin khuur)",
+"momento": "Galope de cavalos nas estepes.",
+"cena": "RAM",
+"tm": [
+"ca"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "ImlR4HNTLPc",
+"nome": "Tradicional (Mongólia) — “Jonon Har Yavdal” (morin khuur)",
+"momento": "Violino de cabeça de cavalo.",
+"cena": "RMM",
+"tm": [
+"ca"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "aAq7sUBdBKY",
+"nome": "Kurmangazy — “Adai” (dombra)",
+"momento": "Küi cazaque.",
+"cena": "RMM",
+"tm": [
+"ca"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "GEs0lZacuFE",
+"nome": "Kurmangazy — “Adai” (dombra, Hamit Rayimbergenov)",
+"momento": "Küi cazaque em outra execução.",
+"cena": "RMM",
+"tm": [
+"ca"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "cDG9g62nOlw",
+"nome": "Tradicional (Ásia Central) — dombra cazaque e morin khuur (dueto)",
+"momento": "Dueto das estepes.",
+"cena": "LMF",
+"tm": [
+"ca"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "ohFg6O9r8U4",
+"nome": "Angelo Badalamenti — “Laura Palmer’s Theme”",
+"momento": "Jazz sombrio e etéreo.",
+"cena": "LEF",
+"tm": [
+"inv"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "I2ZWcwy12lk",
+"nome": "Anton Karas — “Harry Lime Theme” (O Terceiro Homem)",
+"momento": "Cítara em ruas de pós-guerra.",
+"cena": "RMM",
+"tm": [
+"inv"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "Bx4aK-YsPeU",
+"nome": "Bernard Herrmann — “Taxi Driver”",
+"momento": "Saxofone noir.",
+"cena": "LEF",
+"tm": [
+"inv"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "mTrhmhAQnsM",
+"nome": "Vangelis — “Blade Runner Blues”",
+"momento": "Sintetizador noir.",
+"cena": "LEF",
+"tm": [
+"inv",
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "DY7jd_T7LQ0",
+"nome": "Miles Davis — “'Round Midnight”",
+"momento": "Trompete noturno.",
+"cena": "LMF",
+"tm": [
+"inv"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "0xyxdtuDJk0",
+"nome": "Elmer Bernstein — “Os Sete Homens e um Destino” (1960)",
+"momento": "Cavalgada de pistoleiros.",
+"cena": "RAM",
+"tm": [
+"fa",
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "Fj7l6xZj400",
+"nome": "Morricone — “Três Homens em Conflito” (tema)",
+"momento": "Duelo no deserto.",
+"cena": "RAM",
+"tm": [
+"fa",
+"it"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "yyV_eb3p3Zw",
+"nome": "Morricone — “Por uns Dólares a Mais” (tema)",
+"momento": "Tensão de duelo.",
+"cena": "RGM",
+"tm": [
+"fa",
+"it"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "HjjDOdaFZg0",
+"nome": "Morricone — “Por um Punhado de Dólares” (tema)",
+"momento": "Assobio de pistoleiro.",
+"cena": "RGM",
+"tm": [
+"fa",
+"it"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "lCCkWi0gDoM",
+"nome": "Morricone — “Era uma Vez no Oeste” (violão)",
+"momento": "Violão de planície.",
+"cena": "LMF",
+"tm": [
+"fa",
+"it"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "xfHLvHhaA2E",
+"nome": "Morricone — “Era uma Vez no Oeste” (tema principal)",
+"momento": "Tema com vocalise de soprano.",
+"cena": "LGF",
+"tm": [
+"fa",
+"it"
+],
+"voc": 1,
+"emocao_atual": []
+},
+{
+"k": "PQ_KEVA9Hvs",
+"nome": "Jerome Moross — “The Big Country” (violão)",
+"momento": "Galope de pradaria.",
+"cena": "RMM",
+"tm": [
+"fa"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "dMafFIP-Les",
+"nome": "Anônimo (séc. XIII) — “La Seconde Estampie Royal” (alaúde medieval)",
+"momento": "Dança de corte.",
+"cena": "LMM",
+"tm": [
+"med"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "qQ0HZpR1giQ",
+"nome": "Tradicional (medieval) — “Saltarello” (alaúde, castelo de Narva)",
+"momento": "Dança de taverna.",
+"cena": "RAM",
+"tm": [
+"med"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "xC-oWY6iUA8",
+"nome": "Anônimo (Itália medieval) — “Saltarello” (alaúde renascentista)",
+"momento": "Dança saltada.",
+"cena": "RAM",
+"tm": [
+"med",
+"it"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "OCpF2cwm_04",
+"nome": "Anônimo — “Greensleeves” (alaúde renascentista, Daniel Estrem)",
+"momento": "Balada de alaúde.",
+"cena": "LMF",
+"tm": [
+"med",
+"ir"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "qZleZ9bHJEM",
+"nome": "Marcin Przybyłowicz e Mikolai Stroinski — “The Fields of Ard Skellig” (Witcher 3, instrumental)",
+"momento": "Campos nórdicos.",
+"cena": "LMF",
+"tm": [
+"med",
+"gam"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "LV7n4MLTBm4",
+"nome": "Ensemble Loïdhana — “Estampies et Danses Royales”",
+"momento": "Danças medievais.",
+"cena": "LMM",
+"tm": [
+"med"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "9UfT0jVzNkw",
+"nome": "Hans Zimmer — “The Organ of Davy Jones”",
+"momento": "Órgão do Davy Jones.",
+"cena": "LGM",
+"tm": [
+"mar",
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "8mlny-duG4c",
+"nome": "Hans Zimmer — “One Day” (Piratas do Caribe 3)",
+"momento": "Aventura em alto-mar.",
+"cena": "RAM",
+"tm": [
+"mar",
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "IFSqjyigczU",
+"nome": "Tradicional (marinheiros) — “Drunken Sailor” (rabeca)",
+"momento": "Cantiga de marujos.",
+"cena": "RAM",
+"tm": [
+"mar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "1a6VgkE7Sjw",
+"nome": "Tradicional (marinheiros) — medley de shanties (acordeão)",
+"momento": "Acordeão de marinheiros.",
+"cena": "RAM",
+"tm": [
+"mar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "dL33KfrYalE",
+"nome": "Vittorio Monti — “Csárdás” (Szalai Hungarian Gypsy Band)",
+"momento": "Czardas de violino cigano.",
+"cena": "RAM",
+"tm": [
+"cig"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "gQfsSHunNl0",
+"nome": "Vittorio Monti — “Csárdás” (violino, Sándor Lakatos)",
+"momento": "Violino virtuoso.",
+"cena": "RAM",
+"tm": [
+"cig"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "OSRYcUBtlU0",
+"nome": "Vittorio Monti — “Csárdás” (versão de violino)",
+"momento": "Czardas.",
+"cena": "RAM",
+"tm": [
+"cig",
+"cla"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "vblbilRoJlQ",
+"nome": "Adrian von Ziegler — “Elfenreigen”",
+"momento": "Dança de elfos.",
+"cena": "LMF",
+"tm": [
+"elf"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "DS0IRxtWH3g",
+"nome": "Adrian von Ziegler — “Forest Folk”",
+"momento": "Povo da floresta.",
+"cena": "LMF",
+"tm": [
+"elf"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "kxnmtHQy0-Y",
+"nome": "Adrian von Ziegler — “Fairy Forest”",
+"momento": "Floresta encantada.",
+"cena": "LMF",
+"tm": [
+"elf"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "k3PqqcmWYas",
+"nome": "Howard Shore — “Many Meetings” (A Sociedade do Anel)",
+"momento": "Cidade élfica.",
+"cena": "LMF",
+"tm": [
+"elf",
+"cin"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "HVEUmSjJK5o",
+"nome": "Yiruma — “River Flows in You” (piano)",
+"momento": "Piano doce.",
+"cena": "LMF",
+"tm": [
+"lar",
+"pia"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "NdKuyi1zXpk",
+"nome": "Ludovico Einaudi — “Una Mattina”",
+"momento": "Manhã tranquila.",
+"cena": "LMF",
+"tm": [
+"lar",
+"pia",
+"it"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "RKuO-KGwQ3M",
+"nome": "Lorien Testard — “Our Painted Family” (The Manor, Expedition 33)",
+"momento": "Casa da família.",
+"cena": "LMF",
+"tm": [
+"fr",
+"gam",
+"lar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "tncemB-TdQ8",
+"nome": "Lorien Testard — “Alicia’s Birthday Party” (The Manor, Expedition 33)",
+"momento": "Casa da família.",
+"cena": "RMM",
+"tm": [
+"fr",
+"gam",
+"lar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "M6wJK9pAEyE",
+"nome": "Lorien Testard — “Honeymoon in Lumière” (The Manor, Expedition 33)",
+"momento": "Casa da família.",
+"cena": "LMF",
+"tm": [
+"fr",
+"gam",
+"lar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "_KNvaKNSHvw",
+"nome": "Lorien Testard — “Aline’s Glasshouse” (The Manor, Expedition 33)",
+"momento": "Casa da família.",
+"cena": "LMF",
+"tm": [
+"fr",
+"gam",
+"lar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "0oBS10g5F3Y",
+"nome": "Lorien Testard — “Clea! Don’t Pull Your Sister’s Hair!” (The Manor, Expedition 33)",
+"momento": "Casa da família.",
+"cena": "RMM",
+"tm": [
+"fr",
+"gam",
+"lar"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "nWqI45o-7Y0",
+"nome": "Adrian von Ziegler — “In Vino Veritas”",
+"momento": "Taverna de alaúde.",
+"cena": "RAM",
+"tm": [
+"med"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "guJHiF2RSyo",
+"nome": "Adrian von Ziegler — “Forest Rites” (Celtic Fantasy Music)",
+"momento": "Ritual silencioso de elfos em clareira ao luar.",
+"cena": "LMF",
+"tm": [
+"elf"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "t1fzJE7Ns_k",
+"nome": "Ravi Shankar — “Raga Bhimpalasi” (sitar)",
+"momento": "Meditação longa de sitar para templo, bazar ou viagem pelo Oriente.",
+"cena": "LMM",
+"tm": [
+"ia"
+],
+"voc": 0,
+"emocao_atual": []
+},
+{
+"k": "DmwgAuTatjk",
+"nome": "Tradicional (Japão) — “Tsuru no Sugomori” (shakuhachi, Kohachiro Miyata)",
+"momento": "Flauta de bambu solitária num mosteiro de montanha.",
+"cena": "LMF",
+"tm": [
+"jp"
+],
+"voc": 0,
+"emocao_atual": []
+}
+]
+}
