@@ -1,0 +1,486 @@
+{
+ "novas": [],
+ "ajustes": [
+  {
+   "k": "jM8dCGIm6yc",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "The HU: letra cantada em mongol, metal moderno"
+  },
+  {
+   "k": "v4xZUr0BEfE",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "The HU: letra cantada"
+  },
+  {
+   "k": "3aguZjkVLaE",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "The HU: letra cantada"
+  },
+  {
+   "k": "BKeDseoUZXg",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Yat-Kha: canto com letra, rock"
+  },
+  {
+   "k": "4-D3wYNR8DM",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Tengger Cavalry: letra/metal"
+  },
+  {
+   "k": "4s741gfV79k",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Tengger Cavalry: letra/metal"
+  },
+  {
+   "k": "icPhDK3PTqc",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Tengger Cavalry: letra/metal"
+  },
+  {
+   "k": "rAQsFN64rEQ",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Nine Treasures: letra cantada, folk metal"
+  },
+  {
+   "k": "xPCcEHao8Nw",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Heilung: recitação/canto com letra"
+  },
+  {
+   "k": "VZZjSb393L4",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Heilung: recitação/canto com letra"
+  },
+  {
+   "k": "HVw_1RZncec",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Heilung: canto com letra"
+  },
+  {
+   "k": "DD65K4VR6Lw",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Wardruna: canto com letra em nórdico antigo"
+  },
+  {
+   "k": "lvuHvXsZPrk",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Persona 5: canção pop com letra"
+  },
+  {
+   "k": "FP4duz43t_A",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "NieR: voz solo com texto cantado, não é coral/ópera"
+  },
+  {
+   "k": "mNFD6igIhDw",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Abertura cantada de anime (Spice and Wolf)"
+  },
+  {
+   "k": "1YoYbpBGaJM",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Canção com letra (Lucy Rose)"
+  },
+  {
+   "k": "oK3J0xI_KaY",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Canção com letra (Itsumo Nando Demo)"
+  },
+  {
+   "k": "2D9FfPyebss",
+   "acao": "remover",
+   "valor": true,
+   "motivo": "Tema de O Exterminador do Futuro: sintetizador sci-fi, foge do clima medieval"
+  },
+  {
+   "k": "YvmyEY9N4j4",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Koyaanisqatsi: coro grave entoa a palavra-título"
+  },
+  {
+   "k": "jGQ68JIXVWQ",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Agnus Dei de Barber é coral com texto em latim"
+  },
+  {
+   "k": "j2cRjiC4ODI",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Lux Aeterna de Ligeti é a cappella (16 vozes)"
+  },
+  {
+   "k": "pcyfAgnlO-8",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Netuno: coro feminino sem palavras ao final"
+  },
+  {
+   "k": "mKOpTUezXeM",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Rennala: soprano e coro"
+  },
+  {
+   "k": "D136DTaMCx8",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Ebrietas: coro"
+  },
+  {
+   "k": "NjzF3XWrDdA",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Ludwig: coro"
+  },
+  {
+   "k": "Ic2KJjSZumw",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Sister Friede: coro"
+  },
+  {
+   "k": "yCEEVbqS-K8",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Aldrich: coro/soprano"
+  },
+  {
+   "k": "W3SWV8tvu18",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Malenia: coro (provável; confirmar de ouvido)"
+  },
+  {
+   "k": "dJ-QLl5qjLg",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Archangel: coro sem letra/latim"
+  },
+  {
+   "k": "K2iC1aCPbKA",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Heart of Courage: coro"
+  },
+  {
+   "k": "hKRUPYrAQoE",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Victory: coro"
+  },
+  {
+   "k": "x5Q_TSNk-p4",
+   "acao": "marcar_voc",
+   "valor": 1,
+   "motivo": "Protectors of the Earth: coro"
+  },
+  {
+   "k": "HyO9Qt4QNQM",
+   "acao": "marcar_voc",
+   "valor": 0,
+   "motivo": "Annum per annum é obra para órgão solo, sem voz"
+  },
+  {
+   "k": "81ZMz3I5CNU",
+   "acao": "marcar_voc",
+   "valor": 0,
+   "motivo": "Spiegel im Spiegel: violino e piano"
+  },
+  {
+   "k": "TzIZPZN5K60",
+   "acao": "marcar_voc",
+   "valor": 0,
+   "motivo": "Für Alina: piano solo"
+  },
+  {
+   "k": "GOSMTajo8dc",
+   "acao": "marcar_voc",
+   "valor": 0,
+   "motivo": "Descrita como versão instrumental"
+  },
+  {
+   "k": "Dh9bUD-hC0A",
+   "acao": "tema",
+   "valor": [
+    "fr",
+    "es",
+    "cla"
+   ],
+   "motivo": "Boléro é ravel com sabor espanhol"
+  },
+  {
+   "k": "UhPBT0dA_oA",
+   "acao": "tema",
+   "valor": [
+    "de",
+    "cla",
+    "cor"
+   ],
+   "motivo": "serenata de corte, baile"
+  },
+  {
+   "k": "b9lMREucSGg",
+   "acao": "tema",
+   "valor": [
+    "cin",
+    "ir",
+    "lar"
+   ],
+   "motivo": "folk celta de violino e flauta"
+  },
+  {
+   "k": "zcogD-hHEYs",
+   "acao": "tema",
+   "valor": [
+    "de",
+    "cla",
+    "ir"
+   ],
+   "motivo": "abertura escocesa (Gruta de Fingal)"
+  },
+  {
+   "k": "9tjdswqGGVg",
+   "acao": "tema",
+   "valor": [
+    "cin",
+    "ir"
+   ],
+   "motivo": "cordas celtas, estilo O Último dos Moicanos"
+  },
+  {
+   "k": "BuYf0taXoNw",
+   "acao": "tema",
+   "valor": [
+    "cin",
+    "mar"
+   ],
+   "motivo": "tema de piratas"
+  },
+  {
+   "k": "oFWjOD0duuA",
+   "acao": "tema",
+   "valor": [
+    "cin",
+    "fa"
+   ],
+   "motivo": "assobio e violão de faroeste"
+  },
+  {
+   "k": "j0-bAeVWkWI",
+   "acao": "tema",
+   "valor": [
+    "jp",
+    "ani",
+    "fr"
+   ],
+   "motivo": "cidade europeia costeira, acordeão e valsa"
+  },
+  {
+   "k": "vlBBwAVleg4",
+   "acao": "tema",
+   "valor": [
+    "jp",
+    "ani",
+    "it",
+    "mar"
+   ],
+   "motivo": "Adriático dos anos 20, mar"
+  },
+  {
+   "k": "_mIJ3AqUNdo",
+   "acao": "tema",
+   "valor": [
+    "jp",
+    "ani",
+    "cor"
+   ],
+   "motivo": "valsa de baile"
+  },
+  {
+   "k": "DnTGWHeldyo",
+   "acao": "tema",
+   "valor": [
+    "cin",
+    "mx"
+   ],
+   "motivo": "percussão e flautas mesoamericanas"
+  },
+  {
+   "k": "2WfaotSK3mI",
+   "acao": "cena",
+   "valor": "LMF",
+   "motivo": "Gymnopédie é fluida, não marcada"
+  },
+  {
+   "k": "G-kJVmEWWV8",
+   "acao": "cena",
+   "valor": "LGF",
+   "motivo": "Lacrimosa é drama fluido"
+  },
+  {
+   "k": "jq1K_cnVo6Q",
+   "acao": "cena",
+   "valor": "LGF",
+   "motivo": "Lamento de Dido é drama fluido"
+  },
+  {
+   "k": "4SRAlF_JYS4",
+   "acao": "cena",
+   "valor": "LGF",
+   "motivo": "lamento grave"
+  },
+  {
+   "k": "5Ah3iPXdLn8",
+   "acao": "cena",
+   "valor": "LGF",
+   "motivo": "lamento grave"
+  },
+  {
+   "k": "CU9RgI9j7Do",
+   "acao": "cena",
+   "valor": "LGF",
+   "motivo": "prelúdio fúnebre"
+  },
+  {
+   "k": "vTFngQBB3uQ",
+   "acao": "cena",
+   "valor": "LGF",
+   "motivo": "melancolia lenta e grave"
+  },
+  {
+   "k": "5Ls8-pk4IS4",
+   "acao": "cena",
+   "valor": "LGF",
+   "motivo": "valsa triste e lenta"
+  },
+  {
+   "k": "7iM5dymBBI4",
+   "acao": "cena",
+   "valor": "LGF",
+   "motivo": "Nimrod: solenidade"
+  },
+  {
+   "k": "CQ8zglIXZi8",
+   "acao": "cena",
+   "valor": "LMF",
+   "motivo": "calma fluida"
+  },
+  {
+   "k": "-Bxpm0EmOMU",
+   "acao": "cena",
+   "valor": "LMF",
+   "motivo": "calma fluida"
+  },
+  {
+   "k": "NvryolGa19A",
+   "acao": "cena",
+   "valor": "LMF",
+   "motivo": "calma fluida"
+  },
+  {
+   "k": "fSToaUbll7k",
+   "acao": "cena",
+   "valor": "LMF",
+   "motivo": "calma fluida"
+  },
+  {
+   "k": "cHmIJ8ZiMa4",
+   "acao": "cena",
+   "valor": "LMF",
+   "motivo": "calma fluida"
+  },
+  {
+   "k": "ouVXykPJqvI",
+   "acao": "cena",
+   "valor": "LMF",
+   "motivo": "calma fluida"
+  },
+  {
+   "k": "6lRqY7eu0BU",
+   "acao": "cena",
+   "valor": "LMF",
+   "motivo": "calma fluida"
+  },
+  {
+   "k": "lArnKBTe82I",
+   "acao": "cena",
+   "valor": "LAF",
+   "motivo": "oboé luminoso, jogadores brilham"
+  }
+ ],
+ "expedition": [
+  {
+   "k": "hIsHu8pSZYc",
+   "titulo_real": "NÃO VERIFICADO: o oEmbed devolveu 'Rick Astley - Never Gonna Give You Up' (dQw4w9WgXcQ) para este id e também para ids inexistentes (ferramenta quebrada). Id suspeito: nunca apareceu em buscas.",
+   "ok": false
+  },
+  {
+   "k": "RKuO-KGwQ3M",
+   "titulo_real": "[só busca, sem oEmbed] Clair Obscur: Expedition 33 (Original Soundtrack) The Manor - Our Painted Family (alternativas: lwjfjEApQ04, 0jZUVI_6nsE)",
+   "ok": false
+  },
+  {
+   "k": "tncemB-TdQ8",
+   "titulo_real": "[só busca, sem oEmbed] ... (Original Soundtrack) The Manor - Alicia's Birthday Party (alt: Taj60Iz1cR4)",
+   "ok": false
+  },
+  {
+   "k": "M6wJK9pAEyE",
+   "titulo_real": "[só busca, sem oEmbed] ... (Original Soundtrack) The Manor - Honeymoon in Lumière",
+   "ok": false
+  },
+  {
+   "k": "_KNvaKNSHvw",
+   "titulo_real": "[só busca, sem oEmbed] ... (Original Soundtrack) The Manor - Aline's Glasshouse (alt: w2gRb7awTvA)",
+   "ok": false
+  },
+  {
+   "k": "0oBS10g5F3Y",
+   "titulo_real": "[só busca, sem oEmbed] ... (Original Soundtrack) The Manor - Clea! Don't Pull Your Sister Hair! (alt: i0aIfA_UP7M)",
+   "ok": false
+  }
+ ],
+ "pendencias": [
+  "BLOQUEIO: WebFetch do oEmbed devolve sempre 'Rick Astley - Never Gonna Give You Up' (dQw4w9WgXcQ), inclusive para id inexistente (zzzzzzzzzzz), via noembed e via youtu.be; curl no Bash é bloqueado pelo proxy. Portanto NENHUM id novo foi verificado e 'novas' está vazio. Isso também invalida a checagem de embutibilidade dos ids antigos.",
+  "Candidatos NÃO verificados (ids vistos em resultados de busca; verifique por outra via antes de usar). fr: Ep0_KTp8ofU (French Accordion Waltz & Cancan), 0mmlxQiHtuM (French Valse Musette), RMSHiCwe4jE (Under Paris Skies, acordeão), NJCLYpgZQdg (La Valse d'Amélie, Tiersen), JaZChLrWtgM (L'interdite, valsa musette).",
+  "it: 8CYOqnN8ueo (Tarantella Napoletana, bandolim), Y5575HeAY8s, avYsFS8Sxvc (Fraulini, bandolim), T1ygjowGaPo (Nino Rota, Godfather Waltz/Love Theme), Q7Hv24tMwfs (Speak Softly Love, instrumental).",
+  "fa/it Morricone: Fj7l6xZj400 (Bom, Mau e Feio, tema), S5R6g6ERKRc (Once Upon a Time in the West, Prague Film Orch.), xfHLvHhaA2E (idem; tem vocalise de soprano, marcar voc:1), 2v9BYsoRz3c (Morricone ao vivo, Praga).",
+  "es: dp-CUciYccQ (Entre dos aguas, Ben Woods), sLlxCvOHcio, PZeTKfpFfOI (Recuerdos de la Alhambra, Krivokapić), fwjX-m4LkYk (Ana Vidovic), J6clBYM0_mA (Tariq Harb).",
+  "ir: I4nmXQVnDlc, sEaayttRztY e tp5tyO0MsYE (gaita uilleann, Chris McMullan), kDgj3IYEpcw (Ivan Goff), 9HHbijDEHd8 (Skye Boat Song, gaita), g5FxFuaVQW4 (Mull of Kintyre, Royal Scots Dragoon Guards; confirmar sem letra).",
+  "de/cor: fHzhDKwYP2s (Danúbio Azul, Mehta/Filarmônica de Viena), 9hRrGpB0DiU (Kleiber), ri_pSNqMPjE (Karajan), G38qUG63vss e aYUFfu85YgQ (Handel, Water Music, Minueto).",
+  "ru: VVXznPtd6qU (Kalinka, Ossipov), lIhGo6GwlCY (Polozov, orquestra de balalaicas), qSzdWb1_r4k (Troika, balalaika), LyGbiU_ADhI.",
+  "gr: 6CvVgTPygt0 (Theodorakis, Zorba), p5WWxbUeg2g (Zorba's Dance, visualizer oficial), nq0jE512XUk (bouzouki), K_VXmF_v7Fk.",
+  "ar: 3bgxx3MnOTc (Oud Taqsim), NyI2TM5EFl8, MscRLyNcphE (Oud e Qanun; podem ser compilações longas, checar duração).",
+  "ia: rQphif7Lh8E (Ravi Shankar, ragas matinais), K6tp7Lrp5_g (Mishra Pilu, com Alla Rakha), qZLA1bhBhcU (Nat Bhairav), hg6nTQFHf78 (Shankar, Rakha e Menuhin), p-ijCe1xRWQ (Yaman Kalyan).",
+  "cn: só achei compilações longas (xs6m8-XXteI, A9--XzhKHjE, 9DgXl6gv3VE, S7GfMV8nGd0); falta busca por faixas curtas (erhu/pipa, ex. 'Horse Race', 'Ambush from Ten Sides').",
+  "br: P-FjnA22FNI (Cochichando, Choro da Gávea), wcHgl0WDRWA (Abelardo, Pixinguinha), vP8Uo5iLNNM (Jacob do Bandolim, Teu Aniversário), NwgDYEb0Lo8 (Carinhoso, série Choro).",
+  "mx: DaaFzHueoQ8 (Libertango), fduJ0izAMH4 e zcPKaXFhu2A (Oblivion), _XJg1atNA9k (bandoneón solo), GEJGP-h-PVY e Vkp0vV8dZVY (Jarabe Tapatío, instrumental).",
+  "nr: xhYGqp2tDhc (nyckelharpa, Palidorian), mwMg89tNY40 e y23xy9MNsT8 (compilações de folk escandinavo).",
+  "inv: j7Kks-lzu8k (Noir Jazz), Y-QxxvLmwZ4 (Film Noir Jazz); a maioria é mix longo/gerado, preferir faixas de álbum.",
+  "med: njzIK_Oio8k (alaúde para jogos), 7bHKjVmiPNM (Celtic Medieval Tavern), jyVX9IIO568 (6 canções medievais), L7920Fp8aGI; provavelmente mixes longos.",
+  "mar: 3lPTTafw-Hk (Pirate Shanties Instrumental), ot52cZBM4xw (acordeão), CtO1ecaP97o (Davy Jones, versão instrumental).",
+  "cig: dL33KfrYalE (Monti Czardas, Szalai Gypsy Band), OSRYcUBtlU0, gQfsSHunNl0 (Sandor Lakatos), 4TST7v_Tdb4 (Banyák), IPYHy8k9Z34.",
+  "elf: EbmBgeK14-k (The House of Elrond), Uz56PqO1b6Q, _Id3ZGmM2nY (Ancient Elven Music; mixes). Tema 'lar' não foi pesquisado.",
+  "Tema 'uk' aparece em 6 faixas mas não está na lista de ids da curadoria; confirmar se deve virar 'ir' ou 'cor'/'med'.",
+  "Faixa Hxh0Lv-krHc 'Dragon Rider (música épica de dragão)' não tem compositor/título confiável; revisar. KY-6x6ygwK8 é álbum inteiro (compilação)."
+ ]
+}

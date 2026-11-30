@@ -1,0 +1,2227 @@
+{
+ "faixas": [
+  {
+   "k": "Ep0_KTp8ofU",
+   "nome": "Tradicional (França) — “French Accordion Waltz & Cancan” (acordeão)",
+   "videos": [
+    "Ep0_KTp8ofU"
+   ],
+   "tm": [
+    "fr"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Valsa musette e cancan numa praça parisiense em dia de feira.",
+   "status": "manter"
+  },
+  {
+   "k": "NJCLYpgZQdg",
+   "nome": "Yann Tiersen — “La Valse d’Amélie”",
+   "videos": [
+    "NJCLYpgZQdg",
+    "uNRmUAdoAyk"
+   ],
+   "tm": [
+    "fr",
+    "lar"
+   ],
+   "cena": "RMF",
+   "voc": 0,
+   "momento": "Valsa de acordeão e piano para um bairro encantado e nostálgico.",
+   "status": "manter"
+  },
+  {
+   "k": "0jHCQSlGqaM",
+   "nome": "Offenbach — “Can-Can” (Orfeu no Inferno)",
+   "videos": [
+    "0jHCQSlGqaM",
+    "wDUmauX0rOk"
+   ],
+   "tm": [
+    "fr",
+    "cla",
+    "cor"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Cancan de cabaré: taverna animada, baile e confusão.",
+   "status": "manter"
+  },
+  {
+   "k": "v15cfwcjPuk",
+   "nome": "Louiguy — “La Vie en Rose” (versão instrumental)",
+   "videos": [
+    "v15cfwcjPuk",
+    "PpJ3SzhzZrs"
+   ],
+   "tm": [
+    "fr",
+    "lar"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Acordeão romântico num café à beira do Sena.",
+   "status": "manter_com_aviso",
+   "aviso": "Uploader sem artista; título diz \"Instrumental Version\". Ouvir para confirmar que é só instrumental."
+  },
+  {
+   "k": "qKclNgUa0dA",
+   "nome": "Miles Davis — “Générique” (Ascenseur pour l’échafaud)",
+   "videos": [
+    "qKclNgUa0dA",
+    "b7h1dsU_s-c"
+   ],
+   "tm": [
+    "inv",
+    "fr"
+   ],
+   "cena": "LEF",
+   "voc": 0,
+   "momento": "Trompete noir sob chuva fina: investigação noturna em cidade grande.",
+   "status": "manter"
+  },
+  {
+   "k": "8CYOqnN8ueo",
+   "nome": "Tradicional (Nápoles) — “Tarantella Napoletana” (bandolim)",
+   "videos": [
+    "8CYOqnN8ueo",
+    "5FlNBuS7YgM",
+    "Y5575HeAY8s"
+   ],
+   "tm": [
+    "it"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Tarantela de bandolim: festa de rua e vinho numa vila italiana.",
+   "status": "manter"
+  },
+  {
+   "k": "T1ygjowGaPo",
+   "nome": "Nino Rota — “The Godfather Waltz / Love Theme”",
+   "videos": [
+    "T1ygjowGaPo",
+    "PPskYVBqdNw"
+   ],
+   "tm": [
+    "it",
+    "cor",
+    "cin"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Valsa siciliana de mandolim e cordas: intriga familiar e salão.",
+   "status": "manter"
+  },
+  {
+   "k": "c7O91GDWGPU",
+   "nome": "Rossini — Abertura de “Guilherme Tell” (Final)",
+   "videos": [
+    "c7O91GDWGPU",
+    "YIbYCOiETx0"
+   ],
+   "tm": [
+    "it",
+    "cla",
+    "fa"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Galope orquestral: perseguição a cavalo e carga heroica.",
+   "status": "manter"
+  },
+  {
+   "k": "dqj1oyPwOKU",
+   "nome": "Nino Rota — “A Time for Us” (Romeu e Julieta), piano",
+   "videos": [
+    "dqj1oyPwOKU"
+   ],
+   "tm": [
+    "it",
+    "lar",
+    "pia"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Tema de amor terno para reencontro e confidências.",
+   "status": "manter"
+  },
+  {
+   "k": "dp-CUciYccQ",
+   "nome": "Paco de Lucía — “Entre dos aguas” (Ben Woods, violão flamenco)",
+   "videos": [
+    "dp-CUciYccQ",
+    "sLlxCvOHcio"
+   ],
+   "tm": [
+    "es"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Rumba flamenca de violão: noite andaluza em pátio de taverna.",
+   "status": "manter"
+  },
+  {
+   "k": "PZeTKfpFfOI",
+   "nome": "Tárrega — “Recuerdos de la Alhambra” (Goran Krivokapić)",
+   "videos": [
+    "PZeTKfpFfOI",
+    "fwjX-m4LkYk"
+   ],
+   "tm": [
+    "es",
+    "lar"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Tremolo de violão clássico: palácio mouro ao entardecer.",
+   "status": "manter"
+  },
+  {
+   "k": "MvF8XWr17nw",
+   "nome": "Albéniz — “Asturias (Leyenda)”, violão",
+   "videos": [
+    "MvF8XWr17nw",
+    "Fcg_zY-wEHg"
+   ],
+   "tm": [
+    "es"
+   ],
+   "cena": "RGM",
+   "voc": 0,
+   "momento": "Ostinato espanhol tenso: duelo ou perseguição noturna.",
+   "status": "manter"
+  },
+  {
+   "k": "3uhWP_EaQ_k",
+   "nome": "Sarasate — “Zigeunerweisen” (Op. 20)",
+   "videos": [
+    "3uhWP_EaQ_k",
+    "5ysiQMbe_do"
+   ],
+   "tm": [
+    "es",
+    "cig",
+    "cla"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Violino virtuoso de inspiração cigana: festa e paixão.",
+   "status": "manter"
+  },
+  {
+   "k": "EjO_4c8QLag",
+   "nome": "Tradicional (Irlanda) — “Port na bPúcaí” (slow air, gaita uilleann, Patrick D’Arcy)",
+   "videos": [
+    "EjO_4c8QLag",
+    "t2xQd1W5CWA"
+   ],
+   "tm": [
+    "ir"
+   ],
+   "cena": "LGF",
+   "voc": 0,
+   "momento": "Lamento irlandês de gaita: neblina, luto e charneca.",
+   "status": "manter"
+  },
+  {
+   "k": "RL69holjacc",
+   "nome": "Tradicional (Irlanda) — “An Bonnán Buí” (gaita uilleann, Chris McMullan)",
+   "videos": [
+    "RL69holjacc"
+   ],
+   "tm": [
+    "ir"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Ária lenta de gaita: viagem pelo campo irlandês.",
+   "status": "manter"
+  },
+  {
+   "k": "Dm3EpfuxuG0",
+   "nome": "Tradicional (Irlanda) — “The Limerick Lament” (slow air, gaita uilleann)",
+   "videos": [
+    "Dm3EpfuxuG0"
+   ],
+   "tm": [
+    "ir"
+   ],
+   "cena": "LGF",
+   "voc": 0,
+   "momento": "Lamento de gaita para despedidas.",
+   "status": "manter"
+  },
+  {
+   "k": "nn2_wIKW4wY",
+   "nome": "Tradicional (Irlanda) — “Mourne Silent Valley” (instrumental celta)",
+   "videos": [
+    "nn2_wIKW4wY"
+   ],
+   "tm": [
+    "ir"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Vale silencioso, flauta e cordas celtas.",
+   "status": "manter"
+  },
+  {
+   "k": "4w1Ts52EAm0",
+   "nome": "Tradicional (Escócia) — “The Skye Boat Song” (Leyna Robinson-Stone)",
+   "videos": [
+    "4w1Ts52EAm0"
+   ],
+   "tm": [
+    "ir"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Travessia calma de barco entre ilhas escocesas.",
+   "status": "manter"
+  },
+  {
+   "k": "9HHbijDEHd8",
+   "nome": "Tradicional (Escócia) — “Skye Boat Song” (gaita de foles)",
+   "videos": [
+    "9HHbijDEHd8"
+   ],
+   "tm": [
+    "ir"
+   ],
+   "cena": "LGF",
+   "voc": 0,
+   "momento": "Gaita de foles solene para cortejo ou lembrança.",
+   "status": "manter"
+  },
+  {
+   "k": "fHzhDKwYP2s",
+   "nome": "Johann Strauss II — “O Danúbio Azul” (Mehta, Filarmônica de Viena)",
+   "videos": [
+    "fHzhDKwYP2s",
+    "fFwAQiAqP1U"
+   ],
+   "tm": [
+    "de",
+    "cor",
+    "cla"
+   ],
+   "cena": "RMF",
+   "voc": 0,
+   "momento": "Valsa vienense: grande baile de salão.",
+   "status": "manter"
+  },
+  {
+   "k": "1iNv57Slgjk",
+   "nome": "Handel — “Alla Hornpipe” (Water Music, Suíte nº 2)",
+   "videos": [
+    "1iNv57Slgjk",
+    "jktB9Nwl7dI",
+    "evvGNWQWAuQ"
+   ],
+   "tm": [
+    "de",
+    "cor",
+    "cla"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Fanfarra barroca de corte: entrada triunfal num banquete.",
+   "status": "manter"
+  },
+  {
+   "k": "-zoBsHolsbE",
+   "nome": "J. S. Bach — Concerto de Brandemburgo nº 3, Allegro",
+   "videos": [
+    "-zoBsHolsbE"
+   ],
+   "tm": [
+    "de",
+    "cor",
+    "cla"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Cordas barrocas em movimento: salão de nobres e intriga.",
+   "status": "manter"
+  },
+  {
+   "k": "E2j-frfK-yg",
+   "nome": "J. S. Bach — “Ária na Corda Sol” (orquestra de cordas)",
+   "videos": [
+    "E2j-frfK-yg"
+   ],
+   "tm": [
+    "de",
+    "cor",
+    "cla"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Cordas serenas: recepção solene ou capela.",
+   "status": "manter"
+  },
+  {
+   "k": "p-vdnPUQB1s",
+   "nome": "Brahms — Dança Húngara nº 5 (instrumental)",
+   "videos": [
+    "p-vdnPUQB1s"
+   ],
+   "tm": [
+    "de",
+    "cig",
+    "cla"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Dança rápida e voluptuosa de taverna.",
+   "status": "manter"
+  },
+  {
+   "k": "x9nTTU-pMX8",
+   "nome": "Norbert Gälle — “Böhmischer Traum” (polca)",
+   "videos": [
+    "x9nTTU-pMX8",
+    "vl91FrIMGHI"
+   ],
+   "tm": [
+    "de"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Polca de banda de metais: festa de aldeia e cerveja.",
+   "status": "manter_com_aviso",
+   "aviso": "Existem versões cantadas (\"mit Gesang\") de Böhmischer Traum; confirmar que esta é só banda de metais. Compositor correto é Norbert Gälle (título do YouTube diz Anton)."
+  },
+  {
+   "k": "x85lDFtWKBg",
+   "nome": "Tchaikovsky — “Valsa das Flores” (Quebra-Nozes)",
+   "videos": [
+    "x85lDFtWKBg"
+   ],
+   "tm": [
+    "cor",
+    "ru",
+    "cla"
+   ],
+   "cena": "RMF",
+   "voc": 0,
+   "momento": "Valsa de salão encantado.",
+   "status": "manter"
+  },
+  {
+   "k": "lgh68Swuak0",
+   "nome": "Pachelbel — “Cânone em Ré”",
+   "videos": [
+    "lgh68Swuak0"
+   ],
+   "tm": [
+    "cor",
+    "cla"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Cerimônia, casamento ou entrada solene.",
+   "status": "manter_com_aviso",
+   "aviso": "Intérprete não identificado; conferir qualidade e que não seja versão com teclado sintético."
+  },
+  {
+   "k": "VVXznPtd6qU",
+   "nome": "Tradicional (Rússia) — “Kalinka” (Orquestra de Balalaicas Ossipov)",
+   "videos": [
+    "VVXznPtd6qU",
+    "9C3Er7V4hhg",
+    "IY7bgtEZ6Mc"
+   ],
+   "tm": [
+    "ru"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Dança russa acelerada: taverna de inverno e vodka.",
+   "status": "manter"
+  },
+  {
+   "k": "FLUQ7REEHII",
+   "nome": "Rimsky-Korsakov — “O Voo do Besouro”",
+   "videos": [
+    "FLUQ7REEHII"
+   ],
+   "tm": [
+    "ru",
+    "cla"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Enxame ou perseguição frenética.",
+   "status": "manter"
+  },
+  {
+   "k": "-EiDCi1T0wo",
+   "nome": "Tchaikovsky — Abertura 1812",
+   "videos": [
+    "-EiDCi1T0wo"
+   ],
+   "tm": [
+    "ru",
+    "cla"
+   ],
+   "cena": "RGM",
+   "voc": 0,
+   "momento": "Batalha e vitória: canhões e sinos.",
+   "status": "manter"
+  },
+  {
+   "k": "y3Nz87N1Cds",
+   "nome": "Borodin — “Danças Polovtsianas” (Allegro con spirito)",
+   "videos": [
+    "y3Nz87N1Cds"
+   ],
+   "tm": [
+    "ru",
+    "cla"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Danças de acampamento nômade das estepes.",
+   "status": "manter_com_aviso",
+   "aviso": "Danças Polovtsianas existem com coro; conferir que este trecho Allegro con spirito é só orquestral."
+  },
+  {
+   "k": "clZ9t9zDcfc",
+   "nome": "Tchaikovsky — “O Lago dos Cisnes”",
+   "videos": [
+    "clZ9t9zDcfc"
+   ],
+   "tm": [
+    "ru",
+    "cor",
+    "cla"
+   ],
+   "cena": "LGF",
+   "voc": 0,
+   "momento": "Tema de cisnes: lago nevoento e melancolia.",
+   "status": "manter"
+  },
+  {
+   "k": "6CvVgTPygt0",
+   "nome": "Theodorakis — “Dança de Zorba” (sirtaki)",
+   "videos": [
+    "6CvVgTPygt0",
+    "p5WWxbUeg2g",
+    "Udevf8q_9RY"
+   ],
+   "tm": [
+    "gr"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Sirtaki que acelera: festa à beira do mar Egeu.",
+   "status": "manter"
+  },
+  {
+   "k": "g4gV84CwM7c",
+   "nome": "Tradicional (Grécia) — “To Zeibekiko tis Evdokias” (bouzouki)",
+   "videos": [
+    "g4gV84CwM7c",
+    "xaIp7STanKQ"
+   ],
+   "tm": [
+    "gr"
+   ],
+   "cena": "LGM",
+   "voc": 0,
+   "momento": "Zeibekiko solitário: taverna grega à noite.",
+   "status": "manter"
+  },
+  {
+   "k": "GsikDYoIdHY",
+   "nome": "Tradicional (Grécia) — “Aponi Zoi” (hasapiko, bouzouki)",
+   "videos": [
+    "GsikDYoIdHY"
+   ],
+   "tm": [
+    "gr"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Hasapiko cadenciado de porto.",
+   "status": "manter"
+  },
+  {
+   "k": "nq0jE512XUk",
+   "nome": "Theodorakis — “Zorba” (sirtaki, bouzouki)",
+   "videos": [
+    "nq0jE512XUk",
+    "K_VXmF_v7Fk"
+   ],
+   "tm": [
+    "gr"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Variação de bouzouki da mesma dança.",
+   "status": "manter"
+  },
+  {
+   "k": "DcH3NMvXFI8",
+   "nome": "Tradicional (Grécia) — “Taximi e Zeibekiko” (bouzouki)",
+   "videos": [
+    "DcH3NMvXFI8"
+   ],
+   "tm": [
+    "gr"
+   ],
+   "cena": "LMM",
+   "voc": 0,
+   "momento": "Improviso de bouzouki em taverna.",
+   "status": "manter_com_aviso",
+   "aviso": "Título genérico em caixa alta, canal desconhecido; conferir qualidade e duração."
+  },
+  {
+   "k": "brEzFM8m__A",
+   "nome": "Marcel Khalifé — “Taqasim” (oud)",
+   "videos": [
+    "brEzFM8m__A"
+   ],
+   "tm": [
+    "ar"
+   ],
+   "cena": "LEF",
+   "voc": 0,
+   "momento": "Taqsim de oud: bazar, deserto, mistério.",
+   "status": "manter"
+  },
+  {
+   "k": "3bgxx3MnOTc",
+   "nome": "Tradicional (mundo árabe) — “Oud Taqsim” (oud solo)",
+   "videos": [
+    "3bgxx3MnOTc"
+   ],
+   "tm": [
+    "ar"
+   ],
+   "cena": "LEF",
+   "voc": 0,
+   "momento": "Improviso de oud ao entardecer.",
+   "status": "manter"
+  },
+  {
+   "k": "5Thvk4h_25g",
+   "nome": "Naseer Shamma — “Taqsim em maqam Rast” (oud)",
+   "videos": [
+    "5Thvk4h_25g"
+   ],
+   "tm": [
+    "ar"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Oud solo contemplativo.",
+   "status": "manter"
+  },
+  {
+   "k": "vCoamCcB8XM",
+   "nome": "Marcel Khalifa — “Caress” (Oud Quartet)",
+   "videos": [
+    "vCoamCcB8XM"
+   ],
+   "tm": [
+    "ar"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Quarteto de oud: pátio de palácio.",
+   "status": "manter"
+  },
+  {
+   "k": "CcZw2yeKZho",
+   "nome": "Naseer Shamma — “Master of Oud” (oud)",
+   "videos": [
+    "CcZw2yeKZho"
+   ],
+   "tm": [
+    "ar"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Oud virtuoso para cenas de cidade antiga.",
+   "status": "manter_com_aviso",
+   "aviso": "Pode ser compilação de vários taqsim; conferir duração."
+  },
+  {
+   "k": "jJJqJhyG750",
+   "nome": "Ravi Shankar e Alla Rakha — “Raga Yaman Manj” (sitar)",
+   "videos": [
+    "jJJqJhyG750",
+    "A6QP0YBY1aU"
+   ],
+   "tm": [
+    "ia"
+   ],
+   "cena": "LMM",
+   "voc": 0,
+   "momento": "Sitar e tabla: templo e mercado.",
+   "status": "manter"
+  },
+  {
+   "k": "p-ijCe1xRWQ",
+   "nome": "Ravi Shankar — “Raga Yaman Kalyan” (sitar, 1974)",
+   "videos": [
+    "p-ijCe1xRWQ"
+   ],
+   "tm": [
+    "ia"
+   ],
+   "cena": "LMM",
+   "voc": 0,
+   "momento": "Sitar crescente, de alap a gat.",
+   "status": "manter"
+  },
+  {
+   "k": "V7NisVEE0oM",
+   "nome": "Ravi Shankar e Kumar Bose — “Raga Sindhi Bhairavi” (sitar)",
+   "videos": [
+    "V7NisVEE0oM"
+   ],
+   "tm": [
+    "ia"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Sitar e tabla de tom devocional.",
+   "status": "manter"
+  },
+  {
+   "k": "rQphif7Lh8E",
+   "nome": "Ravi Shankar — “Morning Meditation Ragas” (sitar)",
+   "videos": [
+    "rQphif7Lh8E"
+   ],
+   "tm": [
+    "ia"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Sitar matinal: amanhecer em santuário.",
+   "status": "manter_com_aviso",
+   "aviso": "Faz parte de série \"Morning Meditation Ragas\" de episódios longos (1h+); conferir duração."
+  },
+  {
+   "k": "AIN-igA2jMI",
+   "nome": "Huang Haihuai — “Sai Ma” (Corrida de Cavalos), erhu e piano (Adam Liu)",
+   "videos": [
+    "AIN-igA2jMI",
+    "46Nx7aKE3Bc",
+    "JrZselZVcpo"
+   ],
+   "tm": [
+    "cn"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Cavalgada de erhu: festival na estepe.",
+   "status": "manter"
+  },
+  {
+   "k": "kTUWpTrPCpQ",
+   "nome": "Tradicional (China) — “Shi Mian Mai Fu” (Emboscada pelos Dez Lados), pipa",
+   "videos": [
+    "kTUWpTrPCpQ",
+    "6fMEaj7kkDA",
+    "YRq-0MLqtzE"
+   ],
+   "tm": [
+    "cn"
+   ],
+   "cena": "RGM",
+   "voc": 0,
+   "momento": "Batalha de pipa: emboscada e cerco.",
+   "status": "manter"
+  },
+  {
+   "k": "0gJGV56NVIg",
+   "nome": "Tradicional (China) — “Chun Jiang Hua Yue Ye” (Luar sobre o Rio na Primavera)",
+   "videos": [
+    "0gJGV56NVIg",
+    "FKhNZrbgeHc",
+    "pT-yWvzsDhE"
+   ],
+   "tm": [
+    "cn"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Luar sobre o rio: contemplação e viagem.",
+   "status": "manter"
+  },
+  {
+   "k": "ehvRAQeDdnQ",
+   "nome": "Abing (Hua Yanjun) — “Er Quan Ying Yue” (erhu, Zhu Changyao)",
+   "videos": [
+    "ehvRAQeDdnQ",
+    "kLDxj0pAJqw"
+   ],
+   "tm": [
+    "cn"
+   ],
+   "cena": "LGF",
+   "voc": 0,
+   "momento": "Erhu de lamento: despedida e saudade.",
+   "status": "manter"
+  },
+  {
+   "k": "ffCKlqWOewo",
+   "nome": "Tradicional (China) — “Gao Shan Liu Shui” (guzheng)",
+   "videos": [
+    "ffCKlqWOewo"
+   ],
+   "tm": [
+    "cn"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Montanhas e águas: jardim ou mosteiro.",
+   "status": "manter"
+  },
+  {
+   "k": "JDzO50i74B8",
+   "nome": "Tradicional (Japão) — “Sakura Sakura” (koto)",
+   "videos": [
+    "JDzO50i74B8"
+   ],
+   "tm": [
+    "jp"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Koto tradicional: jardim em flor.",
+   "status": "manter"
+  },
+  {
+   "k": "18nrzwJ1AsI",
+   "nome": "Yatsuhashi Kengyō — “Rokudan no Shirabe” (koto)",
+   "videos": [
+    "18nrzwJ1AsI"
+   ],
+   "tm": [
+    "jp"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Koto clássico de corte.",
+   "status": "manter"
+  },
+  {
+   "k": "ghh09xhRvSM",
+   "nome": "Tradicional (Japão) — “Sakura” (koto, shakuhachi, cordas e taiko)",
+   "videos": [
+    "ghh09xhRvSM"
+   ],
+   "tm": [
+    "jp"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Cena de tensão em castelo japonês.",
+   "status": "manter_com_aviso",
+   "aviso": "Canal desconhecido; arranjo moderno de Sakura com taiko; conferir que não há voz."
+  },
+  {
+   "k": "P-FjnA22FNI",
+   "nome": "Pixinguinha — “Cochichando” (Choro da Gávea)",
+   "videos": [
+    "P-FjnA22FNI"
+   ],
+   "tm": [
+    "br"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Roda de choro: festa de rua.",
+   "status": "manter"
+  },
+  {
+   "k": "wcHgl0WDRWA",
+   "nome": "Pixinguinha — “Abelardo” (choro)",
+   "videos": [
+    "wcHgl0WDRWA"
+   ],
+   "tm": [
+    "br"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Choro suave de cavaquinho e flauta.",
+   "status": "manter"
+  },
+  {
+   "k": "vP8Uo5iLNNM",
+   "nome": "Pixinguinha — “Teu Aniversário” (Jacob do Bandolim)",
+   "videos": [
+    "vP8Uo5iLNNM"
+   ],
+   "tm": [
+    "br",
+    "lar"
+   ],
+   "cena": "RMF",
+   "voc": 0,
+   "momento": "Bandolim brilhante de comemoração.",
+   "status": "manter"
+  },
+  {
+   "k": "M_7Im_Ds0Dw",
+   "nome": "Pixinguinha — “Lamentos” (Jacob do Bandolim, 1951)",
+   "videos": [
+    "M_7Im_Ds0Dw"
+   ],
+   "tm": [
+    "br"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Choro lamentoso e tranquilo.",
+   "status": "manter"
+  },
+  {
+   "k": "NbEoSCp6RxM",
+   "nome": "Pixinguinha — “Um a Zero” (versão de Garoto, 1949)",
+   "videos": [
+    "NbEoSCp6RxM"
+   ],
+   "tm": [
+    "br"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Choro ligeiro: corrida e travessura.",
+   "status": "manter"
+  },
+  {
+   "k": "7zyWKsHps-w",
+   "nome": "Baden Powell — “Samba em Prelúdio” (violão)",
+   "videos": [
+    "7zyWKsHps-w",
+    "m0x1ZvFTXC4"
+   ],
+   "tm": [
+    "br"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Violão brasileiro noturno.",
+   "status": "manter_com_aviso",
+   "aviso": "Samba em Prelúdio tem versões cantadas; confirmar que é violão solo."
+  },
+  {
+   "k": "Vkp0vV8dZVY",
+   "nome": "Tradicional (México) — “Jarabe Tapatío” (mariachi)",
+   "videos": [
+    "Vkp0vV8dZVY",
+    "GEJGP-h-PVY",
+    "ha0tXrpZ16g",
+    "XlsSuowFwCs"
+   ],
+   "tm": [
+    "mx"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Mariachi de festa.",
+   "status": "manter"
+  },
+  {
+   "k": "QQTSNF27Gq0",
+   "nome": "Tradicional (México) — “Cielito Lindo” (mariachi, instrumental)",
+   "videos": [
+    "QQTSNF27Gq0",
+    "xTZl-E697XY"
+   ],
+   "tm": [
+    "mx"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Mariachi suave de praça.",
+   "status": "manter"
+  },
+  {
+   "k": "_XJg1atNA9k",
+   "nome": "Piazzolla — “Oblivion” (bandoneón solo)",
+   "videos": [
+    "_XJg1atNA9k",
+    "VzOUXM0_IwI",
+    "2C8ZP5hl6Oc"
+   ],
+   "tm": [
+    "mx"
+   ],
+   "cena": "LGF",
+   "voc": 0,
+   "momento": "Tango melancólico: milonga vazia.",
+   "status": "manter"
+  },
+  {
+   "k": "DaaFzHueoQ8",
+   "nome": "Astor Piazzolla — “Libertango”",
+   "videos": [
+    "DaaFzHueoQ8",
+    "MepPfI7ebMY",
+    "yvtpT1ARF1o"
+   ],
+   "tm": [
+    "mx"
+   ],
+   "cena": "RGM",
+   "voc": 0,
+   "momento": "Tango tenso e rítmico: duelo de salão.",
+   "status": "manter"
+  },
+  {
+   "k": "bSKLz0lgfQA",
+   "nome": "Juan D’Arienzo — “La Cumparsita” (instrumental, 1971)",
+   "videos": [
+    "bSKLz0lgfQA",
+    "H-yOwxRzUs4"
+   ],
+   "tm": [
+    "mx"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Tango clássico de salão.",
+   "status": "manter"
+  },
+  {
+   "k": "xhYGqp2tDhc",
+   "nome": "Tradicional (Suécia) — “Palidorian” (nyckelharpa)",
+   "videos": [
+    "xhYGqp2tDhc"
+   ],
+   "tm": [
+    "nr"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Harpa de chave sueca: floresta de bétulas.",
+   "status": "manter"
+  },
+  {
+   "k": "AibjpArWl40",
+   "nome": "Grieg — “Morning Mood” (Peer Gynt)",
+   "videos": [
+    "AibjpArWl40",
+    "bbuhxx9MhuU"
+   ],
+   "tm": [
+    "nr",
+    "cla"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Amanhecer nórdico.",
+   "status": "manter"
+  },
+  {
+   "k": "js1wkxze-M0",
+   "nome": "Grieg — “Dança de Anitra” (Peer Gynt)",
+   "videos": [
+    "js1wkxze-M0"
+   ],
+   "tm": [
+    "nr",
+    "cla"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Dança de salão fechado.",
+   "status": "manter"
+  },
+  {
+   "k": "w4F9hC6LnVo",
+   "nome": "Tradicional (Suécia) — “Polska efter Wesslén” (nyckelharpa)",
+   "videos": [
+    "w4F9hC6LnVo"
+   ],
+   "tm": [
+    "nr"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Polska de aldeia.",
+   "status": "manter"
+  },
+  {
+   "k": "DyzopylT-Yg",
+   "nome": "Tradicional (Suécia) — “Trollpolska”",
+   "videos": [
+    "DyzopylT-Yg"
+   ],
+   "tm": [
+    "nr"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Polska sueca para taverna ou floresta.",
+   "status": "manter_com_aviso",
+   "aviso": "Intérprete não informado (polska sueca); conferir."
+  },
+  {
+   "k": "h6cMS165MZQ",
+   "nome": "Trevor Morris — “Ragnar’s Theme” (Vikings)",
+   "videos": [
+    "h6cMS165MZQ"
+   ],
+   "tm": [
+    "nr",
+    "cin"
+   ],
+   "cena": "RGM",
+   "voc": 0,
+   "momento": "Tema de saga viking.",
+   "status": "manter_com_aviso",
+   "aviso": "Título sem artista nos resultados; Ragnar’s Theme é instrumental, mas conferir que não é remix."
+  },
+  {
+   "k": "rNL70HVRgqw",
+   "nome": "Tradicional (Mongólia) — “Galloping Horses” (morin khuur)",
+   "videos": [
+    "rNL70HVRgqw",
+    "LlBax-YI5Nc",
+    "CUNx-ZBP99s"
+   ],
+   "tm": [
+    "ca"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Galope de cavalos nas estepes.",
+   "status": "manter"
+  },
+  {
+   "k": "ImlR4HNTLPc",
+   "nome": "Tradicional (Mongólia) — “Jonon Har Yavdal” (morin khuur)",
+   "videos": [
+    "ImlR4HNTLPc"
+   ],
+   "tm": [
+    "ca"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Violino de cabeça de cavalo.",
+   "status": "manter"
+  },
+  {
+   "k": "aAq7sUBdBKY",
+   "nome": "Kurmangazy — “Adai” (dombra)",
+   "videos": [
+    "aAq7sUBdBKY"
+   ],
+   "tm": [
+    "ca"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Küi cazaque.",
+   "status": "manter"
+  },
+  {
+   "k": "GEs0lZacuFE",
+   "nome": "Kurmangazy — “Adai” (dombra, Hamit Rayimbergenov)",
+   "videos": [
+    "GEs0lZacuFE"
+   ],
+   "tm": [
+    "ca"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Küi cazaque em outra execução.",
+   "status": "manter"
+  },
+  {
+   "k": "cDG9g62nOlw",
+   "nome": "Tradicional (Ásia Central) — dombra cazaque e morin khuur (dueto)",
+   "videos": [
+    "cDG9g62nOlw"
+   ],
+   "tm": [
+    "ca"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Dueto das estepes.",
+   "status": "manter"
+  },
+  {
+   "k": "ohFg6O9r8U4",
+   "nome": "Angelo Badalamenti — “Laura Palmer’s Theme”",
+   "videos": [
+    "ohFg6O9r8U4"
+   ],
+   "tm": [
+    "inv"
+   ],
+   "cena": "LEF",
+   "voc": 0,
+   "momento": "Jazz sombrio e etéreo.",
+   "status": "manter"
+  },
+  {
+   "k": "I2ZWcwy12lk",
+   "nome": "Anton Karas — “Harry Lime Theme” (O Terceiro Homem)",
+   "videos": [
+    "I2ZWcwy12lk",
+    "BeVutK4BMd4"
+   ],
+   "tm": [
+    "inv"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Cítara em ruas de pós-guerra.",
+   "status": "manter"
+  },
+  {
+   "k": "Bx4aK-YsPeU",
+   "nome": "Bernard Herrmann — “Taxi Driver”",
+   "videos": [
+    "Bx4aK-YsPeU"
+   ],
+   "tm": [
+    "inv"
+   ],
+   "cena": "LEF",
+   "voc": 0,
+   "momento": "Saxofone noir.",
+   "status": "manter"
+  },
+  {
+   "k": "mTrhmhAQnsM",
+   "nome": "Vangelis — “Blade Runner Blues”",
+   "videos": [
+    "mTrhmhAQnsM"
+   ],
+   "tm": [
+    "inv",
+    "cin"
+   ],
+   "cena": "LEF",
+   "voc": 0,
+   "momento": "Sintetizador noir.",
+   "status": "manter"
+  },
+  {
+   "k": "DY7jd_T7LQ0",
+   "nome": "Miles Davis — “'Round Midnight”",
+   "videos": [
+    "DY7jd_T7LQ0"
+   ],
+   "tm": [
+    "inv"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Trompete noturno.",
+   "status": "manter"
+  },
+  {
+   "k": "0xyxdtuDJk0",
+   "nome": "Elmer Bernstein — “Os Sete Homens e um Destino” (1960)",
+   "videos": [
+    "0xyxdtuDJk0",
+    "jLTHW0ZwK7U"
+   ],
+   "tm": [
+    "fa",
+    "cin"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Cavalgada de pistoleiros.",
+   "status": "manter"
+  },
+  {
+   "k": "Fj7l6xZj400",
+   "nome": "Morricone — “Três Homens em Conflito” (tema)",
+   "videos": [
+    "Fj7l6xZj400",
+    "J9EZGHcu3E8"
+   ],
+   "tm": [
+    "fa",
+    "it"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Duelo no deserto.",
+   "status": "manter_com_aviso",
+   "aviso": "Tema tem vocalizes sem palavras (grito de coiote); aceitável se a regra for só \"sem letra\"."
+  },
+  {
+   "k": "yyV_eb3p3Zw",
+   "nome": "Morricone — “Por uns Dólares a Mais” (tema)",
+   "videos": [
+    "yyV_eb3p3Zw"
+   ],
+   "tm": [
+    "fa",
+    "it"
+   ],
+   "cena": "RGM",
+   "voc": 0,
+   "momento": "Tensão de duelo.",
+   "status": "manter"
+  },
+  {
+   "k": "HjjDOdaFZg0",
+   "nome": "Morricone — “Por um Punhado de Dólares” (tema)",
+   "videos": [
+    "HjjDOdaFZg0"
+   ],
+   "tm": [
+    "fa",
+    "it"
+   ],
+   "cena": "RGM",
+   "voc": 0,
+   "momento": "Assobio de pistoleiro.",
+   "status": "manter_com_aviso",
+   "aviso": "Tema tem coro/assobio sem palavras; aceitável se a regra for só \"sem letra\"."
+  },
+  {
+   "k": "lCCkWi0gDoM",
+   "nome": "Morricone — “Era uma Vez no Oeste” (violão)",
+   "videos": [
+    "lCCkWi0gDoM"
+   ],
+   "tm": [
+    "fa",
+    "it"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Violão de planície.",
+   "status": "manter"
+  },
+  {
+   "k": "xfHLvHhaA2E",
+   "nome": "Morricone — “Era uma Vez no Oeste” (tema principal)",
+   "videos": [
+    "xfHLvHhaA2E"
+   ],
+   "tm": [
+    "fa",
+    "it"
+   ],
+   "cena": "LGF",
+   "voc": 1,
+   "momento": "Tema com vocalise de soprano.",
+   "status": "manter"
+  },
+  {
+   "k": "PQ_KEVA9Hvs",
+   "nome": "Jerome Moross — “The Big Country” (violão)",
+   "videos": [
+    "PQ_KEVA9Hvs"
+   ],
+   "tm": [
+    "fa"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Galope de pradaria.",
+   "status": "manter"
+  },
+  {
+   "k": "dMafFIP-Les",
+   "nome": "Anônimo (séc. XIII) — “La Seconde Estampie Royal” (alaúde medieval)",
+   "videos": [
+    "dMafFIP-Les"
+   ],
+   "tm": [
+    "med"
+   ],
+   "cena": "LMM",
+   "voc": 0,
+   "momento": "Dança de corte.",
+   "status": "manter"
+  },
+  {
+   "k": "qQ0HZpR1giQ",
+   "nome": "Tradicional (medieval) — “Saltarello” (alaúde, castelo de Narva)",
+   "videos": [
+    "qQ0HZpR1giQ"
+   ],
+   "tm": [
+    "med"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Dança de taverna.",
+   "status": "manter"
+  },
+  {
+   "k": "xC-oWY6iUA8",
+   "nome": "Anônimo (Itália medieval) — “Saltarello” (alaúde renascentista)",
+   "videos": [
+    "xC-oWY6iUA8"
+   ],
+   "tm": [
+    "med",
+    "it"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Dança saltada.",
+   "status": "manter"
+  },
+  {
+   "k": "OCpF2cwm_04",
+   "nome": "Anônimo — “Greensleeves” (alaúde renascentista, Daniel Estrem)",
+   "videos": [
+    "OCpF2cwm_04"
+   ],
+   "tm": [
+    "med",
+    "ir"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Balada de alaúde.",
+   "status": "manter"
+  },
+  {
+   "k": "qZleZ9bHJEM",
+   "nome": "Marcin Przybyłowicz e Mikolai Stroinski — “The Fields of Ard Skellig” (Witcher 3, instrumental)",
+   "videos": [
+    "qZleZ9bHJEM",
+    "P_d_5u0X1Gk"
+   ],
+   "tm": [
+    "med",
+    "gam"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Campos nórdicos.",
+   "status": "manter"
+  },
+  {
+   "k": "LV7n4MLTBm4",
+   "nome": "Ensemble Loïdhana — “Estampies et Danses Royales”",
+   "videos": [
+    "LV7n4MLTBm4"
+   ],
+   "tm": [
+    "med"
+   ],
+   "cena": "LMM",
+   "voc": 0,
+   "momento": "Danças medievais.",
+   "status": "manter"
+  },
+  {
+   "k": "9UfT0jVzNkw",
+   "nome": "Hans Zimmer — “The Organ of Davy Jones”",
+   "videos": [
+    "9UfT0jVzNkw",
+    "KUVPoHzcz8E"
+   ],
+   "tm": [
+    "mar",
+    "cin"
+   ],
+   "cena": "LGM",
+   "voc": 0,
+   "momento": "Órgão do Davy Jones.",
+   "status": "manter"
+  },
+  {
+   "k": "8mlny-duG4c",
+   "nome": "Hans Zimmer — “One Day” (Piratas do Caribe 3)",
+   "videos": [
+    "8mlny-duG4c",
+    "H0L0RvADHz8",
+    "YHWLjRSGWcU"
+   ],
+   "tm": [
+    "mar",
+    "cin"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Aventura em alto-mar.",
+   "status": "manter"
+  },
+  {
+   "k": "IFSqjyigczU",
+   "nome": "Tradicional (marinheiros) — “Drunken Sailor” (rabeca)",
+   "videos": [
+    "IFSqjyigczU"
+   ],
+   "tm": [
+    "mar"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Cantiga de marujos.",
+   "status": "manter"
+  },
+  {
+   "k": "1a6VgkE7Sjw",
+   "nome": "Tradicional (marinheiros) — medley de shanties (acordeão)",
+   "videos": [
+    "1a6VgkE7Sjw"
+   ],
+   "tm": [
+    "mar"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Acordeão de marinheiros.",
+   "status": "manter_com_aviso",
+   "aviso": "Medley (risco de trechos cantados); conferir."
+  },
+  {
+   "k": "dL33KfrYalE",
+   "nome": "Vittorio Monti — “Csárdás” (Szalai Hungarian Gypsy Band)",
+   "videos": [
+    "dL33KfrYalE",
+    "O_Wt6man7vk"
+   ],
+   "tm": [
+    "cig"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Czardas de violino cigano.",
+   "status": "manter"
+  },
+  {
+   "k": "gQfsSHunNl0",
+   "nome": "Vittorio Monti — “Csárdás” (violino, Sándor Lakatos)",
+   "videos": [
+    "gQfsSHunNl0"
+   ],
+   "tm": [
+    "cig"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Violino virtuoso.",
+   "status": "manter"
+  },
+  {
+   "k": "OSRYcUBtlU0",
+   "nome": "Vittorio Monti — “Csárdás” (versão de violino)",
+   "videos": [
+    "OSRYcUBtlU0"
+   ],
+   "tm": [
+    "cig",
+    "cla"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Czardas.",
+   "status": "manter"
+  },
+  {
+   "k": "vblbilRoJlQ",
+   "nome": "Adrian von Ziegler — “Elfenreigen”",
+   "videos": [
+    "vblbilRoJlQ"
+   ],
+   "tm": [
+    "elf"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Dança de elfos.",
+   "status": "manter"
+  },
+  {
+   "k": "DS0IRxtWH3g",
+   "nome": "Adrian von Ziegler — “Forest Folk”",
+   "videos": [
+    "DS0IRxtWH3g"
+   ],
+   "tm": [
+    "elf"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Povo da floresta.",
+   "status": "manter"
+  },
+  {
+   "k": "kxnmtHQy0-Y",
+   "nome": "Adrian von Ziegler — “Fairy Forest”",
+   "videos": [
+    "kxnmtHQy0-Y"
+   ],
+   "tm": [
+    "elf"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Floresta encantada.",
+   "status": "manter"
+  },
+  {
+   "k": "k3PqqcmWYas",
+   "nome": "Howard Shore — “Many Meetings” (A Sociedade do Anel)",
+   "videos": [
+    "k3PqqcmWYas"
+   ],
+   "tm": [
+    "elf",
+    "cin"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Cidade élfica.",
+   "status": "manter_com_aviso",
+   "aviso": "Pode conter vocalise feminino sem letra no tema de Rivendell; se houver, marcar voc:1."
+  },
+  {
+   "k": "HVEUmSjJK5o",
+   "nome": "Yiruma — “River Flows in You” (piano)",
+   "videos": [
+    "HVEUmSjJK5o"
+   ],
+   "tm": [
+    "lar",
+    "pia"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Piano doce.",
+   "status": "manter"
+  },
+  {
+   "k": "NdKuyi1zXpk",
+   "nome": "Ludovico Einaudi — “Una Mattina”",
+   "videos": [
+    "NdKuyi1zXpk"
+   ],
+   "tm": [
+    "lar",
+    "pia",
+    "it"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Manhã tranquila.",
+   "status": "manter"
+  },
+  {
+   "k": "RKuO-KGwQ3M",
+   "nome": "Lorien Testard — “Our Painted Family” (The Manor, Expedition 33)",
+   "videos": [
+    "RKuO-KGwQ3M",
+    "0jZUVI_6nsE",
+    "1sULk8zhnfE",
+    "lwjfjEApQ04",
+    "oQs_cGbK0Bc"
+   ],
+   "tm": [
+    "fr",
+    "gam",
+    "lar"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Casa da família.",
+   "status": "manter"
+  },
+  {
+   "k": "tncemB-TdQ8",
+   "nome": "Lorien Testard — “Alicia’s Birthday Party” (The Manor, Expedition 33)",
+   "videos": [
+    "tncemB-TdQ8",
+    "Taj60Iz1cR4"
+   ],
+   "tm": [
+    "fr",
+    "gam",
+    "lar"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Casa da família.",
+   "status": "manter"
+  },
+  {
+   "k": "M6wJK9pAEyE",
+   "nome": "Lorien Testard — “Honeymoon in Lumière” (The Manor, Expedition 33)",
+   "videos": [
+    "M6wJK9pAEyE"
+   ],
+   "tm": [
+    "fr",
+    "gam",
+    "lar"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Casa da família.",
+   "status": "manter"
+  },
+  {
+   "k": "_KNvaKNSHvw",
+   "nome": "Lorien Testard — “Aline’s Glasshouse” (The Manor, Expedition 33)",
+   "videos": [
+    "_KNvaKNSHvw",
+    "w2gRb7awTvA",
+    "O_RSimHTCmM"
+   ],
+   "tm": [
+    "fr",
+    "gam",
+    "lar"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Casa da família.",
+   "status": "manter"
+  },
+  {
+   "k": "0oBS10g5F3Y",
+   "nome": "Lorien Testard — “Clea! Don’t Pull Your Sister’s Hair!” (The Manor, Expedition 33)",
+   "videos": [
+    "0oBS10g5F3Y",
+    "GLnrQGhrSj8",
+    "6QUIS0UBTEY"
+   ],
+   "tm": [
+    "fr",
+    "gam",
+    "lar"
+   ],
+   "cena": "RMM",
+   "voc": 0,
+   "momento": "Casa da família.",
+   "status": "manter"
+  },
+  {
+   "k": "nWqI45o-7Y0",
+   "nome": "Adrian von Ziegler — “In Vino Veritas”",
+   "videos": [
+    "nWqI45o-7Y0",
+    "XkGdhRYYvrA"
+   ],
+   "tm": [
+    "med"
+   ],
+   "cena": "RAM",
+   "voc": 0,
+   "momento": "Taverna de alaúde.",
+   "status": "manter"
+  },
+  {
+   "k": "guJHiF2RSyo",
+   "nome": "Adrian von Ziegler — “Forest Rites” (Celtic Fantasy Music)",
+   "videos": [
+    "guJHiF2RSyo"
+   ],
+   "tm": [
+    "elf"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Ritual silencioso de elfos em clareira ao luar.",
+   "status": "manter_com_aviso",
+   "aviso": "Título sem artista nos resultados (série Celtic Fantasy Music, Adrian von Ziegler); conferir."
+  },
+  {
+   "k": "t1fzJE7Ns_k",
+   "nome": "Ravi Shankar — “Raga Bhimpalasi” (sitar)",
+   "videos": [
+    "t1fzJE7Ns_k"
+   ],
+   "tm": [
+    "ia"
+   ],
+   "cena": "LMM",
+   "voc": 0,
+   "momento": "Meditação longa de sitar para templo, bazar ou viagem pelo Oriente.",
+   "status": "manter_com_aviso",
+   "aviso": "Raga completo (provavelmente 20-60 min); conferir duração e canal."
+  },
+  {
+   "k": "DmwgAuTatjk",
+   "nome": "Tradicional (Japão) — “Tsuru no Sugomori” (shakuhachi, Kohachiro Miyata)",
+   "videos": [
+    "DmwgAuTatjk"
+   ],
+   "tm": [
+    "jp"
+   ],
+   "cena": "LMF",
+   "voc": 0,
+   "momento": "Flauta de bambu solitária num mosteiro de montanha.",
+   "status": "manter"
+  }
+ ],
+ "removidas": [
+  {
+   "k": "3lPTTafw-Hk",
+   "motivo": "Título genérico \"Pirate Shanties Instrumental\", sem artista/obra; provável mix/compilação longa"
+  },
+  {
+   "k": "G4TN13qrdtM",
+   "motivo": "Upload amador \"dark eyes violin\" (minúsculas, sem artista); qualidade incerta; tema cig segue com 5 faixas"
+  },
+  {
+   "k": "EbmBgeK14-k",
+   "motivo": "\"The House of Elrond\" sem artista; autoria desconhecida (pode ser ambiente/cover/vocal); substituída por Forest Rites"
+  },
+  {
+   "k": "hIsHu8pSZYc",
+   "motivo": "É o Nevron Battle Theme, não The Manor; substituída por RKuO-KGwQ3M"
+  },
+  {
+   "k": "Hxh0Lv-krHc",
+   "motivo": "Título genérico \"Dragon Rider\" sem artista/obra"
+  },
+  {
+   "k": "KY-6x6ygwK8",
+   "motivo": "Álbum inteiro com voz (compilação)"
+  },
+  {
+   "k": "2D9FfPyebss",
+   "motivo": "Sintetizador sci-fi (Exterminador do Futuro), fora do clima medieval"
+  },
+  {
+   "k": "AYF279CciCw",
+   "motivo": "id não retorna em busca (nem só-id) e Far Cry Primal tem canto tribal"
+  }
+ ],
+ "ajustes": [
+  {
+   "k": "2D9FfPyebss",
+   "acao": "remover",
+   "valor": true
+  },
+  {
+   "k": "YvmyEY9N4j4",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "jGQ68JIXVWQ",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "j2cRjiC4ODI",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "pcyfAgnlO-8",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "mKOpTUezXeM",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "D136DTaMCx8",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "NjzF3XWrDdA",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "Ic2KJjSZumw",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "yCEEVbqS-K8",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "W3SWV8tvu18",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "dJ-QLl5qjLg",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "K2iC1aCPbKA",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "hKRUPYrAQoE",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "x5Q_TSNk-p4",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "HyO9Qt4QNQM",
+   "acao": "marcar_voc",
+   "valor": 0
+  },
+  {
+   "k": "81ZMz3I5CNU",
+   "acao": "marcar_voc",
+   "valor": 0
+  },
+  {
+   "k": "TzIZPZN5K60",
+   "acao": "marcar_voc",
+   "valor": 0
+  },
+  {
+   "k": "GOSMTajo8dc",
+   "acao": "marcar_voc",
+   "valor": 0
+  },
+  {
+   "k": "Dh9bUD-hC0A",
+   "acao": "tema",
+   "valor": [
+    "fr",
+    "es",
+    "cla"
+   ]
+  },
+  {
+   "k": "UhPBT0dA_oA",
+   "acao": "tema",
+   "valor": [
+    "de",
+    "cla",
+    "cor"
+   ]
+  },
+  {
+   "k": "b9lMREucSGg",
+   "acao": "tema",
+   "valor": [
+    "cin",
+    "ir",
+    "lar"
+   ]
+  },
+  {
+   "k": "zcogD-hHEYs",
+   "acao": "tema",
+   "valor": [
+    "de",
+    "cla",
+    "ir"
+   ]
+  },
+  {
+   "k": "9tjdswqGGVg",
+   "acao": "tema",
+   "valor": [
+    "cin",
+    "ir"
+   ]
+  },
+  {
+   "k": "BuYf0taXoNw",
+   "acao": "tema",
+   "valor": [
+    "cin",
+    "mar"
+   ]
+  },
+  {
+   "k": "oFWjOD0duuA",
+   "acao": "tema",
+   "valor": [
+    "cin",
+    "fa"
+   ]
+  },
+  {
+   "k": "j0-bAeVWkWI",
+   "acao": "tema",
+   "valor": [
+    "jp",
+    "ani",
+    "fr"
+   ]
+  },
+  {
+   "k": "vlBBwAVleg4",
+   "acao": "tema",
+   "valor": [
+    "jp",
+    "ani",
+    "it",
+    "mar"
+   ]
+  },
+  {
+   "k": "_mIJ3AqUNdo",
+   "acao": "tema",
+   "valor": [
+    "jp",
+    "ani",
+    "cor"
+   ]
+  },
+  {
+   "k": "2WfaotSK3mI",
+   "acao": "cena",
+   "valor": "LMF"
+  },
+  {
+   "k": "G-kJVmEWWV8",
+   "acao": "cena",
+   "valor": "LGF"
+  },
+  {
+   "k": "jq1K_cnVo6Q",
+   "acao": "cena",
+   "valor": "LGF"
+  },
+  {
+   "k": "4SRAlF_JYS4",
+   "acao": "cena",
+   "valor": "LGF"
+  },
+  {
+   "k": "5Ah3iPXdLn8",
+   "acao": "cena",
+   "valor": "LGF"
+  },
+  {
+   "k": "CU9RgI9j7Do",
+   "acao": "cena",
+   "valor": "LGF"
+  },
+  {
+   "k": "vTFngQBB3uQ",
+   "acao": "cena",
+   "valor": "LGF"
+  },
+  {
+   "k": "5Ls8-pk4IS4",
+   "acao": "cena",
+   "valor": "LGF"
+  },
+  {
+   "k": "7iM5dymBBI4",
+   "acao": "cena",
+   "valor": "LGF"
+  },
+  {
+   "k": "CQ8zglIXZi8",
+   "acao": "cena",
+   "valor": "LMF"
+  },
+  {
+   "k": "-Bxpm0EmOMU",
+   "acao": "cena",
+   "valor": "LMF"
+  },
+  {
+   "k": "NvryolGa19A",
+   "acao": "cena",
+   "valor": "LMF"
+  },
+  {
+   "k": "fSToaUbll7k",
+   "acao": "cena",
+   "valor": "LMF"
+  },
+  {
+   "k": "cHmIJ8ZiMa4",
+   "acao": "cena",
+   "valor": "LMF"
+  },
+  {
+   "k": "ouVXykPJqvI",
+   "acao": "cena",
+   "valor": "LMF"
+  },
+  {
+   "k": "6lRqY7eu0BU",
+   "acao": "cena",
+   "valor": "LMF"
+  },
+  {
+   "k": "lArnKBTe82I",
+   "acao": "cena",
+   "valor": "LAF"
+  },
+  {
+   "k": "D_2bluVPsb0",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "USGZ-yCc4f8",
+   "acao": "tema",
+   "valor": [
+    "cla"
+   ]
+  },
+  {
+   "k": "xZfIUz1S97U",
+   "acao": "tema",
+   "valor": [
+    "cla"
+   ]
+  },
+  {
+   "k": "ETF_uEgACuo",
+   "acao": "tema",
+   "valor": [
+    "cla"
+   ]
+  },
+  {
+   "k": "pcyfAgnlO-8",
+   "acao": "tema",
+   "valor": [
+    "cla"
+   ]
+  },
+  {
+   "k": "7iM5dymBBI4",
+   "acao": "tema",
+   "valor": [
+    "cla",
+    "lar"
+   ]
+  },
+  {
+   "k": "jq1K_cnVo6Q",
+   "acao": "tema",
+   "valor": [
+    "cla"
+   ]
+  },
+  {
+   "k": "CkL1hdL40i0",
+   "acao": "tema",
+   "valor": [
+    "cla",
+    "sac"
+   ]
+  },
+  {
+   "k": "hIsHu8pSZYc",
+   "acao": "remover",
+   "valor": true
+  },
+  {
+   "k": "Hxh0Lv-krHc",
+   "acao": "remover",
+   "valor": true
+  },
+  {
+   "k": "KY-6x6ygwK8",
+   "acao": "remover",
+   "valor": true
+  },
+  {
+   "k": "AYF279CciCw",
+   "acao": "remover",
+   "valor": true
+  },
+  {
+   "k": "vTFngQBB3uQ",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "aAi5FHSkUAQ",
+   "acao": "marcar_voc",
+   "valor": 1
+  },
+  {
+   "k": "KzaqrQuwr1k",
+   "acao": "marcar_voc",
+   "valor": 1
+  }
+ ],
+ "expedition": [
+  {
+   "nome": "The Manor — Our Painted Family",
+   "k": "RKuO-KGwQ3M",
+   "alternativos": [
+    "0jZUVI_6nsE",
+    "1sULk8zhnfE",
+    "lwjfjEApQ04",
+    "oQs_cGbK0Bc"
+   ]
+  },
+  {
+   "nome": "The Manor — Alicia’s Birthday Party",
+   "k": "tncemB-TdQ8",
+   "alternativos": [
+    "Taj60Iz1cR4"
+   ]
+  },
+  {
+   "nome": "The Manor — Honeymoon in Lumière",
+   "k": "M6wJK9pAEyE",
+   "alternativos": []
+  },
+  {
+   "nome": "The Manor — Aline’s Glasshouse",
+   "k": "_KNvaKNSHvw",
+   "alternativos": [
+    "w2gRb7awTvA",
+    "O_RSimHTCmM"
+   ]
+  },
+  {
+   "nome": "The Manor — Clea! Don’t Pull Your Sister’s Hair!",
+   "k": "0oBS10g5F3Y",
+   "alternativos": [
+    "GLnrQGhrSj8",
+    "6QUIS0UBTEY"
+   ]
+  }
+ ],
+ "discordancias": [
+  "Skye Boat Song (4w1Ts52EAm0) estava com tema nr (nórdico); é escocesa -> corrigido para ['ir'] (celta).",
+  "Chevaliers de Sangreal (aAi5FHSkUAQ) e Heptapod B (KzaqrQuwr1k) estão voc:0 no catálogo mas têm coro/vozes sem palavras (de memória; busca não confirmou) -> marcar_voc 1 por precaução; reverter se de ouvido forem só instrumentais.",
+  "Vocalise de Rachmaninoff (vTFngQBB3uQ): título não indica versão instrumental e a obra é originalmente para voz -> marcar_voc 1 (R2 só pediu 'verificar').",
+  "Gwyn, Lord of Cinder (3bqLGebDRIY), Zoltraak (7S3eJG-8v_E) e Dragon Smasher (__dQcNsxhTI) estão voc:0, mas podem ter coro/vocalise; não consegui confirmar por busca -> conferir de ouvido (não alterei).",
+  "AYF279CciCw (Save the Wenja) não retorna nem em busca só-id, e Far Cry Primal tem canto tribal -> removida (R2 apenas pedia verificar).",
+  "Expedition 33: alternativo 3PG6yXIXAXs de 'Honeymoon in Lumière' é a 'Camp Version' (outro arranjo) -> removido das alternativas; adicionado lwjfjEApQ04 (descartado na R2 como 'não visto em busca', mas aparece normalmente) como alternativo de Our Painted Family. hIsHu8pSZYc confirmado como Nevron Battle Theme e removido.",
+  "R2 descartou 43 candidatos da R1 por 'id não reaparece em busca'; isso gera falso negativo (aAq7sUBdBKY e vblbilRoJlQ só apareceram na busca só-id). Os descartes não foram rechecados nesta rodada.",
+  "In Vino Veritas: XkGdhRYYvrA (upload sem artista) virou alternativo; principal agora é nWqI45o-7Y0 (Adrian von Ziegler, instrumental).",
+  "Böhmischer Traum: compositor é Norbert Gälle (YouTube diz Anton Gälle); nome corrigido. Existem versões cantadas do mesmo título.",
+  "Tema 'mx' abriga tango (Piazzolla, D'Arienzo) além de mariachi: aceitável como 'América Latina', mas o rótulo induz a erro.",
+  "Morricone 'Três Homens em Conflito' (Fj7l6xZj400) e 'Por um Punhado de Dólares' (HjjDOdaFZg0) têm vocalizes/coro sem palavras; mantidos voc:0 com aviso (cumprem 'sem letra', não 'sem voz').",
+  "Pixinguinha: 'Um a Zero' e 'Lamentos' renomeados com o compositor; 'Teu Aniversário' mantém Pixinguinha conforme o título do upload, mas a autoria não foi confirmada.",
+  "Rejeições da R2 (18) concordo todas; os 'ajustes_corrigidos' aceitos concordo, exceto os pontos acima. 'cena' LGF para Schindler/Albinoni/Lacrimosa etc. ok.",
+  "Contagem por tema: 4-6 só vale para as faixas novas regionais; temas 'it','fr','de','ru','inv','med','ir','fa','lar','cla','cin','jp' ficam acima de 6 por tags cruzadas e catálogo antigo (não aparei)."
+ ],
+ "lacunas": [
+  "Duração e embutibilidade (embed) não verificáveis por WebSearch; priorizar ouvir ragas (ia: rQphif7Lh8E, t1fzJE7Ns_k), medleys (1a6VgkE7Sjw) e uploads sem artista.",
+  "Uploads 'Original Soundtrack' de Expedition 33 (RKuO..., tncemB..., M6wJK9..., _KNva..., 0oBS1...) são de label e podem bloquear embed; manter os alternativos.",
+  "Temas no piso (5 faixas): es, cig, gr, ar, ia, cn, mx, elf, ca. Nenhum abaixo de 4. 'es' tem só 4 faixas realmente espanholas + Boléro; sugestão futura: Capriccio espagnol (Rimsky-Korsakov), Concierto de Aranjuez.",
+  "Faixas aprovadas rodada 2 com cena herdada não foram reouvidas; 'cena' e 'momento' seguem R2."
+ ]
+}

@@ -1,0 +1,1845 @@
+[
+{
+"k": "_Kvv_tNaXC0",
+"nome": "Huun-Huur-Tu — “Kongurei”",
+"cena": "LGF",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "KY-6x6ygwK8",
+"nome": "Huun-Huur-Tu — álbum “60 Horses in My Herd”",
+"cena": "LMM",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "H1poWuu8MpI",
+"nome": "Alash Ensemble — “Kara Duruyaa”",
+"cena": "LMF",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "BKeDseoUZXg",
+"nome": "Yat-Kha — “Kaa-Khem”",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "jM8dCGIm6yc",
+"nome": "The HU — “Wolf Totem”",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "v4xZUr0BEfE",
+"nome": "The HU — “Yuve Yuve Yu”",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "DD65K4VR6Lw",
+"nome": "Wardruna — “Helvegen”",
+"cena": "LGF",
+"tm": [
+"nr"
+],
+"voc": 1
+},
+{
+"k": "oFWjOD0duuA",
+"nome": "Heitor Pereira — tema da Morte, o Lobo (Gato de Botas 2)",
+"cena": "LEF",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "4-D3wYNR8DM",
+"nome": "Tengger Cavalry — “Ancient Call”",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "4s741gfV79k",
+"nome": "Tengger Cavalry — “Dance With the Wolf”",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "icPhDK3PTqc",
+"nome": "Tengger Cavalry — “War Horse”",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "rAQsFN64rEQ",
+"nome": "Nine Treasures — “Wisdom Eyes”",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "3aguZjkVLaE",
+"nome": "The HU — “Black Thunder”",
+"cena": "RGM",
+"tm": [
+"ca"
+],
+"voc": 1
+},
+{
+"k": "DnTGWHeldyo",
+"nome": "James Horner — “Tapir Hunt” (Apocalypto)",
+"cena": "RGM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "9tjdswqGGVg",
+"nome": "Trevor Jones — “Promentory” (O Último dos Moicanos)",
+"cena": "RGM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "8OeMbWq0xKo",
+"nome": "Junkie XL — “Blood Bag” (Mad Max)",
+"cena": "RGM",
+"tm": [
+"cin",
+"per"
+],
+"voc": 0
+},
+{
+"k": "AYF279CciCw",
+"nome": "Jason Graves — “Save the Wenja” (Far Cry Primal)",
+"cena": "RGM",
+"tm": [
+"cin",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "xPCcEHao8Nw",
+"nome": "Heilung — “In Maidjan”",
+"cena": "LGM",
+"tm": [
+"nr"
+],
+"voc": 1
+},
+{
+"k": "fwRDom8n5Rc",
+"nome": "Danheim — “Kala”",
+"cena": "LGM",
+"tm": [
+"nr"
+],
+"voc": 1
+},
+{
+"k": "NPpS5QxqGT0",
+"nome": "Messiaen — “Apparition de l’église éternelle”",
+"cena": "LGF",
+"tm": [
+"fr",
+"sac",
+"exp"
+],
+"voc": 0
+},
+{
+"k": "G7bdwarV6SQ",
+"nome": "Ligeti — “Volumina”",
+"cena": "LEF",
+"tm": [
+"ru",
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "I8A4vyLvO4M",
+"nome": "Bach — Passacaglia em Dó menor, BWV 582",
+"cena": "LGM",
+"tm": [
+"de",
+"cla",
+"sac"
+],
+"voc": 0
+},
+{
+"k": "Nnuq9PXbywA",
+"nome": "Bach — Tocata e Fuga em Ré menor, BWV 565",
+"cena": "RGM",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "m3zvVGJrTP8",
+"nome": "Hans Zimmer — “No Time for Caution” (Interstellar)",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "1wZnq7S3LPg",
+"nome": "Messiaen — “Dieu parmi nous”",
+"cena": "RAM",
+"tm": [
+"fr",
+"sac",
+"exp"
+],
+"voc": 0
+},
+{
+"k": "HyO9Qt4QNQM",
+"nome": "Arvo Pärt — “Annum per annum”",
+"cena": "LMF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "YvmyEY9N4j4",
+"nome": "Philip Glass — “Koyaanisqatsi”",
+"cena": "LGM",
+"tm": [
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "VacF-ppEp5w",
+"nome": "Boëllmann — “Toccata” (Suíte Gótica)",
+"cena": "RGM",
+"tm": [
+"fr",
+"sac"
+],
+"voc": 0
+},
+{
+"k": "0YhYfgmRNoA",
+"nome": "Widor — “Toccata” (Sinfonia nº 5 para órgão)",
+"cena": "RGM",
+"tm": [
+"fr",
+"sac"
+],
+"voc": 0
+},
+{
+"k": "1S3b5tfrDFA",
+"nome": "Vierne — Sinfonia nº 1, Finale (órgão)",
+"cena": "RGM",
+"tm": [
+"fr",
+"sac"
+],
+"voc": 0
+},
+{
+"k": "SSypujlLlNI",
+"nome": "Beethoven — Sinfonia nº 5, 1º movimento",
+"cena": "RGM",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "4_BmRekeJ8A",
+"nome": "Schubert/Liszt — “Erlkönig” (piano)",
+"cena": "RGF",
+"tm": [
+"de",
+"cla",
+"pia"
+],
+"voc": 0
+},
+{
+"k": "zucBfXpCA6s",
+"nome": "Beethoven — Sonata “Ao Luar”, 3º movimento (Presto agitato)",
+"cena": "RGF",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "g1uLrHq9TDg",
+"nome": "Chopin — Estudo “Revolucionário” (Op. 10 nº 12)",
+"cena": "RGF",
+"tm": [
+"cla",
+"pia"
+],
+"voc": 0
+},
+{
+"k": "gZjdAWgjLx8",
+"nome": "Chopin — Estudo “Vento de Inverno” (Op. 25 nº 11)",
+"cena": "RGF",
+"tm": [
+"cla",
+"pia"
+],
+"voc": 0
+},
+{
+"k": "e2wBXUEz_sQ",
+"nome": "Vivaldi — “Inverno”, 1º movimento (As Quatro Estações)",
+"cena": "RGM",
+"tm": [
+"it",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "71fZhMXlGT4",
+"nome": "Saint-Saëns — “Dança Macabra”",
+"cena": "RGM",
+"tm": [
+"fr",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "3cqOTcW-upA",
+"nome": "Kodo — “O-Daiko”",
+"cena": "LGM",
+"tm": [
+"jp",
+"per"
+],
+"voc": 0
+},
+{
+"k": "DU6ail8qOS4",
+"nome": "Kodo — “Yatai-Bayashi”",
+"cena": "RGM",
+"tm": [
+"jp",
+"per"
+],
+"voc": 0
+},
+{
+"k": "sjRYUr4HQyc",
+"nome": "Kodo — “Monochrome”",
+"cena": "LMM",
+"tm": [
+"jp",
+"per"
+],
+"voc": 0
+},
+{
+"k": "tVames7B5P8",
+"nome": "Yamato — “The Drummers of Japan”",
+"cena": "RGM",
+"tm": [
+"jp",
+"per"
+],
+"voc": 0
+},
+{
+"k": "VZZjSb393L4",
+"nome": "Heilung — “Krigsgaldr”",
+"cena": "LGM",
+"tm": [
+"nr"
+],
+"voc": 1
+},
+{
+"k": "4A3tP6Ium80",
+"nome": "Hans Zimmer — “The Battle” (Gladiador)",
+"cena": "RGM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "HVw_1RZncec",
+"nome": "Heilung — “Traust”",
+"cena": "LGM",
+"tm": [
+"nr"
+],
+"voc": 1
+},
+{
+"k": "1SlL-hBeSA4",
+"nome": "“O vis aeternitatis”",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "hLQ0s03-950",
+"nome": "“Spiritus Sanctus vivificans vitam”",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "q8piailwbCY",
+"nome": "“O vos angeli”",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "vwDWXltH7KU",
+"nome": "“Ave generosa”",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "5zdUZ9WEyfM",
+"nome": "“O ignis Spiritus Paracliti”",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "T9cZv9A8h50",
+"nome": "“O virtus Sapientiae”",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "puAOTgq3Wkc",
+"nome": "“Columba aspexit”",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "zUMlhtoGTzY",
+"nome": "“Ordo Virtutum”",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "JONpdQyvl88",
+"nome": "Jeremy Zuckerman — “The Last Agni Kai” (Avatar)",
+"cena": "LGF",
+"tm": [
+"cin",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "Ic2KJjSZumw",
+"nome": "Yuki Kitamura — “Sister Friede” (Dark Souls III)",
+"cena": "RGM",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "NjzF3XWrDdA",
+"nome": "“Ludwig, the Holy Blade” (Bloodborne)",
+"cena": "RGM",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "yCEEVbqS-K8",
+"nome": "Motoi Sakuraba — “Aldrich, Devourer of Gods” (Dark Souls III)",
+"cena": "RGM",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "W3SWV8tvu18",
+"nome": "Yuki Kitamura — “Malenia, Blade of Miquella” (Elden Ring)",
+"cena": "RGF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "mKOpTUezXeM",
+"nome": "Yuki Kitamura — “Rennala, Queen of the Full Moon” (Elden Ring)",
+"cena": "RAF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "3bqLGebDRIY",
+"nome": "Motoi Sakuraba — “Gwyn, Lord of Cinder” (Dark Souls)",
+"cena": "LGF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "D136DTaMCx8",
+"nome": "“Ebrietas, Daughter of the Cosmos” (Bloodborne)",
+"cena": "LEF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "SkD5Ceo8KAo",
+"nome": "Christopher Larkin — “The Radiance” (Hollow Knight)",
+"cena": "RAM",
+"tm": [
+"gam",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "dJ-QLl5qjLg",
+"nome": "Two Steps From Hell — “Archangel”",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "GXFSK0ogeg4",
+"nome": "Carl Orff — “O Fortuna” (Carmina Burana)",
+"cena": "RGM",
+"tm": [
+"de"
+],
+"voc": 1
+},
+{
+"k": "j2cRjiC4ODI",
+"nome": "Ligeti — “Lux Aeterna”",
+"cena": "LEF",
+"tm": [
+"ru",
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "SAZRM3my10A",
+"nome": "Ligeti — Réquiem, “Kyrie”",
+"cena": "LEF",
+"tm": [
+"ru",
+"sac",
+"exp",
+"inv"
+],
+"voc": 1
+},
+{
+"k": "Pu371CDZ0ws",
+"nome": "Penderecki — “Trenodia”",
+"cena": "REF",
+"tm": [
+"ru",
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "KzaqrQuwr1k",
+"nome": "Jóhann Jóhannsson — “Heptapod B” (A Chegada)",
+"cena": "LEF",
+"tm": [
+"nr",
+"cin",
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "60mRj_9Rybc",
+"nome": "Verdi — Réquiem, “Dies Irae”",
+"cena": "RGM",
+"tm": [
+"it",
+"sac"
+],
+"voc": 1
+},
+{
+"k": "g5fg8-VWNo0",
+"nome": "Górecki — Sinfonia nº 3, 2º movimento",
+"cena": "LGF",
+"tm": [
+"ru",
+"exp"
+],
+"voc": 1
+},
+{
+"k": "InyT9Gyoz_o",
+"nome": "Max Richter — “On the Nature of Daylight”",
+"cena": "LGF",
+"tm": [
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "WAoLJ8GbA4Y",
+"nome": "Barber — “Adágio para Cordas”",
+"cena": "LGF",
+"tm": [
+"cla"
+],
+"voc": 0
+},
+{
+"k": "oEtmFgonY3E",
+"nome": "Lorien Testard — “Une vie à t’aimer” (Expedition 33)",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 1
+},
+{
+"k": "iXk35ubUgY8",
+"nome": "Lorien Testard — “Une vie à peindre” (Expedition 33)",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam",
+"lar"
+],
+"voc": 1
+},
+{
+"k": "XVIVOoeocMY",
+"nome": "Lorien Testard — “Paintress” (Expedition 33)",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "t-0mhtjEATE",
+"nome": "Lorien Testard — “Lost Voice” (Expedition 33)",
+"cena": "RGF",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 1
+},
+{
+"k": "HF11KimKdFo",
+"nome": "Lorien Testard — “Forgotten Battlefield” (Expedition 33)",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "Mo8OvFEdxGA",
+"nome": "Lorien Testard — “Poème d’Amour” (Sirène) (Expedition 33)",
+"cena": "RAM",
+"tm": [
+"fr",
+"gam",
+"lar"
+],
+"voc": 1
+},
+{
+"k": "fIMY_3rwFzQ",
+"nome": "Lorien Testard — “Battling Breeze” (Spring Meadows) (Expedition 33)",
+"cena": "RAM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "anD2aeIrMOs",
+"nome": "Lorien Testard — “Get Up! For Lumière!” (Expedition 33)",
+"cena": "RAM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "STNAvpNtGF0",
+"nome": "Lorien Testard — “Our Drafts Unite” (Expedition 33)",
+"cena": "RAM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "FsofBSMZZgY",
+"nome": "Lorien Testard — tema de batalha do mapa-múndi (Expedition 33)",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "FpYzRZKu5tw",
+"nome": "Lorien Testard — “Verso” (Expedition 33)",
+"cena": "RGM",
+"tm": [
+"fr",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "lvuHvXsZPrk",
+"nome": "Lyn — “Rivers in the Desert” (Persona 5)",
+"cena": "RGM",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 1
+},
+{
+"k": "FP4duz43t_A",
+"nome": "MONACA — “Kainé / Salvation” (NieR)",
+"cena": "RGF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 1
+},
+{
+"k": "USGZ-yCc4f8",
+"nome": "Holst — “Saturno, o Portador da Velhice”",
+"cena": "LGM",
+"tm": [
+"uk",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "xZfIUz1S97U",
+"nome": "Holst — “Marte, o Portador da Guerra”",
+"cena": "RGM",
+"tm": [
+"uk",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "ETF_uEgACuo",
+"nome": "Holst — “Urano, o Mágico”",
+"cena": "RGM",
+"tm": [
+"uk",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "pcyfAgnlO-8",
+"nome": "Holst — “Netuno, o Místico”",
+"cena": "LAF",
+"tm": [
+"uk",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "dK-QO3v41a0",
+"nome": "Richard Strauss — “Assim Falou Zaratustra” (abertura)",
+"cena": "LAM",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "jUaPwTL5vL8",
+"nome": "Ligeti — “Atmosphères”",
+"cena": "LEF",
+"tm": [
+"ru",
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "OtOd3Aa-xqg",
+"nome": "Hans Zimmer — “Mountains” (Interstellar)",
+"cena": "LGM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "C2T97GsY0nI",
+"nome": "Shostakovich — Sinfonia nº 10, 2º movimento",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "jmRU6cJeVDs",
+"nome": "Stravinsky — “Dança Infernal do Rei Kastchei” (O Pássaro de Fogo)",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "KzVDpdKgLS4",
+"nome": "Stravinsky — “Dança Sacrificial” (A Sagração da Primavera)",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "uOmathIK2_M",
+"nome": "Prokofiev — “A Batalha no Gelo” (Alexandre Nevsky)",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "Vl2kOqy_Uc4",
+"nome": "Mozart — Réquiem, “Confutatis”",
+"cena": "RGM",
+"tm": [
+"de",
+"cla",
+"sac"
+],
+"voc": 1
+},
+{
+"k": "jVDofBFtvwA",
+"nome": "Dvořák — Sinfonia nº 9, 4º movimento",
+"cena": "RGM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "iwIvS4yIThU",
+"nome": "Beethoven — Sinfonia nº 9, 2º movimento (Scherzo)",
+"cena": "RGM",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "GGU1P6lBW6Q",
+"nome": "Wagner — “A Cavalgada das Valquírias”",
+"cena": "RGM",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "mUQHGpxrz-8",
+"nome": "Khachaturian — “Dança do Sabre”",
+"cena": "RAM",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "Nx5c_JZIM6M",
+"nome": "Vivaldi — “Verão”, Presto (As Quatro Estações)",
+"cena": "RGF",
+"tm": [
+"it",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "Hxh0Lv-krHc",
+"nome": "Dragon Rider (música épica de dragão)",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "81ZMz3I5CNU",
+"nome": "Arvo Pärt — “Spiegel im Spiegel”",
+"cena": "LMF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "TzIZPZN5K60",
+"nome": "Arvo Pärt — “Für Alina”",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "kB0ie1ZGE6s",
+"nome": "Max Richter — “The Departure”",
+"cena": "LMF",
+"tm": [
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "A588x5mDL8w",
+"nome": "Pergolesi — “Stabat Mater”, primeiro movimento",
+"cena": "LGF",
+"tm": [
+"it",
+"sac"
+],
+"voc": 1
+},
+{
+"k": "jq1K_cnVo6Q",
+"nome": "Purcell — “Lamento de Dido”",
+"cena": "LGM",
+"tm": [
+"uk"
+],
+"voc": 1
+},
+{
+"k": "G-kJVmEWWV8",
+"nome": "Mozart — Réquiem, “Lacrimosa”",
+"cena": "LGM",
+"tm": [
+"de",
+"cla",
+"sac"
+],
+"voc": 1
+},
+{
+"k": "H3v9unphfi0",
+"nome": "Allegri — “Miserere mei, Deus”",
+"cena": "LAF",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "sSmK6-O-0gk",
+"nome": "Evan Call — “Journey of a Lifetime ~ Frieren Main Theme”",
+"cena": "RMM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "es9MQweZzvc",
+"nome": "Evan Call — “Time Flows Ever Onward” (Frieren)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "RZY8dFxleWo",
+"nome": "Masato Kōda — “The Town of Beginnings” (Konosuba)",
+"cena": "RMM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "GOSMTajo8dc",
+"nome": "“Chiisana Bōkensha” (Konosuba, versão instrumental)",
+"cena": "RMM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 1
+},
+{
+"k": "3UF-Mh5PnoY",
+"nome": "Masato Kōda — “The Town Sleeps” (Konosuba)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "F4kH-usK3hg",
+"nome": "Joe Hisaishi — “The Path of the Wind” (Meu Vizinho Totoro)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "j0-bAeVWkWI",
+"nome": "Joe Hisaishi — “A Town with an Ocean View” (Kiki)",
+"cena": "RMM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "-ZleCZAeINY",
+"nome": "Joe Hisaishi — “One Summer’s Day” (A Viagem de Chihiro)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "_mIJ3AqUNdo",
+"nome": "Joe Hisaishi — “Merry-Go-Round of Life” (O Castelo Animado)",
+"cena": "LMM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "B4iH9T__FJU",
+"nome": "Joe Hisaishi — “Summer” (Kikujiro)",
+"cena": "RMM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "vlBBwAVleg4",
+"nome": "Joe Hisaishi — “The Bygone Days” (Porco Rosso)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "Ld02uYVAW18",
+"nome": "Joe Hisaishi — “Carrying You” (O Castelo no Céu)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "LARDVXh757w",
+"nome": "Joe Hisaishi — “A Journey (A Dream of Flight)” (Vidas ao Vento)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "b9lMREucSGg",
+"nome": "Howard Shore — “Concerning Hobbits”",
+"cena": "RMM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "mNFD6igIhDw",
+"nome": "“Tabi no Tochuu” (Spice and Wolf, abertura)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 1
+},
+{
+"k": "Cl7SlhXnkJg",
+"nome": "Flying Witch — trilha original (Makoto Kowata)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "ilj52QW1Tdk",
+"nome": "Kino no Tabi — “I See You” (trilha)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "OjpG8yElRN0",
+"nome": "Natsume Yūjin-chō — trilha (Makoto Yoshimori)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "4LP8ALU5Xxc",
+"nome": "Evan Call — “Violet Snow” (Violet Evergarden)",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "nNvZ2cFlWuE",
+"nome": "Yokohama Kaidashi Kikō — “Café Alpha”",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "PbTmTN6y288",
+"nome": "Shōjo Shūmatsu Ryokō — trilha original",
+"cena": "LMF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "IMUskzgFGN8",
+"nome": "Zelda: Breath of the Wild — “Mipha’s Theme”",
+"cena": "LMF",
+"tm": [
+"jp",
+"gam"
+],
+"voc": 0
+},
+{
+"k": "1YoYbpBGaJM",
+"nome": "Lucy Rose — “Shiver” (Mushishi)",
+"cena": "LMF",
+"tm": [
+"ani"
+],
+"voc": 1
+},
+{
+"k": "7S3eJG-8v_E",
+"nome": "Evan Call — “Zoltraak” (Frieren)",
+"cena": "RAM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "__dQcNsxhTI",
+"nome": "Evan Call — “Dragon Smasher” (Frieren)",
+"cena": "RAM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "K2iC1aCPbKA",
+"nome": "Two Steps From Hell — “Heart of Courage”",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "hKRUPYrAQoE",
+"nome": "Two Steps From Hell — “Victory”",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "x5Q_TSNk-p4",
+"nome": "Two Steps From Hell — “Protectors of the Earth”",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "BuYf0taXoNw",
+"nome": "Klaus Badelt — “He’s a Pirate”",
+"cena": "RAM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "IpPIK4T068s",
+"nome": "John Powell — “Test Drive” (Como Treinar o Seu Dragão)",
+"cena": "RAF",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "vsMWVW4xtwI",
+"nome": "John Williams — “A Marcha Imperial”",
+"cena": "LGM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "OzLhXesNkCI",
+"nome": "Hans Zimmer — “Dream Is Collapsing” (A Origem)",
+"cena": "LGM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "k4zh8RwhjZ0",
+"nome": "Jóhann Jóhannsson — “The Beast” (Sicario)",
+"cena": "LGM",
+"tm": [
+"nr",
+"cin",
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "2D9FfPyebss",
+"nome": "Brad Fiedel — tema de “O Exterminador do Futuro”",
+"cena": "RGM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "D_2bluVPsb0",
+"nome": "John Williams — “Duel of the Fates”",
+"cena": "RGM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "akggf50-mRI",
+"nome": "Junkie XL — “Brothers in Arms” (Mad Max)",
+"cena": "RGM",
+"tm": [
+"cin",
+"per"
+],
+"voc": 0
+},
+{
+"k": "c56t7upa8Bk",
+"nome": "Hans Zimmer — “Time” (A Origem)",
+"cena": "LAM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "q5cw38y5Ajo",
+"nome": "Evan Call — “One Last Adventure” (Frieren)",
+"cena": "LAM",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "mQQKZ5cgybU",
+"nome": "Hans Zimmer e Lisa Gerrard — “Now We Are Free”",
+"cena": "LAF",
+"tm": [
+"cin"
+],
+"voc": 1
+},
+{
+"k": "52iOdAVU4C8",
+"nome": "Mussorgsky — “Uma Noite no Monte Calvo”",
+"cena": "RGF",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "n1VJ39nVIBk",
+"nome": "Hans Zimmer — “Supermarine” (Dunkirk)",
+"cena": "RGF",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "l6kqu2mk-Kw",
+"nome": "Smetana — “O Moldava”",
+"cena": "RMF",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "zcogD-hHEYs",
+"nome": "Mendelssohn — Abertura “As Hébridas”",
+"cena": "RMF",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "cVYH-7QGE-A",
+"nome": "Debussy — “Arabesque nº 1”",
+"cena": "RMF",
+"tm": [
+"fr",
+"pia"
+],
+"voc": 0
+},
+{
+"k": "ZJR8tuO-mIU",
+"nome": "John Powell — “Romantic Flight” (Como Treinar o Seu Dragão)",
+"cena": "RAF",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "m6uCJ0DNUWE",
+"nome": "Joe Hisaishi — “The Girl Who Fell from the Sky” (Laputa)",
+"cena": "RAF",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "gcQVMhL-PgY",
+"nome": "Bernard Herrmann — “The Murder” (Psicose)",
+"cena": "REF",
+"tm": [
+"cin",
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "Wtq5iCxCIdU",
+"nome": "Penderecki — “Polymorphia”",
+"cena": "REF",
+"tm": [
+"ru",
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "aAi5FHSkUAQ",
+"nome": "Hans Zimmer — “Chevaliers de Sangreal” (O Código Da Vinci)",
+"cena": "LAM",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "fE0RbPsC9uE",
+"nome": "Sibelius — “Finlândia”",
+"cena": "LAM",
+"tm": [
+"nr",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "2WfaotSK3mI",
+"nome": "Satie — “Gymnopédie nº 1”",
+"cena": "LMM",
+"tm": [
+"fr",
+"pia",
+"lar"
+],
+"voc": 0
+},
+{
+"k": "Dh9bUD-hC0A",
+"nome": "Ravel — “Boléro”",
+"cena": "LMM",
+"tm": [
+"fr",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "5Ah3iPXdLn8",
+"nome": "John Williams — Tema de “A Lista de Schindler” (violino)",
+"cena": "",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "4SRAlF_JYS4",
+"nome": "Albinoni/Giazotto — Adagio em Sol menor",
+"cena": "",
+"tm": [
+"it",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "CU9RgI9j7Do",
+"nome": "Chopin — Prelúdio nº 4 em Mi menor",
+"cena": "",
+"tm": [
+"cla",
+"pia"
+],
+"voc": 0
+},
+{
+"k": "vTFngQBB3uQ",
+"nome": "Rachmaninoff — Vocalise",
+"cena": "",
+"tm": [
+"ru",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "CQ8zglIXZi8",
+"nome": "Einaudi — “Nuvole Bianche”",
+"cena": "",
+"tm": [
+"it",
+"pia",
+"lar"
+],
+"voc": 0
+},
+{
+"k": "-Bxpm0EmOMU",
+"nome": "Debussy — “Clair de Lune”",
+"cena": "",
+"tm": [
+"fr",
+"pia"
+],
+"voc": 0
+},
+{
+"k": "lqZehFAwoTM",
+"nome": "Satie — “Gnossienne nº 1”",
+"cena": "",
+"tm": [
+"fr",
+"pia",
+"inv",
+"lar"
+],
+"voc": 0
+},
+{
+"k": "oK3J0xI_KaY",
+"nome": "Hisaishi/Kimura — “Itsumo Nando Demo” (Viagem de Chihiro)",
+"cena": "",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 1
+},
+{
+"k": "6lRqY7eu0BU",
+"nome": "Morricone — Tema de Amor de “Cinema Paradiso”",
+"cena": "",
+"tm": [
+"it",
+"cin"
+],
+"voc": 0
+},
+{
+"k": "NvryolGa19A",
+"nome": "Yann Tiersen — “Comptine d’un autre été”",
+"cena": "",
+"tm": [
+"fr",
+"pia",
+"lar"
+],
+"voc": 0
+},
+{
+"k": "5Ls8-pk4IS4",
+"nome": "Sibelius — “Valse Triste”",
+"cena": "",
+"tm": [
+"nr",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "lArnKBTe82I",
+"nome": "Morricone — “Gabriel’s Oboe” (A Missão)",
+"cena": "",
+"tm": [
+"it",
+"cin"
+],
+"voc": 0
+},
+{
+"k": "7iM5dymBBI4",
+"nome": "Elgar — “Nimrod” (Variações Enigma)",
+"cena": "",
+"tm": [
+"uk",
+"cla",
+"lar"
+],
+"voc": 0
+},
+{
+"k": "ouVXykPJqvI",
+"nome": "Marianelli — “Dawn” (Orgulho e Preconceito)",
+"cena": "",
+"tm": [
+"cin",
+"lar"
+],
+"voc": 0
+},
+{
+"k": "fSToaUbll7k",
+"nome": "Debussy — “Rêverie”",
+"cena": "",
+"tm": [
+"fr",
+"pia",
+"lar"
+],
+"voc": 0
+},
+{
+"k": "-M9PnC6uJVs",
+"nome": "Ólafur Arnalds — “Near Light”",
+"cena": "",
+"tm": [
+"nr",
+"pia",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "7GlsxNI4LVI",
+"nome": "Hans Zimmer — “Cornfield Chase” (Interestelar)",
+"cena": "",
+"tm": [
+"cin"
+],
+"voc": 0
+},
+{
+"k": "oc3Cq89P97Y",
+"nome": "Clint Mansell — “Lux Aeterna”",
+"cena": "",
+"tm": [
+"cin",
+"exp",
+"inv"
+],
+"voc": 0
+},
+{
+"k": "CkL1hdL40i0",
+"nome": "Tallis — “Spem in alium” (40 vozes)",
+"cena": "",
+"tm": [
+"uk",
+"sac"
+],
+"voc": 1
+},
+{
+"k": "kG8MojbMyWw",
+"nome": "Fauré — “In Paradisum” (Réquiem)",
+"cena": "",
+"tm": [
+"fr",
+"sac"
+],
+"voc": 1
+},
+{
+"k": "jGQ68JIXVWQ",
+"nome": "Barber — “Agnus Dei” (coro)",
+"cena": "",
+"tm": [
+"cla"
+],
+"voc": 0
+},
+{
+"k": "9ZsnQDRNjrc",
+"nome": "Lauridsen — “O Magnum Mysterium”",
+"cena": "",
+"tm": [
+"sac"
+],
+"voc": 1
+},
+{
+"k": "cHmIJ8ZiMa4",
+"nome": "Hisaishi — “Sanpo” (Meu Vizinho Totoro, piano)",
+"cena": "",
+"tm": [
+"jp",
+"pia",
+"ani",
+"lar"
+],
+"voc": 0
+},
+{
+"k": "BAtLdmalqhg",
+"nome": "Hisaishi — Tema de “Kiki” (LSO)",
+"cena": "",
+"tm": [
+"jp",
+"ani"
+],
+"voc": 0
+},
+{
+"k": "UhPBT0dA_oA",
+"nome": "Mozart — “Eine kleine Nachtmusik”, 1º mov.",
+"cena": "",
+"tm": [
+"de",
+"cla"
+],
+"voc": 0
+},
+{
+"k": "hIsHu8pSZYc",
+"nome": "Lorien Testard — “The Manor: Our Painted Family” (Expedition 33)",
+"cena": "",
+"tm": [
+"fr",
+"gam",
+"lar"
+],
+"voc": 0
+}
+]

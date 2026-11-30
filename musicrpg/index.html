@@ -306,6 +306,10 @@ async function entrar(nome, exibicao){
   est.custom = Array.isArray(est.custom) ? est.custom : [];
   est.custom.forEach(c => { if (!TR.has(c.k)) TR.set(c.k, {k:c.k, nome:c.nome, momento:'Adicionada por você', videos:[c.k], cena:'', custom:1}); });
   if (!Array.isArray(est.pastas)) { est.pastas = DADOS.presets.map(p => ({id:p.id, nome:p.nome, keys:p.keys.slice()})); salva(); }
+  if (est.presetsVer !== DADOS.versao) {   // catálogo novo: completa as pastas pré-configuradas sem apagar o que a pessoa fez
+    DADOS.presets.forEach(pr => { const p = est.pastas.find(x => x.id === pr.id); if (p) pr.keys.forEach(k => { if (!p.keys.includes(k)) p.keys.push(k); }); });
+    est.presetsVer = DADOS.versao; salva();
+  }
   try { localStorage.setItem(LS_ULT, JSON.stringify(perfil)); } catch (e) {}
   $('euNome').textContent = perfil.exibicao; $('eu').hidden = false; $('telaPerfis').hidden = true; $('app').hidden = false; $('miniBar').hidden = false;
   status(offline ? 'só neste aparelho (sem conexão)' : 'salvo no perfil', offline);
@@ -406,7 +410,7 @@ function faixaHtml(ctx, k, simples){
   if (mEng) menu = '<div class="menu">' + (ehPasta(ctx) && ctx !== 'busca' ? '<button type="button" class="perigo" data-a="tirarPasta">' + ic('trash-2') + 'Tirar desta pasta</button>' : '<button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button>') + '<button type="button" data-a="fechar">Fechar</button></div>';
   if (mPst) menu = '<div class="menu"><button type="button" data-a="inpasta" data-p="fav" class="' + (est.fav.includes(k) ? 'on' : '') + '" aria-pressed="' + est.fav.includes(k) + '">' + ic('star') + 'Favoritas</button>' + est.pastas.map(p => '<button type="button" data-a="inpasta" data-p="' + p.id + '" class="' + (p.keys.includes(k) ? 'on' : '') + '" aria-pressed="' + p.keys.includes(k) + '">' + esc(p.nome) + '</button>').join('') + '<button type="button" data-a="fechar">Fechar</button></div>';
   return '<li class="faixa' + (on ? ' atual' : '') + '" data-ctx="' + ctx + '" data-k="' + k + '">' +
-    '<button type="button" class="tocar" data-a="tocar">' + icone + '<span class="t"><b>' + esc(t.nome) + '</b>' + (t.momento ? '<span>' + esc(t.momento) + '</span>' : '') + '</span></button>' +
+    '<button type="button" class="tocar" data-a="tocar">' + icone + '<span class="t"><b>' + esc(t.nome) + '</b>' + (t.momento || t.aviso ? '<span>' + esc((t.momento || '') + (t.aviso ? (t.momento ? ' ' : '') + '⚠ Não conferida de ouvido: ' + t.aviso : '')) + '</span>' : '') + '</span></button>' +
     '<button type="button" class="mini' + (guardada ? ' on' : '') + '" data-a="pst" aria-expanded="' + mPst + '" aria-label="Guardar em pasta: ' + esc(t.nome) + '" title="Guardar em uma pasta">' + ic('star') + '</button>' +
     '<button type="button" class="mini" data-a="eng" aria-expanded="' + mEng + '" aria-label="Opções de ' + esc(t.nome) + '" title="Opções desta música">' + ic('settings-2') + '</button>' + menu + '</li>';
 }
@@ -550,7 +554,7 @@ function clique(ev){
 document.addEventListener('click', ev => { if (ev.target.closest('#painel, #gaveta')) clique(ev); });
 
 /* ---------- início ---------- */
-fetch('catalogo/musicas.json?v=3', {cache:'no-cache'}).then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(e => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas (' + esc(e && e.message || e) + '). Recarregue a página.</span>'; });
+fetch('catalogo/musicas.json?v=4', {cache:'no-cache'}).then(r => r.json()).then(d => { montaCatalogo(d); mostraPerfis(); }).catch(e => { $('telaPerfis').hidden = false; $('listaPerfis').innerHTML = '<span class="estado off">Não consegui carregar o catálogo de músicas (' + esc(e && e.message || e) + '). Recarregue a página.</span>'; });
 })();
 </script>
 </body>
