@@ -31,7 +31,8 @@ import yt_dlp
 from yt_dlp.utils import download_range_func
 
 ARQUIVO_CATALOGO = "musicas.json"
-ARQUIVO_SAIDA = "dados_acusticos_obras.json"
+PASTA_SAIDA = "analise_acustica"   # cria lote_001.json, lote_002.json... (até 100 faixas cada) + compacto/ + indice.json
+FAIXAS_POR_LOTE = 100
 ARQUIVO_CACHE_DURACOES = "cache_duracoes_obras.json"
 PASTA_TEMP = "temp_audio"
 
@@ -485,6 +486,58 @@ def salvar_json(c, d):
     os.replace(c + ".tmp", c)
 
 
+
+def caminho_lote(pasta, n, compacto=False):
+    return os.path.join(pasta, "compacto" if compacto else "", f"lote_{n:03d}.json")
+
+
+def carregar_tudo(pasta):
+    """Lê todos os lotes já feitos. Retorna (dados {k: analise}, indice {k: n_lote})."""
+    dados = {}
+    indice = carregar_json(os.path.join(pasta, "indice.json"), {})
+    for arq in sorted(glob.glob(os.path.join(pasta, "lote_*.json"))):
+        dados.update(carregar_json(arq, {}))
+    return dados, indice
+
+
+def lote_para(k, indice):
+    """Mantém a faixa sempre no mesmo lote; faixas novas vão para o último lote com vaga."""
+    if k in indice:
+        return indice[k]
+    cont = {}
+    for n in indice.values():
+        cont[n] = cont.get(n, 0) + 1
+    n = max(cont) if cont else 1
+    if cont.get(n, 0) >= FAIXAS_POR_LOTE:
+        n += 1
+    indice[k] = n
+    return n
+
+
+def resumo_compacto(d):
+    """Só o que o classificador precisa (~1 KB por faixa), para mandar rápido no chat."""
+    r, t, e, h, di, v, ex = (d.get(x, {}) for x in ("ritmo", "textura", "espectro", "harmonia", "dinamica", "voz", "extra"))
+    return {"nome": d.get("nome"), "video": d.get("video_usado"), "dur_s": d.get("duracao_video_s"),
+            "bpm": r.get("bpm"), "bpm_alt": ex.get("bpm_alternativo"), "onsets_s": r.get("densidade_onsets_por_s"),
+            "pulso": r.get("regularidade_pulso"), "perc": t.get("razao_percussivo"), "flat": t.get("flatness_media"),
+            "centroide": e.get("centroide_hz_media"), "bandas": e.get("bandas"), "tom": h.get("tonalidade"),
+            "modo": h.get("modo"), "conf_tom": h.get("confianca_tonalidade"), "rms": di.get("rms_media"),
+            "dinamica_db": di.get("faixa_dinamica_db"), "tendencia": di.get("tendencia_energia"),
+            "repeticao": di.get("indice_repeticao"), "lufs": ex.get("lufs"),
+            "voz_panns": v.get("panns_max"), "voz_pct": v.get("trechos_com_voz_pct"),
+            "voz_heur": (v.get("heuristica") or {}).get("energia_banda_vocal")}
+
+
+def salvar_faixa(pasta, indice, k, analise, dados):
+    os.makedirs(os.path.join(pasta, "compacto"), exist_ok=True)
+    n = lote_para(k, indice)
+    dados[k] = analise
+    do_lote = {kk: v for kk, v in dados.items() if indice.get(kk) == n}
+    salvar_json(caminho_lote(pasta, n), do_lote)
+    salvar_json(caminho_lote(pasta, n, True), {kk: resumo_compacto(v) for kk, v in do_lote.items()})
+    salvar_json(os.path.join(pasta, "indice.json"), indice)
+
+
 def selecionar_faixas(args):
     cat = carregar_json(args.catalogo, {})
     faixas = cat.get("faixas", [])
@@ -520,7 +573,7 @@ def baixar_uma(faixa):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalogo", default=ARQUIVO_CATALOGO)
-    ap.add_argument("--saida", default=ARQUIVO_SAIDA)
+    ap.add_argument("--saida", default=PASTA_SAIDA)
     ap.add_argument("--grupos", default="")
     ap.add_argument("--so-obras", action="store_true")
     ap.add_argument("--limite", type=int, default=0)
@@ -529,7 +582,8 @@ def main():
     args = ap.parse_args()
 
     faixas = selecionar_faixas(args)
-    dados = carregar_json(args.saida, {})
+    os.makedirs(args.saida, exist_ok=True)
+    dados, indice = carregar_tudo(args.saida)
     pend = [f for f in faixas if f["k"] not in dados]
     print(f"{len(faixas)} faixas selecionadas, {len(pend)} pendentes | downloads {args.downloads} | análises {args.analises}")
     if not pend:
@@ -561,9 +615,9 @@ def main():
                 else:
                     faixa, vid, t, c, d = futuros.pop(fut)
                     try:
-                        dados[faixa["k"]] = {"nome": faixa.get("nome"), "video_usado": vid, "titulo_youtube": t,
-                                             "canal_youtube": c, "duracao_video_s": d, **fut.result()}
-                        salvar_json(args.saida, dados)
+                        analise = {"nome": faixa.get("nome"), "video_usado": vid, "titulo_youtube": t,
+                                   "canal_youtube": c, "duracao_video_s": d, **fut.result()}
+                        salvar_faixa(args.saida, indice, faixa["k"], analise, dados)
                         ok += 1
                         v = dados[faixa["k"]]["voz"]
                         print(f"  [OK {ok}/{len(pend)}] {faixa.get('nome')} | voz={v.get('provavel_voz')} panns={v.get('panns_max')}")
@@ -574,7 +628,7 @@ def main():
                         limpar_temp(vid)
             if parar and not baixando and not futuros:
                 break
-    print(f"\nFim: {ok} analisadas, {len(falhas)} falhas. Total em '{args.saida}': {len(dados)}")
+    print(f"\nFim: {ok} analisadas, {len(falhas)} falhas. Total na pasta '{args.saida}': {len(dados)}")
     for k, e in falhas:
         print(f"  - {k}: {e}")
 
