@@ -665,11 +665,9 @@ def main():
     os.environ['MRPG_DUR'] = str(args.duracao)   # os processos filhos herdam
     globals()['DURACAO_MAXIMA_S'] = args.duracao
 
-    try:
-        import panns_inference  # noqa: F401  (só para saber se está instalado)
+    import importlib.util
+    if importlib.util.find_spec("panns_inference"):   # só verifica se existe; NÃO importa (o import já exige os arquivos)
         preparar_panns()
-    except ImportError:
-        pass
     faixas = selecionar_faixas(args)
     os.makedirs(args.saida, exist_ok=True)
     dados, indice = carregar_tudo(args.saida)
