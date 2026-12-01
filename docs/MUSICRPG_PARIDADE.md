@@ -80,6 +80,27 @@ Bugs achados na revisão e corrigidos: (a) a marcação "tocando" dos ambientes 
 
 Limites assumidos: 4 camadas + 1 música = **5 iframes do YouTube**; cada camada baixa e decodifica um vídeo, então em celular fraco o ideal é 2 ou 3. O navegador pode bloquear som que começa sem toque: o primeiro ambiente nasce de um clique, mas players criados depois ainda dependem de o navegador manter a permissão da página. Não é crossfade verdadeiro, e o loop é só "voltar ao início quando o vídeo acaba" (pode haver um pequeno silêncio na emenda).
 
+## O que entrou no loop 4 (fluidez e experiência de uso)
+Auditoria feita com capturas de tela em 390 px e 1100 px (primeiro acesso, "taverna agora", "começou o combate", barra, gaveta, mixer, abas).
+
+**Fricções achadas e o que foi feito**
+1. Combate rápido não existia (era: aba Músicas, categoria, grupo, filtro). Agora a barra inferior tem **Combate**, **Calma** e **Pausar/Continuar tudo**, sempre à mão (teclas C, T). Sorteiam entre as músicas do tipo (campo `md` do catálogo), respeitam "Só instrumental" e as tiradas, evitam as 12 últimas e a atual; tocar de novo troca de música; ao acabar, vem outra do mesmo tipo. Ficam marcados enquanto valem. Não respeitam os filtros de emoção/combate da tela (de propósito).
+2. "Taverna agora": nas Cenas prontas há **Tocar** (adiciona a cena e toca): aba Cenas + 1 toque. A busca agora também acha pelo nome do grupo ("taverna").
+3. Celular: cabeçalho e abas ocupavam ~270 px; agora ~150 (abas numa linha, nomes curtos: Músicas, Pastas, Ambientes, Cenas; chips de emoção numa linha rolável). Abas **fixas no topo** (alcançáveis com a lista longa). Cada aba lembra a rolagem.
+4. Alvos de toque: tudo ≥ 44 px no celular (botões, abas, resumos, campos, links, barra inferior); botões de estrela/opções não esticam mais.
+5. Carregamento e erro: tela de perfis aparece já com esqueleto; catálogo e ambientes com erro mostram mensagem e **Tentar de novo**; perfis/entrar com tempo limite (antes podia ficar "carregando" para sempre); "entrando…"; YouTube bloqueado/lento avisa e não fica preso; "carregando…" na barra até a música começar; vídeo que não abre avisa.
+6. Estados vazios com orientação: card de primeiros passos (some com "Entendi", guardado no perfil como `dicaOk`), busca sem resultado (Limpar a busca / filtros), filtros que zeram a lista, resultados limitados a 50 com "Mostrar os outros", mixer vazio.
+7. Redesenho sem piscar: faixas fechadas não são mais montadas (`data-lazy`); abrir o menu da faixa troca só a linha; a gaveta mantém rolagem, foco e capa; rótulo "Tocar outra desta lista" sem refazer a tela; ao abrir um grupo lá embaixo a página rola até o título.
+8. Texto/tema: placeholder legível, avisos em fade curto, `prefers-reduced-motion` desliga animações e transições; `touch-action: manipulation` (sem atraso de 300 ms); contraste do texto medido ≥ 4,5:1.
+
+**Medidas (Playwright, pior caso: 298 faixas montadas, tudo aberto)**: clique→redesenho (2 quadros) antes: 75-96 ms (1100 px) e 380-550 ms (390 px, CPU 4x mais lenta). Agora: 23-40 ms e 29-215 ms. Com poucos grupos abertos (caso comum): 17-34 ms; 4x: ~100 ms incluindo 2 quadros. Ganhos: corpos fechados não montados e `content-visibility:auto` nas linhas.
+
+**Testes**: `t45` (novo) cobre tudo acima; t33, t36, t40, t41, t43, t44 seguem passando.
+
+**Não verificado**: aparelho real (toque, teclado virtual, YouTube de verdade, som); desempenho em celular real; leitor de tela; contraste só do texto (não de bordas/ícones, nem de fundos translúcidos); a escolha de Combate/Calma depende da etiqueta `md` do catálogo, sem ouvir; emulação de CPU 4x é aproximada.
+
+**Restantes para o loop 5 (priorizado)**: (1) abrir direto em Cenas para quem já tem cenas (hoje abre em Músicas); (2) atalho "Taverna/Viagem/Masmorra" na barra ou favoritos de cenas; (3) arrastar cenas no toque; (4) teste em celular real; (5) gaveta com botão fechar e gesto de descer; (6) mixer: salvar preset só de ambiente.
+
 ## Próximos loops (ordem sugerida)
 1. Testar em celular real: Media Session com iframes do YouTube, link de cena no WhatsApp, importação de arquivo no iOS.
 2. Áudio hospedado próprio (CC0) para mixer, one-shots e sons aleatórios (ver abaixo, depende de decisão).
