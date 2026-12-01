@@ -313,6 +313,29 @@ CLASSES_VOZ = ["Singing", "Choir", "Vocal music", "A capella", "Male singing", "
 
 
 
+def modelo_disponivel():
+    p = os.path.join(os.path.expanduser("~"), "panns_data")
+    m, c = os.path.join(p, "Cnn14_mAP=0.431.pth"), os.path.join(p, "class_labels_indices.csv")
+    return os.path.exists(m) and os.path.getsize(m) >= 3e8 and os.path.exists(c) and os.path.getsize(c) > 1000
+
+
+PASTA_VOZ = "temp_voz"   # áudios guardados até o modelo de voz ficar pronto
+
+
+def baixar_modelo_em_segundo_plano():
+    """Baixa o modelo de voz numa thread, com retomada e novas tentativas, enquanto as faixas são analisadas."""
+    def tarefa():
+        tent = 0
+        while not modelo_disponivel() and tent < 200:
+            tent += 1
+            if preparar_panns():
+                break
+            time.sleep(30)
+    t = threading.Thread(target=tarefa, daemon=True)
+    t.start()
+    return t
+
+
 def preparar_panns():
     """O panns-inference baixa seus arquivos com 'wget', que o Windows não tem. Baixamos aqui, uma vez, com Python puro."""
     import urllib.request
@@ -336,15 +359,16 @@ def preparar_panns():
                 ja = ja if parcial else 0
                 total = ja + int(r.headers.get("Content-Length") or 0)
                 feito = ja
+                marco = int(10 * feito / total) if total else 0
                 while True:
                     bloco = r.read(1 << 20)
                     if not bloco:
                         break
                     f.write(bloco)
                     feito += len(bloco)
-                    if total:
-                        print(f"\r  {feito / 1e6:.0f}/{total / 1e6:.0f} MB", end="", flush=True)
-            print()
+                    if total and int(10 * feito / total) > marco:
+                        marco = int(10 * feito / total)
+                        print(f"  [modelo de voz] {10 * marco}% ({feito / 1e6:.0f}/{total / 1e6:.0f} MB)", flush=True)
             os.replace(tmp, destino)
         except Exception as e:
             print(f"\n  não consegui baixar {nome}: {e}\n  Baixe manualmente em: {url}\n  e salve em: {destino}")
@@ -435,9 +459,22 @@ _analisar_base = analisar_audio_completo
 def analisar_audio_completo(caminho_wav):
     r = _analisar_base(caminho_wav)
     y, sr = librosa.load(caminho_wav, sr=22050, duration=DURACAO_MAXIMA_S)
-    r["voz"] = analisar_voz(y, sr)
+    if os.environ.get("MRPG_SEMVOZ") == "1":
+        r["voz"] = {"ignorada": True, "provavel_voz": None}
+    elif modelo_disponivel():
+        r["voz"] = analisar_voz(y, sr)
+    else:
+        import shutil
+        os.makedirs(PASTA_VOZ, exist_ok=True)
+        shutil.copy(caminho_wav, os.path.join(PASTA_VOZ, os.path.basename(caminho_wav)))   # guarda p/ a 2ª etapa
+        r["voz"] = {"pendente": True, "provavel_voz": None}
     r["extra"] = analisar_extra(y, sr)
     return r
+
+
+def so_voz(caminho_wav):
+    y, sr = librosa.load(caminho_wav, sr=22050, duration=DURACAO_MAXIMA_S)
+    return analisar_voz(y, sr)
 
 
 # ---------------------------------------------------------------- rede (com cuidado com o YouTube)
@@ -674,14 +711,21 @@ def main():
     globals()['DURACAO_MAXIMA_S'] = args.duracao
 
     import importlib.util
+    modelo_thr = None
     if not args.sem_voz and importlib.util.find_spec("panns_inference"):   # só verifica se existe; NÃO importa (o import já exige os arquivos)
-        preparar_panns()
+        if not modelo_disponivel():
+            print("Modelo de voz ainda não está pronto: baixando em segundo plano enquanto as faixas são analisadas.", flush=True)
+            modelo_thr = baixar_modelo_em_segundo_plano()
+    elif not args.sem_voz:
+        os.environ["MRPG_SEMVOZ"] = "1"
+        print("panns-inference não instalado: análise sem voz.", flush=True)
     faixas = selecionar_faixas(args)
     os.makedirs(args.saida, exist_ok=True)
     dados, indice = carregar_tudo(args.saida)
     pend = [f for f in faixas if f["k"] not in dados]
+    voz_pend = [k for k, v in dados.items() if (v.get("voz") or {}).get("pendente")]
     print(f"{len(faixas)} faixas selecionadas, {len(pend)} pendentes | downloads {args.downloads} | análises {args.analises}")
-    if not pend:
+    if not pend and not voz_pend:
         return
     ok = 0
     _prog["total"] = len(pend)
@@ -731,6 +775,32 @@ def main():
                         limpar_temp(vid)
             if parar and not baixando and not futuros:
                 break
+    # 2ª etapa: voz das faixas analisadas antes de o modelo ficar pronto
+    pendentes_voz = [k for k, v in dados.items() if (v.get("voz") or {}).get("pendente")]
+    if pendentes_voz and os.environ.get("MRPG_SEMVOZ") != "1":
+        print(f"\n2ª etapa: voz de {len(pendentes_voz)} faixa(s). Aguardando o modelo terminar de baixar...", flush=True)
+        while not modelo_disponivel() and modelo_thr is not None and modelo_thr.is_alive():
+            time.sleep(10)
+        if modelo_disponivel():
+            with ProcessPoolExecutor(max_workers=max(1, args.analises // 2)) as proc2:
+                futs = {}
+                for k in pendentes_voz:
+                    wav = os.path.join(PASTA_VOZ, f"{dados[k].get('video_usado')}.wav")
+                    if os.path.exists(wav):
+                        futs[proc2.submit(so_voz, wav)] = (k, wav)
+                feitas = 0
+                for fut in list(futs):
+                    k, wav = futs[fut]
+                    try:
+                        dados[k]["voz"] = fut.result()
+                        salvar_faixa(args.saida, indice, k, dados[k], dados)
+                        os.remove(wav)
+                        feitas += 1
+                        print(f"  [voz {feitas}/{len(futs)}] {dados[k].get('nome')} | panns={dados[k]['voz'].get('panns_max')}", flush=True)
+                    except Exception as e:
+                        print(f"  [ERRO voz] {k}: {e}")
+        else:
+            print("O modelo de voz não terminou de baixar. Rode de novo mais tarde (ele retoma de onde parou).")
     print(f"\nFim: {ok} analisadas, {len(falhas)} falhas. Total na pasta '{args.saida}': {len(dados)}")
     for k, e in falhas:
         print(f"  - {k}: {e}")
