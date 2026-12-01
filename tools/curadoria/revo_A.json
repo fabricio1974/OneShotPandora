@@ -1,0 +1,377 @@
+{
+ "resumo": {
+  "ok": 41,
+  "remover": 0,
+  "ajustar": 10,
+  "trocar_link": 0
+ },
+ "itens": [
+  {
+   "id": "2E_qlyy5N-I",
+   "nome": "Evan Call — “Time Flows Ever Onward” (Sousou no Frieren)",
+   "veredito": "ajustar",
+   "motivo": "Passagem de tempo/nostalgia e faixa calma; md p. oEmbed 200, título/autor conferem (Topic, não cover).",
+   "confianca": "baixa",
+   "md": "p"
+  },
+  {
+   "id": "4AS-_P9bfo0",
+   "nome": "Evan Call — “Hero of the South” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "O4aFUZt6Vgw",
+   "nome": "Evan Call — “Before the Light Fades” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "CgSY0uu2aM4",
+   "nome": "Evan Call — “Fear Brought Me This Far” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "Viox6UCb_TM",
+   "nome": "Evan Call — “The Golden Land” (Sousou no Frieren)",
+   "veredito": "ajustar",
+   "motivo": "Tema da Terra Dourada é contemplativo; md p. oEmbed 200, título/autor conferem (Topic, não cover).",
+   "confianca": "baixa",
+   "md": "p"
+  },
+  {
+   "id": "xf3AgldJ57o",
+   "nome": "Evan Call — “Goodbye for Now, Eisen” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "sV-4mZnPw2M",
+   "nome": "Evan Call — “Mirrored Lotus” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "1ALyPqnrh1M",
+   "nome": "Evan Call — “Knife to the Throat” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "ZfvhVf4JMZc",
+   "nome": "Evan Call — “A Beautiful Word” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "AYMli0kZYVs",
+   "nome": "Evan Call — “From One Hero to Another” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "Qtj-CwZN5YQ",
+   "nome": "Evan Call — “Ready Your Weapon” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "F1vS8zsIxNY",
+   "nome": "Evan Call — “Heart of a Hero” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "Cp-j0EGmZlY",
+   "nome": "Evan Call — “Where the Blue-Moon Weed Grows” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "6IEPSn3szDA",
+   "nome": "Evan Call — “Frieren the Slayer” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "MwJ9dJ24uOM",
+   "nome": "Evan Call — “New Friends and Old Faces” (Sousou no Frieren)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "YbJpH9to-9Y",
+   "nome": "Hiroyuki Sawano — “eye-water” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "47RK0qI2DiI",
+   "nome": "Hiroyuki Sawano — “進撃gt20130218巨人” (Shingeki no Kyojin)",
+   "veredito": "ajustar",
+   "motivo": "Faixa ambiente calma; md p. oEmbed 200, título/autor conferem (Topic, não cover).",
+   "confianca": "baixa",
+   "md": "p"
+  },
+  {
+   "id": "vp8tjpLAEfA",
+   "nome": "Hiroyuki Sawano — “T-KT” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "7M95h7zQU3k",
+   "nome": "Hiroyuki Sawano — “omake-pfadlib” (Shingeki no Kyojin)",
+   "veredito": "ajustar",
+   "motivo": "Faixa bônus leve; md p. oEmbed 200, título/autor conferem (Topic, não cover).",
+   "confianca": "baixa",
+   "md": "p"
+  },
+  {
+   "id": "rL-ABzjvHOk",
+   "nome": "Hiroyuki Sawano — “EL○” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "DJyRPIQbYAw",
+   "nome": "Hiroyuki Sawano — “立body機motion” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "c7NMfDeIMHs",
+   "nome": "Hiroyuki Sawano — “attack音D” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "eLBnWNLOAZA",
+   "nome": "Hiroyuki Sawano — “APETITAN” (Shingeki no Kyojin)",
+   "veredito": "ajustar",
+   "motivo": "APETITAN tem vocais/coro gritado na faixa; marcar voc=1 (baixa certeza). oEmbed 200, título/autor conferem (Topic, não cover).",
+   "confianca": "baixa",
+   "voc": 1
+  },
+  {
+   "id": "DbD4KkT765o",
+   "nome": "Hiroyuki Sawano — “TWO-lives” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "BTEPejgVJPI",
+   "nome": "Kohta Yamamoto — “The Other Side of the Sea” (Shingeki no Kyojin)",
+   "veredito": "ajustar",
+   "motivo": "Tema contemplativo do mar; md p. oEmbed 200, título/autor conferem (Topic, não cover).",
+   "confianca": "baixa",
+   "md": "p"
+  },
+  {
+   "id": "_2IUwpNp0hM",
+   "nome": "Kohta Yamamoto — “TRAITOR” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "QX_5rZY3iFg",
+   "nome": "Kohta Yamamoto — “Footsteps of Doom” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "xCs5maaY_hw",
+   "nome": "Kohta Yamamoto — “The Warriors” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "AVgrV4clLTc",
+   "nome": "Kohta Yamamoto — “Night of The End” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "rExuR1Wcixw",
+   "nome": "Kohta Yamamoto — “Friendships” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "Ps-DjvS3vho",
+   "nome": "Kohta Yamamoto — “Cold Light” (Shingeki no Kyojin)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "2prwsJZK6yI",
+   "nome": "Mayuko — “Ranking of Kings -Main Theme-” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "4CJgP6KFSew",
+   "nome": "Mayuko — “Theme of Bojji” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "P6q8LIZo0io",
+   "nome": "Mayuko — “Bojji no Asa” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "HakJTMS49Ks",
+   "nome": "Mayuko — “Bojji to Kage no Yujyo” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "QBfxj2BTGa8",
+   "nome": "Mayuko — “Bojji Daiboken” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "E-5KSYn4p84",
+   "nome": "Mayuko — “Ranking of Kings -Ani to Otouto-” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "vL7BfZdivwk",
+   "nome": "Mayuko — “Bojji no theme aratana tabidachi” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "6eWb9uehCtQ",
+   "nome": "Mayuko — “Saikai no Yorokobi” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "-BVHo2aEhI8",
+   "nome": "Mayuko — “Onore no Sentaku” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "LXDM28hAjjk",
+   "nome": "Mayuko — “Ou no Ken” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "ksDvZI9fXwU",
+   "nome": "Mayuko — “Senritsu” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "ydqQCIZbWzg",
+   "nome": "Mayuko — “Ranking of Kings -Eiyu no Shikaku-” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "UcYexVadf6w",
+   "nome": "Mayuko — “Teawase” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "LMWEmYMz2Zk",
+   "nome": "Mayuko — “Ranking of Kings -Chiisana Ousama-” (Ousama Ranking)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "baixa"
+  },
+  {
+   "id": "U-lG0HpkcYk",
+   "nome": "Kevin Penkin — “Made in Abyss” (Made in Abyss)",
+   "veredito": "ajustar",
+   "motivo": "Tema-título com violino/agudos fluidos, não estridente. oEmbed 200, título/autor conferem (Topic, não cover).",
+   "confianca": "baixa",
+   "cena": "LAF"
+  },
+  {
+   "id": "wtMNcOYjwCA",
+   "nome": "Kevin Penkin — “Discover the Abyss” (Made in Abyss)",
+   "veredito": "ajustar",
+   "motivo": "Exploração contemplativa, fluida; não estridente. oEmbed 200, título/autor conferem (Topic, não cover).",
+   "confianca": "baixa",
+   "cena": "LAF"
+  },
+  {
+   "id": "EwH8Zg1PWgA",
+   "nome": "Kevin Penkin — “Depths of the Abyss” (Made in Abyss)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "LbV5quco9w8",
+   "nome": "Kevin Penkin — “Forest of the Abyss” (Made in Abyss)",
+   "veredito": "ajustar",
+   "motivo": "Floresta calma não é estridente; LMF. oEmbed 200, título/autor conferem (Topic, não cover).",
+   "confianca": "baixa",
+   "cena": "LMF"
+  },
+  {
+   "id": "uG3jlpsaTTQ",
+   "nome": "Kevin Penkin — “Mallets of Abyss” (Made in Abyss)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200; título e canal Topic oficial conferem; duração >75s; classificação plausível (sem áudio).",
+   "confianca": "media"
+  },
+  {
+   "id": "aGYAfCUlpV8",
+   "nome": "Kevin Penkin — “The Return of Made in Abyss” (Made in Abyss)",
+   "veredito": "ajustar",
+   "motivo": "Reprise do tema-título; fluida, aguda. oEmbed 200, título/autor conferem (Topic, não cover).",
+   "confianca": "baixa",
+   "cena": "LAF"
+  }
+ ]
+}

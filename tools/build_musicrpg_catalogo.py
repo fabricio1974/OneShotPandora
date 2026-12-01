@@ -101,3 +101,4 @@ subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "aplica_ouvi
 subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "aplica_criaturas.py")], check=False)
 
 subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "aplica_culturas.py")], check=False)
+subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "aplica_obras.py")], check=False)

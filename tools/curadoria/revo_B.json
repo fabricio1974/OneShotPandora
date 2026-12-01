@@ -1,0 +1,376 @@
+{
+ "resumo": {
+  "ok": 42,
+  "remover": 0,
+  "ajustar": 9,
+  "trocar_link": 0
+ },
+ "itens": [
+  {
+   "id": "EalsNsiNU1g",
+   "nome": "Kevin Penkin — “Theme of Reg” (Made in Abyss)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "wFlMGyOdFEw",
+   "nome": "Kevin Penkin — “Dark Reg, Nightmare Fuel” (Made in Abyss)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "2tZgMPnr7ks",
+   "nome": "Kevin Penkin — “Counterpoint of Abyss” (Made in Abyss)",
+   "veredito": "ajustar",
+   "motivo": "faixa de combate/perseguição/ameaça ativa: md deve ser c",
+   "confianca": "média",
+   "md": "c"
+  },
+  {
+   "id": "km9zfG8insk",
+   "nome": "Kevin Penkin — “The Golden City” (Made in Abyss)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "KlN0EAILYwA",
+   "nome": "Kevin Penkin — “Old Stories” (Made in Abyss)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "FKkQwtde3Ss",
+   "nome": "Kevin Penkin — “Days in the Sun” (Made in Abyss)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "DJEd_7KRwqo",
+   "nome": "Kevin Penkin — “Stingerhead Nest” (Made in Abyss)",
+   "veredito": "ajustar",
+   "motivo": "faixa de combate/perseguição/ameaça ativa: md deve ser c",
+   "confianca": "média",
+   "md": "c"
+  },
+  {
+   "id": "ey7DAFS7zeA",
+   "nome": "Kevin Penkin — “reBirth; Arranged” (Made in Abyss)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "ERoiU7RzklE",
+   "nome": "Kevin Penkin — “Roar of the Abyss” (Made in Abyss)",
+   "veredito": "ajustar",
+   "motivo": "faixa de combate/perseguição/ameaça ativa: md deve ser c",
+   "confianca": "média",
+   "md": "c"
+  },
+  {
+   "id": "rZ7wG91Fn74",
+   "nome": "Kevin Penkin — “Sëgûr” (Made in Abyss)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "JvwLNNwK8I0",
+   "nome": "Yoshihiro Ike — “Yamashironokei” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "cU0rG_vQ9Tc",
+   "nome": "Yoshihiro Ike — “Butsuenharuka” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "7keEL5RYUXA",
+   "nome": "Yoshihiro Ike — “Junikishin” (Dororo)",
+   "veredito": "ajustar",
+   "motivo": "faixa de combate/perseguição/ameaça ativa: md deve ser c",
+   "confianca": "média",
+   "md": "c"
+  },
+  {
+   "id": "hue9-cqHBv8",
+   "nome": "Yoshihiro Ike — “Anneinokuni” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "_CRn8gZp0u4",
+   "nome": "Yoshihiro Ike — “Onshunoumi” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "8MFP-rAdqQM",
+   "nome": "Yoshihiro Ike — “Momijizukinoyo” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "f9UsB3vA2_g",
+   "nome": "Yoshihiro Ike — “Aibetsuriku” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "Bj4zR51Y3QA",
+   "nome": "Yoshihiro Ike — “Jakujou” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "TnObL3jLjG8",
+   "nome": "Yoshihiro Ike — “Shuradou” (Dororo)",
+   "veredito": "ajustar",
+   "motivo": "faixa de combate/perseguição/ameaça ativa: md deve ser c",
+   "confianca": "média",
+   "md": "c"
+  },
+  {
+   "id": "Gu4MDPuAqFY",
+   "nome": "Yoshihiro Ike — “Seiseiruten” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "HxTjaU7ylAs",
+   "nome": "Yoshihiro Ike — “Hayate” (Dororo)",
+   "veredito": "ajustar",
+   "motivo": "faixa de combate/perseguição/ameaça ativa: md deve ser c",
+   "confianca": "média",
+   "md": "c"
+  },
+  {
+   "id": "MmTPvvfFBlU",
+   "nome": "Yoshihiro Ike — “Inahokomichi” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "9TMrd4tJ-es",
+   "nome": "Yoshihiro Ike — “Jihi” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "NIc0Z04JdqM",
+   "nome": "Yoshihiro Ike — “Saihoujoudo” (Dororo)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "7grKvZTeYDo",
+   "nome": "Takahiro Obata — “Isabella's Lullaby (Mandolin Version)” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "rE13GmVV_rE",
+   "nome": "Takahiro Obata — “63194 (Emma's Theme)” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "wVi_ZnpuuYE",
+   "nome": "Takahiro Obata — “Emma's Sorrow” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "q4ARKcYeslg",
+   "nome": "Takahiro Obata — “22194 (Norman's Theme)” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "Ib8Um1e0KqQ",
+   "nome": "Takahiro Obata — “Ray's Retaliation” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "KtVw69nUFbs",
+   "nome": "Takahiro Obata — “Tag” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "QfBA4IZCgcM",
+   "nome": "Takahiro Obata — “Prison Break” (The Promised Neverland)",
+   "veredito": "ajustar",
+   "motivo": "faixa de combate/perseguição/ameaça ativa: md deve ser c",
+   "confianca": "média",
+   "md": "c"
+  },
+  {
+   "id": "jiIMWuIl5f4",
+   "nome": "Takahiro Obata — “Their Own Thoughts” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "uS3ztvkr1Ic",
+   "nome": "Takahiro Obata — “Cold-hearted Isabella” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "LXHPI1surgs",
+   "nome": "Takahiro Obata — “Strategy for escape” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "wR0gzGHjC6w",
+   "nome": "Takahiro Obata — “Emma's Determination” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "raGCX77KUgI",
+   "nome": "Takahiro Obata — “Emma's Agony” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "TpyN5lsL1GI",
+   "nome": "Takahiro Obata — “Existence of an Insider” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "LJSdtxBUL9Y",
+   "nome": "Takahiro Obata — “GF House” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "média"
+  },
+  {
+   "id": "9ECMWQkJV84",
+   "nome": "Takahiro Obata — “Isabella's Return” (The Promised Neverland)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "XeMVu1OYYps",
+   "nome": "Yuki Kajiura — “Decretum” (Madoka Magica)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "media"
+  },
+  {
+   "id": "FtIunmWaTQ8",
+   "nome": "Yuki Kajiura — “Symposium Magarum” (Madoka Magica)",
+   "veredito": "ajustar",
+   "motivo": "Kajiura usa coro/vocalise sem letra nessa faixa; marcar voc=1",
+   "confianca": "baixa",
+   "voc": 1
+  },
+  {
+   "id": "a4-Zuv-MakI",
+   "nome": "Yuki Kajiura — “Incertus” (Madoka Magica)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "media"
+  },
+  {
+   "id": "xSughv_qeaA",
+   "nome": "Yuki Kajiura — “Postmeridie” (Madoka Magica)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "media"
+  },
+  {
+   "id": "3ITXBZfP9ZU",
+   "nome": "Yuki Kajiura — “Clementia” (Madoka Magica)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "media"
+  },
+  {
+   "id": "19r0J8c4Epg",
+   "nome": "Yuki Kajiura — “Quamobrem?” (Madoka Magica)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "tUTntmGZHf0",
+   "nome": "Yuki Kajiura — “Confessio” (Madoka Magica)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "media"
+  },
+  {
+   "id": "BJ808JR2PNY",
+   "nome": "Yuki Kajiura — “Puella In Somnio” (Madoka Magica)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "FXakcMAZpBM",
+   "nome": "Yuki Kajiura — “Prelude to Act 1” (Madoka Magica)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "oL_KLpwAams",
+   "nome": "Yuki Kajiura — “Prelude to Act 2” (Madoka Magica)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  },
+  {
+   "id": "jJX3D8Gk1t0",
+   "nome": "Yuki Kajiura — “Sagitta Luminis” (Madoka Magica)",
+   "veredito": "ajustar",
+   "motivo": "Kajiura usa coro/vocalise sem letra nessa faixa; marcar voc=1",
+   "confianca": "baixa",
+   "voc": 1
+  },
+  {
+   "id": "PPa6ouVRTtc",
+   "nome": "Yuki Kajiura — “Conturbatio” (Madoka Magica)",
+   "veredito": "ok",
+   "motivo": "oembed 200, título e canal Topic conferem com a faixa/compositor; sem indício de vocal, cover ou <75s",
+   "confianca": "baixa"
+  }
+ ]
+}

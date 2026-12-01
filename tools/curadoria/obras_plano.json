@@ -1,0 +1,80 @@
+{
+ "categoria": {
+  "id": "tc-obras",
+  "nome": "Trilhas de obras",
+  "sub": "Animes e animações que você assistiu",
+  "hue": 330
+ },
+ "grupos": [
+  {
+   "id": "t-frieren",
+   "nome": "Frieren",
+   "sub": "Evan Call — Sousou no Frieren (1ª e 2ª temp.)",
+   "hue": 150,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-aot",
+   "nome": "Attack on Titan",
+   "sub": "Shingeki no Kyojin — trilha instrumental (Sawano, 1ª–3ª temp.)",
+   "hue": 10,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-mia",
+   "nome": "Made in Abyss",
+   "sub": "Kevin Penkin — Made in Abyss (série, filme, 2ª temp.)",
+   "hue": 200,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-dororo",
+   "nome": "Dororo",
+   "sub": "Yoshihiro Ike — Dororo",
+   "hue": 30,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-ousama",
+   "nome": "Ousama Ranking",
+   "sub": "Ranking of Kings — trilha original",
+   "hue": 45,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-tpn",
+   "nome": "The Promised Neverland",
+   "sub": "Takahiro Obata — Yakusoku no Neverland",
+   "hue": 260,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-madoka",
+   "nome": "Madoka Magica",
+   "sub": "Yuki Kajiura — Puella Magi Madoka Magica",
+   "hue": 320,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-monster",
+   "nome": "Monster",
+   "sub": "Kuniaki Haishima — Monster",
+   "hue": 280,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-atla",
+   "nome": "Avatar: A Lenda de Aang",
+   "sub": "Jeremy Zuckerman, Benjamin Wynn — The Last Airbender",
+   "hue": 120,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-korra",
+   "nome": "A Lenda de Korra",
+   "sub": "Jeremy Zuckerman, Benjamin Wynn — The Legend of Korra",
+   "hue": 100,
+   "categoria": "tc-obras"
+  }
+ ]
+}
