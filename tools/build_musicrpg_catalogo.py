@@ -97,3 +97,5 @@ print(len(F),sum(1 for t in F if t.get('voc')),'vocais;',{i:len(keys_t(i)) for i
 # conferência de links (YouTube real): aplica trocas depois da geração
 import subprocess, sys, pathlib
 subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "aplica_ouvir.py")], check=False)
+
+subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "aplica_criaturas.py")], check=False)
