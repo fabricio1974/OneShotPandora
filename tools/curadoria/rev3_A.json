@@ -1,0 +1,431 @@
+{
+ "resumo": {
+  "ok": 48,
+  "remover": 11,
+  "ajustar": 1,
+  "trocar_link": 0
+ },
+ "itens": [
+  {
+   "id": "XQgCinwlMBU",
+   "nome": "Danongan Kalanduyan — “Kapagonor” (kulintang Maguindanao)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "GG9oc-wIguI",
+   "nome": "Danongan Kalanduyan — “Sinulog a Kangungudan” (kulintang)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "KyiR9W8ND_U",
+   "nome": "Danongan Kalanduyan — “Kapamalong-malong Dance Music II”",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "NR3HfbrjMWs",
+   "nome": "Danongan Kalanduyan — “Singkil Dance Music”",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "LCGkPksqN-g",
+   "nome": "Bayanihan — “Pandanggo sa Ilaw” (rondalla)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "a9aPykeKM-k",
+   "nome": "Fiesta Rondalla — “Pandanggo”",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Rondalla filipina em coletânea de música de dança; similar a Bayanihan mas distinta.",
+   "confianca": "media"
+  },
+  {
+   "id": "pYrcbeDN2s8",
+   "nome": "Salidumay, Elalay e Ragragsakan (instrumental, Cordilheiras)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "2By5_b6VrZ8",
+   "nome": "Joget Gamelan Molek Begewe (AkarSeni Malaysia & Gamelan Asmaradana)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Gamelão joget malaio, performance instrumental de 2026 com dança.",
+   "confianca": "media"
+  },
+  {
+   "id": "Ar4XJtr9qio",
+   "nome": "Okinawa Tradition — “Asadoya Yunta” (biblioteca musical)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Cantada (voc=1 correto); gravação de biblioteca musical, aceitável mas mantida com cautela.",
+   "confianca": "media"
+  },
+  {
+   "id": "U3EmSmryD6o",
+   "nome": "The Sound of Okinawa — melodias de sanshin (dois folk tradicionais)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Sanshin instrumental por intérprete real; título estilo \"beautiful\" mas conteúdo é duas canções folk.",
+   "confianca": "media"
+  },
+  {
+   "id": "NiJdTL6bwus",
+   "nome": "Okinawan Folk (N. Kosuke e E. Arakaki)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Folkways 1964, voc=1 correto.",
+   "confianca": "media"
+  },
+  {
+   "id": "D8UxHpqTGYg",
+   "nome": "Okinawa Sanshin Music — shima uta",
+   "veredito": "remover",
+   "motivo": "Canal de turismo (TokyoStreetView, 4K) com trilha de shima uta cantada/ambiente relax; conf baixa, voz provável e perfil de vídeo cênico.",
+   "confianca": "media"
+  },
+  {
+   "id": "ZEitSLXJJmE",
+   "nome": "Okinawan Eisa Drum Performance (Ohio Tomonokai)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Eisa ao vivo com tambores e gritos/canto (voc=1 correto); amador mas autêntico.",
+   "confianca": "media"
+  },
+  {
+   "id": "6F4ERth4gpc",
+   "nome": "Okinawa Taiko — Miruku Munari",
+   "veredito": "remover",
+   "motivo": "Vídeo amador sem descrição; taiko de festival com gritos/canto, origem e instrumental não verificáveis (conf baixa).",
+   "confianca": "media"
+  },
+  {
+   "id": "noNy_dAgNRw",
+   "nome": "Traditional Ryukyuan Music (sanshin, museu em Okinawa)",
+   "veredito": "remover",
+   "motivo": "Gravação amadora em museu, ruído ambiente e possível canto; conf baixa.",
+   "confianca": "media"
+  },
+  {
+   "id": "Do3WsAqMByo",
+   "nome": "Puerto Rico: Bomba Dance Drums",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Folkways 1954, tambores de campo.",
+   "confianca": "media"
+  },
+  {
+   "id": "qbPcQStx5MM",
+   "nome": "Bomba tradicional de Puerto Rico — solo de tambor primo (Paoli Mejías)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Solo de primo de DVD; sem coro.",
+   "confianca": "media"
+  },
+  {
+   "id": "lvwtcbjG0Zo",
+   "nome": "Rara — Haiti (tambores)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "K82oYMn-Pv0",
+   "nome": "Rara in Haiti: Bourg Champagne",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Rara de campo (Folkways 1978), voc=1 correto.",
+   "confianca": "media"
+  },
+  {
+   "id": "LzgKz97vbGA",
+   "nome": "Paris Biguine — Alexandre Stellio",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "ZiyAi7gxXtE",
+   "nome": "Serpent Maigre — L’Orchestre Antillais",
+   "veredito": "remover",
+   "motivo": "Upload genérico (Mori Mori) sem ficha; \"Orchestra Antillais\" provavelmente com voz/amplificação e data incerta; conf baixa.",
+   "confianca": "media"
+  },
+  {
+   "id": "Pz_wr-tLiqs",
+   "nome": "Danza Orocoveña (cuatro puertorriqueño)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Danza do séc. XIX por solista; gravação caseira mas aceitável.",
+   "confianca": "media"
+  },
+  {
+   "id": "0WZq_2MO0wc",
+   "nome": "Danza Violeta (cuatro puertorriqueño)",
+   "veredito": "remover",
+   "motivo": "Gravação caseira com segundo cuatro sobreposto \"como pude\" (autor admite amadorismo); qualidade/consistência duvidosa.",
+   "confianca": "media"
+  },
+  {
+   "id": "g5Y765MahQw",
+   "nome": "Horn Ensemble: Ganza knogo ngo (Banda-Linda)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "lhVtpmSRHeA",
+   "nome": "Whistle Ensemble: Ganza knogo ngo (Banda-Linda)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "cnM9ZQEKe6I",
+   "nome": "Dance Music: Koyanongo (Banda-Linda)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "5hdt6C7VTTo",
+   "nome": "Drummed Message (Banda-Linda)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "sL1txh0eeUA",
+   "nome": "Likembe (Mangbele Music) (2)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Likembe Mangbetu, voc=1 correto.",
+   "confianca": "media"
+  },
+  {
+   "id": "dNewvqANUTw",
+   "nome": "Solo de Sanza (Groupe N’Gali, Uganda)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "YcGZfVehez0",
+   "nome": "Ba-Benzélé Pygmies — Hindewhu (whistle solo)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Hindewhu vocal/assobio, voc=1 correto.",
+   "confianca": "media"
+  },
+  {
+   "id": "ZNzX5t5S4Ls",
+   "nome": "Baka Women play the Water Drums (liquindi)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "1t392GnhuNI",
+   "nome": "Bau — “Tropical Violão”",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "E8ZgRV8yfvk",
+   "nome": "Bau — “Tropical Violão” (ficha artística)",
+   "veredito": "remover",
+   "motivo": "Mesma faixa de 1t392GnhuNI (Tropical Violão) em upload da Inass; duplicata.",
+   "confianca": "alta"
+  },
+  {
+   "id": "XX8EqkMr0FQ",
+   "nome": "Bau — “Verde”",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Bau com teclados de arranjo (Vasco Martins); aceitável.",
+   "confianca": "media"
+  },
+  {
+   "id": "0cXVDNrc2CU",
+   "nome": "Bau — “Saudade” (Cabo Verde)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Bau, trilha de filme; instrumental.",
+   "confianca": "media"
+  },
+  {
+   "id": "d3m787T1jJo",
+   "nome": "Sodade (morna) — violão, António Ribeiro",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "A4O-UJ1PlYc",
+   "nome": "Morna instrumental cabo-verdiana (piano, violão e violino)",
+   "veredito": "remover",
+   "motivo": "Canal \"2MAX CREATIVE STUDIO\" com título de playlist relax (\"Most Beautiful Classic Instrumental\"), piano/violino provavelmente sintético/arranjo moderno.",
+   "confianca": "alta"
+  },
+  {
+   "id": "jwFm3Fl4SQU",
+   "nome": "Timbila Ta Venâncio — “Mwemiso” (Chopi, Moçambique)",
+   "veredito": "ajustar",
+   "motivo": "Faixa do ensemble Chopi: timbila com coro/canto de mtsitso é típico; voz provável.",
+   "confianca": "media",
+   "voc": 1
+  },
+  {
+   "id": "oOWaJs8_Aac",
+   "nome": "Venâncio Mbande — Chopi Timbila",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "XvGo8ZtArKw",
+   "nome": "Choro de Semba — Texas Guitarrista",
+   "veredito": "remover",
+   "motivo": "Semba angolano contemporâneo (2020, ONErpm) com guitarra moderna, provável eletrificação/anacronismo.",
+   "confianca": "media"
+  },
+  {
+   "id": "_b1176PGFR4",
+   "nome": "Munir Bashir — Taqsim Nahawand Kabir (The Art of the Ud)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "BZRXqIr8-Mw",
+   "nome": "Munir Bashir — Taqsim Lami (The Art of the Ud)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "XAPmHRTL8SY",
+   "nome": "Munir Bashir — Taqsim Kurdi (The Art of the Ud)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "MCCda6BCpP8",
+   "nome": "Munir Bashir — Taqsim Rast (The Art of Ud)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "rJy1T5Mf0c0",
+   "nome": "Munir Bashir — Taqsim Awshar (The Art of the Ud)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "CwCsq8FHWLc",
+   "nome": "Rabih Abou-Khalil — The Lewinsky March",
+   "veredito": "remover",
+   "motivo": "Jazz com HR Big Band: anacrônico para ambientação medieval.",
+   "confianca": "alta"
+  },
+  {
+   "id": "U_xuUbbl4I4",
+   "nome": "Rabih Abou-Khalil — Lamentation (Nancy 1996)",
+   "veredito": "remover",
+   "motivo": "Jazz/world fusion ao vivo (Nancy Jazz Pulsations 1996), 13 min com instrumentação moderna; anacrônico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "KsCaK9QKqnE",
+   "nome": "Taqasim Nahawand — qanun solo (Mimi Spencer)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Qanun por intérprete americana (CD Baby); instrumento autêntico, taqsim.",
+   "confianca": "media"
+  },
+  {
+   "id": "sLjJVr4MKBI",
+   "nome": "Rababa Solo — Ensemble de Ali Hussein Fadel Al-Jarrah",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "nBs9LEAzHOA",
+   "nome": "Simon Shaheen — Oud Taqasim (a partir de Al Qantara)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "_TzhCp9HNz8",
+   "nome": "Vicente Amigo — Tres Notas Para Decir Te Quiero",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Flamenco nuevo moderno (2000) com baixo/percussão; cobre Espanha, aceitável com cautela.",
+   "confianca": "alta"
+  },
+  {
+   "id": "7oM3a_9_qZQ",
+   "nome": "Vicente Amigo — Roma",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Flamenco nuevo moderno (2013); aceitável com cautela, possível percussão/vozes de apoio.",
+   "confianca": "alta"
+  },
+  {
+   "id": "ZnFtLjQ_rr8",
+   "nome": "Sabicas — Fantasia",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "DgwoD2ywSOU",
+   "nome": "Sabicas — Farruca (1986)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "media"
+  },
+  {
+   "id": "66glaY9stn0",
+   "nome": "Sabicas — Punta y Tacón",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "6bEiIgXwU5o",
+   "nome": "Concierto de Aranjuez: Adagio (Pepe Romero)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Rodrigo 1939, sabor espanhol claro; orquestra romântica, usar pouco.",
+   "confianca": "media"
+  },
+  {
+   "id": "KFxZRbE3aqc",
+   "nome": "Granados — Danza Española nº 5 “Andaluza” (Pepe Romero)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; metadados, grupo e rótulos plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "ybaC0zosuvc",
+   "nome": "Falla — El Amor Brujo: Danza Ritual del Fuego (Erich Kunzel)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Falla, sabor espanhol claro; versão orquestral pops de Kunzel.",
+   "confianca": "alta"
+  },
+  {
+   "id": "8zWWEomS_8o",
+   "nome": "Falla — Danza Ritual del Fuego (Alicia de Larrocha, 1959)",
+   "veredito": "remover",
+   "motivo": "Mesma obra (Danza Ritual del Fuego) já coberta pela versão Kunzel (ybaC0zosuvc); piano solo é redundante.",
+   "confianca": "media"
+  },
+  {
+   "id": "qGJ9S3Is6lY",
+   "nome": "Paco Peña — Solea de Córdoba (1971)",
+   "veredito": "ok",
+   "motivo": "oEmbed 200 (existe, embedável); título/artista conferem com a obra; Gravação de TV holandesa 1971, qualidade antiga.",
+   "confianca": "media"
+  }
+ ]
+}

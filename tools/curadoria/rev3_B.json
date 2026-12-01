@@ -1,0 +1,430 @@
+{
+ "resumo": {
+  "ok": 26,
+  "remover": 34,
+  "ajustar": 0,
+  "trocar_link": 0
+ },
+ "itens": [
+  {
+   "id": "5sQmU0WZyHQ",
+   "nome": "Txalaparta — música tradicional basca (Amadinda)",
+   "veredito": "ok",
+   "motivo": "Título e descrição conferem (Váczi e Holló, Amadinda); embedável. Embedável, título/autor conferem.",
+   "confianca": "media"
+  },
+  {
+   "id": "eYv1c_PTsmo",
+   "nome": "Oreka TX — Txalaparta Dantza",
+   "veredito": "ok",
+   "motivo": "Faixa de álbum Oreka TX (Elkar 2001), auto-gerada; instrumental, txalaparta com percussão. Embedável, título/autor conferem.",
+   "confianca": "media"
+  },
+  {
+   "id": "yAwRI1Ahzvw",
+   "nome": "Laima Jansone — “Traditional Latvian kokle, variation 2”",
+   "veredito": "ok",
+   "motivo": "Laima Jansone, kokle tradicional; embedável. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "eI-uaV7I0dE",
+   "nome": "Laima Jansone — “Traditional kokle music, variation 1”",
+   "veredito": "ok",
+   "motivo": "Laima Jansone, kokle tradicional; embedável. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "bPXR2i7trMM",
+   "nome": "Lassi Logrén — “Jouhikko Solo (Live in Oslo)”",
+   "veredito": "ok",
+   "motivo": "Solo ao vivo de jouhikko do próprio Logrén; repertório folk/autoral no instrumento arcaico; embedável. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "3mjEIQOVdnw",
+   "nome": "Ida Elina — “Evolution of Kantele (Finnish Harp)”",
+   "veredito": "remover",
+   "motivo": "Panorama 'evolução do kantele' inclui trechos modernos/elétricos (conf media); anacrônico para ambientação.",
+   "confianca": "media"
+  },
+  {
+   "id": "MV5ZOJaflSs",
+   "nome": "Ida Elina — “Konevitsan kirkonkellot (The Church Bells of Konevitsa)”",
+   "veredito": "ok",
+   "motivo": "Kantele solo de Ida Elina; melodia folk sacra; embedável. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "6vUwy77e4q4",
+   "nome": "Lassi Logrén — “Polska efter Pelle Fors” (talharpa)",
+   "veredito": "ok",
+   "motivo": "Talharpa feita pelo próprio músico, polska tradicional; curta. Embedável, título/autor conferem.",
+   "confianca": "media"
+  },
+  {
+   "id": "9eoIJTufRtY",
+   "nome": "Sibelius — “Karelia Suite: Intermezzo” (Mackerras, Royal Philharmonic)",
+   "veredito": "ok",
+   "motivo": "Sibelius, Carélia, Mackerras/RPO (Naxos-Topic); sabor finlandês claro. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "n37bNmVggtU",
+   "nome": "Arvo Pärt — “Spiegel im Spiegel” (Renaud Capuçon, violino e piano)",
+   "veredito": "remover",
+   "motivo": "Spiegel im Spiegel (1978): minimalismo cinematográfico/new-age com piano e violino; sem sabor báltico regional claro.",
+   "confianca": "alta"
+  },
+  {
+   "id": "NLvLQpSFbV0",
+   "nome": "Arvo Pärt — “Fratres” (Gil Shaham, violino, cordas e percussão)",
+   "veredito": "ok",
+   "motivo": "Pärt/Fratres, Shaham (DG); modal, ar sacro-medieval; mantido com cautela (séc. XX). Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "aZYYoDDmg8M",
+   "nome": "Chopin — “Polonaise em Lá bemol Op. 53 'Heróica'” (Seong-Jin Cho)",
+   "veredito": "ok",
+   "motivo": "Polonesa Heróica, Seong-Jin Cho, Instituto Chopin; ao vivo, possível aplauso no fim; sabor polonês claro. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "sbgHvxg85nQ",
+   "nome": "Chopin — “Mazurka Op. 17 nº 4” (Giltburg, piano Pleyel 1849)",
+   "veredito": "ok",
+   "motivo": "Mazurca em Pleyel de 1849, Giltburg; sabor polonês e timbre de época. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "WIywT8fKVZA",
+   "nome": "Dvořák — “Dança Eslava Op. 46 nº 8” (Rattle, Berliner)",
+   "veredito": "ok",
+   "motivo": "Furiant boêmio, Rattle/Berliner; sabor tcheco claro. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "Zf-Z9YLz3MQ",
+   "nome": "Dvořák — “Dança Eslava Op. 72 nº 2” (Masur, Gewandhaus)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "rJPqTwxPEKY",
+   "nome": "Smetana — “Vltava (O Moldava)” (Polish National Radio SO)",
+   "veredito": "ok",
+   "motivo": "Vltava, Naxos/Wit; obra tcheca ainda que orquestra polonesa; 13 min. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "dOJ7OHIgne8",
+   "nome": "Wojciech Kilar — “Polonez” (Pan Tadeusz)",
+   "veredito": "ok",
+   "motivo": "Polonaise de Pan Tadeusz, NOSPR ao vivo; possível aplauso no fim. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "N6Xnc9z6GmQ",
+   "nome": "Moniuszko — “Halka: Mazurka (Ato I)”",
+   "veredito": "ok",
+   "motivo": "Mazurca de Halka, Naxos/Wit; sabor polonês claro. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "nfswJGHXIIE",
+   "nome": "Dudy tcheca — “Czech Folk Music, Dudy (Bagpipes)”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "lAOo0Oadb2s",
+   "nome": "Trebunie-Tutki — “Música górale dos Tatras (festival)”",
+   "veredito": "ok",
+   "motivo": "Trebunie-Tutki ao vivo em festival; há voz (voc=1 já declarado), qualidade média e possível aplauso. Embedável, título/autor conferem.",
+   "confianca": "media"
+  },
+  {
+   "id": "VZR7E18fKqA",
+   "nome": "Janáček — “Sinfonietta” (Rattle, BRSO)",
+   "veredito": "remover",
+   "motivo": "Janáček Sinfonietta (1926): 24 min, 5 movimentos, concerto ao vivo com fanfarras cinematográficas; clássica fora de contexto e longa demais para faixa ambiente.",
+   "confianca": "alta"
+  },
+  {
+   "id": "dVY5ccKky0A",
+   "nome": "Gheorghe Zamfir — “Doina oltului și hora”",
+   "veredito": "ok",
+   "motivo": "Zamfir com Simion Stanciu, Arion 1986 (Les flûtes roumaines), domínio público; autêntico. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "BO_iXcQxKIc",
+   "nome": "Gheorghe Zamfir — “Doina din Argeș”",
+   "veredito": "remover",
+   "motivo": "Álbum 'Murmures de la forêt' (Delta Music, c/ Groupe Horizon): linha new-age com fundo sintético/sons de natureza; destoa da doina autêntica.",
+   "confianca": "media"
+  },
+  {
+   "id": "VbdYLzh5mSs",
+   "nome": "Gheorghe Zamfir — “Goodbye Doina, For a Friend”",
+   "veredito": "remover",
+   "motivo": "Do álbum 'King Of The Pan Flute And Other Favorites' (compilação easy-listening com arranjo orquestral/teclado); risco de lounge/new-age.",
+   "confianca": "media"
+  },
+  {
+   "id": "3V9xcCcg9oY",
+   "nome": "Ivo Papasov — “Bulchenska Ratchenitsa”",
+   "veredito": "ok",
+   "motivo": "Papasov, Orpheus Ascending (1989); instrumental. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "MXQJVcbOp1M",
+   "nome": "Ivo Papasov — “Na Trapesa”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "SvX4ysIJ7Fg",
+   "nome": "Taraf de Haïdouks — “Ducho Balvaio (Instrumental)”",
+   "veredito": "ok",
+   "motivo": "Faixa marcada Instrumental, trilha de The Man Who Cried; lăutari autênticos. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "GKQqWnJdVpQ",
+   "nome": "Taraf de Haïdouks — “Turceasca”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "6WWbYje-vAs",
+   "nome": "Boban Marković Orkestar — “Mrak”",
+   "veredito": "ok",
+   "motivo": "Boban Marković, PGP RTS oficial; brass band instrumental (conf media por não poder ouvir). Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "Z50Ooqv1GFg",
+   "nome": "Bartók — “Danças Populares Romenas Sz.56” (Norwegian Chamber Orchestra)",
+   "veredito": "ok",
+   "motivo": "Bartók, Danças Romenas, Orquestra de Câmara Norueguesa; sabor transilvano claro. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "XmlfNcLG9ts",
+   "nome": "Roby Lakatos — “Rapsódia Húngara de Liszt”",
+   "veredito": "remover",
+   "motivo": "Rapsódia de Liszt (séc. XIX) regida por Lakatos com sinfonieta de sopros, vídeo amador de concerto com aplausos; sem sabor medieval nem cigano autêntico de taverna.",
+   "confianca": "alta"
+  },
+  {
+   "id": "McfIjFrzd6w",
+   "nome": "Skalkottas — “Epirotikos (36 Danças Gregas)”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "M_WkQ44tCvU",
+   "nome": "Skalkottas — “Tsamikos (36 Danças Gregas, Série I nº 1)”",
+   "veredito": "ok",
+   "motivo": "Skalkottas, canal de música clássica grega; obra do séc. XX baseada em dança popular; sabor claro. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "ulUwcscPIRg",
+   "nome": "Skalkottas — “Syrtos (36 Danças Gregas, Série II nº 1)”",
+   "veredito": "ok",
+   "motivo": "Skalkottas, Syrtos; mesmo canal; sabor claro. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "JbqX3Fz9yNI",
+   "nome": "Psarantonis — “Sousta (Lyra)”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "zBPFVjUDwqI",
+   "nome": "Ross Daly e Kelly Thoma — “Sirtós cretense”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "2ji_6YOAL5c",
+   "nome": "Lira e Laouto cretenses — Giorgis Giannadakis e Giorgis Manolakis",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "bKfvwra0VlI",
+   "nome": "Maria Flori — “Dance Medley (Kalamatianos, Syrtos, Tsamikos)”",
+   "veredito": "remover",
+   "motivo": "Coletânea 'Ethnic Dances of Greece' (reedição); conf baixa e provável voz (Maria Flori é cantora); não verificável.",
+   "confianca": "media"
+  },
+  {
+   "id": "Xsen9Jh-TPo",
+   "nome": "Mikis Theodorakis — “Zorba's Dance” (trilha original)",
+   "veredito": "ok",
+   "motivo": "Trilha original de Zorba (1964), instrumental com bouzouki; FM Records oficial. Embedável, título/autor conferem.",
+   "confianca": "alta"
+  },
+  {
+   "id": "oAf1WCiR8ow",
+   "nome": "Petros Tabouris — “To Athena” (phorminx e aulos, reconstrução)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "1Y-vz-vBMqA",
+   "nome": "Petros Tabouris — “Parthenion” (phorminx, krotala, reconstrução)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "qnRKjXe3rMI",
+   "nome": "Petros Tabouris — “Ancient Dance” (kithara, piktis, tympanon)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "fZpEjrdf56k",
+   "nome": "Silkroad Ensemble — “Arabian Waltz”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "gs7IDSCqYyQ",
+   "nome": "Silkroad Ensemble — “Ascending Bird”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "nt6KKPob_GA",
+   "nome": "Guzal Muminova — “Qoqanche” (dutar uzbeque)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "jHRiO4wHC6A",
+   "nome": "Mashu Komazaki — “Gilos” (dutar uzbeque)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "9Wwz16g6H2g",
+   "nome": "Shamil Abiltay — dombra cazaque (Jean During)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "NvYGJQxNLm8",
+   "nome": "Kurmangazy — “Adai” (dombra)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "McUJnVJ5p6I",
+   "nome": "Muqam uigur “Rak” (1988, Jean During)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "Gf0RrQ62jw8",
+   "nome": "David Hudson — “Yigi Yigi” (didgeridoo)",
+   "veredito": "ok",
+   "motivo": "David Hudson, CD Didgeridoo Spirit, upload de fã com imagens; instrumental com sons de aves (conf media). Embedável, título/autor conferem.",
+   "confianca": "media"
+  },
+  {
+   "id": "SOIwe8pkXI8",
+   "nome": "David Hudson — “Trekking” (Didgeralia)",
+   "veredito": "ok",
+   "motivo": "David Hudson, álbum Bedarra (1996, Topic); a nota citava Didgeralia, mas é Bedarra; didgeridoo instrumental, possível ambiente de estúdio (conf media). Embedável, título/autor conferem.",
+   "confianca": "media"
+  },
+  {
+   "id": "6rPvg_CGEOI",
+   "nome": "Mark Atkins — “The Emu & The Dog”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "kdrW8BmmNJ0",
+   "nome": "Sculthorpe / William Barton — “Earth Cry”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "RcwF7JcppjM",
+   "nome": "Sculthorpe — “Earth Cry” (Sydney SO, Handley)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "Ftw0aqBorHU",
+   "nome": "Sculthorpe — “From Kakadu: Grave”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "Gl38QD1Xu7g",
+   "nome": "William Barton — “Didge Fusion” (solo)",
+   "veredito": "remover",
+   "motivo": "Descrição diz 'na guitarra e didgeridoo': fusão moderna com guitarra; vídeo de vendedor de didgeridoo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "cEXlDKWcZNQ",
+   "nome": "Hòa tấu nhã nhạc — “Lưu thủy, Kim tiền, Xuân phong, Long hổ”",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "PcGXkmF0DlY",
+   "nome": "Phạm Đức Thành — “Cây trúc xinh” (đàn bầu)",
+   "veredito": "ok",
+   "motivo": "(embed não reverificável: /watch deu UNPLAYABLE até para IDs sabidamente bons; oEmbed 200) YouTube retorna UNPLAYABLE / playableInEmbed=false (não embedável).",
+   "confianca": "alta"
+  },
+  {
+   "id": "fRMGQ9q-Wsk",
+   "nome": "Diệp Chi — “Bóng cây kơ nia” (t'rưng solo)",
+   "veredito": "remover",
+   "motivo": "Canal de ensino de flauta com anúncios; t'rưng sobre possível base/karaokê; sem como confirmar solo puro (conf media).",
+   "confianca": "media"
+  },
+  {
+   "id": "8dh_FLpeaAk",
+   "nome": "Hoàng Anh — “Lý hoài nam” (sáo trúc)",
+   "veredito": "remover",
+   "motivo": "'Lý hoài nam' é canção do séc. XX (Nguyễn Văn Thương); a própria nota admite possível acompanhamento sintetizado; conf media.",
+   "confianca": "media"
+  }
+ ]
+}

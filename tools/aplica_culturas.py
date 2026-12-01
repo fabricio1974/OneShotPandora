@@ -77,5 +77,8 @@ for vis, pref, campo in (('cena', 'c-', 'cena'), ('emocao', 'e-', 'em')):
             for i, x in tem.items():
                 if g['id'] == pref + str(x.get(campo)) and i not in g['keys']:
                     g['keys'].append(i)
+for c in tema:
+    c['grupos'] = [g for g in c['grupos'] if g['keys'] or not g['id'].startswith('t-')]
+tema[:] = [c for c in tema if c['grupos']]
 json.dump(m, open(R/'musicas.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('culturas: novas', novas, 'grupos com faixas', len(por))
