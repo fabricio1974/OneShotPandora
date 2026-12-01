@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Music RPG — Calibrar</title>
+<meta name="theme-color" content="#0f1d19">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--fundo:#0f1d19;--painel:#162822;--painel2:#1b312a;--linha:#2c4a40;--texto:#efe6d2;--suave:#a9b8ad;--latao:#d1a85a;--perigo:#e08a7a;--ok:#7fc29b;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 var(--sans);padding:0 max(16px,env(safe-area-inset-left)) 40px max(16px,env(safe-area-inset-right))}
+.wrap{max-width:760px;margin:0 auto;padding-top:18px}
+h1{font:700 2rem/1.1 var(--serif);margin:0 0 4px}
+.sub{color:var(--suave);margin:0 0 14px;font-size:.95rem}
+a{color:var(--latao)}
+button{font:inherit;color:inherit;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:hover{border-color:var(--latao)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--latao);outline-offset:2px}
+button[disabled]{opacity:.45;cursor:default}
+.barra{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.prog{flex:1;min-width:160px;height:10px;border-radius:99px;background:var(--painel2);border:1px solid var(--linha);overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--latao);width:0}
+.cartao{background:var(--painel);border:1px solid var(--linha);border-radius:16px;padding:16px;margin-bottom:14px}
+.titulo{font:700 1.35rem/1.2 var(--serif);margin:0 0 4px;overflow-wrap:anywhere}
+.nota{color:var(--suave);font-size:.88rem}
+#ytbox{width:100%;max-width:420px;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;margin:10px 0}
+#ytbox iframe{width:100%;height:100%}
+.grupo{margin:14px 0 0}
+.grupo h2{font:600 1rem var(--sans);margin:0 0 2px}
+.grupo .dica{color:var(--suave);font-size:.82rem;margin:0 0 6px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op button[aria-pressed=true]{background:var(--latao);color:#18150d;border-color:var(--latao);font-weight:600}
+.op kbd{font:600 .72rem var(--sans);opacity:.7;margin-left:6px;border:1px solid currentColor;border-radius:5px;padding:0 5px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.acoes .principal{background:var(--latao);color:#18150d;border-color:var(--latao);font-weight:600}
+.falta{color:var(--perigo);font-size:.85rem;min-height:1.3em}
+details{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:600}
+ul{margin:.5rem 0 0;padding-left:1.1rem}
+li{margin:.25rem 0}
+.msg{color:var(--ok);font-size:.88rem;min-height:1.3em}
+@media (max-width:520px){.op button{flex:1 1 40%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Calibrar músicas</h1>
+  <p class="sub">Ouça o começo de cada faixa e marque como ela soa. Suas respostas ensinam o classificador a partir das medidas do áudio. Comece por umas 40 faixas.</p>
+
+  <details>
+    <summary>Como marcar (leia uma vez)</summary>
+    <ul>
+      <li><b>Só o começo conta:</b> as medidas foram tiradas dos <b>primeiros 2 minutos</b>. Ouça esse trecho e responda por ele.</li>
+      <li><b>Modo:</b> <i>combate</i> = serviria numa luta, perseguição ou ameaça. <i>Calma</i> = viagem, taverna, descanso, diálogo, mistério sem ação.</li>
+      <li><b>Ritmo:</b> a sensação de andamento. <i>Rápida</i> = agitada, ataques frequentes. <i>Lenta</i> = pausada, espaçada.</li>
+      <li><b>Registro:</b> onde o som parece ficar. <i>Grave</i> = tambores, violoncelos, baixos. <i>Médio</i> = equilíbrio, vozes e cordas normais. <i>Agudo</i> = flautas, violinos agudos, sinos. <i>Estridente</i> = metais cortantes, notas agudas e ásperas, ruído.</li>
+      <li><b>Pulsação:</b> <i>Marcada</i> = dá para bater o pé na batida. <i>Fluida</i> = ondulante, sem batida firme.</li>
+      <li><b>Voz:</b> <i>Sem voz</i> = só instrumentos. <i>Com letra</i> = alguém canta ou fala palavras. <i>Coro/vocalise</i> = vozes sem palavras.</li>
+      <li>Se o vídeo não toca, use <b>Não toca</b>. Se estiver em dúvida, marque o que sentir primeiro: não existe resposta certa, só a sua.</li>
+      <li>Atalhos: <kbd>C</kbd>/<kbd>T</kbd> modo · <kbd>R</kbd>/<kbd>L</kbd> ritmo · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> registro · <kbd>M</kbd>/<kbd>F</kbd> pulsação · <kbd>N</kbd> <kbd>V</kbd> <kbd>O</kbd> voz · <kbd>Enter</kbd> salvar e próxima · <kbd>←</kbd> <kbd>→</kbd> navegar.</li>
+    </ul>
+  </details>
+
+  <div class="barra">
+    <div class="prog" role="progressbar" aria-label="Faixas marcadas" id="prog"><i id="progI"></i></div>
+    <span id="cont" class="nota"></span>
+  </div>
+
+  <div class="cartao" id="cartao" hidden>
+    <p class="nota" id="pos"></p>
+    <h2 class="titulo" id="titulo"></h2>
+    <div id="ytbox"><div id="yt"></div></div>
+    <div class="acoes" style="margin-top:0">
+      <button id="bToca" type="button">Tocar do início</button>
+      <button id="bQuebrada" type="button">Não toca</button>
+    </div>
+
+    <div class="grupo"><h2>Modo</h2><div class="op" data-campo="modo">
+      <button type="button" data-v="c">Combate <kbd>C</kbd></button><button type="button" data-v="p">Calma <kbd>T</kbd></button></div></div>
+    <div class="grupo"><h2>Ritmo</h2><div class="op" data-campo="ritmo">
+      <button type="button" data-v="R">Rápida <kbd>R</kbd></button><button type="button" data-v="L">Lenta <kbd>L</kbd></button></div></div>
+    <div class="grupo"><h2>Registro</h2><div class="op" data-campo="tom">
+      <button type="button" data-v="G">Grave <kbd>1</kbd></button><button type="button" data-v="M">Médio <kbd>2</kbd></button>
+      <button type="button" data-v="A">Agudo <kbd>3</kbd></button><button type="button" data-v="E">Estridente <kbd>4</kbd></button></div></div>
+    <div class="grupo"><h2>Pulsação</h2><div class="op" data-campo="metrica">
+      <button type="button" data-v="M">Marcada <kbd>M</kbd></button><button type="button" data-v="F">Fluida <kbd>F</kbd></button></div></div>
+    <div class="grupo"><h2>Voz</h2><div class="op" data-campo="voz">
+      <button type="button" data-v="0">Sem voz <kbd>N</kbd></button><button type="button" data-v="letra">Com letra <kbd>V</kbd></button>
+      <button type="button" data-v="coro">Coro / vocalise <kbd>O</kbd></button></div></div>
+    <div class="grupo"><h2>Emoção <span class="nota">(opcional)</span></h2><div class="op" data-campo="em">
+      <button type="button" data-v="tristeza">Tristeza</button><button type="button" data-v="saudade">Saudade</button>
+      <button type="button" data-v="esperanca">Esperança</button><button type="button" data-v="calma">Calma</button>
+      <button type="button" data-v="alegria">Alegria</button><button type="button" data-v="maravilha">Maravilha</button>
+      <button type="button" data-v="tensao">Tensão</button><button type="button" data-v="solenidade">Solenidade</button></div></div>
+
+    <p class="falta" id="falta" aria-live="polite"></p>
+    <div class="acoes">
+      <button type="button" id="bAnt">← Anterior</button>
+      <button type="button" id="bSalvar" class="principal">Salvar e próxima (Enter)</button>
+      <button type="button" id="bPula">Pular →</button>
+    </div>
+  </div>
+
+  <div class="cartao">
+    <div class="acoes" style="margin-top:0">
+      <button type="button" id="bBaixar">Baixar resultados (.json)</button>
+      <button type="button" id="bCopiar">Copiar resultados</button>
+      <button type="button" id="bLimpar">Apagar tudo</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <p class="nota">As respostas ficam salvas neste navegador. Ao terminar (ou quando quiser parar), clique em <b>Baixar resultados</b> e me avise onde o arquivo foi salvo.</p>
+  </div>
+</div>
+
+<script>
+'use strict';
+const CHAVE = 'mrpg_calib_v1';
+let faixas = [], resp = {}, i = 0, rasc = {}, player = null, apiPronta = false, pendente = null;
+const $ = s => document.querySelector(s);
+
+function ler() { try { return JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch (e) { return {}; } }
+function gravar() { try { localStorage.setItem(CHAVE, JSON.stringify(resp)); } catch (e) { $('#msg').textContent = 'Não consegui salvar neste navegador; baixe os resultados já.'; } }
+const feita = k => resp[k] && (resp[k].quebrada || resp[k].modo);
+
+function contagem() {
+  const n = faixas.filter(f => feita(f.k)).length;
+  $('#cont').textContent = n + ' de ' + faixas.length + ' marcadas' + (n < 40 ? ' (meta: 40)' : '');
+  $('#progI').style.width = Math.min(100, 100 * n / Math.max(40, 1)) + '%';
+  $('#prog').setAttribute('aria-valuenow', Math.min(n, 40)); $('#prog').setAttribute('aria-valuemax', 40);
+}
+
+function mostrar() {
+  const f = faixas[i]; if (!f) return;
+  $('#cartao').hidden = false;
+  $('#pos').textContent = 'Faixa ' + (i + 1) + ' de ' + faixas.length + (feita(f.k) ? ' · já marcada' : '');
+  $('#titulo').textContent = f.nome;
+  rasc = Object.assign({}, resp[f.k] || {});
+  if (rasc.quebrada) rasc = {};
+  pintar(); $('#falta').textContent = '';
+  tocar(f.v);
+  contagem();
+}
+
+function pintar() {
+  document.querySelectorAll('.op').forEach(g => {
+    const campo = g.dataset.campo;
+    g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(rasc[campo] === b.dataset.v)));
+  });
+}
+
+function marcar(campo, v) { rasc[campo] = (rasc[campo] === v && campo === 'em') ? undefined : v; pintar(); }
+
+function faltando() {
+  const nomes = {modo: 'modo', ritmo: 'ritmo', tom: 'registro', metrica: 'pulsação', voz: 'voz'};
+  return Object.keys(nomes).filter(c => rasc[c] === undefined).map(c => nomes[c]);
+}
+
+function salvar(avancar) {
+  const f = faixas[i];
+  const falta = faltando();
+  if (falta.length) { $('#falta').textContent = 'Falta marcar: ' + falta.join(', ') + '.'; return false; }
+  resp[f.k] = Object.assign({}, rasc, {v: f.v, nome: f.nome, ts: Date.now()});
+  gravar(); contagem();
+  if (avancar) ir(1);
+  return true;
+}
+
+function ir(d) { i = Math.min(faixas.length - 1, Math.max(0, i + d)); mostrar(); }
+
+/* ---- player ---- */
+function tocar(v) {
+  if (!apiPronta) { pendente = v; return; }
+  try { player.loadVideoById({videoId: v, startSeconds: 0}); } catch (e) {}
+}
+window.onYouTubeIframeAPIReady = function () {
+  player = new YT.Player('yt', {width: '100%', height: '100%', playerVars: {playsinline: 1, rel: 0, controls: 1},
+    events: {onReady: () => { apiPronta = true; if (pendente) tocar(pendente); },
+             onError: () => { $('#falta').textContent = 'O vídeo não tocou. Se continuar assim, use "Não toca".'; }}});
+};
+(function () { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true; document.head.appendChild(s); })();
+
+/* ---- eventos ---- */
+document.querySelectorAll('.op').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; marcar(g.dataset.campo, b.dataset.v);
+}));
+$('#bSalvar').onclick = () => salvar(true);
+$('#bPula').onclick = () => ir(1);
+$('#bAnt').onclick = () => ir(-1);
+$('#bToca').onclick = () => { const f = faixas[i]; if (apiPronta && f) player.loadVideoById({videoId: f.v, startSeconds: 0}); };
+$('#bQuebrada').onclick = () => { const f = faixas[i]; resp[f.k] = {quebrada: true, v: f.v, nome: f.nome, ts: Date.now()}; gravar(); contagem(); ir(1); };
+
+const TECLAS = {c: ['modo', 'c'], t: ['modo', 'p'], r: ['ritmo', 'R'], l: ['ritmo', 'L'], '1': ['tom', 'G'], '2': ['tom', 'M'], '3': ['tom', 'A'], '4': ['tom', 'E'],
+  m: ['metrica', 'M'], f: ['metrica', 'F'], n: ['voz', '0'], v: ['voz', 'letra'], o: ['voz', 'coro']};
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Enter') { e.preventDefault(); salvar(true); return; }
+  if (e.key === 'ArrowRight') { ir(1); return; }
+  if (e.key === 'ArrowLeft') { ir(-1); return; }
+  const t = TECLAS[e.key.toLowerCase()]; if (t) { marcar(t[0], t[1]); }
+});
+
+/* ---- exportar ---- */
+function pacote() {
+  return {tipo: 'calibracao_musicrpg', versao: 1, gerado: new Date().toISOString(), analisado_s: 120,
+    respostas: faixas.filter(f => resp[f.k]).map(f => Object.assign({k: f.k}, resp[f.k]))};
+}
+$('#bBaixar').onclick = () => {
+  const blob = new Blob([JSON.stringify(pacote(), null, 1)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'calibracao_musicrpg.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  $('#msg').textContent = 'Arquivo gerado: calibracao_musicrpg.json (procure na pasta Downloads).';
+};
+$('#bCopiar').onclick = async () => {
+  const txt = JSON.stringify(pacote());
+  try { await navigator.clipboard.writeText(txt); $('#msg').textContent = 'Resultados copiados.'; }
+  catch (e) { $('#msg').textContent = 'Não consegui copiar; use "Baixar resultados".'; }
+};
+let confirmaLimpar = false;
+$('#bLimpar').onclick = () => {
+  if (!confirmaLimpar) { confirmaLimpar = true; $('#bLimpar').textContent = 'Clique de novo para apagar'; setTimeout(() => { confirmaLimpar = false; $('#bLimpar').textContent = 'Apagar tudo'; }, 4000); return; }
+  resp = {}; gravar(); confirmaLimpar = false; $('#bLimpar').textContent = 'Apagar tudo'; mostrar();
+};
+
+/* ---- início ---- */
+fetch('catalogo/calibracao.json?v=1').then(r => r.json()).then(d => {
+  faixas = d.faixas; resp = ler();
+  const prox = faixas.findIndex(f => !feita(f.k)); i = prox < 0 ? 0 : prox;
+  mostrar();
+}).catch(() => { $('#cont').textContent = 'Não consegui carregar a lista de faixas.'; });
+</script>
+</body>
+</html>
