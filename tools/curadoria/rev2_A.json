@@ -1,0 +1,474 @@
+{
+ "resumo": {
+  "ok": 53,
+  "remover": 7,
+  "ajustar": 5,
+  "trocar_link": 0
+ },
+ "itens": [
+  {
+   "id": "_taz7Q4XMUo",
+   "nome": "Almir Sater — “Fronteira” (viola caipira, Instrumental Dois)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "Exz2no2xSds",
+   "nome": "Almir Sater — “Corumbá” (viola caipira)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "3Q8zkHulmj8",
+   "nome": "Almir Sater — “Luzeiro” (viola caipira)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "b8TKSf4y8zY",
+   "nome": "Almir Sater — “Quedelepe” (viola caipira, ao vivo)",
+   "veredito": "ok",
+   "motivo": "Show ao vivo Violeiros do Brasil (2009) com possível aplauso; título/artista batem; instrumental.",
+   "confianca": "media"
+  },
+  {
+   "id": "xPO07bKBVhQ",
+   "nome": "Ivan Vilela — “Armorial” (viola caipira, ao vivo)",
+   "veredito": "ok",
+   "motivo": "Ao vivo Violeiros do Brasil 2009, Armorial de Ivan Vilela; batem título e artista.",
+   "confianca": "media"
+  },
+  {
+   "id": "ii9Z9L6Tf5A",
+   "nome": "Ivan Vilela — “Chora Viola” (viola caipira, Dez Cordas)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "4OowxXh8KXo",
+   "nome": "Márcio Freitas — “Pagode em Brasília / Chora Viola” (viola caipira)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "thjexIclF9s",
+   "nome": "Renato Andrade — “Siriema no Campo” (viola caipira, versão instrumental)",
+   "veredito": "ajustar",
+   "motivo": "Embedável e instrumental, mas é 'versão baseada na interpretação do violeiro Goiano' em canal temático (Tributo aos Mestres), não gravação de Renato Andrade; crédito do nome deve dizer 'tributo/versão', ou preferir gravação original.",
+   "confianca": "media"
+  },
+  {
+   "id": "qhjTkFeULvE",
+   "nome": "Índio Cachoeira — “O Verdadeiro Pagode” (viola caipira)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "JwkazI2g35c",
+   "nome": "Levi Ramiro — “Inhapata” (pagode de viola caipira)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "LkV1-Qb3_cg",
+   "nome": "Justin Vali — “Zébus” (valiha, Madagascar)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "S69g3CJ5OZA",
+   "nome": "Justin Vali — “Bambou dance” (valiha)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "PuecbLBG65w",
+   "nome": "Justin Vali — “Baobab” (valiha)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "it9aa6VVDoE",
+   "nome": "Justin Vali — “Jacaranda” (valiha)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "ju8-Y7xKejE",
+   "nome": "Ian Ritchie — “Valiha (Madagascar)” (valiha, Globe Trekker)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "W8WinITSvsc",
+   "nome": "Samite — “Kalimba” (kalimba/lamelofone, Uganda)",
+   "veredito": "ok",
+   "motivo": "Samite Kalimba (Green Linnet 2006): metadados sem vocalistas; o artista às vezes canta e o estilo é próximo de new-age leve, mas aceitável.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "YQi99asGebo",
+   "nome": "Msafiri Zawose — “Meditative Ilimba” (ilimba, Tanzânia)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "CX9NsutM_OI",
+   "nome": "Msafiri e Bahati Zawose — “Mnyamwana” (ilimba e marimba, instrumental)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "p8Al1QYeeAw",
+   "nome": "Drummers of Burundi — “Drummers of Burundi” (tambores ingoma)",
+   "veredito": "ajustar",
+   "motivo": "Tambores ingoma com cantos/gritos coletivos (voc=1 correto). Percussão grave, rápida e tensa: md mais plausível é combate. Álbum 'Drums of Africa' (Amiata 2023) lista compositor Gabin Dabire (Burkina), atribuição duvidosa.",
+   "confianca": "media",
+   "voc": 1,
+   "md": "c"
+  },
+  {
+   "id": "8eOFYWPxe7s",
+   "nome": "The Drummers of Burundi — ao vivo no WOMAD 1982 (tambores ingoma)",
+   "veredito": "ok",
+   "motivo": "Registro oficial Real World Records, WOMAD 1982; embedável; tem cantos e gritos entre os tambores, voc=1 já correto.",
+   "confianca": "media",
+   "voc": 1
+  },
+  {
+   "id": "bQRuqZfQtvU",
+   "nome": "Hossam Ramzy — “Om Faraon (Mother of Pharaoh)” (percussão e orquestra egípcia)",
+   "veredito": "ok",
+   "motivo": "Egypt Unveiled (Naxos 2011), muitos instrumentistas listados; percussão e cordas; pode haver coro pontual.",
+   "confianca": "media"
+  },
+  {
+   "id": "XSGoAh-9PRU",
+   "nome": "Verdi — “Aida: Marcha Triunfal” (Philip Jones Brass Ensemble)",
+   "veredito": "ok",
+   "motivo": "Arranjo de metais da Marcha de Aida (Philip Jones Brass Ensemble); sem coro; Egito operístico, solene e triunfal.",
+   "confianca": "media"
+  },
+  {
+   "id": "b9veIuOZ-is",
+   "nome": "Hamza El Din — “Oud Duo” (oud núbio)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "AQCziIfyUrQ",
+   "nome": "Hamza El Din — “Childhood” (oud núbio)",
+   "veredito": "ok",
+   "motivo": "Álbum 'Al Oud: Instruments & Vocal Music' (Vanguard); a faixa Childhood é provavelmente oud solo, mas sem confirmação de ausência de voz.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "DZ9lwxl37-I",
+   "nome": "Michael Ibrahim — “Taqasim Oud, Maqam Hijaz”",
+   "veredito": "ok",
+   "motivo": "Taqasim solo de oud em maqam Hijaz, canal pessoal do músico; sem créditos, instrumental, embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "NXi11AX7Bww",
+   "nome": "Bassam Saba — improvisação (taqsim) de nay",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "LWly0yvaY5M",
+   "nome": "Jerry Goldsmith — “Imhotep” (trilha de A Múmia, 1999)",
+   "veredito": "ajustar",
+   "motivo": "Trilha de A Múmia (1999) com coro em partes (voc=1). Orquestra agressiva/tensa: md combate é mais adequado que calma; Egito 'de aventura', estereotipado mas aceitável.",
+   "confianca": "media",
+   "voc": 1,
+   "md": "c"
+  },
+  {
+   "id": "fvOSyxNc1k8",
+   "nome": "Hossam Ramzy e Phil Thornton — “Immortal Egypt”",
+   "veredito": "remover",
+   "motivo": "Upload de canal pessoal (laikainorbit) com descrição 'album: Enchanted Egypt', atribuição incerta; Ramzy/Phil Thornton neste projeto tende a new-age/sintetizadores com percussão, que destoa de RPG medieval.",
+   "confianca": "media"
+  },
+  {
+   "id": "BjkoUZjTToY",
+   "nome": "Kronos Quartet — “Escalay (Water Wheel)” de Hamza El Din",
+   "veredito": "ajustar",
+   "motivo": "Escalay (Water Wheel) de Hamza El Din na versão Kronos Quartet inclui a voz/tar do compositor; vídeo é trecho de filme documentário (canal wocomoMUSIC), podendo ter fala. Marcar voc=1.",
+   "confianca": "media",
+   "voc": 1
+  },
+  {
+   "id": "i6J4W93dKU4",
+   "nome": "Los Kenacos — “El Cóndor Pasa” (quena, instrumental)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "1dClXJ0jWkQ",
+   "nome": "Uña Ramos — “El Cóndor Pasa” (quena)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "2mTHVYNAjHM",
+   "nome": "Uña Ramos — “Une flûte dans la nuit” (flauta de pã)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "n5jmOzZB6Ho",
+   "nome": "Gustavo Santaolalla — “Iguazú” (ronroco, remaster 2024)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "2CPlQjhhqgU",
+   "nome": "Gustavo Santaolalla — “Ronroco”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "7k7vgA6Nhvw",
+   "nome": "Gustavo Santaolalla — “Pájaros” (ronroco)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "LMm497Tje5Y",
+   "nome": "Savia Andina — “Cumbre” (música andina, álbum Instrumental)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "Kxz8VSGuYiw",
+   "nome": "Los Calchakis — “Charanguito” (charango e flautas)",
+   "veredito": "ok",
+   "motivo": "Álbum L'art de la flûte des Andes (Calchakis); instrumental; crédito de letrista é da composição.",
+   "confianca": "media"
+  },
+  {
+   "id": "tzq43_fPBIo",
+   "nome": "Jaime Torres — “El Humahuaqueño” (charango)",
+   "veredito": "ok",
+   "motivo": "Crédito de letrista refere-se à composição; álbum Embrujo del Altiplano de charango instrumental.",
+   "confianca": "media"
+  },
+  {
+   "id": "LNPrtyIT-XE",
+   "nome": "Jaime Torres — “La Diablada” (charango)",
+   "veredito": "ok",
+   "motivo": "Jaime Torres, álbum Charango; instrumental. Diablada serve a tensão/dança.",
+   "confianca": "media"
+  },
+  {
+   "id": "EkPxsliS8fk",
+   "nome": "Lucho Bermúdez y su orquesta — “Danza Negra” (cumbia, big band)",
+   "veredito": "remover",
+   "motivo": "Big band de salão dos anos 40-50 (compilação Radio Martiko): anacrônico, clima de cabaré, destoa de taverna medieval.",
+   "confianca": "media"
+  },
+  {
+   "id": "9_D0sASUJNo",
+   "nome": "Lucho Bermúdez — “Colombia Tierra Querida” (instrumental)",
+   "veredito": "remover",
+   "motivo": "Porro/big band de Lucho Bermúdez, anacrônico para RPG medieval; 'Colombia Tierra Querida' é canção com letra e a versão instrumental não é confirmada pelos metadados.",
+   "confianca": "media"
+  },
+  {
+   "id": "qnelV9gh5Bc",
+   "nome": "Los Gaiteros de San Jacinto — “Currurra” (mezcla instrumental, gaitas)",
+   "veredito": "remover",
+   "motivo": "Mezcla dub produzida por Adrian Sherwood (Dub de Gaita): efeitos e produção eletrônica destoam; prefira as gaitas tradicionais.",
+   "confianca": "media"
+  },
+  {
+   "id": "ylBNWYE_VtQ",
+   "nome": "Los Gaiteros de San Pelayo — “El Sapo” (instrumental, gaitas)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "Pru0Fq1rNto",
+   "nome": "Los Gaiteros de San Jacinto — “Puya San Jacintera” (instrumental)",
+   "veredito": "ok",
+   "motivo": "Faixa marcada Instrumental; crédito de letrista é da composição.",
+   "confianca": "media"
+  },
+  {
+   "id": "zuoXj_YN5mU",
+   "nome": "Juan Vicente Torrealba — “Alma Llanera” (harpa llanera)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "VAWhPfdisTM",
+   "nome": "Juan Vicente Torrealba — “Concierto en la Llanura” (harpa llanera)",
+   "veredito": "ok",
+   "motivo": "Concierto en la Llanura, harpa instrumental de Torrealba; canal de acervo não oficial.",
+   "confianca": "media"
+  },
+  {
+   "id": "ri31gNRlnTM",
+   "nome": "Juan Vicente Torrealba — “Sinfonía del Palmar” (harpa llanera)",
+   "veredito": "ok",
+   "motivo": "Harpa llanera instrumental confirmada na descrição; canal de acervo não oficial mas embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "seC2Qbiy29o",
+   "nome": "Trío Morales Pino — “Bochica” (tiple, bandola, violão)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "6Y4O0UMPYYM",
+   "nome": "Edmar Castañeda — “Bordones” (harpa llanera e orquestra de cordas)",
+   "veredito": "ok",
+   "motivo": "Obra contemporânea (2024) para harpa llanera e orquestra, ao vivo; instrumental, longa e menos estereotipada, mas coerente com a Colômbia.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "o5pZGCHG4T4",
+   "nome": "Cachao y su Ritmo Caliente — “Trombón Criollo” (descarga)",
+   "veredito": "remover",
+   "motivo": "Descarga de 1957 (jam jazz-mambo com metais e baixo): anacrônico para fantasia medieval; vídeo correto e embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "P61p-wEwdPQ",
+   "nome": "Cachao y su Ritmo Caliente — “Descarga Cubana”",
+   "veredito": "remover",
+   "motivo": "Descarga de 1957 jazz-mambo, anacrônica; pode ter gritos/coro de apoio.",
+   "confianca": "media"
+  },
+  {
+   "id": "z1vDvSB6R98",
+   "nome": "Cachao y su Ritmo Caliente — “Oye mi tres montuno”",
+   "veredito": "remover",
+   "motivo": "Descarga de 1957 com tres/montuno; a faixa costuma ter coro/vozes de apoio e soa jazz/mambo mid-century, destoando de RPG medieval.",
+   "confianca": "media",
+   "voc": 1
+  },
+  {
+   "id": "e_4Owcc-ET0",
+   "nome": "Orquesta Aragón — “Almendra” (danzón, charanga)",
+   "veredito": "ok",
+   "motivo": "Almendra, danzón de Aragón; versão instrumental (flauta e cordas) esperada; crédito de letrista é da composição.",
+   "confianca": "media"
+  },
+  {
+   "id": "vfW-mGsd51E",
+   "nome": "Orquesta Aragón — “Su majestad el danzón”",
+   "veredito": "ajustar",
+   "motivo": "Danzón de charanga da Orquesta Aragón; a faixa costuma ter coro/vozes e o tom é festivo, não solene. Ajustar voc=1 e emoção alegria.",
+   "confianca": "baixa",
+   "voc": 1,
+   "em": "alegria"
+  },
+  {
+   "id": "d1YGAFmq_n0",
+   "nome": "Rubén González — “Siboney” (piano)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "tQOZNUyOkUc",
+   "nome": "Rubén González — “Melodía del Río” (piano)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "TSJd3vCB75U",
+   "nome": "Leo Brouwer — “Un día de noviembre” (violão)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "bM1J82ryTtg",
+   "nome": "Ernesto Lecuona — “Malagueña” (Suite Andalucía)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "VGvAA739i6U",
+   "nome": "Musicians of Kraton Surakarta — “Gamelan Sekati Guntur Sari: Gendhing Rambu” (gamelão cerimonial, Java)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "0lpUqLCT11I",
+   "nome": "Musicians of Kraton Surakarta — “Munggang” (gamelão de corte, Java)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "X8zSWYoYOLM",
+   "nome": "Royal Court Gamelan — “Ladrang Muda Tama” (gamelão javanês)",
+   "veredito": "ok",
+   "motivo": "Ladrang javanês instrumental, mas coletânea Providance de baixa procedência; ladrangs costumam ter vozes (gerongan) ocasionais.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "hU73cRJOWxM",
+   "nome": "Nyi Cendaniraras, Djoko Raharjo e outros — “Danaraja (slendro sanga)” (gender, Java central)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "_dayy-a8gMo",
+   "nome": "Nonesuch Explorer Series — “Gamelan Gong Kebyar: Baris / Gambang Betjak” (Bali)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "e2KCGMglixo",
+   "nome": "Various Artists — “Gender Wayang, Sukawati (Sulendro)” (Bali)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  },
+  {
+   "id": "qCRg86LqwOQ",
+   "nome": "Suar Agung vs Sekehe Jegog Pendem — “Gopala” (jegog, gamelão de bambu de Bali)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável (playabilityStatus OK, playableInEmbed true); título e artista correspondem; descrição sem vocalistas; encaixe cultural e emoção plausíveis.",
+   "confianca": "alta"
+  }
+ ]
+}

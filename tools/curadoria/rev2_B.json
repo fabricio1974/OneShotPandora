@@ -1,0 +1,470 @@
+{
+ "resumo": {
+  "ok": 60,
+  "remover": 2,
+  "ajustar": 3,
+  "trocar_link": 0
+ },
+ "itens": [
+  {
+   "id": "i7WWJYUVHkg",
+   "nome": "Degung Sangkala — “Baramaen (Instrumental)” (degung sundanês)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "SCETlIdlSjs",
+   "nome": "Suara Parahiangan — “Sabilulungan” (degung sundanês)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "2aBeEO0poak",
+   "nome": "L.S. Kancana Sari e Endang Sukandar — “Pajajaran Catrik” (degung klasik, Sunda)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "9B9jtEp9hhA",
+   "nome": "Fong Naam — “Elephant Overture” (piphat, suíte Sepha)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Trecho da suíte Sepha (canto narrativo) é a parte instrumental de piphat; vocal improvável nesta faixa.",
+   "confianca": "media"
+  },
+  {
+   "id": "N5M8xbrF-j4",
+   "nome": "Fong Naam — “The Afternoon Overture: Beginning a Play” (piphat)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "t-p7sxQd5Bg",
+   "nome": "Fong Naam — “The Afternoon Overture: Movement Music” (piphat)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "kmNYMN-s44k",
+   "nome": "Fong Naam — “Ma Ram: Ranet Ek Solo” (ranat ek)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "fm1eiGmDlJ4",
+   "nome": "Fong Naam — “Wind in the Coconut Trees” (khaen solo)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "cDcwmaSDR24",
+   "nome": "The Mahori Orchestra — “The Pinpeat Orchestra: Dance Medley (Pyadeun, Chonkes Reau, Saloma…)” (pinpeat, Camboja)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Música de corte khmer (Celestial Harmonies), conjunto pinpeat; instrumental.",
+   "confianca": "media"
+  },
+  {
+   "id": "xIv7yqiyeeI",
+   "nome": "Pin Peat do Corte Real do Camboja em Angkor Wat (pinpeat ao vivo)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "9_u5w5d2xiQ",
+   "nome": "Nouthong Phimvilayphone — “Lotfai Talang” (khaen, Laos)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "i-sReU1mrJY",
+   "nome": "Hsaing Waing (conjunto de Mianmar) — Antologia JVC (Birmânia)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Hsaing waing da Antologia JVC, gravação de campo; vigoroso, com oboé hne estridente, adequado a tensão.",
+   "confianca": "media"
+  },
+  {
+   "id": "1-SzAuSiIGg",
+   "nome": "NancyS — “Saung-Gauk (Burmese harp)”",
+   "veredito": "remover",
+   "motivo": "Faixa de artista obscuro (NancyS) lançada via DistroKid em 2026, sem credenciais tradicionais; alta chance de ser gravação sintetizada/gerada ou new-age, sem lastro como música de harpa birmanesa tradicional.",
+   "confianca": "media"
+  },
+  {
+   "id": "dlYfrFt6p7c",
+   "nome": "Hueritage — “Nhã Nhạc Cung Đĩnh: Ngự Thuyền” (música de corte de Huế)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Lançamento recente de ensemble de Huế (Hueritage), pouco conhecido; plausível.",
+   "confianca": "media"
+  },
+  {
+   "id": "X8uosGjulN8",
+   "nome": "Đoàn Minh Tài — “Lưu Thủy / Kim Tiền / Xuân Phong / Long Hổ” (hòa tấu nhạc cụ dân tộc)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Arranjo de conjunto (Sài Gòn Ơi Band) de peças tradicionais da corte de Huế; leve modernização do arranjo, mas dentro do estilo.",
+   "confianca": "media"
+  },
+  {
+   "id": "Tvs_VTIVdag",
+   "nome": "Hải Phượng — “Long Ngâm” (đàn tranh, nhã nhạc de Huế)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "PO1k5sUG_9w",
+   "nome": "Cồ Huy Hùng — “Cảm Xúc Quê Hương” (đàn nguyệt)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Lançamento recente de artista menos conhecido (nguyệt cầm); plausível, sem verificação auditiva.",
+   "confianca": "media"
+  },
+  {
+   "id": "Vk_VLDON-KU",
+   "nome": "Sáo trúc Việt Nam — “Quê Hương” (độc tấu sáo trúc)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Canal agregador; pode haver acompanhamento de fundo, mas flauta sáo trúc dominante.",
+   "confianca": "media"
+  },
+  {
+   "id": "uFw6_77GvNM",
+   "nome": "Độc tấu T’rưng — “Tây Nguyên Chào Mặt Trời” (t’rưng)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "cGoMpWvqjXU",
+   "nome": "Ksor Blar — “Đàn T’rưng Trở Về Tây Nguyên” (t’rưng)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "B2adQ7vIp_g",
+   "nome": "Khac Chi — “Trống Cơm” (đàn bầu solo)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "156N13Znn6o",
+   "nome": "Nawang Khechog — “Tibetan Dream Journey” (flauta tibetana)",
+   "veredito": "remover",
+   "motivo": "Álbum de meditação (Sounds True), faixa de 9 min com perfil new-age (pads/ambiência, possível entoação); destoa do critério anti new-age.",
+   "confianca": "media"
+  },
+  {
+   "id": "pK4oAcaHIcQ",
+   "nome": "Nawang Khechog — “Tibet” (flauta)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Álbum Karuna é meditativo e tem leve cor new-age, mas a flauta tibetana dominante serve a cenas de montanha/saudade. Ressalva.",
+   "confianca": "media"
+  },
+  {
+   "id": "eDoojiVNY4o",
+   "nome": "Nawang Khechog — “Five-Peak Wisdom Mountain” (flauta)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Álbum 'Tibetan Meditation Music' tem leve cor new-age; aceitável para templo/montanha. Ressalva.",
+   "confianca": "media"
+  },
+  {
+   "id": "72owQ2hN-HA",
+   "nome": "Nawang Khechog — “Nawang Khechog (Flute)” (ao vivo, TibetFest)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "mXr7pHspWSg",
+   "nome": "Philip Glass — “Sand Mandala” (Kundun)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "th9BWGZGQVI",
+   "nome": "Philip Glass — “Northern Tibet” (Kundun)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "MkHVsKMgXWM",
+   "nome": "Philip Glass — “Chinese Invade” (Kundun)",
+   "veredito": "ajustar",
+   "motivo": "Obra e canal corretos (Kundun, Nonesuch). Trilha orquestral minimalista sombria e rítmica: mais adequada a combate/invasão que a calma.",
+   "confianca": "alta",
+   "md": "c"
+  },
+  {
+   "id": "n-GsTs7bFMQ",
+   "nome": "Philip Glass — “Thirteenth Dalai Lama” (Kundun)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "GMWTr58GNg8",
+   "nome": "Dungchen — trompa budista no mosteiro de Gangtey Sanga Choling (Butão)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "OElCgs5Exs8",
+   "nome": "Hariprasad Chaurasia — “Bhairav” (bansuri)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "hyTtattbA6I",
+   "nome": "Hariprasad Chaurasia — “Bhairavi” (bansuri)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "GnNLI86E8DY",
+   "nome": "Shivkumar Sharma e Hariprasad Chaurasia — “Call of the Valley” (santoor e bansuri)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Faixa clássica de Chaurasia e Shivkumar Sharma (Call of the Valley), reedição; instrumental.",
+   "confianca": "alta"
+  },
+  {
+   "id": "yVb0TZ7w5hI",
+   "nome": "Hariprasad Chaurasia e Shivkumar Sharma — “The Valley Recalls” (bansuri e santoor)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "HNt1JZbHHME",
+   "nome": "Bismillah Khan — “Maru Behag” (shehnai)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "M1TfoCS6J9Q",
+   "nome": "Bismillah Khan — “Raag Bhimpalasi, Teen Taal” (shehnai)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "NyazbvS2tqE",
+   "nome": "Nikhil Banerjee — “Raga Sindhu Bhairavi” (sitar)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "EBfwYrbc3nI",
+   "nome": "Amjad Ali Khan — “Raga Bhairavi” (sarod)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "tkGlmyYqUn0",
+   "nome": "L. Subramaniam — “Kambhoji” (violino carnático)",
+   "veredito": "ok",
+   "motivo": "Título/canal coerentes (L. Subramaniam, Kambhoji), embedável e instrumental (violino). Descrição vazia: possível versão de show com acompanhamento fusion; sem verificação auditiva.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "LAwgD_YxRgM",
+   "nome": "Zakir Hussain — Solo de tabla (Berklee)",
+   "veredito": "ajustar",
+   "motivo": "Vídeo correto e embedável (Berklee, solo de tabla), instrumental. Solo percussivo é adequado a cenas de ação/tensão; md c em vez de p. Concerto ao vivo pode ter aplausos.",
+   "confianca": "media",
+   "md": "c"
+  },
+  {
+   "id": "djLD9ATpALI",
+   "nome": "Niyazi Sayın — “Hicaz Ney Taksimi” (ney, taksim)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "pQ5brswRTz8",
+   "nome": "Kudsi Erguner — “Ferahfeza Makamında Ney Taksimi” (ney)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "V0ygwTSSUFo",
+   "nome": "Kudsi Erguner — “Makam Bayati: Pesrev” (ney, ensemble otomano)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "MSAdnLcritk",
+   "nome": "Jordi Savall e Hespèrion XXI — “Makam Muhayyer pesrev (Ottoman War March)”",
+   "veredito": "ajustar",
+   "motivo": "Título/canal corretos (Savall, Hespèrion XXI, marcha de guerra otomana do séc. XV), instrumental. Marcha de guerra com percussão: md deve ser c, não p.",
+   "confianca": "alta",
+   "md": "c"
+  },
+  {
+   "id": "E75KFb_2Lc8",
+   "nome": "Jordi Savall — “Der makām-ı Uzzäl Sakîl” (instrumental otomano, Cantemir)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "248NZ73BE2c",
+   "nome": "Ersin Ersavas — “Nikriz Peşrev” (oud e kanun, Ali Ufki)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "Mw--KkYDiYI",
+   "nome": "JGBaroque — “Hücum Marşı” (mehter, ataque)",
+   "veredito": "ok",
+   "motivo": "Título corresponde (Hücum Marşı, mehter) e embeda; porém o canal JGBaroque não é conjunto de mehter autêntico e a gravação pode ser arranjo/gravação caseira; confirmação auditiva necessária. md c correto.",
+   "confianca": "baixa",
+   "md": "c"
+  },
+  {
+   "id": "3Uqe0RoBPJw",
+   "nome": "Mehter Takımı — “Mehter Marşı” (banda mehter)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Banda mehter militar, md c correto (marcha de combate).",
+   "confianca": "media",
+   "md": "c"
+  },
+  {
+   "id": "9fh5XS9hsxE",
+   "nome": "Arif Sağ e Musa Eroğlu — “Serenler” (bağlama/saz)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "YtkIDLd0hNk",
+   "nome": "Halil Karaduman — “Uşşak Taksim” (kanun)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "UIPJrFvBW6E",
+   "nome": "Kayhan Kalhor e Erdal Erzincan — “The Wind (Live in Bursa)” (kamancheh e bağlama)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "v5sLlI9J_80",
+   "nome": "Kayhan Kalhor — “Silent City” (kamancheh solo)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "H3IQM6O3fjE",
+   "nome": "Kayhan Kalhor — “Kamancheh Solo Performance”",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "5LiWljxB8zg",
+   "nome": "Kayhan Kalhor e Madjid Khaladj — “Ways of Candor” (kamancheh e tombak)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "0afxAn4AuPg",
+   "nome": "Parviz Meshkatian — “Santur Solo”",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "X0nvwD5ml8k",
+   "nome": "Parviz Meshkatian — “A Piece for Santur & Orchestra”",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo. Peça de santur com orquestra de Meshkatian; possível arranjo com sintetizador dos anos 80/2000, ressalva.",
+   "confianca": "media"
+  },
+  {
+   "id": "-O7eJW1F96Q",
+   "nome": "Hossein Alizadeh — “Torkaman” (tar, ensemble)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "E8wts-Y-bQY",
+   "nome": "Jalal Zolfonun — “Layli (First Section)” (setar)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "WDIVvX5q_SI",
+   "nome": "Hossein Omoumi e Madjid Khaladj — “Toussi” (ney persa e tombak)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "yLZrOGInJGo",
+   "nome": "Djivan Gasparyan — “I Will Not Be Sad in This World” (duduk)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "jvDr4vNAC6M",
+   "nome": "Djivan Gasparyan — “My Sorrow” (duduk)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "f0AQf6u2Fmg",
+   "nome": "Djivan Gasparyan — “Hovern Enkan” (duduk)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "s6wsK_qt8rE",
+   "nome": "Djivan Gasparyan — “With Nightingale” (duduk)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "V85iA0tMO5g",
+   "nome": "Gevorg Dabagian — “Dle Yaman” (duduk)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  },
+  {
+   "id": "_TBnd-30qQM",
+   "nome": "Gevorg Dabaghyan — “Segah Mugham, Gharabaghi Par” (duduk)",
+   "veredito": "ok",
+   "motivo": "Metadados reais conferem (título/canal/duração, status OK, embedável); instrumental; encaixa no grupo.",
+   "confianca": "alta"
+  }
+ ]
+}

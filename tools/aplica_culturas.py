@@ -15,7 +15,7 @@ for arq in sorted(glob.glob(str(RAIZ/'curadoria'/'cult_r*_*.json'))):
         por.setdefault(x['grupo'], []).append(x)
 # revisões adversariais (rev*_*.json): remover / ajustar / trocar_link
 REM = set(); AJ = {}; TROCA = {}
-NOME_NOVO = {'sPS09xta9Xo': 'John Williams — “La Catedral” (Barrios, violão)', 'c1QR2UNi4Do': 'Yoshida Brothers — “Kodo” (shamisen ao vivo)'}
+NOME_NOVO = {'thjexIclF9s': 'Tributo a Renato Andrade — “Siriema no Campo” (viola caipira, versão)', 'sPS09xta9Xo': 'John Williams — “La Catedral” (Barrios, violão)', 'c1QR2UNi4Do': 'Yoshida Brothers — “Kodo” (shamisen ao vivo)'}
 for arq in sorted(glob.glob(str(RAIZ/'curadoria'/'rev*_*.json'))):
     for it in json.load(open(arq, encoding='utf-8')).get('itens', []):
         v = it['veredito']
@@ -30,7 +30,7 @@ for gid in list(por):
         if i in AJ:
             a = AJ[i]
             if a.get('grupo_novo') and a['grupo_novo'] != gid: continue
-            for c in ('voc', 'em', 'cena'):
+            for c in ('voc', 'em', 'cena', 'md', 'nome'):
                 if a.get(c) is not None: x[c] = a[c]
         if i in TROCA: x['id'] = TROCA[i]
         if i in NOME_NOVO: x['nome'] = NOME_NOVO[i]

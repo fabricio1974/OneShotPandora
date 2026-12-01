@@ -1,0 +1,462 @@
+{
+ "resumo": {
+  "ok": 53,
+  "remover": 10,
+  "ajustar": 1,
+  "trocar_link": 0
+ },
+ "itens": [
+  {
+   "id": "hqS7JAn5UWE",
+   "nome": "Erkan Oğur e Djivan Gasparyan — “Fuad” (duduk e guitarra sem trastes)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "7WM9u_TZ0OU",
+   "nome": "Aram Khachaturian — “Gayane: Lezginka” (orquestra, dir. Khachaturian)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "RC-iiBlyPi0",
+   "nome": "Komitas Quartet — “Dance of Vagharshapat” (quarteto de cordas)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "media"
+  },
+  {
+   "id": "VRU9ascQiQg",
+   "nome": "Giora Feidman — “Nigun” (clarinete)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "TXDXs_A7wEU",
+   "nome": "Itzhak Perlman e Andy Statman Klezmer Orchestra — “Flatbush Waltz”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "pH5-1BnNK8U",
+   "nome": "Itzhak Perlman e Klezmer Conservatory Band — “Der heyser Bulgar”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "7r0iR1QwhiU",
+   "nome": "Budowitz — “Shiyas Doina” (klezmer)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "W63AO4_EWIw",
+   "nome": "Budowitz — “Pedotsers Sîrba mit Variatsyes”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "yH8HhmyFx7w",
+   "nome": "Budowitz — “Shulem tants” (dança klezmer)",
+   "veredito": "ok",
+   "motivo": "Dança klezmer de Budowitz; \"Lyricist\" na descrição é crédito genérico; instrumental provável. Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "EFxo7_sBUO4",
+   "nome": "Brave Old World — “Brave Old Sirbas” (klezmer)",
+   "veredito": "ok",
+   "motivo": "Sirba instrumental do Brave Old World (créditos de Alpert são de composição). Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "PXEoG1aLQTI",
+   "nome": "Di Naye Kapelye — “Schwartz's Sirba / A Briv Fun Yisroel”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "ZuSXM7tABw4",
+   "nome": "Klezmer Conservatory Band — “A Freylekhs”",
+   "veredito": "ok",
+   "motivo": "Freylekhs instrumental da KCB, metais/tuba presentes mas idiomáticos. Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "pFNz3W6-ZYA",
+   "nome": "Carlos Paredes — “Canção Verdes Anos” (guitarra portuguesa)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "aNCrPK1ceUA",
+   "nome": "Carlos Paredes — “Porto Santo” (guitarra portuguesa e viola)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "H-wWvc5JFHs",
+   "nome": "Carlos Paredes — “Melodia nº 1”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "h4WDxmoaAFo",
+   "nome": "Carlos Paredes — “Divertimento”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "media"
+  },
+  {
+   "id": "jniT5FIG9oU",
+   "nome": "Pedro Caldeira Cabral — “Balada da Oliveira” (guitarra portuguesa)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "4sSCvqZb0-8",
+   "nome": "Pedro Caldeira Cabral — “Pavana e Galharda de Alexandre”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "media"
+  },
+  {
+   "id": "HRpShsLGBnw",
+   "nome": "Custódio Castelo — “Terra de Pó” (guitarra portuguesa)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "ZiZW5TWPyWs",
+   "nome": "Carlos Núñez — “Alborada de Veiga / Muiñeira de Chantada” (gaita galega)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "G1nbZ2wGgDE",
+   "nome": "Carlos Núñez — “Os Gaiteiros da Noite” (gaita galega)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "media"
+  },
+  {
+   "id": "f1Bg4m5jmEg",
+   "nome": "Gaiteiros de Lisboa — “Roncos do Diabo” (gaitas, percussão)",
+   "veredito": "ok",
+   "motivo": "Gaita-de-foles portuguesa com percussão; crédito de letrista é genérico (arranjador). Instrumental provável, não confirmado por áudio. Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "m88747hR4q8",
+   "nome": "Robin Huw Bowen — “Llydaw” (harpa galesa tripla)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "wHoABxvRhTw",
+   "nome": "Robin Huw Bowen — “Polcas” (harpa tripla)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "media"
+  },
+  {
+   "id": "gQrpq0zHFr4",
+   "nome": "Robin Huw Bowen — “Ar Hyd Y Nos” (harpa tripla)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "6j1_nSxN1sQ",
+   "nome": "Robin Huw Bowen — “Y Gof Du / Hoffedd Arglwyddes Y Fenni” (medley)",
+   "veredito": "ok",
+   "motivo": "Medley de danças galesas na harpa tripla; créditos Handel/Traditional são de composição. Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "gvdEASbD1wo",
+   "nome": "Catrin Finch e Sinfonia Cymru — “Celtic Concerto: 2. Hiraeth”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "AlPZLRtQsig",
+   "nome": "Vaughan Williams — “English Folk Song Suite: 1. Seventeen Come Sunday” (Marriner, ASMF)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "Crs1-7DVvrw",
+   "nome": "Holst — “St Paul's Suite: Jig” (cordas)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK, embedável; título bate. Upload não oficial (Orquestra de Câmara de Novosibirsk), qualidade desconhecida; Holst Jig é instrumental e adequado a dança folk inglesa.",
+   "confianca": "media"
+  },
+  {
+   "id": "UVC_2D3O0Y4",
+   "nome": "Bagad ar Meilhou Glaz — “Triomphe des Sonneurs” (bombarde, biniou, caixa)",
+   "veredito": "ajustar",
+   "motivo": "Vídeo OK/embedável, 142s, título e descrição batem (marcha bretã, bombarde/biniou/caixa; instrumental). Canal pessoal (M Korda), sem selo, porém créditos corretos. Emoção \"tensao\" não encaixa: Triomphe des Sonneurs é marcha triunfal; bombarde é estridente (E), não médio/agudo.",
+   "confianca": "media",
+   "voc": 0,
+   "em": "alegria",
+   "md": "p",
+   "cena": "RAE"
+  },
+  {
+   "id": "gnKr9DoL3rA",
+   "nome": "Dan Ar Braz — “Borders of Salt (Instrumental)”",
+   "veredito": "ok",
+   "motivo": "Instrumental no título; celta bretão de 1991 com guitarra elétrica/teclados, ligeiramente new-age mas dentro do idioma celta. Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "op5w6zlyrdY",
+   "nome": "Laudate Dominum — “Sellenger's Round” (Byrd, instrumental renascentista)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "media"
+  },
+  {
+   "id": "DTol7Wm_NiQ",
+   "nome": "The Skatalites — “Guns of Navarone” (ska instrumental, metais)",
+   "veredito": "remover",
+   "motivo": "Ska de 1994 (Hi-Bop Ska, Shanachie) com baixo elétrico, bateria e metais: anacrônico para RPG medieval/fantasia; a própria nota admite cena moderna. Vídeo OK/embedável, instrumental, título correto.",
+   "confianca": "alta"
+  },
+  {
+   "id": "ANAIeYFtR-U",
+   "nome": "The Skatalites — “Ball of Fire” (ska instrumental, Studio One)",
+   "veredito": "remover",
+   "motivo": "Ska de estúdio dos anos 60 (Studio One, baixo elétrico/bateria): anacrônico e destoa de mesa medieval. Vídeo OK/embedável, título correto.",
+   "confianca": "alta"
+  },
+  {
+   "id": "yAVphcaWor4",
+   "nome": "The Skatalites — “Don Drummond - The Man with the Big Trombone” (ska, trombone)",
+   "veredito": "remover",
+   "motivo": "Ska/jazz jamaicano dos anos 60, banda de baixo elétrico e bateria: anacrônico para fantasia medieval. Vídeo OK/embedável.",
+   "confianca": "alta"
+  },
+  {
+   "id": "lU2k0C8mbps",
+   "nome": "Don Drummond — “Mesopotamia” (ska jazz, trombone)",
+   "veredito": "remover",
+   "motivo": "Jazz-ska de 1960 (Drummond) com baixo elétrico e kit de bateria: anacrônico/jazz moderno. Vídeo OK/embedável.",
+   "confianca": "alta"
+  },
+  {
+   "id": "ZeLYVHTNWNM",
+   "nome": "Augustus Pablo — “King Tubby Meets the Rockers Uptown” (melódica, dub)",
+   "veredito": "remover",
+   "motivo": "Dub/reggae de 1975 com melódica, baixo elétrico e efeitos de estúdio: moderno, destoa de RPG medieval. Vídeo OK/embedável.",
+   "confianca": "alta"
+  },
+  {
+   "id": "sDHVOQG4PYU",
+   "nome": "Augustus Pablo — “East of the River Nile” (melódica, reggae instrumental)",
+   "veredito": "remover",
+   "motivo": "Reggae instrumental de 1978 (baixo elétrico, bateria, melódica): anacrônico para RPG medieval, apesar do tom menor atraente. Vídeo OK/embedável.",
+   "confianca": "alta"
+  },
+  {
+   "id": "BpzN6rksZzQ",
+   "nome": "Jackie Mittoo — “Darker Shade of Black” (rocksteady, órgão)",
+   "veredito": "remover",
+   "motivo": "Rocksteady com órgão elétrico e baixo elétrico: lounge/moderno, a própria nota admite sintetizador possível. Vídeo OK/embedável.",
+   "confianca": "alta"
+  },
+  {
+   "id": "WFt6HE6lfYQ",
+   "nome": "Andy Narell — “Down de Road” (steelpan)",
+   "veredito": "remover",
+   "motivo": "Jazz-calypso de 1992 (Windham Hill, com programação/sintetizadores creditada): moderno e próximo de new-age/smooth jazz. Vídeo OK/embedável.",
+   "confianca": "alta"
+  },
+  {
+   "id": "rFcq9ouzY5s",
+   "nome": "Trinidad Steel Band — “Tropical Bird” (steelband)",
+   "veredito": "remover",
+   "motivo": "Steelband (invenção dos anos 1930-40) em álbum turístico Steel Drums of Trinidad: anacrônico e com aura de lounge tropical. Vídeo OK/embedável, instrumental provável.",
+   "confianca": "media"
+  },
+  {
+   "id": "pd0Lx5gcRic",
+   "nome": "Ledward Kaʻapana — “Slack Key Lullaby” (ki hōʻalu)",
+   "veredito": "ok",
+   "motivo": "Embedável, título bate; instrumental provável, não confirmado por áudio.",
+   "confianca": "media"
+  },
+  {
+   "id": "1NA6RamAFQU",
+   "nome": "Ledward Kaʻapana — “Kolomona Slack Key” (ki hōʻalu)",
+   "veredito": "ok",
+   "motivo": "Embedável, título bate; instrumental provável (slack key), não confirmado por áudio.",
+   "confianca": "media"
+  },
+  {
+   "id": "0JtPXB6lM6Y",
+   "nome": "Ledward Kaʻapana — “Waimea Lullaby” (ki hōʻalu)",
+   "veredito": "ok",
+   "motivo": "Embedável, título bate; Kaapana às vezes canta, mas título e álbum Kiho'alu indicam instrumental; não confirmado por áudio.",
+   "confianca": "media"
+  },
+  {
+   "id": "sl5f_OdDp1U",
+   "nome": "Keola Beamer — “ʻElepaio Slack Key” (ki hōʻalu)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "zdk98Y7XB1k",
+   "nome": "Keola Beamer feat. George Winston — “Kalena Kai” (slack key)",
+   "veredito": "ok",
+   "motivo": "Selo Valley Entertainment, descrição declara coletânea toda instrumental. Participação de George Winston (piano new-age) é risco leve de estética, mas a faixa é slack key.",
+   "confianca": "media"
+  },
+  {
+   "id": "L5SYja4KfLY",
+   "nome": "James “Bla” Pahinui — “Gabby Kai (Instrumental)” (slack key)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "T26rKTgWxq8",
+   "nome": "Gabby Pahinui — “Slack Key Medley” (ki hōʻalu)",
+   "veredito": "ok",
+   "motivo": "Medley de slack key de Gabby Pahinui (Pure Gabby, 1978); Gabby também canta em outras faixas, ausência de crédito vocal na descrição mas não há como confirmar instrumental. Manter com cautela.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "kPzqjmgi2-I",
+   "nome": "Sol Hoʻopiʻi — “Palolo” (steel guitar havaiano, anos 1930)",
+   "veredito": "ok",
+   "motivo": "Steel guitar havaiano dos anos 1930 (Sol Hoopii); instrumental provável, vintage mas acústico/ressonador; leve aura tiki. Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "mwAphcMk7tI",
+   "nome": "Cyril Pahinui — “Kowali” (instrumental, slack key)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "SVAZ9Vq5BwE",
+   "nome": "Richard Nunns — “Koauau (Gourd Nose Flute)” (taonga pūoro)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "6_KqXclxvSA",
+   "nome": "Richard Nunns — “Koauau (Moa Bone Flute)” (taonga pūoro)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "QnChyBIbm44",
+   "nome": "Richard Nunns — “Koauau (Matai Flute)” (taonga pūoro)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "wQ9LLe5uwSM",
+   "nome": "Al Fraser — “Tumumaiao” (taonga pūoro)",
+   "veredito": "ok",
+   "motivo": "Álbum Toitu Te Puoro (Rattle); taonga pūoro às vezes inclui voz/karanga, descrição sem crédito vocal. Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "RbUNuCFYsjM",
+   "nome": "Al Fraser — “Haewai” (taonga pūoro)",
+   "veredito": "ok",
+   "motivo": "Álbum Toitu Te Puoro (Rattle); taonga pūoro às vezes inclui voz/karanga, descrição sem crédito vocal. Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "SAb5SJXIMgA",
+   "nome": "Al Fraser — “Rangi” (taonga pūoro)",
+   "veredito": "ok",
+   "motivo": "Álbum Toitu Te Puoro (Rattle); descrição sem crédito vocal. Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "L9fdZb_ce1w",
+   "nome": "Al Fraser — “Omaroro” (taonga pūoro)",
+   "veredito": "ok",
+   "motivo": "Álbum Toitu Te Puoro (Rattle); descrição sem crédito vocal. Embedável.",
+   "confianca": "media"
+  },
+  {
+   "id": "DW15mFw109A",
+   "nome": "Toti's Tahitians — “Pahae” (tambores taitianos)",
+   "veredito": "remover",
+   "motivo": "Álbum Tahiti Dances (gravações de estilo exótica, reedição Michael Cord): tambor taitiano costuma vir com gritos/vozes (a nota afirma só percussão sem comprovar) e tom turístico. Vídeo OK/embedável, mas risco de voz e de estética exotica; remover por segurança.",
+   "confianca": "media"
+  },
+  {
+   "id": "HUcUyrSm2lA",
+   "nome": "William Barton — “Didjeridu Solo No. 1”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "tihCOK5_qJk",
+   "nome": "William Barton — “Didjeridu Solo No. 2”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "dXmv1SZQeus",
+   "nome": "William Barton — “Didjeridu Solo No. 3”",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "alta"
+  },
+  {
+   "id": "R_0ssXEYUCY",
+   "nome": "William Barton — “Kalkadungu: I. Warrior Spirit I” (didgeridoo e orquestra)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "media"
+  },
+  {
+   "id": "6cwRMSEDYeg",
+   "nome": "William Barton / Sculthorpe — “Earth Cry” (didgeridoo e orquestra)",
+   "veredito": "ok",
+   "motivo": "Vídeo OK e embedável, título/canal/duração batem com a obra, sem crédito vocal na descrição; encaixa no grupo cultural e no idioma instrumental acústico.",
+   "confianca": "media"
+  },
+  {
+   "id": "xyixILLRpWA",
+   "nome": "William Barton — “Kalkani” (didgeridoo e cordas)",
+   "veredito": "ok",
+   "motivo": "Kalkani (2021): álbum de Barton com violino de Serret; Barton por vezes canta/vocaliza, não verificável sem ouvir. Metadados sem crédito vocal. Embedável.",
+   "confianca": "baixa"
+  }
+ ]
+}
