@@ -312,6 +312,42 @@ CLASSES_VOZ = ["Singing", "Choir", "Vocal music", "A capella", "Male singing", "
                "Chant", "Humming", "Yodeling", "Rapping", "Speech", "Male speech, man speaking", "Female speech, woman speaking"]
 
 
+
+def preparar_panns():
+    """O panns-inference baixa seus arquivos com 'wget', que o Windows não tem. Baixamos aqui, uma vez, com Python puro."""
+    import urllib.request
+    pasta = os.path.join(os.path.expanduser("~"), "panns_data")
+    os.makedirs(pasta, exist_ok=True)
+    itens = [("class_labels_indices.csv", 1000,
+              "https://raw.githubusercontent.com/qiuqiangkong/audioset_tagging_cnn/master/metadata/class_labels_indices.csv"),
+             ("Cnn14_mAP=0.431.pth", 3e8,
+              "https://zenodo.org/record/3987831/files/Cnn14_mAP%3D0.431.pth?download=1")]
+    for nome, minimo, url in itens:
+        destino = os.path.join(pasta, nome)
+        if os.path.exists(destino) and os.path.getsize(destino) >= minimo:
+            continue
+        print(f"Baixando {nome} para {pasta} (só na 1ª vez)...", flush=True)
+        tmp = destino + ".part"
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r, open(tmp, "wb") as f:
+                total = int(r.headers.get("Content-Length") or 0)
+                feito = 0
+                while True:
+                    bloco = r.read(1 << 20)
+                    if not bloco:
+                        break
+                    f.write(bloco)
+                    feito += len(bloco)
+                    if total:
+                        print(f"\r  {feito / 1e6:.0f}/{total / 1e6:.0f} MB", end="", flush=True)
+            print()
+            os.replace(tmp, destino)
+        except Exception as e:
+            print(f"\n  não consegui baixar {nome}: {e}\n  Baixe manualmente em: {url}\n  e salve em: {destino}")
+            return False
+    return True
+
+
 def _carregar_panns():
     if _PANNS["tentou"]:
         return _PANNS["modelo"]
@@ -629,6 +665,11 @@ def main():
     os.environ['MRPG_DUR'] = str(args.duracao)   # os processos filhos herdam
     globals()['DURACAO_MAXIMA_S'] = args.duracao
 
+    try:
+        import panns_inference  # noqa: F401  (só para saber se está instalado)
+        preparar_panns()
+    except ImportError:
+        pass
     faixas = selecionar_faixas(args)
     os.makedirs(args.saida, exist_ok=True)
     dados, indice = carregar_tudo(args.saida)
