@@ -329,9 +329,13 @@ def preparar_panns():
         print(f"Baixando {nome} para {pasta} (só na 1ª vez)...", flush=True)
         tmp = destino + ".part"
         try:
-            with urllib.request.urlopen(url, timeout=60) as r, open(tmp, "wb") as f:
-                total = int(r.headers.get("Content-Length") or 0)
-                feito = 0
+            ja = os.path.getsize(tmp) if os.path.exists(tmp) else 0
+            req = urllib.request.Request(url, headers={"Range": f"bytes={ja}-"} if ja else {})
+            with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "ab" if ja and r.status == 206 else "wb") as f:
+                parcial = r.status == 206
+                ja = ja if parcial else 0
+                total = ja + int(r.headers.get("Content-Length") or 0)
+                feito = ja
                 while True:
                     bloco = r.read(1 << 20)
                     if not bloco:
@@ -365,6 +369,8 @@ def _carregar_panns():
 def analisar_voz(y, sr):
     """Retorna prob. de voz por PANNs (se instalado) e um indício heurístico (sempre)."""
     res = {}
+    if os.environ.get("MRPG_SEMVOZ") == "1":
+        return {"ignorada": True, "provavel_voz": None}
     h = librosa.effects.harmonic(y)
     S = np.abs(librosa.stft(h))
     f = librosa.fft_frequencies(sr=sr)
@@ -658,15 +664,17 @@ def main():
     ap.add_argument("--grupos", default="")
     ap.add_argument("--so-obras", action="store_true")
     ap.add_argument("--limite", type=int, default=0)
+    ap.add_argument("--sem-voz", action="store_true", help="não usa o modelo de voz (não precisa do PANNs); a voz fica para depois")
     ap.add_argument("--duracao", type=int, default=DURACAO_MAXIMA_S, help="segundos analisados por faixa")
     ap.add_argument("--downloads", type=int, default=DOWNLOADS_SIMULTANEOS)
     ap.add_argument("--analises", type=int, default=ANALISES_SIMULTANEAS)
     args = ap.parse_args()
+    os.environ['MRPG_SEMVOZ'] = '1' if args.sem_voz else '0'
     os.environ['MRPG_DUR'] = str(args.duracao)   # os processos filhos herdam
     globals()['DURACAO_MAXIMA_S'] = args.duracao
 
     import importlib.util
-    if importlib.util.find_spec("panns_inference"):   # só verifica se existe; NÃO importa (o import já exige os arquivos)
+    if not args.sem_voz and importlib.util.find_spec("panns_inference"):   # só verifica se existe; NÃO importa (o import já exige os arquivos)
         preparar_panns()
     faixas = selecionar_faixas(args)
     os.makedirs(args.saida, exist_ok=True)
