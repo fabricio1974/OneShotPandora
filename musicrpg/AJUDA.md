@@ -7,10 +7,11 @@ Site de música e sons para mesa de RPG medieval. As músicas e os ambientes toc
 2. Quem já tem cenas abre direto na aba **Cenas**; perfil novo abre em **Músicas**.
 3. Na barra de baixo, o botão de setas cruzadas toca na hora uma música aleatória de combate ou de calma (toque de novo para outra). No teclado, C sorteia combate e T sorteia calma.
 
-## As quatro abas
+## As cinco abas
 - **Músicas**: lista por tipo de cena, emoção ou temática; busca; filtros de combate/tranquila; "Só instrumental".
 - **Pastas**: suas pastas e as Favoritas. Estrela numa música para guardá-la; adicione música do YouTube por link.
 - **Ambientes**: mixer de até 4 camadas (chuva + taverna + fogo...). Volume por camada, mudo, trocar, tirar. **Presets do mixer** guardam só as camadas, sem música.
+- **Pads**: mesa de som em grade. Cada pad é um ambiente: toque para ligar (verde) ou desligar (cinza). Dentro do pad fica o volume; ao lado, silenciar e favoritar. Até 4 ao mesmo tempo. Ao lado (ou embaixo, no celular) ficam o volume geral, "Parar tudo" e os presets.
 - **Cenas**: música + ambientes + volumes salvos com um nome. Um toque aplica. Há 8 cenas prontas medievais (Taverna, Estrada, Combate, Masmorra, Cidade, Floresta, Cripta, Batalha final); foram escolhidas pelo nome, sem ouvir, então troque o que não combinar.
 
 ## Cenas
