@@ -18,7 +18,7 @@ button:hover{border-color:var(--latao)}
 button:active:not([disabled]){transform:scale(.97)}
 ::placeholder{color:#93a39a;opacity:1}
 details{scroll-margin-top:64px;scroll-margin-bottom:calc(var(--barH,86px) + 12px)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--latao);outline-offset:2px}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--latao);outline-offset:2px}
 button[disabled]{opacity:.45;cursor:default}
 .ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic.cheio{fill:currentColor}
@@ -139,7 +139,7 @@ input[type=range]{accent-color:var(--latao)}
 .fila .faixas{max-height:320px;overflow:auto}
 /* mini player */
 .mini-bar{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;background:#0b1512;border-top:1px solid var(--linha);padding:8px max(16px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:5}
-.mini-bar .gaveta{width:100%;max-width:980px;margin:0 auto 8px;max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linha) transparent;padding:12px 4px 12px 0;border-bottom:1px solid var(--linha)}
+.mini-bar .gaveta{width:100%;max-width:980px;margin:0 auto 8px;max-height:min(70vh,560px,max(160px,calc(100dvh - 330px)));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linha) transparent;padding:12px 4px 12px 0;border-bottom:1px solid var(--linha)}
 .gaveta::-webkit-scrollbar{width:8px}.gaveta::-webkit-scrollbar-thumb{background:var(--linha);border-radius:8px}.gaveta::-webkit-scrollbar-track{background:transparent}
 input[type=range]{-webkit-appearance:none;appearance:none;height:24px;background:transparent;cursor:pointer;min-width:0}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--latao) var(--p,0%),var(--linha) var(--p,0%))}
@@ -180,8 +180,10 @@ footer{color:var(--suave);font-size:.78rem;text-align:center;margin:30px 0 0}
 .cena-btn b{font:700 1.15rem/1.15 var(--serif);overflow-wrap:anywhere}
 .cena-btn span{color:var(--suave);font-size:.8rem;overflow-wrap:anywhere}
 .cena-btn kbd{font:600 .72rem var(--sans);border:1px solid var(--linha);border-radius:6px;padding:0 6px;color:var(--latao)}
-.cena-tools{display:flex;gap:4px;flex-wrap:wrap}
-.cena-tools .mini{flex:1 1 34px;min-width:34px;padding:0 4px}
+.cena-tools{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-start}
+.cena{align-content:start}
+.cena-tools .mini{flex:1 1 28px;min-width:28px;padding:0 2px}
+@media (max-width:640px),(pointer:coarse){.cena-tools .mini{min-width:44px}}
 .cena-tools form{display:flex;gap:6px;flex-wrap:wrap;width:100%}
 .cena-tools input{flex:1;min-width:0;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;color:var(--texto);padding:8px 10px;font:inherit}
 .mini[aria-disabled=true]{opacity:.4;cursor:default}
@@ -205,13 +207,34 @@ kbd{font:600 .78rem var(--sans);background:var(--painel2);border:1px solid var(-
 .camada.alvo{border-color:var(--latao)}
 .cam-nome{min-width:0}.cam-nome b{display:block;font-weight:600;overflow-wrap:anywhere}.cam-nome span{color:var(--suave);font-size:.8rem}
 .cam-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.cam-ctl .camvol{flex:1 1 120px;min-width:90px}
+.cam-ctl .camvol{flex:1 1 120px;min-width:60px}
+@media (max-width:480px){.cam-ctl{flex-wrap:nowrap}.cam-ctl .rt{display:none}.cam-ctl>button{flex:none;min-width:44px;padding:0 10px}}
 .cam-ctl button.on{border-color:var(--latao);color:var(--latao)}
 .cena[draggable=true]{cursor:grab}
 .cena.arrasta{opacity:.45}
 .cena.alvo .cena-btn{outline:2px dashed var(--latao);outline-offset:2px}
 .mini-bar button.ic-b small{font-size:.7rem;margin-left:-4px}
 @media (max-width:480px){.mini-bar button.pill{min-width:54px}}
+/* gaveta: alça e botão de fechar; cenas fixadas na barra; arrastar no toque */
+.g-topo{position:relative;width:100%;max-width:980px;margin:0 auto;height:44px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;margin-top:-4px}
+.g-alca{width:48px;height:5px;border-radius:5px;background:var(--suave);opacity:.7}
+.g-topo:active{cursor:grabbing}
+#gFecha{position:absolute;right:0;top:0;border:0;background:none;min-width:44px;min-height:44px}
+.fixas{width:100%;max-width:980px;margin:0 auto 6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0}
+.fixas::-webkit-scrollbar{display:none}
+.fixas button{flex:none;max-width:60vw;min-height:44px;border-radius:999px;border-color:var(--latao);padding:4px 16px;font-weight:600;white-space:nowrap}
+.fixas button span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fixas button[aria-pressed=true]{background:var(--latao);color:#18150d}
+.fixas .ic{width:1em;height:1em}
+.mini.grip{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.cena.arrasta2{position:relative;z-index:3;opacity:.92;box-shadow:0 8px 24px #000a}
+.cena.arrasta2 .cena-btn{border-style:dashed}
+.presets{margin-top:12px;border-top:1px solid var(--linha);padding-top:10px}
+.presets h4{font:600 .95rem var(--sans);margin:0 0 6px;color:var(--suave)}
+.presets ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.presets li{display:grid;grid-template-columns:1fr auto;gap:6px}
+.presets li>button:first-child{justify-content:flex-start;text-align:left;flex-wrap:wrap}
+.presets li small{color:var(--suave)}
 /* esqueleto de carregamento, aviso de estado, avisos */
 .esq{display:grid;gap:8px}
 .esq i{display:block;height:48px;border-radius:10px;background:linear-gradient(90deg,var(--painel2) 0%,#24413a 50%,var(--painel2) 100%);background-size:200% 100%}
@@ -247,6 +270,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
   .chips>*{flex:none}
   .barra input[type=search]{min-width:0;flex:1 1 100%}
   .lista-perfis button{min-height:52px}
+  details.cat>.corpo{padding:0 4px 6px}details.grupo .corpo{padding:0 8px 12px}details.grupo>summary,details.cat>summary{padding-left:12px;padding-right:10px}.faixa .t b{font-size:.95rem}
   .pl{padding-top:0}
 }
 @media (max-width:640px),(pointer:coarse){
@@ -294,7 +318,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
 <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol>
-<symbol id="i-swords" viewBox="0 0 24 24"><path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></symbol></defs></svg>
+<symbol id="i-swords" viewBox="0 0 24 24"><path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol><symbol id="i-grip-vertical" viewBox="0 0 24 24"><circle cx="9" cy="12" r="1" /> <circle cx="9" cy="5" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="19" r="1" /></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></symbol></defs></svg>
 <div class="wrap">
   <header class="topo">
     <h1>Music RPG<small>música e sons para a mesa</small></h1>
@@ -331,7 +355,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 
 <div class="mini-bar" id="miniBar" hidden>
   <div class="bar" id="miniProg"></div>
-  <div class="gaveta" id="gaveta" hidden></div>
+  <div class="g-topo" id="gTopo" hidden><span class="g-alca" aria-hidden="true"></span><button type="button" id="gFecha" class="ic-b" aria-label="Fechar o player completo" title="Fechar (ou arraste esta barra para baixo)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="gaveta" id="gaveta" hidden role="region" aria-label="Player completo"></div>
+  <div class="fixas" id="fixas" role="group" aria-label="Cenas fixadas" hidden></div>
   <div class="rap" role="group" aria-label="Atalhos rápidos">
     <button type="button" id="rapC" aria-pressed="false" title="Tocar agora uma música de combate (toque de novo para outra)"><svg class="ic" aria-hidden="true"><use href="#i-swords"/></svg>Combate</button>
     <button type="button" id="rapP" aria-pressed="false" title="Tocar agora uma música tranquila (toque de novo para outra)"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>Calma</button>
@@ -385,7 +411,7 @@ async function rpc(nome, corpo, ms){
   } finally { clearTimeout(t); }
 }
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '').slice(0, 24);
-const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false});
+const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[]});
 const estadoLocal = n => { try { return JSON.parse(localStorage.getItem(LS_EST + n)); } catch (e) { return null; } };
 function status(t, off){ const e = $('estado'); e.textContent = t; e.className = 'estado' + (off ? ' off' : ''); }
 function salvaJa(){
@@ -430,28 +456,54 @@ function novoId(){ return 'p-' + Date.now().toString(36) + Math.floor(Math.rando
 /* ---------- perfis ---------- */
 async function mostraPerfis(){
   pararTudo(); ambParar(); tempCancela(); hist = []; perfil = null; est = null; clearInterval(tTic); fechaGaveta();
-  $('app').hidden = true; $('miniBar').hidden = true; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
+  $('app').hidden = true; $('miniBar').hidden = true; $('fixas').hidden = true; $('fixas').innerHTML = ''; fixasHtmlAnt = ''; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
   $('painel').innerHTML = ''; $('painel').dataset.aba = ''; cenaEd = ''; linkCena = null; recebida = null; $('notaLink').hidden = !/^#cena-/.test(hashPend);
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando perfis…</span>'; $('btNovo').disabled = false; $('btNovo').textContent = 'Criar e entrar';
   try {
-    const l = await rpc('rpg_perfis_listar', {}, 7000);
-    lp.innerHTML = l.length ? l.map(p => '<button type="button" data-p="' + esc(p.nome) + '" data-x="' + esc(p.exibicao) + '"><span>' + esc(p.exibicao) + '</span><small>' + new Date(p.atualizado).toLocaleDateString('pt-BR') + '</small></button>').join('') : '<span class="estado">Ainda não há perfis. Escreva um nome abaixo e toque em “Criar e entrar”.</span>';
+    const l = await rpc('rpg_perfis_listar', {}, 7000); if (!Array.isArray(l)) throw new Error('resposta inválida');
+    lp.innerHTML = l.length ? l.filter(p => p && typeof p.nome === 'string' && typeof p.exibicao === 'string').map(p => '<button type="button" data-p="' + esc(p.nome) + '" data-x="' + esc(p.exibicao) + '"><span>' + esc(p.exibicao) + '</span><small>' + new Date(p.atualizado).toLocaleDateString('pt-BR') + '</small></button>').join('') : '<span class="estado">Ainda não há perfis. Escreva um nome abaixo e toque em “Criar e entrar”.</span>';
     if (!l.length && matchMedia('(pointer:fine)').matches) $('novoNome').focus();
   } catch (e) {
-    let ult = null; try { ult = JSON.parse(localStorage.getItem(LS_ULT)); } catch (x) {}
+    let ult = null; try { ult = JSON.parse(localStorage.getItem(LS_ULT)); } catch (x) {} if (!ult || typeof ult.nome !== 'string' || typeof ult.exibicao !== 'string') ult = null;
     lp.innerHTML = '<span class="estado off">Sem conexão com o banco. Você pode criar um perfil só neste aparelho' + (ult ? ' ou abrir o último usado' : '') + '.</span>' + (ult ? '<button type="button" data-p="' + esc(ult.nome) + '" data-x="' + esc(ult.exibicao) + '"><span>' + esc(ult.exibicao) + '</span><small>último usado</small></button>' : '') + '<button type="button" data-retry="perfis">Tentar de novo</button>';
   }
   lp.setAttribute('aria-busy', 'false');
 }
+/* O estado vem do banco (sem senha: qualquer pessoa que saiba o nome do perfil pode ter gravado qualquer coisa) ou do localStorage.
+   Nada dele é confiável: tudo que vira atributo HTML, chave de vídeo ou id é validado aqui, antes de qualquer desenho. */
+const ID_OK = (s, n) => typeof s === 'string' && s.length <= (n || 40) && /^[\w-]+$/.test(s);
+function limpaEstado(){
+  const E = est, ks = a => [...new Set((Array.isArray(a) ? a : []).filter(CH11))];
+  if (!['lista', 'faixa', 'off'].includes(E.rep)) E.rep = 'lista';
+  E.aleat = E.aleat === true; E.soInstr = typeof E.soInstr === 'boolean' ? E.soInstr : true; E.dicaOk = E.dicaOk === true;
+  E.fav = ks(E.fav).slice(0, 600); E.rem = ks(E.rem).slice(0, 600);
+  const vistos = new Set();
+  E.custom = (Array.isArray(E.custom) ? E.custom : []).filter(c => c && CH11(c.k) && !vistos.has(c.k) && vistos.add(c.k)).slice(0, 200).map(c => ({k: c.k, nome: TXT(c.nome, 120) || 'Música do YouTube (' + c.k + ')'}));
+  if (Array.isArray(E.pastas)) { const ids = new Set(); E.pastas = E.pastas.filter(p => p && ID_OK(p.id, 32) && !ids.has(p.id) && ids.add(p.id)).slice(0, 60).map(p => ({id: p.id, nome: TXT(p.nome, 40) || 'Pasta', keys: ks(p.keys).slice(0, 600)})); }
+  E.abertas = (Array.isArray(E.abertas) ? E.abertas : []).filter(x => ID_OK(x, 40)).slice(0, 300);
+  const m = {}; Object.keys(obj0(E.modo)).forEach(id => { if (ID_OK(id, 32) && (E.modo[id] === 'c' || E.modo[id] === 'p')) m[id] = E.modo[id]; }); E.modo = m;
+  E.emoF = (Array.isArray(E.emoF) ? E.emoF : []).filter(x => typeof x === 'string' && Object.prototype.hasOwnProperty.call(EMO, x));
+  E.recentes = (Array.isArray(E.recentes) ? E.recentes : []).filter(r => r && CH11(r.k) && ID_OK(r.ctx, 40)).slice(0, 12).map(r => ({ctx: r.ctx, k: r.k}));
+  const ci = new Set(); let fx = 0;
+  E.cenas = (Array.isArray(E.cenas) ? E.cenas : []).filter(c => c && typeof c === 'object').slice(0, 40).map(c => {
+    const o = {id: ID_OK(c.id) && !ci.has(c.id) ? c.id : novoIdCena(), nome: TXT(c.nome, 40) || 'Cena', ctx: ID_OK(c.ctx) ? c.ctx : null, k: CH11(c.k) ? c.k : null, amb: CH11(c.amb) ? c.amb : null, vol: VOL(c.vol, 70), ambVol: VOL(c.ambVol, 50)};
+    ci.add(o.id); const A = ambsLimpa(c.ambs); if (A.length) o.ambs = A; if (typeof c.pre === 'string' && PRONTAS.some(x => x.id === c.pre)) o.pre = c.pre;
+    if (c.fv === 1 && fx < MAXFIX) { o.fv = 1; fx++; } return o;
+  });
+  const mi = new Set(); E.mixers = (Array.isArray(E.mixers) ? E.mixers : []).filter(x => x && ID_OK(x.id) && !mi.has(x.id) && mi.add(x.id)).slice(0, MAXMIX).map(x => ({id: x.id, nome: TXT(x.nome, 40) || 'Mixer', ambs: ambsLimpa(x.ambs)})).filter(x => x.ambs.length);
+}
+const obj0 = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
 async function entrar(nome, exibicao){
   let d, offline = false;
   try { d = await rpc('rpg_perfil_entrar', {p_nome: nome, p_exibicao: exibicao}, 9000); }
-  catch (e) { offline = true; d = {nome, exibicao, estado: estadoLocal(nome) || {}}; }
+  catch (e) { offline = true; }
+  if (!d || typeof d !== 'object' || typeof d.nome !== 'string' || typeof d.exibicao !== 'string') { offline = true; d = {nome, exibicao, estado: estadoLocal(nome) || {}}; }   // resposta estranha do banco: segue só neste aparelho
   perfil = {nome: d.nome, exibicao: d.exibicao};
-  const loc = estadoLocal(perfil.nome), srv = d.estado || {};
-  est = Object.assign(estadoPadrao(), (offline && loc) ? loc : srv);
+  const obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {}, loc = obj(estadoLocal(perfil.nome)), srv = obj(d.estado);
+  est = Object.assign(estadoPadrao(), (offline && Object.keys(loc).length) ? loc : srv);
   const mig = a => [...new Set((Array.isArray(a) ? a : []).map(x => DADOS.legado[x] || x))];
   est.fav = mig(est.fav); est.rem = mig(est.rem);
+  limpaEstado();
   est.abertas = Array.isArray(est.abertas) ? est.abertas : [];
   if (!['cena', 'emocao', 'tema'].includes(est.visao)) est.visao = 'cena';
   est.custom = Array.isArray(est.custom) ? est.custom : [];
@@ -471,7 +523,7 @@ async function entrar(nome, exibicao){
   try { localStorage.setItem(LS_ULT, JSON.stringify(perfil)); } catch (e) {}
   $('euNome').textContent = perfil.exibicao; $('eu').hidden = false; $('telaPerfis').hidden = true; $('app').hidden = false; $('miniBar').hidden = false;
   status(offline ? 'só neste aparelho (sem conexão)' : 'salvo no perfil', offline);
-  aba = 'mus'; busca = ''; abas(); desenha(); aoMudar();
+  aba = est.cenas.length ? 'cenas' : 'mus'; busca = ''; abas(); desenha(); aoMudar();   // quem já tem cenas abre direto nelas
   clearInterval(tTic); tTic = setInterval(tic, 500);
   procuraHash();
 }
@@ -511,6 +563,7 @@ const carregaYT = () => comAPI(iniciaYT);
 /* ---------- ambientes: mixer de até 4 camadas (um player do YouTube por camada) ----------
    Cada camada ocupa um "slot" fixo (#yt2 a #yt5), criado só quando é usado pela primeira vez e depois reaproveitado
    (o iframe fica pronto e não perde a permissão de som). Volume final da camada = volume geral × volume da camada. */
+const MAXFIX = 8, MAXMIX = 12;   // cenas fixadas na barra; presets de mixer
 const MAXC = 4, SLOTS = ['yt2', 'yt3', 'yt4', 'yt5'];
 const SL = SLOTS.map(id => ({id, p:null, pronto:false, criando:false, ocupado:false, saindo:false}));
 let CAM = [], camAlvo = -1;
@@ -602,7 +655,7 @@ function ambUi(){
   if (n) { const t = (n > 1 ? 'Parar as ' + n + ' camadas de ambiente: ' : 'Parar o ambiente: ') + nomesAmb(CAM).join(', '); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('leaf') + (n > 1 ? '<small>' + n + '</small>' : ''); }
   if (est && aba === 'cen') { const ae = document.activeElement; if (ae && $('painel').contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) { mixAtualiza(); } else redesenha(); }
   else if (est && aba === 'cenas') redesenha();
-  rapidoUi(); mediaSessao();
+  rapidoUi(); fixasUi(); mediaSessao();
 }
 $('mAmb').onclick = () => ambParar(true);
 function iniciaYT(){
@@ -675,8 +728,8 @@ function aoMudar(){
   $('miniNp').classList.toggle('carregando', !!(t && carregaMus));
   $('mPlay').innerHTML = ic(tocando ? 'pause' : 'play', true);
   $('mPlay').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
-  if (gavetaAberta && est) { const r = $('seek'); if (!(r && r.dataset.arrasta)) redesenhaGaveta(); }
-  if (est) { marcaAtual(); rapidoUi(); if (aba === 'cenas') redesenha(); }
+  if (gavetaAberta && est && !gDrag) { const r = $('seek'); if (!(r && r.dataset.arrasta)) redesenhaGaveta(); }
+  if (est) { marcaAtual(); rapidoUi(); fixasUi(); if (aba === 'cenas') redesenha(); }
   mediaSessao();
 }
 /* a gaveta é refeita a cada mudança do player; guarda rolagem, foco e a capa para não piscar nem voltar ao topo */
@@ -732,10 +785,28 @@ function menuFaixa(a, ctx, k){
   const bt = li && li.querySelector('[data-a="' + (modo === 'eng' ? 'eng' : 'pst') + '"]'); if (bt) bt.focus({preventScroll:true});
 }
 function abreGaveta(v){
-  gavetaAberta = v; $('gaveta').hidden = !v; $('mAbrir').setAttribute('aria-expanded', String(v)); $('miniNp').setAttribute('aria-expanded', String(v));
+  gavetaAberta = v; $('gaveta').hidden = !v; $('gTopo').hidden = !v; gReset(); $('mAbrir').setAttribute('aria-expanded', String(v)); $('miniNp').setAttribute('aria-expanded', String(v));
   if (v) { $('gaveta').innerHTML = desenhaGaveta(); $('gaveta').dataset.k = atual ? atual.ctx + '|' + atual.k : ''; }
 }
 function fechaGaveta(){ abreGaveta(false); }
+/* gesto de descer: arrastar a alça (pointer events: mouse, toque e caneta) fecha a gaveta; um toque na alça também */
+let gDrag = null;
+function gReset(){ ['gaveta', 'gTopo'].forEach(i => { const e = $(i); e.style.transform = ''; e.style.opacity = ''; e.style.transition = ''; }); }
+$('gTopo').addEventListener('pointerdown', ev => {
+  if (ev.target.closest('button') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+  gDrag = {id: ev.pointerId, y0: ev.clientY, dy: 0, t0: performance.now()}; try { $('gTopo').setPointerCapture(ev.pointerId); } catch (e) {}
+});
+document.addEventListener('pointermove', ev => {
+  if (!gDrag || ev.pointerId !== gDrag.id) return; gDrag.dy = Math.max(0, ev.clientY - gDrag.y0);
+  ['gaveta', 'gTopo'].forEach(i => { const e = $(i); e.style.transition = 'none'; e.style.transform = 'translateY(' + gDrag.dy + 'px)'; e.style.opacity = String(Math.max(.35, 1 - gDrag.dy / 320)); });
+});
+const gFim = ev => {
+  if (!gDrag || ev.pointerId !== gDrag.id) return; const d = gDrag, dt = Math.max(1, performance.now() - d.t0); gDrag = null;
+  const fecha = ev.type === 'pointerup' && (d.dy > 70 || (d.dy > 24 && d.dy / dt > 0.4) || d.dy < 6 && dt < 400);   // descer bastante, flick rápido ou toque
+  gReset(); if (fecha) { fechaGaveta(); $('miniNp').focus({preventScroll:true}); }
+};
+document.addEventListener('pointerup', gFim); document.addEventListener('pointercancel', gFim);
+$('gFecha').onclick = () => { fechaGaveta(); $('miniNp').focus({preventScroll:true}); };
 function faixaHtml(ctx, k, simples){
   const t = TR.get(k); if (!t) return '';
   const on = atual && atual.k === k && atual.ctx === ctx, ab = aberto.split('|');
@@ -744,8 +815,8 @@ function faixaHtml(ctx, k, simples){
   let menu = '';
   if (mEng) { const lv = ehPasta(ctx) && ctx !== 'busca' ? lista(ctx) : [], ix = lv.indexOf(k);
     menu = '<div class="menu">' + (ehPasta(ctx) && ctx !== 'busca' ? '<button type="button" data-a="sobe"' + (ix <= 0 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-up') + 'Subir</button><button type="button" data-a="desce"' + (ix < 0 || ix >= lv.length - 1 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-down') + 'Descer</button><button type="button" class="perigo" data-a="tirarPasta">' + ic('trash-2') + 'Tirar desta pasta</button>' : '<button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button>') + '<button type="button" data-a="fechar">Fechar</button></div>'; }
-  if (mPst) menu = '<div class="menu"><button type="button" data-a="inpasta" data-p="fav" class="' + (est.fav.includes(k) ? 'on' : '') + '" aria-pressed="' + est.fav.includes(k) + '">' + ic('star') + 'Favoritas</button>' + est.pastas.map(p => '<button type="button" data-a="inpasta" data-p="' + p.id + '" class="' + (p.keys.includes(k) ? 'on' : '') + '" aria-pressed="' + p.keys.includes(k) + '">' + esc(p.nome) + '</button>').join('') + '<button type="button" data-a="fechar">Fechar</button></div>';
-  return '<li class="faixa' + (on ? ' atual' : '') + '" data-ctx="' + ctx + '" data-k="' + k + '">' +
+  if (mPst) menu = '<div class="menu"><button type="button" data-a="inpasta" data-p="fav" class="' + (est.fav.includes(k) ? 'on' : '') + '" aria-pressed="' + est.fav.includes(k) + '">' + ic('star') + 'Favoritas</button>' + est.pastas.map(p => '<button type="button" data-a="inpasta" data-p="' + esc(p.id) + '" class="' + (p.keys.includes(k) ? 'on' : '') + '" aria-pressed="' + p.keys.includes(k) + '">' + esc(p.nome) + '</button>').join('') + '<button type="button" data-a="fechar">Fechar</button></div>';
+  return '<li class="faixa' + (on ? ' atual' : '') + '" data-ctx="' + esc(ctx) + '" data-k="' + esc(k) + '">' +
     '<button type="button" class="tocar" data-a="tocar">' + icone + '<span class="t"><b>' + esc(t.nome) + '</b>' + (t.momento || t.aviso ? '<span>' + esc((t.momento || '') + (t.aviso ? (t.momento ? ' ' : '') + '⚠ Não conferida de ouvido: ' + t.aviso : '')) + '</span>' : '') + '</span>' + bdHtml(t) + '</button>' +
     '<button type="button" class="mini' + (guardada ? ' on' : '') + '" data-a="pst" aria-expanded="' + mPst + '" aria-label="Guardar em pasta: ' + esc(t.nome) + '" title="Guardar em uma pasta">' + ic('star') + '</button>' +
     '<button type="button" class="mini" data-a="eng" aria-expanded="' + mEng + '" aria-label="Opções de ' + esc(t.nome) + '" title="Opções desta música">' + ic('settings-2') + '</button>' + menu + '</li>';
@@ -820,14 +891,14 @@ function resultadoMus(){
 }
 function pastaHtml(id, nome, fixa){
   const l = lista(id), ctx = id, tocandoG = atual && atual.ctx === ctx;
-  return '<details class="grupo' + (tocandoG ? ' tocando' : '') + '" data-g="' + id + '" data-ctx="' + ctx + '" style="--h:45"' + (est.abertas.includes(id) ? ' open' : '') + '><summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(nome) + '</h3></div><span class="n">' + l.length + '</span>' + setaIc() + '</summary><div class="corpo">' +
-    (fixa ? '' : '<div class="pasta-ed"><input data-nome="' + id + '" value="' + esc(nome) + '" maxlength="40" aria-label="Nome da pasta"><button type="button" data-a="renomear" data-p="' + id + '">Renomear</button><button type="button" class="perigo" data-a="excluirPasta" data-p="' + id + '" style="border-color:var(--perigo);color:var(--perigo)">' + (confirma === id ? 'Confirmar exclusão' : 'Excluir pasta') + '</button></div>') +
-    '<div class="centro" style="gap:10px;flex-wrap:wrap"><div class="seg modo" style="margin:0" role="group" aria-label="Filtrar pasta">' + [['', 'Todas', 'filter'], ['c', 'Combate', 'swords'], ['p', 'Tranquilas', 'leaf']].map(m => '<button type="button" data-modop="' + id + '|' + m[0] + '" aria-pressed="' + ((est.modo[id] || '') === m[0]) + '">' + ic(m[2]) + m[1] + '</button>').join('') + '</div><button type="button" class="play-grande" data-a="lista" data-ctx="' + ctx + '"' + (l.length ? '' : ' disabled') + '>' + ic('play', true) + (tocandoG ? 'Próxima desta pasta' : 'Tocar esta pasta') + '</button></div>' +
+  return '<details class="grupo' + (tocandoG ? ' tocando' : '') + '" data-g="' + esc(id) + '" data-ctx="' + esc(ctx) + '" style="--h:45"' + (est.abertas.includes(id) ? ' open' : '') + '><summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(nome) + '</h3></div><span class="n">' + l.length + '</span>' + setaIc() + '</summary><div class="corpo">' +
+    (fixa ? '' : '<div class="pasta-ed"><input data-nome="' + esc(id) + '" value="' + esc(nome) + '" maxlength="40" aria-label="Nome da pasta"><button type="button" data-a="renomear" data-p="' + esc(id) + '">Renomear</button><button type="button" class="perigo" data-a="excluirPasta" data-p="' + esc(id) + '" style="border-color:var(--perigo);color:var(--perigo)">' + (confirma === id ? 'Confirmar exclusão' : 'Excluir pasta') + '</button></div>') +
+    '<div class="centro" style="gap:10px;flex-wrap:wrap"><div class="seg modo" style="margin:0" role="group" aria-label="Filtrar pasta">' + [['', 'Todas', 'filter'], ['c', 'Combate', 'swords'], ['p', 'Tranquilas', 'leaf']].map(m => '<button type="button" data-modop="' + esc(id) + '|' + m[0] + '" aria-pressed="' + ((est.modo[id] || '') === m[0]) + '">' + ic(m[2]) + m[1] + '</button>').join('') + '</div><button type="button" class="play-grande" data-a="lista" data-ctx="' + esc(ctx) + '"' + (l.length ? '' : ' disabled') + '>' + ic('play', true) + (tocandoG ? 'Próxima desta pasta' : 'Tocar esta pasta') + '</button></div>' +
     (l.length ? '<ul class="faixas">' + l.map(k => faixaHtml(ctx, k)).join('') + '</ul>' : '<div class="vazio" style="padding:14px">' + (est.modo[id] ? 'Nenhuma faixa desta pasta é ' + (est.modo[id] === 'c' ? 'de combate' : 'tranquila') + '.' : 'Pasta vazia. Em Músicas, toque na estrela de uma faixa e escolha esta pasta.') + '</div>') + '</div></details>';
 }
 function mesaHtml(){
   return '<div class="mesa-topo"><form class="pasta-ed" id="formPasta" autocomplete="off"><input id="novaPasta" maxlength="40" placeholder="Nome da nova pasta (ex.: Taverna, Chefe final)" aria-label="Nome da nova pasta"><button type="submit">' + ic('list-music') + 'Criar pasta</button></form>' +
-    '<details class="tiradas"><summary>Adicionar música do YouTube por link</summary><form class="addlink" id="formLink" autocomplete="off"><input id="linkUrl" placeholder="Cole o link do vídeo" aria-label="Link do YouTube"><input id="linkNome" placeholder="Nome (opcional)" aria-label="Nome da música"><select id="linkPasta" aria-label="Pasta"><option value="fav">Favoritas</option>' + est.pastas.map(p => '<option value="' + p.id + '">' + esc(p.nome) + '</option>').join('') + '</select><button type="submit">Adicionar</button><span class="estado" id="linkMsg" role="status"></span></form></details></div>' +
+    '<details class="tiradas"><summary>Adicionar música do YouTube por link</summary><form class="addlink" id="formLink" autocomplete="off"><input id="linkUrl" placeholder="Cole o link do vídeo" aria-label="Link do YouTube"><input id="linkNome" placeholder="Nome (opcional)" aria-label="Nome da música"><select id="linkPasta" aria-label="Pasta"><option value="fav">Favoritas</option>' + est.pastas.map(p => '<option value="' + esc(p.id) + '">' + esc(p.nome) + '</option>').join('') + '</select><button type="submit">Adicionar</button><span class="estado" id="linkMsg" role="status"></span></form></details></div>' +
     pastaHtml('fav', 'Favoritas', true) + est.pastas.map(p => pastaHtml(p.id, p.nome, false)).join('');
 }
 const ambCasa = (g, f, q) => !q.length || q.every(w => norm(g.nome + ' ' + f.nome).includes(w));
@@ -846,7 +917,7 @@ function ambListaHtml(){
   const cc = busca ? AMB.cc0.filter(c => q.every(w => norm(c.cat + ' ' + c.nome).includes(w))) : AMB.cc0;
   if (!h && (busca || ambSoFav)) h = '<div class="vazio">' + (ambSoFav && !busca ? 'Nenhum ambiente favorito ainda. Toque na estrela de um ambiente.' : 'Nenhum ambiente encontrado para “' + esc(ambBuscaTxt.trim()) + '”.') + '</div>';
   const cc0 = ambSoFav ? '' : '<details class="tiradas"' + (busca && cc.length ? ' open' : '') + '><summary>Efeitos em seleção: ' + cc.length + (busca ? ' de ' + AMB.cc0.length : '') + ' sons livres (CC0) para baixar depois</summary><p class="dica">Ainda não tocam aqui: são arquivos que serão guardados no site para formar ambientes com sons que aparecem aos poucos. Cada link abre a página do som, com a licença.</p>' +
-    cc.map(c => '<div class="lin"><span>' + esc(c.cat) + ' · ' + esc(c.nome) + '</span><a href="' + esc(c.url) + '" target="_blank" rel="noopener" style="color:var(--latao)">abrir</a></div>').join('') + '</details>';
+    cc.filter(c => /^https:\/\//.test(c.url)).map(c => '<div class="lin"><span>' + esc(c.cat) + ' · ' + esc(c.nome) + '</span><a href="' + esc(c.url) + '" target="_blank" rel="noopener" style="color:var(--latao)">abrir</a></div>').join('') + '</details>';
   return h + cc0;
 }
 function mixerInner(){
@@ -858,13 +929,26 @@ function mixerInner(){
     return '<li class="camada' + (alvo ? ' alvo' : '') + '" data-i="' + c.i + '"><div class="cam-nome"><b>' + esc(nome) + '</b><span>' + st + (alvo ? ' · escolha na lista o ambiente que entra no lugar' : '') + '</span></div><div class="cam-ctl">' +
       '<button type="button" class="mini' + (c.mudo ? ' on' : '') + '" data-a="camMudo" data-i="' + c.i + '" aria-pressed="' + c.mudo + '" aria-label="Silenciar camada: ' + esc(nome) + '" title="Silenciar">' + ic(c.mudo ? 'volume-x' : 'volume-2') + '</button>' +
       '<input type="range" class="camvol" data-i="' + c.i + '" min="0" max="100" value="' + c.vol + '" style="--p:' + c.vol + '%" aria-label="Volume da camada: ' + esc(nome) + '">' +
-      '<button type="button" class="' + (alvo ? 'on' : '') + '" data-a="camTroca" data-i="' + c.i + '" aria-pressed="' + alvo + '" aria-label="Trocar o ambiente da camada: ' + esc(nome) + '">' + ic('rotate-ccw') + (alvo ? 'Cancelar troca' : 'Trocar') + '</button>' +
+      '<button type="button" class="' + (alvo ? 'on' : '') + '" data-a="camTroca" data-i="' + c.i + '" aria-pressed="' + alvo + '" aria-label="Trocar o ambiente da camada: ' + esc(nome) + '">' + ic('rotate-ccw') + '<span class="rt">' + (alvo ? 'Cancelar troca' : 'Trocar') + '</span>' + '</button>' +
       '<button type="button" class="mini" data-a="camTira" data-i="' + c.i + '" aria-label="Tirar camada: ' + esc(nome) + '" title="Tirar do mixer">' + ic('x') + '</button></div></li>';
   }).join('');
   return '<h3>Mixer de ambientes <span class="chip">' + n + ' de ' + MAXC + '</span></h3><div class="mix-topo">' + modo + '</div>' +
     (n ? '<ul class="camadas">' + linhas + '</ul><div class="vols"><label>' + ic('leaf') + '<span style="min-width:72px">Geral</span><input type="range" id="ambvol" min="0" max="100" value="' + est.ambVol + '" style="--p:' + est.ambVol + '%" aria-label="Volume geral dos ambientes"></label></div><div class="acoes"><button type="button" data-a="ambParar">' + ic('square', true) + 'Parar todas as camadas</button></div>' :
       '<p class="dica" style="margin:8px 0 0">Nenhuma camada tocando. Toque num ambiente da lista abaixo; no modo “Somar camada”, cada toque põe mais uma (chuva + taverna + fogo, por exemplo).</p>') +
-    '<p class="dica" style="margin:10px 0 0">Até ' + MAXC + ' camadas ao mesmo tempo.</p><details class="tiradas"><summary>Limites do mixer</summary><p class="dica" style="margin:8px 0 0">Cada camada é um vídeo do YouTube a mais, então em celular simples use poucas. O navegador pode pedir um toque na tela para liberar o som. Vídeos ainda não conferidos de ouvido.</p></details>';
+    presetsHtml() + '<p class="dica" style="margin:10px 0 0">Até ' + MAXC + ' camadas ao mesmo tempo.</p><details class="tiradas"><summary>Limites do mixer</summary><p class="dica" style="margin:8px 0 0">Cada camada é um vídeo do YouTube a mais, então em celular simples use poucas. O navegador pode pedir um toque na tela para liberar o som. Vídeos ainda não conferidos de ouvido.</p></details>';
+}
+function presetsHtml(){
+  const n = CAM.length, ms = est.mixers;
+  return '<div class="presets"><h4>Presets do mixer (só os ambientes, sem música)</h4><form class="campo" id="formMix" autocomplete="off"><input type="text" id="mixNome" maxlength="40" placeholder="Nome (ex.: Chuva na taverna)" aria-label="Nome do novo preset de mixer"><button type="submit"' + (n ? '' : ' disabled') + '>' + ic('star') + 'Salvar camadas</button></form>' +
+    (ms.length ? '<ul>' + ms.map(m => { const nomes = nomesAmb(m.ambs.filter(y => ambFaixa(y.k))), conf = confirma === 'mx-' + m.id;
+      return '<li><button type="button" data-a="mixAplica" data-id="' + esc(m.id) + '" aria-label="Aplicar o preset ' + esc(m.nome) + ': ' + esc(nomes.join(' + ')) + '"><b>' + esc(m.nome) + '</b> <small>' + m.ambs.length + (m.ambs.length > 1 ? ' camadas' : ' camada') + '</small></button><button type="button" class="mini" data-a="mixDel" data-id="' + esc(m.id) + '" aria-label="' + (conf ? 'Confirmar exclusão do preset ' : 'Excluir o preset ') + esc(m.nome) + '" title="' + (conf ? 'Toque de novo para confirmar' : 'Excluir preset') + '"' + (conf ? ' style="border-color:var(--perigo);color:var(--perigo)"' : '') + '>' + ic(conf ? 'x' : 'trash-2') + '</button></li>'; }).join('') + '</ul>' : '<p class="dica" style="margin:8px 0 0">Monte as camadas, dê um nome e salve: depois é um toque para voltar a esse mixer, em qualquer cena.</p>') + '</div>';
+}
+function salvaMixer(nome){
+  const A = CAM.filter(c => ambFaixa(c.k)); if (!A.length) { toast('Deixe alguma camada tocando para salvar o preset.'); return; }
+  if (est.mixers.length >= MAXMIX) { toast('Limite de ' + MAXMIX + ' presets. Apague algum.'); return; }
+  const n = TXT(nome, 40) || 'Mixer ' + (est.mixers.length + 1);
+  est.mixers.push({id: 'm-' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36), nome: n, ambs: A.map(c => ({k: c.k, v: c.vol, m: c.mudo ? 1 : 0}))});
+  salva(); desenha(); toast('Preset salvo: ' + n);
 }
 function mixAtualiza(){
   const m = $('mixer'); if (!m || !est) return; const ae = document.activeElement;
@@ -897,6 +981,7 @@ function guardaAbertas(p){
 function desenha(){
   const p = $('painel'), ae = document.activeElement; let sel = null; guardaAbertas(p);
   try { if (ae && ae !== document.body && p.contains(ae)) sel = seletorFoco(ae); } catch (e) {}
+  fixasUi();
   try { desenha2(); } catch (e) { p.innerHTML = '<div class="vazio">Erro ao montar a tela: ' + esc(e.message) + '<br>Recarregue com Ctrl+F5.</div>'; }
   if (sel) { const volta = () => { try { const el = p.querySelector(sel); if (el && el !== document.activeElement) el.focus({preventScroll:true}); } catch (e) {} }; volta(); requestAnimationFrame(() => { if (document.activeElement === document.body) volta(); }); }
 }
@@ -906,6 +991,13 @@ function redesenha(){
   const ae = document.activeElement;
   if (ae && $('painel').contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) return;
   desenha();
+}
+let fixasHtmlAnt = '';
+const cenaAtiva = c => { const L = camadasValidas(c).map(x => x.k).sort().join(), M = CAM.map(x => x.k).sort().join(); return (c.k ? !!(atual && atual.k === c.k) : true) && (c.k || L) && L === M; };
+function fixasUi(){
+  const e = $('fixas'); if (!est) return; const fx = est.cenas.filter(c => c.fv);
+  const h = fx.map(c => '<button type="button" data-a="cena" data-id="' + esc(c.id) + '" aria-pressed="' + cenaAtiva(c) + '" aria-label="Tocar a cena ' + esc(c.nome) + '" title="' + esc(c.nome) + '">' + ic('pin', true) + '<span>' + esc(c.nome) + '</span></button>').join('');
+  if (h === fixasHtmlAnt) return; fixasHtmlAnt = h; e.innerHTML = h; e.hidden = !fx.length;
 }
 const nomeMus = () => { const t = atual && TR.get(atual.k); return t ? t.nome : ''; };
 const nomeAmb = () => nomesAmb(CAM).join(' + ');
@@ -919,16 +1011,17 @@ function cenasHtml(){
     '<button type="button" data-a="paraTudo"' + (algo ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div></div>';
   const cs = est.cenas.map((c, i) => {
     const t = c.k && TR.get(c.k), LA = nomesAmb(camadasValidas(c)), conf = confirma === 'c-' + c.id, n = est.cenas.length;
-    const mb = (ac, ico, lab, off) => '<button type="button" class="mini" data-a="' + ac + '" data-id="' + c.id + '" aria-label="' + lab + ': ' + esc(c.nome) + '" title="' + lab + '"' + (off ? ' aria-disabled="true"' : '') + '>' + ic(ico) + '</button>';
-    const tools = cenaEd === c.id ? '<form class="campo" id="formRen" data-id="' + c.id + '"><input type="text" id="cenaRen" maxlength="40" value="' + esc(c.nome) + '" aria-label="Novo nome da cena"><button type="submit">Salvar</button><button type="button" data-a="renCancel">Cancelar</button></form>' :
-      mb('cenaAntes', 'arrow-left', 'Mover para antes', i === 0) + mb('cenaDepois', 'arrow-right', 'Mover para depois', i === n - 1) + mb('cenaRen', 'pencil', 'Renomear') + mb('cenaLink', 'link', 'Link para compartilhar') +
-      '<button type="button" class="mini" data-a="cenaDel" data-id="' + c.id + '" aria-label="' + (conf ? 'Confirmar exclusão da cena ' : 'Excluir a cena ') + esc(c.nome) + '" title="' + (conf ? 'Toque de novo para confirmar' : 'Excluir cena') + '"' + (conf ? ' style="border-color:var(--perigo);color:var(--perigo)"' : '') + '>' + ic(conf ? 'x' : 'trash-2') + '</button>';
-    return '<div class="cena" data-cid="' + c.id + '"' + (cenaEd === c.id ? '' : ' draggable="true"') + '><button type="button" class="cena-btn" data-a="cena" data-id="' + c.id + '"><b>' + esc(c.nome) + '</b><span>' + (t ? ic('music') + ' ' + esc(t.nome) : '') + '</span><span>' + (LA.length ? ic('leaf') + ' ' + esc(LA[0]) + (LA.length > 1 ? ' + ' + (LA.length - 1) + (LA.length > 2 ? ' camadas' : ' camada') : '') : '') + '</span>' + (i < 9 ? '<kbd>tecla ' + (i + 1) + '</kbd>' : '') + '</button><div class="cena-tools">' + tools + '</div></div>';
+    const mb = (ac, ico, lab, off) => '<button type="button" class="mini" data-a="' + ac + '" data-id="' + esc(c.id) + '" aria-label="' + lab + ': ' + esc(c.nome) + '" title="' + lab + '"' + (off ? ' aria-disabled="true"' : '') + '>' + ic(ico) + '</button>';
+    const tools = cenaEd === c.id ? '<form class="campo" id="formRen" data-id="' + esc(c.id) + '"><input type="text" id="cenaRen" maxlength="40" value="' + esc(c.nome) + '" aria-label="Novo nome da cena"><button type="submit">Salvar</button><button type="button" data-a="renCancel">Cancelar</button></form>' :
+      '<button type="button" class="mini grip" data-grip="' + esc(c.id) + '" aria-label="Arrastar para mudar a ordem: ' + esc(c.nome) + '" title="Arrastar para mudar a ordem">' + ic('grip-vertical') + '</button>' + mb('cenaAntes', 'arrow-left', 'Mover para antes', i === 0) + mb('cenaDepois', 'arrow-right', 'Mover para depois', i === n - 1) +
+      '<button type="button" class="mini' + (c.fv ? ' on' : '') + '" data-a="cenaFix" data-id="' + esc(c.id) + '" aria-pressed="' + !!c.fv + '" aria-label="Fixar na barra: ' + esc(c.nome) + '" title="' + (c.fv ? 'Tirar da barra' : 'Fixar na barra (1 toque)') + '">' + ic('pin', !!c.fv) + '</button>' + mb('cenaRen', 'pencil', 'Renomear') + mb('cenaLink', 'link', 'Link para compartilhar') +
+      '<button type="button" class="mini" data-a="cenaDel" data-id="' + esc(c.id) + '" aria-label="' + (conf ? 'Confirmar exclusão da cena ' : 'Excluir a cena ') + esc(c.nome) + '" title="' + (conf ? 'Toque de novo para confirmar' : 'Excluir cena') + '"' + (conf ? ' style="border-color:var(--perigo);color:var(--perigo)"' : '') + '>' + ic(conf ? 'x' : 'trash-2') + '</button>';
+    return '<div class="cena" data-cid="' + esc(c.id) + '"' + (cenaEd === c.id ? '' : ' draggable="true"') + '><button type="button" class="cena-btn" data-a="cena" data-id="' + esc(c.id) + '"><b>' + esc(c.nome) + '</b><span>' + (t ? ic('music') + ' ' + esc(t.nome) : '') + '</span><span>' + (LA.length ? ic('leaf') + ' ' + esc(LA[0]) + (LA.length > 1 ? ' + ' + (LA.length - 1) + (LA.length > 2 ? ' camadas' : ' camada') : '') : '') + '</span>' + (i < 9 ? '<kbd>tecla ' + (i + 1) + '</kbd>' : '') + '</button><div class="cena-tools">' + tools + '</div></div>';
   }).join('');
   const lk = linkCena ? '<div class="linkbox"><label for="linkCopia" style="width:100%;font-size:.88rem;color:var(--suave)">Link da cena “' + esc(linkCena.nome) + '”' + (linkCena.aviso ? ' (' + esc(linkCena.aviso) + ')' : '') + ':</label><input type="text" id="linkCopia" readonly value="' + esc(linkCena.url) + '" aria-label="Link para compartilhar a cena"><button type="button" data-a="linkCopiar">' + ic('link') + 'Copiar</button><button type="button" data-a="linkFecha">Fechar</button></div>' : '';
   const cenas = '<div class="card"><h3>Cenas salvas</h3>' + lk + (cs ? '<div class="cenas-grid">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena ainda. Deixe tocando o que você quer (uma música, um ambiente ou os dois), dê um nome e salve. Depois é um toque só para voltar a esse clima.</p>') +
     '<form class="campo" id="formCena" autocomplete="off"><input type="text" id="cenaNome" maxlength="40" placeholder="Nome da cena (ex.: Taverna, Chefe final)" aria-label="Nome da nova cena"><button type="submit"' + (algo ? '' : ' disabled') + '>' + ic('star') + 'Salvar o que está tocando</button></form>' +
-    '<div class="dica" style="margin:8px 0 0">A cena guarda só o que estiver tocando agora (música, as camadas de ambiente com o volume de cada uma, e os volumes gerais). O que não estiver tocando fica como está ao aplicar a cena. No computador, arraste uma cena para mudar a ordem; no celular use as setas.</div></div>';
+    '<div class="dica" style="margin:8px 0 0">A cena guarda só o que estiver tocando agora (música, as camadas de ambiente com o volume de cada uma, e os volumes gerais). O que não estiver tocando fica como está ao aplicar a cena. Para mudar a ordem, arraste pela alça (⋮⋮) ou use as setas. O alfinete fixa a cena na barra de baixo, para tocar com um toque de qualquer aba.</div></div>';
   const tr = '<div class="card"><h3>Transição e temporizador</h3><div class="campo"><label for="transSel">Troca suave:</label><select id="transSel">' + [[0, 'desligada'], [2, 'curta (2 s)'], [4, 'média (4 s)'], [8, 'longa (8 s)']].map(o => '<option value="' + o[0] + '"' + (est.trans === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
     '<div class="dica" style="margin:6px 0 10px">Ao trocar de música ou de ambiente, o som atual baixa e o novo sobe. É uma descida seguida de subida, não um cruzamento verdadeiro: cada camada tem o seu player do YouTube, mas a troca acontece na mesma camada.</div>' +
     '<div class="campo">' + (tempAte ? '<span>' + ic('timer-reset') + ' Baixando tudo em <b class="tempRest">' + fmt((tempAte - Date.now()) / 1000) + '</b></span><button type="button" data-a="tempCancel">Cancelar</button>' :
@@ -984,6 +1077,28 @@ document.addEventListener('dragstart', ev => { const c = cenaEl(ev); if (!c || !
 document.addEventListener('dragover', ev => { if (!arrastando) return; const c = cenaEl(ev); if (!c) return; ev.preventDefault(); try { ev.dataTransfer.dropEffect = 'move'; } catch (e) {} document.querySelectorAll('.cena.alvo').forEach(x => { if (x !== c) x.classList.remove('alvo'); }); if (c.dataset.cid !== arrastando) c.classList.add('alvo'); });
 document.addEventListener('drop', ev => { if (!arrastando) return; const c = cenaEl(ev), de = arrastando; arrastando = ''; if (!c) return; ev.preventDefault(); moveCenaPara(de, c.dataset.cid); });
 document.addEventListener('dragend', () => { arrastando = ''; document.querySelectorAll('.cena.arrasta,.cena.alvo').forEach(x => x.classList.remove('arrasta', 'alvo')); });
+/* arrastar no toque (e caneta): pela alça de cada cena, com pointer events. O mouse segue com o arrastar nativo acima. */
+let pDrag = null;
+document.addEventListener('pointerdown', ev => {
+  const g = ev.target.closest && ev.target.closest('button[data-grip]'); if (!g || !est || ev.pointerType === 'mouse') return;
+  const c = g.closest('.cena[data-cid]'); if (!c) return; ev.preventDefault();
+  pDrag = {id: ev.pointerId, cid: c.dataset.cid, el: c, x0: ev.clientX, y0: ev.clientY, alvo: '', sy: scrollY}; arrastando = c.dataset.cid; c.classList.add('arrasta2');
+  try { g.setPointerCapture(ev.pointerId); } catch (e) {}
+});
+document.addEventListener('pointermove', ev => {
+  if (!pDrag || ev.pointerId !== pDrag.id) return; ev.preventDefault();
+  const barra = $('miniBar').offsetHeight, topo = document.querySelector('nav.abas').offsetHeight + 8;
+  if (ev.clientY < topo + 30) scrollBy(0, -14); else if (ev.clientY > innerHeight - barra - 30) scrollBy(0, 14);
+  pDrag.el.style.transform = 'translate(' + (ev.clientX - pDrag.x0) + 'px,' + (ev.clientY - pDrag.y0 + scrollY - pDrag.sy) + 'px)';
+  const sob = (document.elementsFromPoint ? document.elementsFromPoint(ev.clientX, ev.clientY) : []).map(x => x.closest && x.closest('.cena[data-cid]')).find(x => x && x.dataset.cid !== pDrag.cid);
+  document.querySelectorAll('.cena.alvo').forEach(x => { if (x !== sob) x.classList.remove('alvo'); }); if (sob) sob.classList.add('alvo'); pDrag.alvo = sob ? sob.dataset.cid : '';
+});
+const pFim = ev => {
+  if (!pDrag || ev.pointerId !== pDrag.id) return; const d = pDrag; pDrag = null; arrastando = '';
+  d.el.style.transform = ''; d.el.classList.remove('arrasta2'); document.querySelectorAll('.cena.alvo').forEach(x => x.classList.remove('alvo'));
+  if (ev.type === 'pointerup' && d.alvo) moveCenaPara(d.cid, d.alvo);
+};
+document.addEventListener('pointerup', pFim); document.addEventListener('pointercancel', pFim);
 function moveFaixa(ctx, k, d){
   const arr = ctx === 'fav' ? est.fav : (pastaDe(ctx) || {}).keys; if (!arr) return;
   const l = lista(ctx), iv = l.indexOf(k), nk = l[iv + d]; if (iv < 0 || nk === undefined) return;   // vizinho visível (respeita o filtro da pasta)
@@ -1026,7 +1141,7 @@ const CH11 = s => typeof s === 'string' && /^[\w-]{11}$/.test(s);
 const TXT = (s, n) => typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : '';
 const VOL = (v, d) => typeof v === 'number' && isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : d;
 function ambsLimpa(a){ const v = []; (Array.isArray(a) ? a : []).slice(0, 8).forEach(x => { if (x && CH11(x.k) && !v.some(y => y.k === x.k) && v.length < MAXC) v.push({k: x.k, v: VOL(x.v, 100), m: x.m ? 1 : 0}); }); return v; }
-function backupGera(){ return {formato:'musicrpg-backup', versao:1, exportadoEm:new Date().toISOString(), perfil:perfil.exibicao, cenas:est.cenas, pastas:est.pastas, fav:est.fav, custom:est.custom}; }
+function backupGera(){ return {formato:'musicrpg-backup', versao:1, exportadoEm:new Date().toISOString(), perfil:perfil.exibicao, cenas:est.cenas, pastas:est.pastas, fav:est.fav, custom:est.custom, mixers:est.mixers}; }
 function backupBaixa(){
   const blob = new Blob([JSON.stringify(backupGera(), null, 1)], {type:'application/json'}), u = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = u; a.download = 'musicrpg-' + perfil.nome + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
@@ -1036,7 +1151,7 @@ function backupImporta(texto){
   if (typeof texto !== 'string' || texto.length > 600000) throw new Error('arquivo grande demais');
   let d; try { d = JSON.parse(texto); } catch (e) { throw new Error('não é um JSON válido'); }
   if (!d || d.formato !== 'musicrpg-backup' || d.versao !== 1) throw new Error('não é um backup do Music RPG');
-  const r = {cenas:0, pastas:0, faixas:0, custom:0, ign:0};
+  const r = {cenas:0, pastas:0, faixas:0, custom:0, ign:0, mixers:0};
   (Array.isArray(d.custom) ? d.custom : []).slice(0, 200).forEach(c => {
     if (!c || !CH11(c.k)) { r.ign++; return; } if (TR.has(c.k)) return;
     const nome = TXT(c.nome, 120) || 'Música do YouTube (' + c.k + ')'; est.custom.push({k:c.k, nome}); TR.set(c.k, {k:c.k, nome, momento:'Adicionada por você', videos:[c.k], cena:'', custom:1}); r.custom++;
@@ -1058,9 +1173,17 @@ function backupImporta(texto){
     if (est.cenas.length >= 40) { r.ign++; return; }
     const o = {id: typeof c.id === 'string' && /^[\w-]{1,40}$/.test(c.id) && !est.cenas.some(x => x.id === c.id) ? c.id : novoIdCena(), nome, ctx: typeof c.ctx === 'string' && /^[\w-]{1,40}$/.test(c.ctx) ? c.ctx : null, k, amb, vol: VOL(c.vol, 70), ambVol: VOL(c.ambVol, 50)}; if (ambs.length) o.ambs = ambs;
     if (typeof c.pre === 'string' && PRONTAS.some(x => x.id === c.pre)) o.pre = c.pre;
+    if (c.fv === 1 && est.cenas.filter(x => x.fv).length < MAXFIX) o.fv = 1;
     est.cenas.push(o); r.cenas++;
   });
-  if (r.cenas || r.pastas || r.faixas || r.custom) { salva(); desenha(); }
+  (Array.isArray(d.mixers) ? d.mixers : []).slice(0, 40).forEach(x => {
+    if (!x || typeof x !== 'object') { r.ign++; return; } const A = ambsLimpa(x.ambs).filter(y => AMB && ambFaixa(y.k)), nome = TXT(x.nome, 40) || 'Mixer importado';
+    if (!A.length) { r.ign++; return; } const sig = A.map(y => y.k).join(',');
+    if (est.mixers.some(m => m.nome === nome && m.ambs.map(y => y.k).join(',') === sig)) return;
+    if (est.mixers.length >= MAXMIX) { r.ign++; return; }
+    est.mixers.push({id: ID_OK(x.id) && !est.mixers.some(m => m.id === x.id) ? x.id : 'm-' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36), nome, ambs: A}); r.mixers++;
+  });
+  if (r.cenas || r.pastas || r.faixas || r.custom || r.mixers) { salva(); desenha(); }
   return r;
 }
 const backupHtml = () => '<div class="card"><h3>Backup das cenas e pastas</h3><p class="dica" style="margin:0 0 8px">Baixe um arquivo com suas cenas, pastas, favoritas e músicas adicionadas por link. Ao importar, o que está no arquivo é somado ao que você já tem; nada é apagado. O perfil já guarda tudo no banco, então isto serve de cópia de segurança ou para levar para outro perfil.</p><div class="acoes" style="margin-top:0"><button type="button" data-a="bkExp">' + ic('download') + 'Baixar backup (JSON)</button><button type="button" data-a="bkImp">' + ic('upload') + 'Importar backup</button></div></div>';
@@ -1152,7 +1275,7 @@ function setVol(v){
 }
 function onbHtml(){
   if (est.dicaOk || est.cenas.length || est.recentes.length) return '';
-  return '<div class="onb"><p><b>Primeira vez por aqui?</b> Toque em <b>Combate</b> ou <b>Calma</b>, na barra de baixo, para ouvir algo na hora. Para um clima completo (música + ambiente), abra a aba <b>Cenas</b>: já tem taverna, estrada, masmorra e outras prontas.</p><div class="acoes"><button type="button" data-a="irCenas">Ver cenas prontas</button><button type="button" data-a="onbOk">Entendi</button></div></div>';
+  return '<div class="onb"><p><b>Primeira vez por aqui?</b> Toque em <b>Combate</b> ou <b>Calma</b>, na barra de baixo, para ouvir algo na hora. Para um clima completo (música + ambiente), abra a aba <b>Cenas</b>: já tem taverna, estrada, masmorra e outras prontas. Fixe suas cenas favoritas na barra com o alfinete.</p><div class="acoes"><button type="button" data-a="irCenas">Ver cenas prontas</button><button type="button" data-a="onbOk">Entendi</button></div></div>';
 }
 function desenha2(){
   const p = $('painel');
@@ -1212,7 +1335,7 @@ document.addEventListener('input', ev => {
 document.addEventListener('change', async ev => {
   if (ev.target.id === 'bkFile') {
     const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f || !est) return;
-    try { if (f.size > 600000) throw new Error('arquivo grande demais'); const r = backupImporta(await f.text()); toast(r.cenas || r.pastas || r.faixas || r.custom ? 'Importado: ' + r.cenas + ' cena(s), ' + r.pastas + ' pasta(s), ' + r.faixas + ' faixa(s) em pastas, ' + r.custom + ' música(s) por link' + (r.ign ? ' (' + r.ign + ' item(ns) ignorado(s))' : '') + '.' : 'Nada novo para importar' + (r.ign ? ' (' + r.ign + ' item(ns) ignorado(s))' : '') + '.'); }
+    try { if (f.size > 600000) throw new Error('arquivo grande demais'); const r = backupImporta(await f.text()); toast(r.cenas || r.pastas || r.faixas || r.custom || r.mixers ? 'Importado: ' + r.cenas + ' cena(s), ' + r.pastas + ' pasta(s), ' + r.faixas + ' faixa(s) em pastas, ' + r.custom + ' música(s) por link' + (r.mixers ? ', ' + r.mixers + ' preset(s) de mixer' : '') + (r.ign ? ' (' + r.ign + ' item(ns) ignorado(s))' : '') + '.' : 'Nada novo para importar' + (r.ign ? ' (' + r.ign + ' item(ns) ignorado(s))' : '') + '.'); }
     catch (e) { toast('Não consegui importar: ' + (e.message || 'arquivo inválido') + '.'); }
     return;
   }
@@ -1220,14 +1343,15 @@ document.addEventListener('change', async ev => {
 });
 function ytId(u){ const m = String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || String(u).trim().match(/^([\w-]{11})$/); return m ? m[1] : null; }
 document.addEventListener('submit', async ev => {
-  const f = ev.target; if (f.id !== 'formPasta' && f.id !== 'formLink' && f.id !== 'formCena' && f.id !== 'formRen') return; ev.preventDefault();
+  const f = ev.target; if (f.id !== 'formPasta' && f.id !== 'formLink' && f.id !== 'formCena' && f.id !== 'formRen' && f.id !== 'formMix') return; ev.preventDefault();
+  if (f.id === 'formMix') { salvaMixer($('mixNome').value); return; }
   if (f.id === 'formRen') { renomeiaCena(f.dataset.id, $('cenaRen').value); return; }
   if (f.id === 'formCena') { if (salvaCena($('cenaNome').value.trim())) desenha(); return; }
   if (f.id === 'formPasta') { const n = $('novaPasta').value.trim(); if (!n) return; est.pastas.push({id:novoId(), nome:n, keys:[]}); salva(); desenha(); return; }
   const id = ytId($('linkUrl').value), msg = $('linkMsg'); if (!id) { msg.textContent = 'Não reconheci esse link do YouTube.'; return; }
   let nome = $('linkNome').value.trim();
   if (!nome) { try { const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id)); if (r.ok) nome = (await r.json()).title; } catch (e) {} }
-  nome = nome || 'Música do YouTube (' + id + ')';
+  nome = TXT(nome, 120) || 'Música do YouTube (' + id + ')';
   if (!TR.has(id)) { est.custom.push({k:id, nome}); TR.set(id, {k:id, nome, momento:'Adicionada por você', videos:[id], cena:'', custom:1}); }
   const dest = $('linkPasta').value; if (dest === 'fav') { if (!est.fav.includes(id)) est.fav.push(id); } else { const p = pastaDe(dest); if (p && !p.keys.includes(id)) p.keys.push(id); }
   salva(); desenha(); toast('Adicionada: ' + nome);
@@ -1276,6 +1400,9 @@ function clique(ev){
   else if (a === 'camTroca') { const i = +b.dataset.i; camAlvo = camAlvo === i ? -1 : i; desenha(); }
   else if (a === 'ambParar') ambParar(true);
   else if (a === 'cena') aplicaCena(b.dataset.id);
+  else if (a === 'cenaFix') { const c = est.cenas.find(x => x.id === b.dataset.id); if (c) { if (!c.fv && est.cenas.filter(x => x.fv).length >= MAXFIX) { toast('No máximo ' + MAXFIX + ' cenas na barra. Tire uma antes.'); return; } if (c.fv) delete c.fv; else c.fv = 1; salva(); desenha(); toast(c.fv ? 'Fixada na barra: ' + c.nome : 'Tirada da barra: ' + c.nome); } }
+  else if (a === 'mixAplica') { const x = est.mixers.find(m => m.id === b.dataset.id); if (x) { if (!AMB) { toast('Os ambientes ainda estão carregando.'); return; } const L = x.ambs.filter(y => ambFaixa(y.k)).slice(0, MAXC); if (!L.length) { toast('Os ambientes deste preset não existem mais.'); return; } camAplica(L); toast('Mixer: ' + x.nome + (L.length < x.ambs.length ? ' (alguma camada não existe mais)' : '')); } }
+  else if (a === 'mixDel') { const id = 'mx-' + b.dataset.id; if (confirma !== id) { confirma = id; desenha(); } else { est.mixers = est.mixers.filter(m => m.id !== b.dataset.id); confirma = ''; salva(); desenha(); } }
   else if (a === 'cenaAntes' || a === 'cenaDepois') moveCena(b.dataset.id, a === 'cenaAntes' ? -1 : 1);
   else if (a === 'cenaRen') { cenaEd = b.dataset.id; desenha(); const i = $('cenaRen'); if (i) { i.focus(); i.select(); } }
   else if (a === 'renCancel') { cenaEd = ''; desenha(); }
@@ -1304,7 +1431,7 @@ function clique(ev){
   else if (a === 'fade') baixaAosPoucos();
   else if (a === 'parar') pararSuave();
 }
-document.addEventListener('click', ev => { if (ev.target.closest('#painel, #gaveta')) clique(ev); });
+document.addEventListener('click', ev => { if (ev.target.closest('#painel, #gaveta, #fixas')) clique(ev); });
 
 /* ---------- Media Session (título e controles no sistema) ---------- */
 let msChave = '';
@@ -1365,7 +1492,7 @@ function carregaCatalogo(){
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */
-(() => { const b = $('miniBar'), g = $('gaveta'), f = () => { document.documentElement.style.setProperty('--barH', Math.max(0, b.offsetHeight - (g.hidden ? 0 : g.offsetHeight + 9)) + 'px'); }; if (window.ResizeObserver) { const ro = new ResizeObserver(f); ro.observe(b); ro.observe(g); } addEventListener('resize', f); f(); })();
+(() => { const b = $('miniBar'), g = $('gaveta'), t = $('gTopo'), f = () => { document.documentElement.style.setProperty('--barH', Math.max(0, b.offsetHeight - (g.hidden ? 0 : g.offsetHeight + t.offsetHeight + 9)) + 'px'); }; if (window.ResizeObserver) { const ro = new ResizeObserver(f); ro.observe(b); ro.observe(g); ro.observe(t); } addEventListener('resize', f); f(); })();
 ambCarrega(); carregaCatalogo();
 })();
 </script>

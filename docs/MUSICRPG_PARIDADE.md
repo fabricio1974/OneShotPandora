@@ -42,7 +42,7 @@ Legenda de esforço: P = pequeno (horas), M = médio (um dia), G = grande (vári
 | Transmitir para o Discord | Kenku FM | Não. Exige app de desktop | G | X |
 | Integração com VTT (Foundry/Roll20) | Foundry, Roll20 | Não aplicável | , | X |
 | Zonas/música generativa original | Tabletop Audio Zones | Não. Proibido (sem áudio gerado) | , | X |
-| Reordenar cenas e faixas de pasta; renomear cena | Foundry, Roll20 (?) | **Sim, loop 2** (botões) e **loop 3** (arrastar cenas com o mouse; no toque só as setas; faixas de pasta seguem só com botões) | M | feito |
+| Reordenar cenas e faixas de pasta; renomear cena | Foundry, Roll20 (?) | **Sim, loop 2** (botões), **loop 3** (arrastar cenas com o mouse) e **loop 5** (arrastar pela alça no toque; faixas de pasta seguem só com botões) | M | feito |
 | Estimativa de duração/loop de faixa ("repetir faixa", A-B) | Tabletop Audio (loop) | Parcial (repetir faixa sim, trecho A-B não) | P | C |
 | Acessibilidade (teclado, leitor de tela) | variável | Melhorou nesta rodada (ver abaixo) | P | contínuo |
 
@@ -101,17 +101,46 @@ Auditoria feita com capturas de tela em 390 px e 1100 px (primeiro acesso, "tave
 
 **Restantes para o loop 5 (priorizado)**: (1) abrir direto em Cenas para quem já tem cenas (hoje abre em Músicas); (2) atalho "Taverna/Viagem/Masmorra" na barra ou favoritos de cenas; (3) arrastar cenas no toque; (4) teste em celular real; (5) gaveta com botão fechar e gesto de descer; (6) mixer: salvar preset só de ambiente.
 
-## Próximos loops (ordem sugerida)
-1. Testar em celular real: Media Session com iframes do YouTube, link de cena no WhatsApp, importação de arquivo no iOS.
-2. Áudio hospedado próprio (CC0) para mixer, one-shots e sons aleatórios (ver abaixo, depende de decisão).
-3. Arrastar no toque (pointer events); arrastar faixas dentro de pastas; renomear música adicionada por link; reordenar pastas; "salvar mixer" sem criar cena (presets só de ambiente); medir CPU/memória de 4 camadas em celular real.
-4. (feito no loop 3, com vídeos do YouTube) Cenas com várias camadas. Falta o que depende de áudio próprio: one-shots e sons aleatórios.
-5. Crossfade real só se a medição mostrar que o YouTube aguenta dois players por tipo.
+## O que entrou no loop 5 (final: fluidez, revisão visual e auditoria)
+1. **Abre em Cenas** quando o perfil já tem cenas (perfil novo continua em Músicas). Link de cena recebido também abre em Cenas, como antes. Nenhum teste antigo dependia disso (todos criam perfil novo).
+2. **Cenas fixadas na barra** (alfinete em cada cena, até 8): chips de 44 px na barra inferior, um toque aplica a cena de qualquer aba; o chip fica marcado enquanto a cena "vale" (mesma música e mesmas camadas). Campo novo `fv: 1` na cena (acréscimo; entra no backup).
+3. **Gaveta**: alça no topo e botão X (devolve o foco ao botão do player), mais Esc. **Gesto de descer** com pointer events (mouse, toque, caneta): arrastar a alça fecha se passar de ~70 px ou for um empurrão rápido; arrasto curto e lento volta; toque na alça também fecha. Testado com toque real via CDP.
+4. **Arrastar cenas no toque**: alça (⋮⋮) em cada cena, pointer events, rolagem automática perto das bordas. Mouse segue com o arrastar nativo; as setas continuam.
+5. **Presets só do mixer** (`mixers`, até 12): salva só as camadas de ambiente (volume e mudo), sem música; um toque recria as camadas em qualquer momento. Entram no backup JSON (importação soma, higieniza, sem duplicar).
+6. **Revisão por capturas** (390 e 1100 px; `prefers-color-scheme` escuro e claro) de perfis, Músicas (com grupo aberto), Pastas, Ambientes (vazio, mixer, presets), Cenas (vazio com prontas, cheio), gaveta e barra. Corrigido: nomes de faixa espremidos em listas aninhadas no celular (menos preenchimento); ferramentas de cena com botão de lixeira caindo sozinho numa linha (desktop) e linhas esticadas; controles da camada do mixer quebrando em duas linhas no celular (agora uma linha, "Trocar" vira só ícone); cenas prontas no celular conferidas (botões Tocar/Adicionar em largura total, legíveis).
+7. **Auditoria de segurança e robustez**: o estado do perfil vem de um banco **sem senha** (quem souber o nome do perfil pode gravar qualquer coisa) e do localStorage, então agora é **saneado ao entrar** (`limpaEstado`): ids de pasta/cena/preset só `[\w-]`, chaves de vídeo só 11 caracteres válidos, textos sem controle e com limite, números limitados, listas com teto, `fv` até 8. Antes, `id` de cena, de pasta e `k` de música personalizada iam sem escape para atributos HTML (XSS possível por perfil adulterado); agora são validados **e** escapados. Também: resposta estranha do banco (`null`, objeto) ao listar ou entrar vira modo offline em vez de travar em "entrando…"; localStorage corrompido (`{quebrado`, `null`, lista, texto) não derruba; links do CC0 só `https`; nome vindo do oEmbed é higienizado. O hash de link já era validado por regex estrita (conferido de novo com entradas hostis e um hash de 5000 caracteres).
+8. **Acessibilidade básica**: contorno de foco também em `select`, links e `tabindex`; gaveta como região rotulada; todos os botões, campos, links e resumos visíveis têm nome acessível (verificado por script nas quatro abas); alfinete e chips com `aria-pressed`.
 
-## Itens antigos (loop 1), ainda válidos
-1. Exportar/importar cenas e pastas em JSON (backup do perfil, P).
-2. Link de compartilhamento de cena (parâmetro na URL, que aplica a cena sem precisar de perfil, M).
-3. Decidir sobre áudio hospedado próprio (CC0): destrava mixer de camadas, one-shots e sons aleatórios, que são o maior buraco restante frente a Tabletop Audio/Syrinscape/Ambient Mixer. Precisa de decisão de armazenamento e licença.
-4. Reordenar cenas e faixas; renomear cena.
-5. Cenas por tag ("combate", "taverna", "viagem") já pré-prontas com o catálogo medieval, como ponto de partida para quem tem perfil vazio.
-6. Teste de crossfade real com dois players por tipo, só se a medição mostrar que o YouTube aguenta no celular.
+Testes: `t46` (novo, cobre tudo acima); t33, t36, t40, t41, t43, t44, t45 seguem passando.
+
+**Tema claro**: o site só tem tema escuro (a variável `tema` do perfil nunca foi usada). Capturei também com `prefers-color-scheme: light` e o resultado é idêntico ao escuro (por isso não há tela clara quebrada), mas **não existe** versão clara.
+
+## Estado final: o que o site tem hoje frente a Tabletop Audio, Syrinscape e Kenku FM
+Resumo (detalhe na tabela do começo). Todos os pontos de "tem" valem para áudio **do YouTube**; nada foi ouvido.
+
+| Área | Music RPG | Tabletop Audio | Syrinscape | Kenku FM |
+|---|---|---|---|---|
+| Biblioteca medieval por clima, busca, favoritas, pastas, música por link | Sim | Sim (próprio) | Sim (próprio, pago) | Só o que você traz |
+| Música + ambiente com volumes separados | Sim | Sim | Sim | Sim |
+| Mixer de camadas | Até 4 (vídeos do YouTube), presets | SoundPad, até ~40 sons | Sim, com elementos | Soundboard |
+| Cena de 1 toque, atalhos, barra de cenas fixadas, teclas 1-9 | Sim | SoundPad salvo | Sim | Sim (Stream Deck) |
+| Fade, temporizador de sono, histórico, link de cena, backup | Sim (fade = descer e subir) | Crossfade real | Sim | Parcial |
+| Uso no celular (toque, gaveta, gesto) | Sim, sem PWA | Site | App nativo | Não (desktop) |
+| One-shots (espada, porta, trovão) | **Não** | Sim | Sim | Sim |
+| Sons aleatórios que surgem aos poucos | **Não** | Sim | Sim | Não |
+| Crossfade real (dois sons ao mesmo tempo) | **Não** | Sim | Sim | Sim |
+| Áudio próprio / offline | **Não** | Sim | Sim | Sim (local) |
+| Discord, controle remoto, VTT | **Não** | Não | Parcial | Sim |
+
+**O que falta e por quê**
+- **Áudio próprio CC0**: exige hospedar arquivos (armazenamento, licença e conferir cada um de ouvido); sem isso não há one-shots nem sons aleatórios. A lista CC0 de "Cenários e efeitos" é só o ponto de partida e **não toca**. Sem áudio gerado por IA, por regra.
+- **One-shots e sons aleatórios**: dependem de arquivos curtos locais; com vídeos do YouTube o atraso e o tamanho do vídeo inviabilizam.
+- **Crossfade real**: pediria dois players por tipo; no celular o YouTube costuma travar iframes extras (?). Hoje são 5 iframes no máximo.
+- **Discord, controle remoto, PWA offline**: exigem app de desktop ou áudio local; o YouTube não funciona offline.
+- **Tema claro**, **arrastar faixas dentro de pastas** (só botões), **renomear música por link**, **reordenar pastas**: não feitos por prioridade.
+
+## Próximos passos sugeridos
+1. Testar em celular real (toque, teclado virtual, YouTube de verdade, Media Session, importação no iOS, link no WhatsApp, 3 a 4 camadas).
+2. Decidir o áudio próprio CC0 (destrava one-shots, aleatórios e crossfade real).
+3. Tema claro; arrastar faixas em pastas; reordenar pastas.
+4. Pôr uma senha ou token simples nos perfis (hoje qualquer pessoa com o nome edita o perfil; o saneamento reduz o dano, não resolve a autenticação).

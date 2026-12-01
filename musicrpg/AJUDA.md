@@ -1,0 +1,37 @@
+# Music RPG: guia rápido
+
+Site de música e sons para mesa de RPG medieval. As músicas e os ambientes tocam pelo YouTube (precisa de internet). Não instala nada.
+
+## Começar
+1. Abra o site, escolha seu perfil ou crie um nome. Não tem senha: quem souber o nome abre o mesmo perfil. Tudo que você mexe fica salvo nele.
+2. Quem já tem cenas abre direto na aba **Cenas**; perfil novo abre em **Músicas**.
+3. Na barra de baixo, **Combate** e **Calma** tocam algo na hora (toque de novo para outra). **Pausar** para ou continua tudo.
+
+## As quatro abas
+- **Músicas**: lista por tipo de cena, emoção ou temática; busca; filtros de combate/tranquila; "Só instrumental".
+- **Pastas**: suas pastas e as Favoritas. Estrela numa música para guardá-la; adicione música do YouTube por link.
+- **Ambientes**: mixer de até 4 camadas (chuva + taverna + fogo...). Volume por camada, mudo, trocar, tirar. **Presets do mixer** guardam só as camadas, sem música.
+- **Cenas**: música + ambientes + volumes salvos com um nome. Um toque aplica. Há 8 cenas prontas medievais (Taverna, Estrada, Combate, Masmorra, Cidade, Floresta, Cripta, Batalha final); foram escolhidas pelo nome, sem ouvir, então troque o que não combinar.
+
+## Cenas
+- **Salvar o que está tocando**: deixe tocando o que quer, dê um nome, salve.
+- **Alfinete**: fixa a cena na barra de baixo (até 8) para tocar com um toque de qualquer aba.
+- **Ordem**: arraste pela alça (⋮⋮), com o dedo ou o mouse, ou use as setas.
+- **Link** (ícone de corrente): copia um link; quem abrir escolhe o perfil e vê o cartão "Cena recebida". Só viajam músicas e ambientes do catálogo do site.
+- **Backup**: baixa um arquivo com cenas, pastas, favoritas, músicas por link e presets. Importar soma ao que você tem, nunca apaga.
+
+## Player completo
+Toque no título na barra (ou na seta) para abrir. Feche com o X, com Esc ou arrastando a alça do topo para baixo.
+
+## Teclas (computador)
+Espaço tocar/pausar, N próxima, P anterior, J / L voltar/avançar 10 s, + / − volume, M silenciar, A parar os ambientes, C combate, T calma, 1 a 9 cenas, ? ajuda.
+
+## Temporizador e troca suave
+Na aba Cenas: **Troca suave** (0, 2, 4 ou 8 s) baixa o som atual e sobe o novo (não é um cruzamento verdadeiro). **Temporizador de sono** (15 a 90 min) baixa tudo em 20 s e para.
+
+## Limites
+- Cada camada de ambiente é mais um vídeo do YouTube: em celular simples use 2 ou 3.
+- O navegador pode pedir um toque para liberar o som.
+- Se um vídeo sair do ar do YouTube, o site avisa e pula ou tira a camada.
+- Não há sons pontuais (espada, porta), sons aleatórios, crossfade real nem tema claro.
+- Sem conexão com o banco, o perfil fica só neste aparelho.
