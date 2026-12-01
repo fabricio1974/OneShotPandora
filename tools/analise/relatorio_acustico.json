@@ -1,0 +1,522 @@
+{
+ "n": 142,
+ "concordancia": {
+  "ritmo": {
+   "acerto_validacao_cruzada": 0.711,
+   "acerto_chutando_a_maioria": 0.711,
+   "classes": {
+    "L": 101,
+    "R": 41
+   }
+  },
+  "tom": {
+   "acerto_validacao_cruzada": 0.387,
+   "acerto_chutando_a_maioria": 0.415,
+   "classes": {
+    "G": 59,
+    "M": 28,
+    "A": 38,
+    "E": 17
+   }
+  },
+  "metrica": {
+   "acerto_validacao_cruzada": 0.704,
+   "acerto_chutando_a_maioria": 0.627,
+   "classes": {
+    "F": 89,
+    "M": 53
+   }
+  },
+  "md": {
+   "acerto_validacao_cruzada": 0.662,
+   "acerto_chutando_a_maioria": 0.641,
+   "classes": {
+    "p": 91,
+    "c": 51
+   }
+  }
+ },
+ "propostas": {},
+ "discordancias": [
+  {
+   "k": "MwJ9dJ24uOM",
+   "nome": "Evan Call — “New Friends and Old Faces” (Sousou no Frieren)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.7
+  },
+  {
+   "k": "BTEPejgVJPI",
+   "nome": "Kohta Yamamoto — “The Other Side of the Sea” (Shingeki no Kyojin)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.94
+  },
+  {
+   "k": "2prwsJZK6yI",
+   "nome": "Mayuko — “Ranking of Kings -Main Theme-” (Ousama Ranking)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.78
+  },
+  {
+   "k": "vL7BfZdivwk",
+   "nome": "Mayuko — “Bojji no theme aratana tabidachi” (Ousama Ranking)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.87
+  },
+  {
+   "k": "wtMNcOYjwCA",
+   "nome": "Kevin Penkin — “Discover the Abyss” (Made in Abyss)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.85
+  },
+  {
+   "k": "uG3jlpsaTTQ",
+   "nome": "Kevin Penkin — “Mallets of Abyss” (Made in Abyss)",
+   "campo": "ritmo",
+   "atual": "R",
+   "medidas_sugerem": "L",
+   "prob": 0.93
+  },
+  {
+   "k": "FKkQwtde3Ss",
+   "nome": "Kevin Penkin — “Days in the Sun” (Made in Abyss)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.73
+  },
+  {
+   "k": "rE13GmVV_rE",
+   "nome": "Takahiro Obata — “63194 (Emma's Theme)” (The Promised Neverland)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.81
+  },
+  {
+   "k": "raGCX77KUgI",
+   "nome": "Takahiro Obata — “Emma's Agony” (The Promised Neverland)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.7
+  },
+  {
+   "k": "PPa6ouVRTtc",
+   "nome": "Yuki Kajiura — “Conturbatio” (Madoka Magica)",
+   "campo": "ritmo",
+   "atual": "R",
+   "medidas_sugerem": "L",
+   "prob": 1.0
+  },
+  {
+   "k": "gkRwNlcZ340",
+   "nome": "Kuniaki Haishima — “Sweet home” (Monster)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.83
+  },
+  {
+   "k": "O0mi6n6xRZQ",
+   "nome": "Kuniaki Haishima — “RED LINE” (Monster)",
+   "campo": "ritmo",
+   "atual": "R",
+   "medidas_sugerem": "L",
+   "prob": 0.72
+  },
+  {
+   "k": "1th5QBIrMT0",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Aang Becomes Ocean” (Avatar: A Lenda de Aang)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.77
+  },
+  {
+   "k": "tqV3CS0j4ko",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “The Firebending Masters” (Avatar: A Lenda de Aang)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.92
+  },
+  {
+   "k": "7LuwwJog8yA",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Good Ol' Days” (The Legend of Korra)",
+   "campo": "ritmo",
+   "atual": "R",
+   "medidas_sugerem": "L",
+   "prob": 0.89
+  },
+  {
+   "k": "OqUS-rr_iiE",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Air Tight” (The Legend of Korra)",
+   "campo": "ritmo",
+   "atual": "L",
+   "medidas_sugerem": "R",
+   "prob": 0.89
+  },
+  {
+   "k": "6eWb9uehCtQ",
+   "nome": "Mayuko — “Saikai no Yorokobi” (Ousama Ranking)",
+   "campo": "tom",
+   "atual": "A",
+   "medidas_sugerem": "E",
+   "prob": 0.71
+  },
+  {
+   "k": "tUTntmGZHf0",
+   "nome": "Yuki Kajiura — “Confessio” (Madoka Magica)",
+   "campo": "tom",
+   "atual": "M",
+   "medidas_sugerem": "E",
+   "prob": 0.86
+  },
+  {
+   "k": "ClusS-RABeo",
+   "nome": "Kuniaki Haishima — “Angel hand” (Monster)",
+   "campo": "tom",
+   "atual": "A",
+   "medidas_sugerem": "E",
+   "prob": 0.8
+  },
+  {
+   "k": "cZ7s1cTAHYE",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Greatest Change” (The Legend of Korra)",
+   "campo": "tom",
+   "atual": "A",
+   "medidas_sugerem": "M",
+   "prob": 0.73
+  },
+  {
+   "k": "OqUS-rr_iiE",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Air Tight” (The Legend of Korra)",
+   "campo": "tom",
+   "atual": "M",
+   "medidas_sugerem": "A",
+   "prob": 0.84
+  },
+  {
+   "k": "sV-4mZnPw2M",
+   "nome": "Evan Call — “Mirrored Lotus” (Sousou no Frieren)",
+   "campo": "metrica",
+   "atual": "M",
+   "medidas_sugerem": "F",
+   "prob": 0.88
+  },
+  {
+   "k": "rL-ABzjvHOk",
+   "nome": "Hiroyuki Sawano — “EL○” (Shingeki no Kyojin)",
+   "campo": "metrica",
+   "atual": "M",
+   "medidas_sugerem": "F",
+   "prob": 0.7
+  },
+  {
+   "k": "c7NMfDeIMHs",
+   "nome": "Hiroyuki Sawano — “attack音D” (Shingeki no Kyojin)",
+   "campo": "metrica",
+   "atual": "M",
+   "medidas_sugerem": "F",
+   "prob": 0.77
+  },
+  {
+   "k": "BTEPejgVJPI",
+   "nome": "Kohta Yamamoto — “The Other Side of the Sea” (Shingeki no Kyojin)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.82
+  },
+  {
+   "k": "2prwsJZK6yI",
+   "nome": "Mayuko — “Ranking of Kings -Main Theme-” (Ousama Ranking)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.73
+  },
+  {
+   "k": "4CJgP6KFSew",
+   "nome": "Mayuko — “Theme of Bojji” (Ousama Ranking)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.88
+  },
+  {
+   "k": "-BVHo2aEhI8",
+   "nome": "Mayuko — “Onore no Sentaku” (Ousama Ranking)",
+   "campo": "metrica",
+   "atual": "M",
+   "medidas_sugerem": "F",
+   "prob": 0.76
+  },
+  {
+   "k": "wtMNcOYjwCA",
+   "nome": "Kevin Penkin — “Discover the Abyss” (Made in Abyss)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.85
+  },
+  {
+   "k": "uG3jlpsaTTQ",
+   "nome": "Kevin Penkin — “Mallets of Abyss” (Made in Abyss)",
+   "campo": "metrica",
+   "atual": "M",
+   "medidas_sugerem": "F",
+   "prob": 0.76
+  },
+  {
+   "k": "wFlMGyOdFEw",
+   "nome": "Kevin Penkin — “Dark Reg, Nightmare Fuel” (Made in Abyss)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.76
+  },
+  {
+   "k": "hue9-cqHBv8",
+   "nome": "Yoshihiro Ike — “Anneinokuni” (Dororo)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.82
+  },
+  {
+   "k": "FtIunmWaTQ8",
+   "nome": "Yuki Kajiura — “Symposium Magarum” (Madoka Magica)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.74
+  },
+  {
+   "k": "19r0J8c4Epg",
+   "nome": "Yuki Kajiura — “Quamobrem?” (Madoka Magica)",
+   "campo": "metrica",
+   "atual": "M",
+   "medidas_sugerem": "F",
+   "prob": 0.95
+  },
+  {
+   "k": "PPa6ouVRTtc",
+   "nome": "Yuki Kajiura — “Conturbatio” (Madoka Magica)",
+   "campo": "metrica",
+   "atual": "M",
+   "medidas_sugerem": "F",
+   "prob": 0.96
+  },
+  {
+   "k": "TKFJJbtOz7o",
+   "nome": "Kuniaki Haishima — “Bush” (Monster)",
+   "campo": "metrica",
+   "atual": "M",
+   "medidas_sugerem": "F",
+   "prob": 0.92
+  },
+  {
+   "k": "R67Xhv6U02Y",
+   "nome": "Kuniaki Haishima — “Xenia” (Monster)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.71
+  },
+  {
+   "k": "gkRwNlcZ340",
+   "nome": "Kuniaki Haishima — “Sweet home” (Monster)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.83
+  },
+  {
+   "k": "1th5QBIrMT0",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Aang Becomes Ocean” (Avatar: A Lenda de Aang)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.73
+  },
+  {
+   "k": "tqV3CS0j4ko",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “The Firebending Masters” (Avatar: A Lenda de Aang)",
+   "campo": "metrica",
+   "atual": "F",
+   "medidas_sugerem": "M",
+   "prob": 0.92
+  },
+  {
+   "k": "7LuwwJog8yA",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Good Ol' Days” (The Legend of Korra)",
+   "campo": "metrica",
+   "atual": "M",
+   "medidas_sugerem": "F",
+   "prob": 0.87
+  },
+  {
+   "k": "sV-4mZnPw2M",
+   "nome": "Evan Call — “Mirrored Lotus” (Sousou no Frieren)",
+   "campo": "md",
+   "atual": "c",
+   "medidas_sugerem": "p",
+   "prob": 0.9
+  },
+  {
+   "k": "AYMli0kZYVs",
+   "nome": "Evan Call — “From One Hero to Another” (Sousou no Frieren)",
+   "campo": "md",
+   "atual": "c",
+   "medidas_sugerem": "p",
+   "prob": 0.85
+  },
+  {
+   "k": "F1vS8zsIxNY",
+   "nome": "Evan Call — “Heart of a Hero” (Sousou no Frieren)",
+   "campo": "md",
+   "atual": "c",
+   "medidas_sugerem": "p",
+   "prob": 0.8
+  },
+  {
+   "k": "BTEPejgVJPI",
+   "nome": "Kohta Yamamoto — “The Other Side of the Sea” (Shingeki no Kyojin)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.93
+  },
+  {
+   "k": "ksDvZI9fXwU",
+   "nome": "Mayuko — “Senritsu” (Ousama Ranking)",
+   "campo": "md",
+   "atual": "c",
+   "medidas_sugerem": "p",
+   "prob": 0.87
+  },
+  {
+   "k": "wtMNcOYjwCA",
+   "nome": "Kevin Penkin — “Discover the Abyss” (Made in Abyss)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.86
+  },
+  {
+   "k": "wFlMGyOdFEw",
+   "nome": "Kevin Penkin — “Dark Reg, Nightmare Fuel” (Made in Abyss)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.89
+  },
+  {
+   "k": "FKkQwtde3Ss",
+   "nome": "Kevin Penkin — “Days in the Sun” (Made in Abyss)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.84
+  },
+  {
+   "k": "ey7DAFS7zeA",
+   "nome": "Kevin Penkin — “reBirth; Arranged” (Made in Abyss)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.74
+  },
+  {
+   "k": "hue9-cqHBv8",
+   "nome": "Yoshihiro Ike — “Anneinokuni” (Dororo)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.83
+  },
+  {
+   "k": "Ib8Um1e0KqQ",
+   "nome": "Takahiro Obata — “Ray's Retaliation” (The Promised Neverland)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.9
+  },
+  {
+   "k": "LXHPI1surgs",
+   "nome": "Takahiro Obata — “Strategy for escape” (The Promised Neverland)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.75
+  },
+  {
+   "k": "XeMVu1OYYps",
+   "nome": "Yuki Kajiura — “Decretum” (Madoka Magica)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.92
+  },
+  {
+   "k": "PPa6ouVRTtc",
+   "nome": "Yuki Kajiura — “Conturbatio” (Madoka Magica)",
+   "campo": "md",
+   "atual": "c",
+   "medidas_sugerem": "p",
+   "prob": 0.87
+  },
+  {
+   "k": "1th5QBIrMT0",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Aang Becomes Ocean” (Avatar: A Lenda de Aang)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.77
+  },
+  {
+   "k": "e63_0vG-0qs",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Roku Destroys the Temple” (Avatar: A Lenda de Aang)",
+   "campo": "md",
+   "atual": "c",
+   "medidas_sugerem": "p",
+   "prob": 0.82
+  },
+  {
+   "k": "tqV3CS0j4ko",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “The Firebending Masters” (Avatar: A Lenda de Aang)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.79
+  },
+  {
+   "k": "-DkYSnjLhUY",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Long Feng and the Dai Li” (Avatar: A Lenda de Aang)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.74
+  },
+  {
+   "k": "OqUS-rr_iiE",
+   "nome": "Jeremy Zuckerman e Benjamin Wynn — “Air Tight” (The Legend of Korra)",
+   "campo": "md",
+   "atual": "p",
+   "medidas_sugerem": "c",
+   "prob": 0.94
+  }
+ ]
+}

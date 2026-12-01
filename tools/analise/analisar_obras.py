@@ -544,8 +544,17 @@ def baixar_audio(video_id):
               "postprocessors": [{"key": "FFmpegExtractAudio", "preferredcodec": "wav", "preferredquality": "192"}],
               "postprocessor_args": {"extractaudio": ["-ac", "1", "-ar", "22050"], "ffmpeg": ["-ac", "1", "-ar", "22050"]}})
     respeitar_intervalo()
-    with yt_dlp.YoutubeDL(o) as ydl:
-        info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=True)
+    try:
+        with yt_dlp.YoutubeDL(o) as ydl:
+            info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=True)
+    except Exception as e:
+        if eh_erro_bloqueio(str(e)) or "ffmpeg" not in str(e).lower():
+            raise
+        limpar_temp(video_id)           # ffmpeg falhou no corte: tenta de novo sem recortar o trecho
+        o.pop("download_ranges", None)
+        o.pop("postprocessor_args", None)
+        with yt_dlp.YoutubeDL(o) as ydl:
+            info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=True)
     return base + ".wav", info.get("title", ""), info.get("uploader") or info.get("channel") or "", info.get("duration")
 
 
@@ -567,6 +576,12 @@ def carregar_json(c, padrao):
 def salvar_json(c, d):
     with open(c + ".tmp", "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
+    for tentativa in range(8):          # OneDrive/antivírus podem travar o arquivo por instantes (WinError 5)
+        try:
+            os.replace(c + ".tmp", c)
+            return
+        except PermissionError:
+            time.sleep(0.5 * (tentativa + 1))
     os.replace(c + ".tmp", c)
 
 
