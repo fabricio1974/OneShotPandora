@@ -269,6 +269,17 @@ kbd{font:600 .78rem var(--sans);background:var(--painel2);border:1px solid var(-
 .pad-lado button{padding:0;min-width:0;min-height:40px;border-radius:8px;background:#222d29;border:1px solid var(--linha);justify-content:center}
 .pad-lado button.on{border-color:var(--latao);color:var(--latao)}
 .pad-lado button:disabled{opacity:.35}
+.pads.fx{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:560px){.pads.fx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pad-cel.solo{grid-template-columns:minmax(0,1fr)}
+.pad-cel.solo .pad{font-size:.86rem;padding:18px 6px 26px}
+.pad-cel.solo .pad small{position:absolute;left:0;right:0;bottom:6px;font:400 .7rem var(--sans,system-ui);opacity:.75}
+.pad-cel.solo .pad-vol{width:calc(100% - 16px)}
+.pad-cel.solo.on .pad{background:#9be24f;color:#10200a}
+.pad-cel.loop .pad::after{content:"";position:absolute;right:8px;top:8px;width:10px;height:10px;border:2px solid currentColor;border-radius:50%;border-top-color:transparent;opacity:.7}
+.pads-vis{margin:0 0 12px}
+.pads-cats{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pads-cats button{min-height:36px;padding:2px 12px;font-size:.85rem}
 .pads-lado h3{margin:0 0 8px}
 @media (min-width:900px){.pads-lado{position:sticky;top:60px}}
 .pads-lado .vols{margin:10px 0}
@@ -647,7 +658,7 @@ function ambClica(k){
   if (CAM.length >= MAXC) { toast(aba === 'pads' ? 'Mesa cheia: no máximo ' + MAXC + ' pads ao mesmo tempo. Desligue um.' : 'Mixer cheio: no máximo ' + MAXC + ' camadas. Tire uma ou use “Trocar” numa camada.'); return; }
   camAdiciona(k);
 }
-function ambParar(suave){ CAM.slice().forEach(c => camTira(c, suave === true)); camAlvo = -1; ambUi(); }
+function ambParar(suave){ fxPara(); CAM.slice().forEach(c => camTira(c, suave === true)); camAlvo = -1; ambUi(); }
 /* aplica uma lista de camadas [{k,v,m}] (cena): mantém as que já tocam, troca as que sobram pelas novas, tira ou soma o resto */
 function camAplica(L){
   const ja = CAM.filter(c => L.some(x => x.k === c.k)), sobra = CAM.filter(c => !ja.includes(c)), novas = L.filter(x => !CAM.some(c => c.k === x.k));
@@ -971,6 +982,57 @@ function mixAtualiza(){
   if (!(ae && m.contains(ae) && ae.tagName === 'INPUT')) m.innerHTML = mixerInner();
   const r = $('ambRes'); if (r && AMB) r.innerHTML = ambListaHtml();
 }
+/* ---- efeitos sonoros locais (arquivos em sons/fx): toque = uma variação sorteada; ambientes longos viram loops ---- */
+let FX = null, FXERRO = false, FXG = new Map(), FXON = new Set(), FXLOOP = new Map(), FXULT = new Map(), padsVis = 'fx', fxCat = '';
+let FXVOL = 80; try { const v = +localStorage.getItem('musicrpg-fxvol'); if (v >= 0 && v <= 100 && localStorage.getItem('musicrpg-fxvol') !== null) FXVOL = v; } catch (e) {}
+function fxCarrega(){
+  if (FX || fxCarrega.p) return fxCarrega.p; FXERRO = false;
+  fxCarrega.p = fetch('catalogo/efeitos.json?v=2', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { FX = d; FXG = new Map(d.grupos.map(g => [g.id, g])); if (est && aba === 'pads') redesenha(); })
+    .catch(() => { FXERRO = true; fxCarrega.p = null; if (est && aba === 'pads') redesenha(); }); return fxCarrega.p;
+}
+const fxSrc = (g, v) => 'sons/fx/' + v.a;
+function fxMarca(gid){ document.querySelectorAll('.pad-cel[data-g="' + gid + '"]').forEach(e => { e.classList.toggle('on', FXON.has(gid)); const b = e.querySelector('.pad'); if (b) b.setAttribute('aria-pressed', String(FXON.has(gid))); }); }
+function fxSorteia(g){
+  const n = g.v.length; if (n === 1) return g.v[0]; let i, u = FXULT.get(g.id); do { i = Math.floor(Math.random() * n); } while (i === u); FXULT.set(g.id, i); return g.v[i];
+}
+function fxToca(gid){
+  const g = FXG.get(gid); if (!g) return;
+  if (g.tipo === 'ambiente') {
+    const ja = FXLOOP.get(gid);
+    if (ja) { fxParaLoop(gid, true); return; }
+    const v = fxSorteia(g), a = new Audio(fxSrc(g, v)); a.loop = true; a.volume = Math.min(1, FXVOL / 100); a.dataset.v = '100';
+    a.onerror = () => { FXLOOP.delete(gid); FXON.delete(gid); fxMarca(gid); toast('Não consegui abrir este som: ' + g.nome); };
+    FXLOOP.set(gid, a); FXON.add(gid); fxMarca(gid); a.play().catch(() => { FXLOOP.delete(gid); FXON.delete(gid); fxMarca(gid); toast('O navegador bloqueou o som. Toque de novo.'); });
+    if (aba === 'pads') redesenha(); return;
+  }
+  const v = fxSorteia(g), a = new Audio(fxSrc(g, v)); a.volume = Math.min(1, FXVOL / 100);
+  const fim = () => { FXON.delete(gid); fxMarca(gid); };
+  a.onended = fim; a.onerror = () => { fim(); toast('Não consegui abrir este som: ' + g.nome); };
+  FXON.add(gid); fxMarca(gid); a.play().catch(() => { fim(); toast('O navegador bloqueou o som. Toque de novo.'); });
+}
+function fxParaLoop(gid, redesenhar){
+  const a = FXLOOP.get(gid); if (a) { try { a.pause(); } catch (e) {} FXLOOP.delete(gid); } FXON.delete(gid); fxMarca(gid); if (redesenhar && aba === 'pads') redesenha();
+}
+function fxPara(){ [...FXLOOP.keys()].forEach(g => fxParaLoop(g)); }
+function fxAplicaVol(){ FXLOOP.forEach(a => { a.volume = Math.min(1, FXVOL / 100 * (+a.dataset.v || 100) / 100); }); }
+function padFxHtml(g){
+  const on = FXON.has(g.id), loop = g.tipo === 'ambiente', a = FXLOOP.get(g.id), v = a ? +a.dataset.v : 100;
+  return '<div class="pad-cel solo' + (on ? ' on' : '') + (loop ? ' loop' : '') + '" data-g="' + esc(g.id) + '"><button type="button" class="pad" data-a="fxToca" data-g="' + esc(g.id) + '" aria-pressed="' + on + '" aria-label="' + esc(g.nome + (loop ? ' (loop: toque para ligar e desligar)' : ' (' + g.v.length + (g.v.length > 1 ? ' variações' : ' variação') + ')')) + '"><i class="led" aria-hidden="true"></i><b>' + esc(g.nome) + '</b><small>' + (loop ? 'loop' : g.v.length > 1 ? g.v.length + ' variações' : '') + '</small></button>' +
+    (loop && on ? '<input type="range" class="fxvol pad-vol" data-g="' + esc(g.id) + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume: ' + esc(g.nome) + '">' : '') + '</div>';
+}
+function padsFxGrade(){
+  if (!FX) return FXERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os efeitos.</b><span>Verifique a conexão.</span><button type="button" data-a="fxRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando efeitos"><i></i><i></i><i></i></div>';
+  const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean);
+  const cats = []; FX.grupos.forEach(g => { if (!cats.includes(g.cat)) cats.push(g.cat); });
+  const L = FX.grupos.filter(g => (!fxCat || g.cat === fxCat) && (!q.length || q.every(w => norm(g.cat + ' ' + g.nome).includes(w))));
+  return '<div class="pads-cats" role="group" aria-label="Categoria de efeitos"><button type="button" data-a="fxCat" data-c="" aria-pressed="' + (!fxCat) + '">Todos</button>' + cats.map(c => '<button type="button" data-a="fxCat" data-c="' + esc(c) + '" aria-pressed="' + (fxCat === c) + '">' + esc(c) + '</button>').join('') + '</div>' +
+    '<div class="pads fx">' + (L.length ? L.map(padFxHtml).join('') : '<div class="vazio" style="grid-column:1/-1">Nenhum efeito encontrado.</div>') + '</div>';
+}
+function fxCreditos(){
+  if (!FX) return ''; const f = FX.fontes || {}, pk = Object.keys(f).filter(k => !k.startsWith('fs-')), fs = Object.keys(f).filter(k => k.startsWith('fs-'));
+  return '<details class="tiradas"><summary>Créditos dos sons (CC0)</summary><div class="dica" style="margin:8px 0 0">' + pk.map(k => '<div class="lin"><span>' + esc(f[k].autor) + (f[k].conferir ? ' · <b>licença a conferir</b>' : '') + '</span><a href="' + esc(f[k].url) + '" target="_blank" rel="noopener" style="color:var(--latao)">página</a></div>').join('') +
+    (fs.length ? '<p style="margin:8px 0 4px">Freesound (licença CC0 conferida na API):</p>' + fs.map(k => '<div class="lin"><span>' + esc(f[k].nome) + ' · ' + esc(f[k].autor) + '</span><a href="' + esc(f[k].url) + '" target="_blank" rel="noopener" style="color:var(--latao)">página</a></div>').join('') : '') + '</div></details>';
+}
 function padHtml(x, rot){
   const c = CAM.find(y => y.k === x.k), on = !!c, fav = est.ambFav.includes(x.k);
   const cls = 'pad-cel' + (on ? ' on' : '') + (on && !c.tocando && !c.mudo ? ' carr' : '') + (on && c.mudo ? ' mudo' : '');
@@ -989,14 +1051,18 @@ function padsGrade(){
 }
 function padsLado(){
   const n = CAM.length, um = est.ambModo === 'um';
-  const modo = '<div class="seg modo" style="margin:0" role="group" aria-label="Ao tocar um pad">' + [['add', 'Somar'], ['um', 'Só um']].map(m => '<button type="button" data-a="ambModo" data-m="' + m[0] + '" aria-pressed="' + ((m[0] === 'um') === um) + '">' + m[1] + '</button>').join('') + '</div>';
-  return '<h3>Mesa de som <span class="chip">' + n + ' de ' + MAXC + '</span></h3>' + modo +
-    '<div class="vols"><label>' + ic('leaf') + '<span style="min-width:72px">Geral</span><input type="range" id="ambvol" min="0" max="100" value="' + est.ambVol + '" style="--p:' + est.ambVol + '%" aria-label="Volume geral dos pads"></label></div>' +
-    '<div class="acoes" style="margin:0 0 10px"><button type="button" data-a="ambParar"' + (n ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div>' + presetsHtml();
+  const modo = '<div class="seg modo" style="margin:0" role="group" aria-label="Ao tocar um pad de ambiente">' + [['add', 'Somar'], ['um', 'Só um']].map(m => '<button type="button" data-a="ambModo" data-m="' + m[0] + '" aria-pressed="' + ((m[0] === 'um') === um) + '">' + m[1] + '</button>').join('') + '</div>';
+  const nloop = FXLOOP.size;
+  return '<h3>Mesa de som <span class="chip">' + n + ' de ' + MAXC + '</span></h3>' + (padsVis === 'amb' ? modo : '') +
+    '<div class="vols">' + (padsVis === 'amb' ? '<label>' + ic('leaf') + '<span style="min-width:72px">Ambientes</span><input type="range" id="ambvol" min="0" max="100" value="' + est.ambVol + '" style="--p:' + est.ambVol + '%" aria-label="Volume geral dos ambientes"></label>' : '') +
+    '<label>' + ic('volume-2') + '<span style="min-width:72px">Efeitos</span><input type="range" id="fxvolG" min="0" max="100" value="' + FXVOL + '" style="--p:' + FXVOL + '%" aria-label="Volume geral dos efeitos"></label></div>' +
+    '<div class="acoes" style="margin:0 0 10px"><button type="button" data-a="ambParar"' + (n || nloop ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div>' + (padsVis === 'amb' ? presetsHtml() : '') + fxCreditos();
 }
+function padsConteudo(){ return padsVis === 'fx' ? padsFxGrade() : (AMB ? padsGrade() : (AMBERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os ambientes.</b><span>Verifique a conexão.</span><button type="button" data-a="ambRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando pads"><i></i><i></i><i></i></div>')); }
 function padsHtml(){
-  if (!AMB) return AMBERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os ambientes.</b><span>Verifique a conexão.</span><button type="button" data-a="ambRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando pads"><i></i><i></i><i></i></div>';
-  return '<div class="pads-wrap"><div><div class="barra"><input type="search" id="ambBusca" placeholder="Buscar pad (chuva, fogo…)" aria-label="Buscar pads" value="' + esc(ambBuscaTxt) + '"><button type="button" class="tg" data-a="ambSoFav" aria-pressed="' + ambSoFav + '">' + ic('star') + 'Só favoritos</button></div><div id="ambRes">' + padsGrade() + '</div></div><aside class="card pads-lado" id="mixer">' + padsLado() + '</aside></div>';
+  fxCarrega();
+  const vis = '<div class="seg pads-vis" role="group" aria-label="Tipo de pad">' + [['fx', 'Efeitos'], ['amb', 'Ambientes (YouTube)']].map(m => '<button type="button" data-a="padsVis" data-v="' + m[0] + '" aria-pressed="' + (padsVis === m[0]) + '">' + m[1] + '</button>').join('') + '</div>';
+  return '<div class="pads-wrap"><div>' + vis + '<div class="barra"><input type="search" id="ambBusca" placeholder="Buscar pad (porta, espada, chuva…)" aria-label="Buscar pads" value="' + esc(ambBuscaTxt) + '">' + (padsVis === 'amb' ? '<button type="button" class="tg" data-a="ambSoFav" aria-pressed="' + ambSoFav + '">' + ic('star') + 'Só favoritos</button>' : '') + '</div><div id="ambRes">' + padsConteudo() + '</div></div><aside class="card pads-lado" id="mixer">' + padsLado() + '</aside></div>';
 }
 function cenHtml(){
   if (!AMB) return AMBERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os ambientes.</b><span>Verifique a conexão. Suas músicas e cenas continuam funcionando.</span><button type="button" data-a="ambRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando ambientes"><i></i><i></i><i></i></div>';
@@ -1373,7 +1439,9 @@ document.addEventListener('input', ev => {
   if (t.id === 'vol' || t.id === 'cvol') { setVol(+t.value); t.style.setProperty('--p', t.value + '%'); }
   else if (t.id === 'ambvol' || t.id === 'cambvol') { est.ambVol = +t.value; t.style.setProperty('--p', t.value + '%'); CAM.forEach(aplicaVolCam); salva(); const o = $(t.id === 'ambvol' ? 'cambvol' : 'ambvol'); if (o) { o.value = est.ambVol; o.style.setProperty('--p', est.ambVol + '%'); } }
   else if (t.classList && t.classList.contains('camvol')) { const c = camDe(+t.dataset.i); if (c) { c.vol = +t.value; t.style.setProperty('--p', t.value + '%'); aplicaVolCam(c); } }
-  else if (t.id === 'ambBusca') { ambBuscaTxt = t.value; $('ambRes').innerHTML = aba === 'pads' ? padsGrade() : ambListaHtml(); }
+  else if (t.id === 'ambBusca') { ambBuscaTxt = t.value; $('ambRes').innerHTML = aba === 'pads' ? padsConteudo() : ambListaHtml(); }
+  else if (t.id === 'fxvolG') { FXVOL = +t.value; t.style.setProperty('--p', t.value + '%'); try { localStorage.setItem('musicrpg-fxvol', String(FXVOL)); } catch (e) {} fxAplicaVol(); }
+  else if (t.classList && t.classList.contains('fxvol')) { const a = FXLOOP.get(t.dataset.g); if (a) { a.dataset.v = t.value; t.style.setProperty('--p', t.value + '%'); fxAplicaVol(); } }
   else if (t.id === 'seek') { t.dataset.arrasta = '1'; t.style.setProperty('--p', (t.max > 0 ? t.value / t.max * 100 : 0) + '%'); $('tAtual').textContent = fmt(+t.value); }
   else if (t.id === 'busca') { busca = t.value; buscaTudo = false; clearTimeout(tBusca); tBusca = setTimeout(() => { const r = $('res'); if (r && aba === 'mus') r.innerHTML = resultadoMus(); }, 90); }
 });
@@ -1437,6 +1505,10 @@ function clique(ev){
   else if (a === 'excluirPasta') { if (confirma !== b.dataset.p) { confirma = b.dataset.p; desenha(); } else { est.pastas = est.pastas.filter(p => p.id !== b.dataset.p); est.abertas = est.abertas.filter(x => x !== b.dataset.p); confirma = ''; if (atual && atual.ctx === b.dataset.p) pararTudo(); salva(); desenha(); } }
   else if (a === 'favPl') { const i = est.fav.indexOf(atual.k); if (i < 0) est.fav.push(atual.k); else est.fav.splice(i, 1); salva(); aoMudar(); if (aba === 'mesa') desenha(); }
   else if (a === 'amb') ambClica(k);
+  else if (a === 'fxToca') fxToca(b.dataset.g);
+  else if (a === 'fxCat') { fxCat = b.dataset.c || ''; desenha(); }
+  else if (a === 'fxRetry') { fxCarrega.p = null; fxCarrega(); desenha(); }
+  else if (a === 'padsVis') { padsVis = b.dataset.v === 'amb' ? 'amb' : 'fx'; ambBuscaTxt = ''; fxCat = ''; desenha(); }
   else if (a === 'ambFav') { const i = est.ambFav.indexOf(k); if (i < 0) { if (est.ambFav.length >= 100) { toast('Limite de 100 ambientes favoritos.'); return; } est.ambFav.push(k); } else est.ambFav.splice(i, 1); salva(); desenha(); }
   else if (a === 'ambSoFav') { ambSoFav = !ambSoFav; desenha(); }
   else if (a === 'ambModo') { est.ambModo = b.dataset.m === 'um' ? 'um' : 'add'; salva(); desenha(); }

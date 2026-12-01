@@ -11,7 +11,7 @@ Site de música e sons para mesa de RPG medieval. As músicas e os ambientes toc
 - **Músicas**: lista por tipo de cena, emoção ou temática; busca; filtros de combate/tranquila; "Só instrumental".
 - **Pastas**: suas pastas e as Favoritas. Estrela numa música para guardá-la; adicione música do YouTube por link.
 - **Ambientes**: mixer de até 4 camadas (chuva + taverna + fogo...). Volume por camada, mudo, trocar, tirar. **Presets do mixer** guardam só as camadas, sem música.
-- **Pads**: mesa de som em grade. Cada pad é um ambiente: toque para ligar (verde) ou desligar (cinza). Dentro do pad fica o volume; ao lado, silenciar e favoritar. Até 4 ao mesmo tempo. Ao lado (ou embaixo, no celular) ficam o volume geral, "Parar tudo" e os presets.
+- **Pads**: mesa de som em grade, com dois modos. **Efeitos** (sons guardados no próprio site: espadas, portas, passos, criaturas, magia, impactos…): toque no pad para tocar; cada toque sorteia uma variação diferente. Os pads de "Ambientes e sons longos" (taverna, chuva, caverna…) ficam em repetição até você tocar de novo, com volume próprio. Use a busca e as categorias para achar rápido; o volume dos efeitos e o "Parar tudo" ficam ao lado (ou embaixo, no celular). **Ambientes (YouTube)**: cada pad é um ambiente; toque para ligar/desligar, volume dentro do pad, estrela para favoritar, até 4 ao mesmo tempo. Os créditos dos sons (CC0) ficam em "Créditos dos sons".
 - **Cenas**: música + ambientes + volumes salvos com um nome. Um toque aplica. Há 8 cenas prontas medievais (Taverna, Estrada, Combate, Masmorra, Cidade, Floresta, Cripta, Batalha final); foram escolhidas pelo nome, sem ouvir, então troque o que não combinar.
 
 ## Cenas

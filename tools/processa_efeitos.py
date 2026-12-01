@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Converte e organiza os efeitos sonoros CC0 do Music RPG.
+
+Entrada  (pastas já extraídas):
+  --pacotes  pasta com uma subpasta por pacote baixado (sword_-_starninjas, kenney_rpg-audio, ...)
+  --freesound  pasta sons_cc0 (MP3 + sons.json gerados por baixar_cc0.py)
+Saída:
+  <saida>/musicrpg/sons/fx/*.mp3         (efeitos curtos: mono, sem silêncio nas pontas, pico em cerca de -3 dB)
+  <saida>/musicrpg/catalogo/efeitos.json (grupos = pads; cada grupo tem várias variações que sorteiam ao tocar)
+Precisa do ffmpeg. Pode rodar de novo: apaga e refaz a pasta fx.
+"""
+import os, re, sys, json, glob, shutil, argparse, subprocess
+
+# ---- grupos (pads) ---------------------------------------------------------------------------------------
+# id: (nome, categoria)
+G = {
+ 'espada-golpe':('Golpe de espada','Combate'), 'espada-choque':('Espadas se chocando','Combate'), 'espada-sacar':('Sacar a espada','Combate'),
+ 'espada-ar':('Espada cortando o ar','Combate'), 'faca':('Faca: sacar e cortar','Combate'), 'soco':('Soco','Combate'),
+ 'armadura':('Armadura e cota de malha','Combate'), 'placa':('Armadura de placa batendo','Combate'),
+ 'metal-leve':('Metal batendo (leve)','Impactos'), 'metal-medio':('Metal batendo (médio)','Impactos'), 'metal-pesado':('Metal batendo (pesado)','Impactos'),
+ 'madeira-impacto':('Madeira batendo','Impactos'), 'tabua':('Tábua batendo','Impactos'), 'vidro':('Vidro batendo e quebrando','Impactos'),
+ 'pancada':('Pancada abafada','Impactos'), 'lata':('Lata batendo','Impactos'), 'impacto-leve':('Impacto leve','Impactos'),
+ 'sino':('Sino pesado','Impactos'), 'picareta':('Picareta na rocha','Impactos'),
+ 'porta':('Porta abrindo e fechando','Portas e passagens'), 'rangido':('Rangido de madeira','Portas e passagens'), 'trinco':('Trinco, fecho e chave','Portas e passagens'),
+ 'passos-botas':('Passos (botas)','Passos'), 'passos-madeira':('Passos na madeira','Passos'), 'passos-pedra':('Passos na pedra','Passos'),
+ 'passos-grama':('Passos na grama','Passos'), 'passos-neve':('Passos na neve','Passos'), 'passos-tapete':('Passos no tapete','Passos'),
+ 'livro':('Livro (abrir, folhear, fechar)','Objetos'), 'tecido':('Tecido e cinto','Objetos'), 'couro':('Couro','Objetos'),
+ 'moedas':('Moedas','Objetos'), 'panela':('Panela de metal','Objetos'), 'contas':('Contas','Objetos'), 'metal-pequeno':('Metal tilintando','Objetos'), 'madeira-pequena':('Madeira pequena','Objetos'),
+ 'magia':('Magia','Magia e poções'), 'pocao':('Garrafa e poção borbulhando','Magia e poções'),
+ 'cr-besouro':('Besouro gigante','Criaturas'), 'cr-gigante':('Gigante','Criaturas'), 'cr-fera':('Fera gutural','Criaturas'), 'cr-ogro':('Ogro','Criaturas'),
+ 'cr-sombra':('Sombra','Criaturas'), 'cr-gosma':('Gosma','Criaturas'), 'cr-diversas':('Criaturas diversas','Criaturas'),
+}
+# pacote -> lista de (regex no caminho relativo, grupo)
+PACOTES = {
+ 'sword_-_starninjas': dict(autor='StarNinjas', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes', r=[(r'.', 'espada-golpe')]),
+ 'sword_clash_-_starninjas': dict(autor='StarNinjas', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes', r=[(r'.', 'espada-choque')]),
+ 'kenney_rpg-audio': dict(autor='Kenney (kenney.nl)', lic='CC0 (License.txt do pacote)', url='https://kenney.nl/assets/rpg-audio', r=[
+   (r'book', 'livro'), (r'chop|knifeSlice|drawKnife', 'faca'), (r'cloth|beltHandle', 'tecido'), (r'creak', 'rangido'), (r'door', 'porta'),
+   (r'Leather', 'couro'), (r'footstep', 'passos-botas'), (r'Coins', 'moedas'), (r'metalClick|metalLatch', 'trinco'), (r'metalPot', 'panela')]),
+ 'kenney_impact-sounds': dict(autor='Kenney (kenney.nl)', lic='CC0 (License.txt do pacote)', url='https://kenney.nl/assets/impact-sounds', r=[
+   (r'footstep_carpet', 'passos-tapete'), (r'footstep_concrete', 'passos-pedra'), (r'footstep_grass', 'passos-grama'), (r'footstep_snow', 'passos-neve'), (r'footstep_wood', 'passos-madeira'),
+   (r'impactBell', 'sino'), (r'impactGlass', 'vidro'), (r'impactMetal_light', 'metal-leve'), (r'impactMetal_medium', 'metal-medio'), (r'impactMetal_heavy', 'metal-pesado'),
+   (r'impactMining', 'picareta'), (r'impactPlank', 'tabua'), (r'impactPlate', 'placa'), (r'impactPunch', 'soco'), (r'impactSoft', 'pancada'),
+   (r'impactTin', 'lata'), (r'impactWood', 'madeira-impacto'), (r'impactGeneric', 'impacto-leve')]),
+ 'rpg_sound_pack': dict(autor='artisticdude (OpenGameArt)', lic='CC0 segundo a anotação da curadoria; CONFERIR na página', url='https://opengameart.org/content/rpg-sound-pack', aviso=True, r=[
+   (r'battle/swing', 'espada-ar'), (r'battle/sword-unsheathe', 'espada-sacar'), (r'battle/(magic|spell)', 'magia'),
+   (r'NPC/beetle', 'cr-besouro'), (r'NPC/giant', 'cr-gigante'), (r'NPC/gutteral', 'cr-fera'), (r'NPC/ogre', 'cr-ogro'), (r'NPC/shade', 'cr-sombra'), (r'NPC/slime', 'cr-gosma'), (r'NPC/misc', 'cr-diversas'),
+   (r'inventory/(armor|chainmail)', 'armadura'), (r'inventory/beads', 'contas'), (r'inventory/(bottle|bubble)', 'pocao'), (r'inventory/cloth', 'tecido'),
+   (r'inventory/coin', 'moedas'), (r'inventory/metal', 'metal-pequeno'), (r'inventory/wood', 'madeira-pequena'), (r'world/door', 'porta')]),
+}
+# categorias da lista CC0 do Freesound -> (id do grupo, nome, categoria)  [as que não estão aqui viram grupo próprio]
+FS_MAP = {
+ 'Espadas se chocando':'espada-choque', 'Porta madeira/ferro/portao':'porta', 'Chave na fechadura':'trinco', 'Passos pedra':'passos-pedra',
+ 'Pocao borbulhando':'pocao', 'Sino / gongo':'sino', 'Magia (varias)':'magia', 'Magia raio':'magia',
+}
+# nome de exibição e categoria dos grupos que só existem no Freesound
+FS_NOMES = {
+ 'Flecha': ('Flecha cortando o ar', 'Combate'), 'Lobo uivando': ('Lobo uivando', 'Criaturas'), 'Cavalo': ('Cavalo relinchando', 'Criaturas'),
+ 'Rugido de dragao / monstro': ('Rugido de dragão', 'Criaturas'), 'Bau abrindo': ('Baú abrindo', 'Objetos'), 'Pergaminho': ('Pergaminho desenrolando', 'Objetos'),
+ 'Explosao': ('Explosão', 'Impactos'), 'Desmoronamento': ('Desmoronamento de pedras', 'Impactos'), 'Magia cura': ('Magia de cura', 'Magia e poções'),
+ 'Magia fogo': ('Magia de fogo', 'Magia e poções'), 'Passos cascalho/lama': ('Passos no cascalho', 'Passos'), 'Passos neve': ('Passos na neve (longo)', 'Passos'),
+}
+
+def slug(t): return re.sub(r'[^a-z0-9]+', '-', re.sub(r'[áàâãä]', 'a', re.sub(r'[éèêë]', 'e', re.sub(r'[íì]', 'i', re.sub(r'[óòôõ]', 'o', re.sub(r'[úù]', 'u', t.lower().replace('ç', 'c'))))))).strip('-')
+
+def sh(cmd):
+    return subprocess.run(cmd, capture_output=True, text=True)
+
+def pico(path):
+    r = sh(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'volumedetect', '-f', 'null', '-'])
+    m = re.search(r'max_volume:\s*(-?[\d.]+) dB', r.stderr)
+    return float(m.group(1)) if m else 0.0
+
+def garante_pico(cmd_com_ganho_extra, dst):
+    """O MP3 pode estourar o pico do limitador (transientes). Enquanto passar de -1 dB, recodifica com 3 dB a menos (até 5 vezes)."""
+    extra = 0.0
+    for _ in range(5):
+        if pico(dst) <= -1.0: break
+        extra -= 3.0; sh(cmd_com_ganho_extra(extra))
+    return pico(dst)
+
+def converte(src, dst):
+    """mono, tira silêncio das pontas, normaliza o pico (cerca de -3 dB após o MP3), MP3 VBR."""
+    trim = 'silenceremove=start_periods=1:start_threshold=-50dB'
+    f0 = f'{trim},areverse,{trim},areverse'
+    r = sh(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-ac', '1', '-af', f0 + ',volumedetect', '-f', 'null', '-'])
+    m = re.search(r'max_volume:\s*(-?[\d.]+) dB', r.stderr)
+    ganho = max(-6.0, min(24.0, -4.5 - float(m.group(1)))) if m else 0.0
+    r = sh(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-ac', '1', '-ar', '44100', '-af', f0 + f',volume={ganho:.2f}dB,alimiter=limit=0.6:level=disabled', '-c:a', 'libmp3lame', '-q:a', '5', dst])
+    if r.returncode or not os.path.exists(dst) or os.path.getsize(dst) < 500: return None
+    garante_pico(lambda ex: ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-ac', '1', '-ar', '44100', '-af', f0 + f',volume={ganho + ex:.2f}dB,alimiter=limit=0.6:level=disabled', '-c:a', 'libmp3lame', '-q:a', '5', dst], dst)
+    d = sh(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst]).stdout.strip()
+    return round(float(d), 2) if d else None
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--pacotes', required=True); ap.add_argument('--freesound'); ap.add_argument('--saida', required=True)
+    a = ap.parse_args()
+    fx = os.path.join(a.saida, 'musicrpg', 'sons', 'fx'); shutil.rmtree(fx, ignore_errors=True); os.makedirs(fx)
+    grupos, fontes, falhas, sem_regra, ignorados_fs = {}, {}, [], [], []
+    def add(gid, nome, cat, tipo, arq, dur, fonte, extra=None):
+        g = grupos.setdefault(gid, {'id': gid, 'nome': nome, 'cat': cat, 'tipo': tipo, 'v': []})
+        v = {'a': arq, 'd': dur, 'f': fonte}; v.update(extra or {}); g['v'].append(v)
+    cont = {}   # contador por grupo, global (dois pacotes podem alimentar o mesmo grupo)
+    for pk, cfg in PACOTES.items():
+        base = os.path.join(a.pacotes, pk); fontes[pk] = {k: cfg[k] for k in ('autor', 'lic', 'url') if k in cfg}
+        if cfg.get('aviso'): fontes[pk]['conferir'] = True
+        arqs = sorted(p for p in glob.glob(base + '/**/*', recursive=True) if re.search(r'\.(ogg|wav|mp3)$', p, re.I) and '__MACOSX' not in p)
+        if not arqs: print('AVISO: pacote vazio ou ausente:', pk); continue
+        for p in arqs:
+            rel = os.path.relpath(p, base).replace('\\', '/')
+            gid = next((g for rx, g in cfg['r'] if re.search(rx, rel)), None)
+            if not gid: sem_regra.append(pk + '/' + rel); continue
+            cont[gid] = cont.get(gid, 0) + 1
+            nome_arq = f'{gid}-{cont[gid]:02d}.mp3'; dur = converte(p, os.path.join(fx, nome_arq))
+            if dur is None: falhas.append(pk + '/' + rel); continue
+            add(gid, G[gid][0], G[gid][1], 'efeito', nome_arq, dur, pk)
+    if a.freesound and os.path.exists(os.path.join(a.freesound, 'sons.json')):
+        man = json.load(open(os.path.join(a.freesound, 'sons.json'), encoding='utf-8'))
+        for sid, m in man.items():
+            p = os.path.join(a.freesound, m['arquivo'])
+            if not os.path.exists(p): continue
+            gid = FS_MAP.get(m['cat']) or 'fs-' + slug(m['cat'])
+            if gid in G: nome, cat = G[gid]
+            elif m['cat'] in FS_NOMES: nome, cat = FS_NOMES[m['cat']]
+            else: nome, cat = m['cat'], 'Ambientes e sons longos' if m['sub'] == 'ambiente' else 'Outros efeitos'
+            amb = m['sub'] == 'ambiente'
+            if not amb and m['dur'] > 15: ignorados_fs.append(sid + ' (efeito longo demais: %.0fs)' % m['dur']); continue
+            nome_arq = f'fs-{sid}.mp3'; dst = os.path.join(fx, nome_arq)
+            if amb:   # ambiente: nivela pelo volume médio (sem cortar as pontas, para não quebrar o loop), mono, limita o pico
+                r0 = sh(['ffmpeg', '-hide_banner', '-nostats', '-i', p, '-ac', '1', '-af', 'volumedetect', '-f', 'null', '-'])
+                mm = re.search(r'mean_volume:\s*(-?[\d.]+) dB', r0.stderr)
+                ganho = max(-10.0, min(16.0, -24.0 - float(mm.group(1)))) if mm else 0.0
+                r = sh(['ffmpeg', '-y', '-v', 'error', '-i', p, '-ac', '1', '-ar', '44100', '-af', f'volume={ganho:.2f}dB,alimiter=limit=0.7:level=disabled', '-c:a', 'libmp3lame', '-q:a', '5', dst])
+                dur = m['dur'] if r.returncode == 0 else None
+                if dur: garante_pico(lambda ex: ['ffmpeg', '-y', '-v', 'error', '-i', p, '-ac', '1', '-ar', '44100', '-af', f'volume={ganho + ex:.2f}dB,alimiter=limit=0.7:level=disabled', '-c:a', 'libmp3lame', '-q:a', '5', dst], dst)
+            else: dur = converte(p, dst)
+            if dur is None: falhas.append('fs-' + sid); continue
+            fontes['fs-' + sid] = {'autor': m['autor'], 'lic': m['licenca'], 'url': m['url'], 'nome': m['nome']}
+            add(gid, nome, cat, 'ambiente' if amb else 'efeito', nome_arq, dur, 'fs-' + sid)
+    ordem = ['Combate', 'Criaturas', 'Portas e passagens', 'Passos', 'Objetos', 'Impactos', 'Magia e poções', 'Outros efeitos', 'Ambientes e sons longos']
+    L = sorted(grupos.values(), key=lambda g: (ordem.index(g['cat']) if g['cat'] in ordem else 99, g['nome']))
+    cat = {'versao': 1, 'grupos': L, 'fontes': fontes}
+    os.makedirs(os.path.join(a.saida, 'musicrpg', 'catalogo'), exist_ok=True)
+    json.dump(cat, open(os.path.join(a.saida, 'musicrpg', 'catalogo', 'efeitos.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    tam = sum(os.path.getsize(os.path.join(fx, f)) for f in os.listdir(fx))
+    print(f'{len(L)} grupos, {sum(len(g["v"]) for g in L)} arquivos, {tam/1e6:.1f} MB')
+    for g in L: print(f'  {g["cat"][:18]:18} {g["nome"][:42]:42} {len(g["v"])}')
+    if ignorados_fs: print('Freesound ignorados:', ignorados_fs)
+    if sem_regra: print('sem regra (ignorados):', len(sem_regra), sem_regra[:6])
+    if falhas: print('FALHAS de conversão:', falhas)
+
+if __name__ == '__main__':
+    main()
