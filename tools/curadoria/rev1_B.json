@@ -1,0 +1,43 @@
+{
+ "resumo": {
+  "ok": 90,
+  "remover": 1,
+  "ajustar": 2,
+  "trocar_link": 0,
+  "nota": "93 entradas (92 ids unicos; ParIMYd-QV0 aparece em t-mj e t-usb). Os 92 ids: status OK, playableInEmbed true, titulo/artista batem com o nome, duracoes batem e ficam entre 1:30 e 12 min (menor: Doc Watson 92 s). NADA FOI OUVIDO: voc e clima foram inferidos de titulo, descricao, canal e conhecimento previo."
+ },
+ "itens": [
+  {
+   "id": "wwbakPVo3p0",
+   "nome": "Gugak Broadcasting — Jongmyo Jeryeak: Botaepyeong",
+   "veredito": "remover",
+   "motivo": "A descricao do proprio video diz que Jongmyo Jeryeak e 'instrumental, canto e danca'; Botaepyeong (Huimun, Gimyeong, Guiin) e executado com coro cantado em texto classico. Isso contraria a regra do plano (ritual: so instrumental) e voc=0 esta provavelmente errado. Se o curador quiser manter a vibe ritual coreana, ha Sujecheon e Park Jiha no grupo. Alternativa: manter com voc=1, mas viola a regra.",
+   "confianca": "media"
+  },
+  {
+   "id": "xBXAAJ9gRyw",
+   "nome": "Tlen Huicani — El Colás (son jarocho)",
+   "veredito": "ajustar",
+   "voc": 1,
+   "motivo": "Faixa auto-gerada do album 'Pasion Jarocha' de um grupo vocal; El Colas e um son de versos cantados (zapateado, arpa e jaranas com voz). Nada indica versao instrumental. Marcar voc=1 ou remover; o plano ja avisa que son jarocho e muito vocal. Resto (em alegria, RMM, t-mj) e plausivel.",
+   "confianca": "media"
+  },
+  {
+   "id": "ParIMYd-QV0",
+   "nome": "Ry Cooder — Paris, Texas (aparece em t-mj e t-usb)",
+   "veredito": "ajustar",
+   "grupo_novo": "t-usb",
+   "cena": "LMF",
+   "motivo": "Mesma faixa com cenas diferentes (t-mj LMF, t-usb LMM). Slide sustentado e legato, portanto F (fluido) e nao M (marcado); unificar em LMF. Instrumental, ok no restante. Observacao: guitarra eletrica de trilha de 1984, anacronica para fantasia; usar so em cenas de deserto/faroeste.",
+   "confianca": "baixa"
+  }
+ ],
+ "observacoes_sem_veredito": [
+  "ca-bENUU-4Q (King Porter Stomp 1926): reupload de canal de terceiros, audio historico com ruido; conf baixa do curador procede, mas titulo/duracao conferem.",
+  "BtSvP51NUVo (Scotty Fitzgerald 1956): reupload (Golden Age Media), gravacao mono com ruido; aceitavel como 'som de epoca'.",
+  "VD6izVzuIkU Green Onions e 4uMbtfOWcaE Hide Away: orgao/guitarra eletrica anacronicos para fantasia medieval; plano ja os lista como emblematicos, manter so para cena moderna/cidade.",
+  "-uaYJO48Qu8 Petite Fleur: gravacao francesa de 1952, tom 'lounge' leve; segura como cidade-porto.",
+  "gcA2HRRvxxE Las Chiapanecas: artista generico 'Marimba' de coletanea (15 Exitos); instrumental provavel, procedencia fraca.",
+  "OwfGtvZ4_Ho La Bikina: upload pessoal; titulo diz instrumental, nao verificado."
+ ]
+}

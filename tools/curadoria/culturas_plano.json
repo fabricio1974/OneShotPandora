@@ -1,0 +1,4229 @@
+{
+ "versao": 1,
+ "gerado_em": "2026-12-01",
+ "objetivo": "Ampliar a visão 'tema' do Music RPG com culturas/regiões do mundo: músicas ESTEREOTIPADAS, instrumentais, tradicionais, de YouTube, sem áudio de IA.",
+ "regras_de_curadoria": [
+  "Somente links do YouTube; nenhuma faixa gerada por IA (descartar canais de 'ambient/relaxing' sem autoria)",
+  "Preferir instrumental; voz só se for vocalise/coro sem palavras e marcada voc=1",
+  "Preferir intérpretes nomeados e gravações de selo/arquivo; evitar 'Xxx music for sleeping/study'",
+  "Instrumentos tradicionais > pop moderno: sintetizadores só quando o artista é referência (Kitarō, Vangelis)",
+  "Fantasia: preferir o que soa atemporal; marcar anacrônicos (blues, jazz, reggae, tango) como 'cidade/porto/moderno'",
+  "Não repetir faixas já no catálogo (checar 'k' do YouTube em faixas[]; uma faixa pode estar em mais de um grupo via 'tm')",
+  "Cada faixa recebe tm=[id do grupo sem 't-'] além dos campos de cena/emoção já usados (cena, em, md, voc)",
+  "Música ritual/religiosa viva (candomblé, vodou, sufi, Tibete, Jongmyo): só instrumental, uso respeitoso; sem cantos sagrados"
+ ],
+ "categorias_novas": [
+  {
+   "id": "tc-br",
+   "nome": "Brasil",
+   "sub": "Samba, Nordeste, sertão e raízes afro",
+   "hue": 130
+  },
+  {
+   "id": "tc-na",
+   "nome": "América do Norte",
+   "sub": "Apalaches, Nova Orleans, Canadá e povos nativos",
+   "hue": 220
+  },
+  {
+   "id": "tc-la",
+   "nome": "América Latina e Caribe",
+   "sub": "Tango, Andes, Mesoamérica e ilhas",
+   "hue": 15
+  },
+  {
+   "id": "tc-af",
+   "nome": "África",
+   "sub": "Kora, mbira, Etiópia, Magrebe e Nilo",
+   "hue": 30
+  },
+  {
+   "id": "tc-as",
+   "nome": "Ásia e Sudeste Asiático",
+   "sub": "Coreia, Japão tradicional, gamelão e Himalaia",
+   "hue": 345
+  },
+  {
+   "id": "tc-me",
+   "nome": "Oriente Médio e Cáucaso",
+   "sub": "Anatólia, Pérsia, duduk e klezmer",
+   "hue": 50
+  },
+  {
+   "id": "tc-oc",
+   "nome": "Oceania e Pacífico",
+   "sub": "Didgeridoo, ukulele e tambores polinésios",
+   "hue": 185
+  },
+  {
+   "id": "tc-eu",
+   "nome": "Europa (lacunas)",
+   "sub": "Portugal, Gales, Bretanha, Báltico e Polônia",
+   "hue": 140
+  }
+ ],
+ "observacoes_de_estrutura": [
+  "Os 15 grupos 'Lugares e culturas' existentes ficam em tc-fr; os grupos novos entram em categorias regionais novas (tc-br, tc-na, tc-la, tc-af, tc-as, tc-me, tc-oc, tc-eu).",
+  "9 grupos existentes recebem REFORÇO (tipo=reforco): t-br, t-cn, t-mx, t-ia, t-ar, t-es, t-cig, t-gr, t-ca; não criar id novo, apenas somar faixas.",
+  "Sugestão de revisão (rodada 3): renomear t-mx para 'México' e mover tango para t-ag; renomear t-br para 'Choro e violão brasileiro'.",
+  "Japão: t-jp tem 46 faixas misturando anime/games; o grupo t-jt é o 'tradicional' complementar."
+ ],
+ "rodadas": {
+  "1": [
+   "t-bsb",
+   "t-bne",
+   "t-bcp",
+   "t-br",
+   "t-ao",
+   "t-ae",
+   "t-as",
+   "t-mg",
+   "t-jt",
+   "t-cn",
+   "t-kr",
+   "t-ag",
+   "t-mx",
+   "t-mj",
+   "t-az",
+   "t-usa",
+   "t-usn",
+   "t-usb",
+   "t-cd",
+   "t-na"
+  ],
+  "2": [
+   "t-bvc",
+   "t-al",
+   "t-eg",
+   "t-id",
+   "t-th",
+   "t-vn",
+   "t-ti",
+   "t-ia",
+   "t-an",
+   "t-co",
+   "t-cu",
+   "t-ja",
+   "t-tr",
+   "t-pe",
+   "t-cs",
+   "t-kl",
+   "t-au",
+   "t-ha",
+   "t-po",
+   "t-pt",
+   "t-gb"
+  ],
+  "3": [
+   "t-afc",
+   "t-ph",
+   "t-ok",
+   "t-ht",
+   "t-ar",
+   "t-bl",
+   "t-pl",
+   "t-es",
+   "t-cig",
+   "t-gr",
+   "t-ca",
+   "t-cv"
+  ]
+ },
+ "totais": {
+  "grupos": 53,
+  "novos": 44,
+  "reforcos": 9
+ },
+ "grupos": [
+  {
+   "id": "t-bsb",
+   "nome": "Samba e bossa nova",
+   "sub": "Violão de João, piano de Jobim e samba-jazz",
+   "hue": 125,
+   "regiao": "Brasil (Rio de Janeiro)",
+   "categoria": "tc-br",
+   "generos": [
+    "bossa nova",
+    "samba-jazz",
+    "samba de gafieira",
+    "samba-canção instrumental",
+    "choro-canção"
+   ],
+   "instrumentos": [
+    "violão (batida de bossa)",
+    "piano",
+    "flauta",
+    "saxofone",
+    "órgão Hammond",
+    "cuíca",
+    "pandeiro",
+    "surdo"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Stan Getz e Charlie Byrd",
+     "titulo": "Desafinado (Jazz Samba, 1962)",
+     "conf": "a"
+    },
+    {
+     "artista": "Luiz Bonfá",
+     "titulo": "Manhã de Carnaval",
+     "conf": "a"
+    },
+    {
+     "artista": "Walter Wanderley",
+     "titulo": "Summer Samba (So Nice)",
+     "conf": "a"
+    },
+    {
+     "artista": "Baden Powell",
+     "titulo": "Samba Triste",
+     "conf": "a"
+    },
+    {
+     "artista": "Antonio Carlos Jobim",
+     "titulo": "Wave (álbum instrumental, 1967)",
+     "conf": "a"
+    },
+    {
+     "artista": "Antonio Carlos Jobim",
+     "titulo": "Corcovado (versão instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Moacir Santos",
+     "titulo": "Coisa Nº 5 (Nanã)",
+     "conf": "a"
+    },
+    {
+     "artista": "Laurindo Almeida e Bud Shank",
+     "titulo": "Brazilliance (1953)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "bossa nova instrumental guitar",
+    "Jobim Wave instrumental",
+    "samba jazz instrumental 1960s",
+    "bossa nova violão instrumental",
+    "samba de gafieira instrumental"
+   ],
+   "riscos": "Quase tudo tem versão cantada: exigir 'instrumental' e conferir o vídeo. Cuidado com 'bossa nova' de lounge/lo-fi moderno (anacrônico, tom de café). Para fantasia só serve em cena urbana/porto/festa; usar com moderação.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "bsb"
+  },
+  {
+   "id": "t-bne",
+   "nome": "Nordeste: baião, forró e frevo",
+   "sub": "Sanfona, rabeca, armorial e orquestra de frevo",
+   "hue": 100,
+   "regiao": "Brasil (Nordeste; Pernambuco, Paraíba, Bahia)",
+   "categoria": "tc-br",
+   "generos": [
+    "baião",
+    "forró pé-de-serra",
+    "xote",
+    "frevo de rua",
+    "maracatu de baque virado",
+    "música armorial",
+    "música de câmara nordestina"
+   ],
+   "instrumentos": [
+    "sanfona",
+    "zabumba",
+    "triângulo",
+    "rabeca",
+    "pífano",
+    "viola",
+    "alfaia",
+    "metais do frevo"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Quinteto Armorial",
+     "titulo": "Aralume (1976)",
+     "conf": "a"
+    },
+    {
+     "artista": "Quinteto Armorial",
+     "titulo": "Do Romance ao Galope Nordestino (1974)",
+     "conf": "a"
+    },
+    {
+     "artista": "Hermeto Pascoal",
+     "titulo": "Chorinho pra Ele",
+     "conf": "a"
+    },
+    {
+     "artista": "Sivuca",
+     "titulo": "Feira de Mangaio (instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Dominguinhos",
+     "titulo": "Lamento Sertanejo (instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Matias da Rocha",
+     "titulo": "Vassourinhas (frevo de rua)",
+     "conf": "a"
+    },
+    {
+     "artista": "Luiz Gonzaga",
+     "titulo": "Asa Branca (versão instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Spok Frevo Orquestra",
+     "titulo": "Spok Frevo Orquestra (álbum)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "Quinteto Armorial",
+    "música armorial rabeca pífano",
+    "frevo instrumental orquestra",
+    "baião instrumental sanfona",
+    "Hermeto Pascoal chorinho pra ele",
+    "maracatu baque virado instrumental"
+   ],
+   "riscos": "Forró/baião são majoritariamente cantados; filtrar. O Quinteto Armorial é o achado ideal para fantasia (medieval ibérico + sertão): priorizar. Frevo é muito festivo, só para festa/carnaval da cidade.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "ja_coberto": "não (choro está em t-br)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "bne"
+  },
+  {
+   "id": "t-bcp",
+   "nome": "Capoeira, berimbau e Afro-Brasil",
+   "sub": "Berimbau, atabaque e tambores de terreiro",
+   "hue": 145,
+   "regiao": "Brasil (Bahia, Recife, Rio)",
+   "categoria": "tc-br",
+   "generos": [
+    "toques de capoeira (Angola, São Bento Grande, Regional)",
+    "candomblé (toques instrumentais de atabaque)",
+    "afoxé/ijexá",
+    "maracatu",
+    "percussão brasileira de câmara"
+   ],
+   "instrumentos": [
+    "berimbau",
+    "atabaque",
+    "pandeiro",
+    "agogô",
+    "caxixi",
+    "reco-reco",
+    "cuíca"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Naná Vasconcelos",
+     "titulo": "Africadeus (1972)",
+     "conf": "a"
+    },
+    {
+     "artista": "Egberto Gismonti e Naná Vasconcelos",
+     "titulo": "Dança das Cabeças (ECM, 1977)",
+     "conf": "a"
+    },
+    {
+     "artista": "Baden Powell",
+     "titulo": "Berimbau (versão instrumental)",
+     "conf": "a"
+    },
+    {
+     "artista": "Egberto Gismonti",
+     "titulo": "Frevo",
+     "conf": "m"
+    },
+    {
+     "artista": "Mestre Bimba",
+     "titulo": "Curso de Capoeira Regional (1962)",
+     "conf": "m",
+     "nota": "contém cantos"
+    },
+    {
+     "artista": "Toques de berimbau",
+     "titulo": "São Bento Grande / Angola / Iúna (instrumental)",
+     "conf": "m",
+     "nota": "gravações de academias; padronizar busca"
+    },
+    {
+     "artista": "Pierre Verger / gravações de terreiro",
+     "titulo": "Toques de atabaque do Candomblé (Ketu)",
+     "conf": "b",
+     "nota": "uso respeitoso; só toques, sem cantos rituais"
+    },
+    {
+     "artista": "Marlui Miranda",
+     "titulo": "Ihú, Todos os Sons (1995)",
+     "conf": "m",
+     "nota": "mistura de vozes indígenas"
+    }
+   ],
+   "buscas": [
+    "berimbau solo toque de capoeira instrumental",
+    "capoeira berimbau atabaque pandeiro instrumental",
+    "Naná Vasconcelos berimbau",
+    "Egberto Gismonti Naná Vasconcelos Dança das Cabeças",
+    "atabaque toque ijexá instrumental",
+    "Brazilian percussion berimbau ambience"
+   ],
+   "riscos": "Capoeira costuma ter coro e ladainha; buscar 'toque' ou 'solo'. Candomblé é religião viva: usar só como som de ambiente/percussão, sem cantos de orixás. Cuidado com 'capoeira' de academia com música eletrônica.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "bcp"
+  },
+  {
+   "id": "t-bvc",
+   "nome": "Viola caipira e sertão",
+   "sub": "Viola de dez cordas, moda de viola e sertão",
+   "hue": 85,
+   "regiao": "Brasil (Sudeste/Centro-Oeste rural)",
+   "categoria": "tc-br",
+   "generos": [
+    "viola caipira instrumental",
+    "pagode de viola",
+    "toada",
+    "moda de viola (instrumental)",
+    "música pantaneira"
+   ],
+   "instrumentos": [
+    "viola caipira",
+    "violão",
+    "sanfona",
+    "rabeca",
+    "gaita-de-boca"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Tião Carreiro e Pardinho",
+     "titulo": "Pagode em Brasília",
+     "conf": "a"
+    },
+    {
+     "artista": "Almir Sater",
+     "titulo": "Tocando em Frente (instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Almir Sater",
+     "titulo": "Instrumental (álbum)",
+     "conf": "m"
+    },
+    {
+     "artista": "Ivan Vilela",
+     "titulo": "Paisagens (viola caipira)",
+     "conf": "m"
+    },
+    {
+     "artista": "Renato Andrade",
+     "titulo": "viola caipira mineira (álbum)",
+     "conf": "m"
+    },
+    {
+     "artista": "Roberto Corrêa",
+     "titulo": "viola caipira (álbum)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "viola caipira instrumental",
+    "pagode de viola instrumental",
+    "Ivan Vilela viola caipira",
+    "Almir Sater instrumental",
+    "viola caipira solo"
+   ],
+   "riscos": "Duplas sertanejas são cantadas: muitos resultados inúteis. Ótima para estrada/rancho/faroeste brasileiro; boa alternativa ao western de t-fa.",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "bvc"
+  },
+  {
+   "id": "t-br",
+   "nome": "Brasil instrumental",
+   "sub": "Choro, violão e bandolim",
+   "hue": 120,
+   "regiao": "Brasil (Rio de Janeiro)",
+   "categoria": "tc-fr",
+   "tipo": "reforco",
+   "generos": [
+    "choro",
+    "choro-canção instrumental",
+    "tango brasileiro",
+    "valsa brasileira",
+    "violão brasileiro e erudito"
+   ],
+   "instrumentos": [
+    "bandolim",
+    "cavaquinho",
+    "violão de sete cordas",
+    "flauta",
+    "clarinete",
+    "pandeiro",
+    "bandolim de dez cordas"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Waldir Azevedo",
+     "titulo": "Brasileirinho (cavaquinho)",
+     "conf": "a"
+    },
+    {
+     "artista": "Waldir Azevedo",
+     "titulo": "Delicado",
+     "conf": "a"
+    },
+    {
+     "artista": "Jacob do Bandolim",
+     "titulo": "Noites Cariocas",
+     "conf": "a"
+    },
+    {
+     "artista": "Jacob do Bandolim",
+     "titulo": "Vibrações",
+     "conf": "a"
+    },
+    {
+     "artista": "Ernesto Nazareth",
+     "titulo": "Odeon",
+     "conf": "a"
+    },
+    {
+     "artista": "Zequinha de Abreu",
+     "titulo": "Tico-Tico no Fubá",
+     "conf": "a"
+    },
+    {
+     "artista": "Garoto",
+     "titulo": "Gente Humilde",
+     "conf": "a"
+    },
+    {
+     "artista": "Heitor Villa-Lobos",
+     "titulo": "Prelúdio nº 1 (violão)",
+     "conf": "a"
+    }
+   ],
+   "buscas": [
+    "choro instrumental brasileiro",
+    "Waldir Azevedo Brasileirinho",
+    "Jacob do Bandolim",
+    "Ernesto Nazareth Odeon piano",
+    "Villa-Lobos Prelúdio 1"
+   ],
+   "riscos": "Pixinguinha já está bem representado (5 de 6 faixas): variar com Jacob, Waldir, Nazareth, Garoto e violão erudito.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "ja_coberto": "parcial (6 faixas, quase só Pixinguinha)",
+   "faixas_alvo": "+4 a +6",
+   "tm": "br"
+  },
+  {
+   "id": "t-ao",
+   "nome": "África Ocidental: kora e griots",
+   "sub": "Kora, balafon, ngoni e djembé do Mali, Senegal e Guiné",
+   "hue": 40,
+   "regiao": "Mali, Senegal, Gâmbia, Guiné, Burkina Faso",
+   "categoria": "tc-af",
+   "generos": [
+    "música mandinga (griot)",
+    "kora instrumental",
+    "blues do deserto/Mali",
+    "música de balafon",
+    "percussão de djembé",
+    "fula (flauta peul)"
+   ],
+   "instrumentos": [
+    "kora",
+    "balafon",
+    "ngoni",
+    "kamele ngoni",
+    "djembé",
+    "dunun",
+    "flauta peul",
+    "guitarra malinesa"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Toumani Diabaté",
+     "titulo": "Jarabi",
+     "conf": "a"
+    },
+    {
+     "artista": "Toumani Diabaté e Ballaké Sissoko",
+     "titulo": "New Ancient Strings (1999)",
+     "conf": "a"
+    },
+    {
+     "artista": "Ballaké Sissoko e Vincent Segal",
+     "titulo": "Chamber Music (2009, kora e violoncelo)",
+     "conf": "a"
+    },
+    {
+     "artista": "Ballaké Sissoko",
+     "titulo": "Tomora",
+     "conf": "m"
+    },
+    {
+     "artista": "Ali Farka Touré e Toumani Diabaté",
+     "titulo": "In the Heart of the Moon (2005)",
+     "conf": "a",
+     "nota": "alguns trechos com voz"
+    },
+    {
+     "artista": "Catrin Finch e Seckou Keita",
+     "titulo": "Clychau Dibon (harpa e kora)",
+     "conf": "a",
+     "nota": "de Gales/Senegal"
+    },
+    {
+     "artista": "Sidiki Diabaté",
+     "titulo": "Kora (álbum)",
+     "conf": "m"
+    },
+    {
+     "artista": "Mamady Keïta",
+     "titulo": "Mogobalu / Wassolon (djembé)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "kora instrumental Toumani Diabaté",
+    "Ballaké Sissoko kora",
+    "balafon solo Mali",
+    "djembe ensemble traditional",
+    "West African kora meditation",
+    "musique mandingue kora instrumentale"
+   ],
+   "riscos": "Muita música do Mali é cantada (Ali Farka, Salif Keita); preferir kora solo/duo. Evitar 'afrobeat/afro house' moderno. Kora combina com elfos/viagem/aldeia; djembé combina com tribos/ritual: cuidar com estereótipo 'África = tambor'.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "ao"
+  },
+  {
+   "id": "t-ae",
+   "nome": "Etiópia e Chifre da África",
+   "sub": "Ethio-jazz, krar, masenqo e begena",
+   "hue": 55,
+   "regiao": "Etiópia, Eritreia",
+   "categoria": "tc-af",
+   "generos": [
+    "ethio-jazz",
+    "música tradicional azmari",
+    "música sacra begena",
+    "tizita instrumental",
+    "Ethiopiques"
+   ],
+   "instrumentos": [
+    "krar",
+    "masenqo",
+    "begena (harpa)",
+    "washint (flauta)",
+    "kebero",
+    "saxofone etíope",
+    "vibrafone"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Mulatu Astatke",
+     "titulo": "Yègellé Tezeta",
+     "conf": "a"
+    },
+    {
+     "artista": "Mulatu Astatke",
+     "titulo": "Netsanet",
+     "conf": "m"
+    },
+    {
+     "artista": "Hailu Mergia e Dahlak Band",
+     "titulo": "Tche Belew",
+     "conf": "a"
+    },
+    {
+     "artista": "Alemu Aga",
+     "titulo": "Ethiopiques 14: The Harp of God (begena)",
+     "conf": "a"
+    },
+    {
+     "artista": "Getatchew Mekurya",
+     "titulo": "Ethiopiques 7: The Negus of Ethiopian Sax",
+     "conf": "a"
+    },
+    {
+     "artista": "Girma Bèyènè e Akalé Wubé",
+     "titulo": "Mistakes on Purpose (álbum)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "Mulatu Astatke Yegelle Tezeta",
+    "Ethiopiques instrumental",
+    "begena Ethiopian harp",
+    "krar Ethiopian lyre",
+    "Hailu Mergia Tche Belew",
+    "ethio-jazz 1970s instrumental"
+   ],
+   "riscos": "Ethio-jazz é anos 1970 (vibrafone, órgão): bom para mistério, mercados do deserto e viagens, não para medieval 'puro'. Begena é música sacra: boa para templos e vigílias.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "ae"
+  },
+  {
+   "id": "t-as",
+   "nome": "África Austral: jazz e mbira",
+   "sub": "Mbira, marimba, piano de Abdullah Ibrahim e metais de Masekela",
+   "hue": 25,
+   "regiao": "África do Sul, Zimbábue, Moçambique, Botsuana",
+   "categoria": "tc-af",
+   "generos": [
+    "jazz sul-africano",
+    "mbira shona",
+    "marimba zimbabuana",
+    "maskandi instrumental",
+    "township jazz",
+    "kwela (pennywhistle)"
+   ],
+   "instrumentos": [
+    "mbira (kalimba/dzavadzimu)",
+    "marimba",
+    "pennywhistle",
+    "violão maskandi",
+    "saxofone",
+    "piano",
+    "trompete"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Abdullah Ibrahim (Dollar Brand)",
+     "titulo": "Mannenberg",
+     "conf": "a"
+    },
+    {
+     "artista": "Hugh Masekela",
+     "titulo": "Grazing in the Grass",
+     "conf": "a"
+    },
+    {
+     "artista": "Bheki Mseleku",
+     "titulo": "Celebration (1992)",
+     "conf": "a"
+    },
+    {
+     "artista": "Moses Molelekwa",
+     "titulo": "Genesis (1998)",
+     "conf": "m"
+    },
+    {
+     "artista": "Winston Mankunku Ngozi",
+     "titulo": "Yakhal' Inkomo",
+     "conf": "a"
+    },
+    {
+     "artista": "Ephat Mujuru",
+     "titulo": "The Spirit Is Your Own (mbira)",
+     "conf": "m"
+    },
+    {
+     "artista": "Dumisani Maraire",
+     "titulo": "Mbira Music of Zimbabwe",
+     "conf": "m"
+    },
+    {
+     "artista": "Spokes Mashiyane",
+     "titulo": "Ace Pennywhistle Kwela (compilação)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "mbira Zimbabwe instrumental",
+    "mbira dzavadzimu traditional",
+    "Abdullah Ibrahim Mannenberg",
+    "South African jazz instrumental",
+    "kwela pennywhistle",
+    "marimba Zimbabwe ensemble"
+   ],
+   "riscos": "Muita música sul-africana tem coro (Ladysmith) ou é pop/house moderno (amapiano): filtrar. Mbira é o som mais 'fantasia' (cristalino, ritual, espiritual); jazz serve para cidades mais modernas.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "as"
+  },
+  {
+   "id": "t-al",
+   "nome": "África Oriental e Madagascar",
+   "sub": "Valiha, ilimba, adungu e tambores de Burundi",
+   "hue": 15,
+   "regiao": "Quênia, Tanzânia, Uganda, Burundi, Madagascar, Zanzibar",
+   "categoria": "tc-af",
+   "generos": [
+    "música de valiha (Madagascar)",
+    "tambores reais do Burundi",
+    "ilimba/mbira da Tanzânia",
+    "adungu e endongo (Uganda)",
+    "taarab instrumental"
+   ],
+   "instrumentos": [
+    "valiha",
+    "marovany",
+    "ilimba",
+    "adungu",
+    "nyatiti",
+    "tambores ingoma",
+    "oud/qanun do taarab"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Rajery",
+     "titulo": "Sandrazafy / Voky (álbuns de valiha)",
+     "conf": "m"
+    },
+    {
+     "artista": "Justin Vali",
+     "titulo": "Valiha (álbum)",
+     "conf": "m"
+    },
+    {
+     "artista": "Les Tambourinaires du Burundi",
+     "titulo": "Drummers of Burundi (gravações Real World)",
+     "conf": "a"
+    },
+    {
+     "artista": "Hukwe Zawose",
+     "titulo": "Chibite (ilimba)",
+     "conf": "m",
+     "nota": "há vozes"
+    },
+    {
+     "artista": "Samite of Uganda",
+     "titulo": "Pamoja (flauta/kalimba)",
+     "conf": "m"
+    },
+    {
+     "artista": "Culture Musical Club of Zanzibar",
+     "titulo": "taarab instrumental",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "valiha Madagascar instrumental",
+    "Drummers of Burundi",
+    "Hukwe Zawose ilimba",
+    "adungu harp Uganda",
+    "East African thumb piano instrumental"
+   ],
+   "riscos": "Acervo menor e mais irregular: boa parte é vocal ou 'world fusion'. Baixa certeza em vários títulos: validar no YouTube antes. Valiha é muito bonita e tipicamente 'estranha/lunar' (Austronésia na África).",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "al"
+  },
+  {
+   "id": "t-mg",
+   "nome": "Magrebe e deserto",
+   "sub": "Gnawa, rhaita de Jajouka, oud tunisiano e guitarra tuaregue",
+   "hue": 35,
+   "regiao": "Marrocos, Argélia, Tunísia, Saara",
+   "categoria": "tc-af",
+   "generos": [
+    "gnawa (guimbri e crótalos)",
+    "música sufi/andaluza instrumental",
+    "música de Jajouka",
+    "oud de câmara (ECM)",
+    "blues tuaregue (Tamasheq)",
+    "chaabi instrumental"
+   ],
+   "instrumentos": [
+    "guimbri/sintir",
+    "qraqeb (castanholas de ferro)",
+    "rhaita (oboé)",
+    "oud",
+    "qanun",
+    "bendir",
+    "tbal",
+    "guitarra tuaregue"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Master Musicians of Joujouka",
+     "titulo": "Brian Jones Presents the Pipes of Pan at Joujouka (1971)",
+     "conf": "a"
+    },
+    {
+     "artista": "Anouar Brahem",
+     "titulo": "Astrakan Café",
+     "conf": "a"
+    },
+    {
+     "artista": "Anouar Brahem",
+     "titulo": "Le Pas du Chat Noir",
+     "conf": "m"
+    },
+    {
+     "artista": "Hamza El Din",
+     "titulo": "Escalay (The Water Wheel)",
+     "conf": "a",
+     "nota": "oud núbio; cantos leves"
+    },
+    {
+     "artista": "Maâlem Mahmoud Guinia",
+     "titulo": "Colours of the Night (gnawa)",
+     "conf": "m",
+     "nota": "coro e canto"
+    },
+    {
+     "artista": "Bombino",
+     "titulo": "Agadez / Nomad (guitarra tuaregue)",
+     "conf": "m",
+     "nota": "há voz"
+    },
+    {
+     "artista": "Simon Shaheen",
+     "titulo": "Blue Flame / Taqasim",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "gnawa guimbri instrumental",
+    "Joujouka rhaita",
+    "Anouar Brahem oud ECM",
+    "Moroccan oud instrumental",
+    "Tuareg desert guitar instrumental",
+    "bendir qraqeb desert ambience"
+   ],
+   "riscos": "Gnawa e blues tuaregue têm voz; limitar. Evitar 'arabian night' genérico de produção. Combina com desertos, bazares, caravanas; sobreposição leve com t-ar (oud árabe).",
+   "prioridade": "alta",
+   "rodada": 1,
+   "ja_coberto": "parcial (oud árabe em t-ar)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "mg"
+  },
+  {
+   "id": "t-eg",
+   "nome": "Egito e Núbia",
+   "sub": "Piano de Khairat, oud núbio, percussão e Aida",
+   "hue": 48,
+   "regiao": "Egito, Núbia, Sudão",
+   "categoria": "tc-af",
+   "generos": [
+    "música clássica egípcia",
+    "música núbia",
+    "percussão baladi/saidi",
+    "orquestral 'orientalista' (Aida, Saint-Saëns)",
+    "trilha egípcia de fantasia"
+   ],
+   "instrumentos": [
+    "oud",
+    "qanun",
+    "nay",
+    "tabla/derbake",
+    "riq",
+    "rababa",
+    "mizmar",
+    "tamboura núbia"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Giuseppe Verdi",
+     "titulo": "Aida: Marcha Triunfal",
+     "conf": "a"
+    },
+    {
+     "artista": "Camille Saint-Saëns",
+     "titulo": "Concerto para Piano nº 5 'Egípcio'",
+     "conf": "a"
+    },
+    {
+     "artista": "Hamza El Din",
+     "titulo": "Escalay (The Water Wheel)",
+     "conf": "a"
+    },
+    {
+     "artista": "Omar Khairat",
+     "titulo": "Love Story (piano)",
+     "conf": "m"
+    },
+    {
+     "artista": "Jerry Goldsmith",
+     "titulo": "A Múmia: 'Imhotep' (trilha de 1999)",
+     "conf": "m"
+    },
+    {
+     "artista": "Hossam Ramzy e Phil Thornton",
+     "titulo": "Immortal Pharaoh",
+     "conf": "m"
+    },
+    {
+     "artista": "Fathy Salama",
+     "titulo": "Egyptian Jazz",
+     "conf": "b"
+    },
+    {
+     "artista": "Omar Faruk Tekbilek",
+     "titulo": "Whirling (ney, ud)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "ancient Egypt ambient instrumental authentic",
+    "Egyptian oud instrumental",
+    "Nubian oud Hamza El Din",
+    "Omar Khairat piano",
+    "Aida triumphal march",
+    "Egyptian ney taqsim"
+   ],
+   "riscos": "Alto risco de 'trilhas egípcias' modernas feitas por IA/new age em canais de ambient: aceitar só artistas/obras identificáveis. 'Música do antigo Egito' é reconstrução imaginária (aceitável para RPG). Verdi e Saint-Saëns reforçam o estereótipo sem voz.",
+   "prioridade": "média",
+   "rodada": 2,
+   "ja_coberto": "parcial (oud em t-ar)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "eg"
+  },
+  {
+   "id": "t-afc",
+   "nome": "África Central e floresta equatorial",
+   "sub": "Polifonia pigmeia, sanza e rumba instrumental",
+   "hue": 70,
+   "regiao": "Congo, Camarões, Gabão, RDC",
+   "categoria": "tc-af",
+   "generos": [
+    "polifonia Aka/Baka (principalmente vocal)",
+    "sanza/likembe",
+    "rumba congolesa instrumental",
+    "percussão da floresta"
+   ],
+   "instrumentos": [
+    "sanza/likembe",
+    "tambores de fenda",
+    "xilofone de Camarões",
+    "violão soukous",
+    "trompas de chifre (Banda-Linda)"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Konono Nº1",
+     "titulo": "Congotronics (likembe amplificada)",
+     "conf": "m",
+     "nota": "amplificado/lo-fi"
+    },
+    {
+     "artista": "Franco e T.P.O.K. Jazz",
+     "titulo": "rumba instrumental (seção sem canto)",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "likembe sanza instrumental",
+    "Congo rumba guitar instrumental",
+    "Central African forest ambience music"
+   ],
+   "riscos": "Acervo fraco para instrumental puro: quase tudo vocal ou eletrônico. Mantida na rodada 3 como lacuna; pode ser fundida em t-ao se rendeu pouco.",
+   "prioridade": "baixa",
+   "rodada": 3,
+   "faixas_alvo": "4-6",
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "tm": "afc"
+  },
+  {
+   "id": "t-jt",
+   "nome": "Japão tradicional",
+   "sub": "Shamisen, biwa, koto, gagaku e flauta shinobue",
+   "hue": 348,
+   "regiao": "Japão",
+   "categoria": "tc-as",
+   "generos": [
+    "tsugaru shamisen",
+    "gagaku (corte imperial)",
+    "koto de câmara (Miyagi)",
+    "biwa (heike)",
+    "minyo instrumental",
+    "música ryukyu (Okinawa)",
+    "taiko festivo (matsuri)"
+   ],
+   "instrumentos": [
+    "shamisen",
+    "koto",
+    "shakuhachi",
+    "biwa",
+    "shinobue",
+    "sho",
+    "hichiriki",
+    "wadaiko",
+    "sanshin"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Yoshida Brothers",
+     "titulo": "Rising",
+     "conf": "a"
+    },
+    {
+     "artista": "Yoshida Brothers",
+     "titulo": "Storm",
+     "conf": "a"
+    },
+    {
+     "artista": "Michio Miyagi",
+     "titulo": "Haru no Umi (Mar da Primavera)",
+     "conf": "a"
+    },
+    {
+     "artista": "Tradicional (gagaku)",
+     "titulo": "Etenraku",
+     "conf": "a"
+    },
+    {
+     "artista": "Takahashi Chikuzan",
+     "titulo": "Tsugaru Jongara Bushi",
+     "conf": "a"
+    },
+    {
+     "artista": "Kitaro",
+     "titulo": "Silk Road (Kōkō)",
+     "conf": "a",
+     "nota": "sintetizador"
+    },
+    {
+     "artista": "Hidejiro Agatsuma",
+     "titulo": "Tsugaru shamisen (álbuns)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tsuruta Kinshi",
+     "titulo": "Heike Monogatari (biwa)",
+     "conf": "m",
+     "nota": "narração cantada"
+    }
+   ],
+   "buscas": [
+    "tsugaru shamisen instrumental",
+    "gagaku etenraku",
+    "Miyagi Michio haru no umi",
+    "satsuma biwa instrumental",
+    "shinobue matsuri flute",
+    "Japanese traditional instrumental samurai"
+   ],
+   "riscos": "t-jp já tem 46 faixas, mas misturando anime/games; as lacunas são shamisen, gagaku, biwa e Okinawa. Evitar 'wagakki' de J-rock cantado e 'Japanese lo-fi'. Tsuru no Sugomori/Sakura/Rokudan já existem: não repetir.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "ja_coberto": "parcial (koto e shakuhachi presentes em t-jp)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "jt"
+  },
+  {
+   "id": "t-cn",
+   "nome": "China",
+   "sub": "Erhu, guzheng e pipa",
+   "hue": 355,
+   "regiao": "China",
+   "categoria": "tc-fr",
+   "tipo": "reforco",
+   "generos": [
+    "guqin (corte e literatos)",
+    "guzheng/pipa de concerto",
+    "jiangnan sizhu",
+    "dizi e xiao (flautas)",
+    "ópera de Pequim (percussão e jinghu)",
+    "hulusi (Yunnan)",
+    "guofeng instrumental"
+   ],
+   "instrumentos": [
+    "guqin",
+    "guzheng",
+    "pipa",
+    "erhu",
+    "dizi",
+    "xiao",
+    "hulusi",
+    "sheng",
+    "yangqin",
+    "gongs e tambores de ópera"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Guan Pinghu",
+     "titulo": "Liu Shui (Água corrente, guqin)",
+     "conf": "a"
+    },
+    {
+     "artista": "Tradicional (China)",
+     "titulo": "Ping Sha Luo Yan (Gansos pousando na areia, pipa)",
+     "conf": "a"
+    },
+    {
+     "artista": "Tradicional (China)",
+     "titulo": "Han Gong Qiu Yue (Lua de outono no palácio Han)",
+     "conf": "a"
+    },
+    {
+     "artista": "Tradicional (China)",
+     "titulo": "Mu Ge (Canção do Pastor, dizi)",
+     "conf": "m"
+    },
+    {
+     "artista": "He Zhanhao e Chen Gang",
+     "titulo": "Butterfly Lovers (Concerto para Violino)",
+     "conf": "a"
+    },
+    {
+     "artista": "Tan Dun",
+     "titulo": "Crouching Tiger, Hidden Dragon: trilha instrumental",
+     "conf": "m",
+     "nota": "há vozes em algumas faixas"
+    },
+    {
+     "artista": "Tradicional (China)",
+     "titulo": "Yang Guan San Die (guqin/xiao)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (China)",
+     "titulo": "Jiangnan Sizhu / Zi Zhu Diao",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "guqin traditional music Guan Pinghu",
+    "dizi flute traditional instrumental",
+    "pipa solo traditional",
+    "guzheng instrumental ancient",
+    "Chinese traditional music instrumental wuxia",
+    "古琴 流水",
+    "琵琶 平沙落雁",
+    "笛子 牧歌"
+   ],
+   "riscos": "Fortíssimo viés de 'chinese relaxing music' de baixa qualidade e IA; priorizar intérpretes nomeados. Distinguir Han/wuxia (guqin, dizi) de Mongólia/estepes (já em t-ca). Existem 5 faixas: ampliar para 11-13.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "ja_coberto": "parcial (5 faixas)",
+   "faixas_alvo": "+6 a +8",
+   "tm": "cn"
+  },
+  {
+   "id": "t-kr",
+   "nome": "Coreia",
+   "sub": "Gayageum, geomungo, samulnori e música de corte",
+   "hue": 335,
+   "regiao": "Coreia (Joseon, Silla, Goryeo)",
+   "categoria": "tc-as",
+   "generos": [
+    "gugak instrumental",
+    "sanjo",
+    "jeongak (música de corte)",
+    "jongmyo jeryeak (rituais reais)",
+    "samulnori",
+    "nongak",
+    "sinawi",
+    "gugak contemporâneo"
+   ],
+   "instrumentos": [
+    "gayageum",
+    "geomungo",
+    "haegeum",
+    "daegeum",
+    "piri",
+    "taepyeongso",
+    "janggu",
+    "kkwaenggwari",
+    "jing",
+    "buk"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Hwang Byungki",
+     "titulo": "Chimhyangmu (Dança do Aroma da Fragrância)",
+     "conf": "a"
+    },
+    {
+     "artista": "Kim Juk-pa",
+     "titulo": "Gayageum Sanjo",
+     "conf": "m"
+    },
+    {
+     "artista": "Samulnori Hanullim / Kim Duk-soo",
+     "titulo": "Samulnori (gravação original)",
+     "conf": "a"
+    },
+    {
+     "artista": "Tradicional (Coreia)",
+     "titulo": "Jongmyo Jeryeak (música de ritual real, Patrimônio UNESCO)",
+     "conf": "a"
+    },
+    {
+     "artista": "Tradicional (Coreia)",
+     "titulo": "Sujecheon (piri e daegeum)",
+     "conf": "m"
+    },
+    {
+     "artista": "Kim Yun-deok",
+     "titulo": "Geomungo Sanjo",
+     "conf": "m"
+    },
+    {
+     "artista": "Lee Saeng-kang",
+     "titulo": "Daegeum Sanjo",
+     "conf": "m"
+    },
+    {
+     "artista": "Park Jiha",
+     "titulo": "Communion (2018)",
+     "conf": "m",
+     "nota": "contemporâneo"
+    }
+   ],
+   "buscas": [
+    "gayageum sanjo traditional",
+    "Hwang Byungki gayageum",
+    "Jongmyo Jeryeak royal ritual music",
+    "samulnori Kim Duk Soo",
+    "geomungo instrumental",
+    "gugak instrumental traditional Korean",
+    "가야금 산조",
+    "황병기 침향무"
+   ],
+   "riscos": "Cuidado com K-drama/K-OST 'sageuk' pop (com voz) e com 'Korean traditional relaxing' de IA. Jongmyo Jeryeak é lento e solene, perfeito para cortes e rituais. Samulnori é muito energético e se sobrepõe a t-per no clima.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "kr"
+  },
+  {
+   "id": "t-id",
+   "nome": "Indonésia: gamelão javanês e balinês",
+   "sub": "Metalofones, gongos e suling",
+   "hue": 320,
+   "regiao": "Indonésia (Java, Bali, Sunda)",
+   "categoria": "tc-as",
+   "generos": [
+    "gamelão javanês (lento, sagrado)",
+    "gamelão balinês (rápido, gong kebyar)",
+    "gamelão sundanês (suling)",
+    "kecak (coro rítmico sem palavras)",
+    "angklung"
+   ],
+   "instrumentos": [
+    "gamelão (saron, bonang, gender, gong ageng)",
+    "kendang",
+    "suling",
+    "rebab",
+    "angklung",
+    "kacapi"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Gamelan Sekar Jaya",
+     "titulo": "Bali: Kebyar Ding (gamelão kebyar)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Java)",
+     "titulo": "Ladrang Wilujeng / Ketawang Puspawarna (gamelão da corte, Yogyakarta)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Bali)",
+     "titulo": "Gamelan Semar Pegulingan (música de corte)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Bali)",
+     "titulo": "Kecak (Ramayana Monkey Chant)",
+     "conf": "a",
+     "nota": "coro de homens, sem texto"
+    },
+    {
+     "artista": "Tradicional (Sunda)",
+     "titulo": "Degung Sunda",
+     "conf": "m"
+    },
+    {
+     "artista": "Colin McPhee",
+     "titulo": "Tabuh-Tabuhan (obra com gamelão)",
+     "conf": "b"
+    },
+    {
+     "artista": "Claude Debussy",
+     "titulo": "Pagodes (influência gamelão)",
+     "conf": "a"
+    },
+    {
+     "artista": "Michael Tenzer",
+     "titulo": "Gamelan Gong Kebyar (livro e gravações)",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "javanese gamelan court music",
+    "balinese gamelan semar pegulingan",
+    "gamelan degung Sunda",
+    "gamelan instrumental traditional",
+    "suling Bali flute instrumental",
+    "kecak fire dance"
+   ],
+   "riscos": "Gamelão tem muitas gravações academicas/world; escolher as de conjunto estabelecido. Kecak é vocal, mas sem palavras (uso opcional em ritual). Anacronismo irrelevante; muito evocativo para templos/ilhas misteriosas.",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "id"
+  },
+  {
+   "id": "t-th",
+   "nome": "Tailândia, Camboja, Laos e Mianmar",
+   "sub": "Piphat, ranat, khene e saung",
+   "hue": 330,
+   "regiao": "Sudeste Asiático continental",
+   "categoria": "tc-as",
+   "generos": [
+    "piphat (orquestra de corte)",
+    "mahori",
+    "pinpeat (Camboja)",
+    "khene (Laos)",
+    "saung gauk (harpa de Mianmar)",
+    "hsaing waing"
+   ],
+   "instrumentos": [
+    "ranat ek",
+    "khong wong yai",
+    "pi nai (oboé)",
+    "khim",
+    "khene",
+    "saung",
+    "pat waing",
+    "tro (rabeca)",
+    "chapey"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Fong Naam",
+     "titulo": "Thai Classical Ensemble (série)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Tailândia)",
+     "titulo": "Lao Duang Duen (piphat/khim)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Camboja)",
+     "titulo": "Pinpeat ensemble (Angkor)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Laos)",
+     "titulo": "Khene solo (Lam)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Mianmar)",
+     "titulo": "Saung gauk (harpa birmanesa)",
+     "conf": "m"
+    },
+    {
+     "artista": "Kong Nay",
+     "titulo": "Cambodian Master of Chapei (vocal)",
+     "conf": "b",
+     "nota": "vocal"
+    }
+   ],
+   "buscas": [
+    "Thai classical music piphat",
+    "ranat ek solo",
+    "khene Laos instrumental",
+    "pinpeat Cambodia Angkor",
+    "saung gauk Burmese harp",
+    "Khmer traditional instrumental"
+   ],
+   "riscos": "Acervo menor, muito 'spa Thai' e 'Thai massage music' com sintetizador: filtrar. Boa para impérios do sudeste asiático em fantasia, templos de Angkor.",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "th"
+  },
+  {
+   "id": "t-vn",
+   "nome": "Vietnã",
+   "sub": "Dan bau, dan tranh, dan nguyet e sao truc",
+   "hue": 325,
+   "regiao": "Vietnã",
+   "categoria": "tc-as",
+   "generos": [
+    "nhạc cung đình Huế (corte imperial)",
+    "đàn tranh",
+    "đàn bầu (monocorda)",
+    "cải lương instrumental",
+    "dân ca instrumental",
+    "música das Terras Altas (Tây Nguyên)"
+   ],
+   "instrumentos": [
+    "đàn bầu",
+    "đàn tranh",
+    "đàn nguyệt",
+    "đàn nhị",
+    "sáo trúc",
+    "t'rưng (xilofone de bambu)",
+    "đàn môi",
+    "gongos de Tây Nguyên"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Đàn bầu",
+     "titulo": "Tiếng Đàn Bầu (monocorda)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Vietnã)",
+     "titulo": "Lý Ngựa Ô (đàn tranh)",
+     "conf": "m"
+    },
+    {
+     "artista": "Nguyên Lê",
+     "titulo": "Tales from Vietnam (2001)",
+     "conf": "a",
+     "nota": "fusão jazz; com vozes"
+    },
+    {
+     "artista": "Tradicional (Vietnã)",
+     "titulo": "Nhã nhạc: corte de Huế (UNESCO)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Tây Nguyên)",
+     "titulo": "t'rưng ensemble",
+     "conf": "m"
+    },
+    {
+     "artista": "Hương Thanh",
+     "titulo": "Dragonfly (instrumentos tradicionais)",
+     "conf": "b",
+     "nota": "vocal"
+    }
+   ],
+   "buscas": [
+    "dan bau Vietnam monochord instrumental",
+    "đàn tranh instrumental",
+    "nhã nhạc Huế royal court music",
+    "sao truc Vietnamese bamboo flute",
+    "Vietnamese traditional instrumental music"
+   ],
+   "riscos": "Baixa certeza em vários títulos (nomes vietnamitas variam): resolver na curadoria. Cuidado com 'Vietnam War' (rock de época, helicópteros) não é o tema.",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "vn"
+  },
+  {
+   "id": "t-ph",
+   "nome": "Filipinas e arquipélago Malaio",
+   "sub": "Kulintang, kubing e rondalla",
+   "hue": 315,
+   "regiao": "Filipinas, Malásia, Brunei",
+   "categoria": "tc-as",
+   "generos": [
+    "kulintang (Maranao, Maguindanao)",
+    "kubing (bambu)",
+    "rondalla (cordas)",
+    "música das Cordilheiras (gangsa)",
+    "joget/keroncong instrumental"
+   ],
+   "instrumentos": [
+    "kulintang",
+    "agung",
+    "dabakan",
+    "kubing",
+    "gangsa",
+    "bandurria",
+    "laúd",
+    "bangsi (flauta)"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Danongan Kalanduyan",
+     "titulo": "Kulintang Maguindanao (gravações)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Filipinas)",
+     "titulo": "Cordillera gangsa ensemble",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Filipinas)",
+     "titulo": "Pandanggo sa Ilaw (rondalla instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Filipinas)",
+     "titulo": "Kubing (bamboo jew's harp)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Malásia)",
+     "titulo": "Joget instrumental / Kuda Kepang",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "kulintang ensemble Maguindanao",
+    "Cordillera gangsa traditional",
+    "rondalla Philippines instrumental",
+    "kubing bamboo music",
+    "Philippine traditional instrumental"
+   ],
+   "riscos": "Acervo pequeno. Prioridade baixa: avaliar na rodada 3 se vale grupo próprio ou fundir em t-id/t-th.",
+   "prioridade": "baixa",
+   "rodada": 3,
+   "faixas_alvo": "5-7",
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "tm": "ph"
+  },
+  {
+   "id": "t-ti",
+   "nome": "Tibete, Nepal e Himalaia",
+   "sub": "Tigelas, trompas dungchen, flautas e sarangi",
+   "hue": 340,
+   "regiao": "Tibete, Nepal, Butão, Ladakh",
+   "categoria": "tc-as",
+   "generos": [
+    "música de mosteiro (instrumental)",
+    "flauta tibetana",
+    "música nepalesa (sarangi, madal)",
+    "drone ritual",
+    "música contemporânea tibetana"
+   ],
+   "instrumentos": [
+    "dungchen (trompa longa)",
+    "tigelas cantantes",
+    "flauta (gling bu)",
+    "dranyen (alaúde)",
+    "damaru",
+    "sarangi",
+    "madal",
+    "gongos e címbalos"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Nawang Khechog",
+     "titulo": "Tibetan Meditation Music / Rhythms of Tibetan Flute",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Tibete)",
+     "titulo": "Dungchen: trompas do mosteiro",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Nepal)",
+     "titulo": "Sarangi solo (Nepali)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tashi Lhunpo Monks",
+     "titulo": "Tibetan Monks: Ritual Instruments",
+     "conf": "m"
+    },
+    {
+     "artista": "Karma Moffett",
+     "titulo": "Tibetan Singing Bowls",
+     "conf": "b"
+    },
+    {
+     "artista": "Philip Glass",
+     "titulo": "Kundun (trilha)",
+     "conf": "a",
+     "nota": "orquestral com cor tibetana"
+    }
+   ],
+   "buscas": [
+    "Tibetan flute Nawang Khechog",
+    "dungchen Tibetan horn monastery",
+    "Nepali sarangi instrumental",
+    "Tibetan dranyen lute",
+    "Himalayan monastery instrumental ambient"
+   ],
+   "riscos": "Território de 'meditação' e 'binaural' de baixa qualidade e IA; cantos de monges (vocal) devem ser evitados. Philip Glass 'Kundun' é a âncora segura (orquestral).",
+   "prioridade": "média",
+   "rodada": 2,
+   "ja_coberto": "parcial (cantos fora; ca cobre estepe)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "ti"
+  },
+  {
+   "id": "t-ok",
+   "nome": "Okinawa e Ryukyu",
+   "sub": "Sanshin e reino de Ryukyu",
+   "hue": 355,
+   "regiao": "Okinawa, ilhas Ryukyu",
+   "categoria": "tc-as",
+   "generos": [
+    "sanshin instrumental",
+    "ryukyu koten (corte)",
+    "eisa",
+    "shima uta instrumental"
+   ],
+   "instrumentos": [
+    "sanshin",
+    "sanba",
+    "kutu",
+    "fue",
+    "taiko de Okinawa"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Rinken Band",
+     "titulo": "Rinken Band (instrumentais)",
+     "conf": "b",
+     "nota": "vocal"
+    },
+    {
+     "artista": "Tradicional (Okinawa)",
+     "titulo": "Kudemaka / Hanafu (sanshin)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Okinawa)",
+     "titulo": "Eisa drums",
+     "conf": "m"
+    },
+    {
+     "artista": "Kina Shōkichi",
+     "titulo": "Haisai Oji (sanshin)",
+     "conf": "b",
+     "nota": "vocal"
+    }
+   ],
+   "buscas": [
+    "sanshin instrumental Okinawa",
+    "Ryukyu traditional instrumental",
+    "Okinawan eisa drums"
+   ],
+   "riscos": "Muito vocal; baixo volume instrumental. Candidato a fusão com t-jt se render pouco.",
+   "prioridade": "baixa",
+   "rodada": 3,
+   "faixas_alvo": "3-5",
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "tm": "ok"
+  },
+  {
+   "id": "t-ia",
+   "nome": "Índia",
+   "sub": "Sitar, tabla e ragas",
+   "hue": 25,
+   "regiao": "Índia (norte, sul, Rajastão)",
+   "categoria": "tc-fr",
+   "tipo": "reforco",
+   "generos": [
+    "hindustani instrumental",
+    "carnática instrumental",
+    "shehnai de cerimônia",
+    "bansuri",
+    "música do Rajastão",
+    "trilha de Bollywood instrumental (cuidado)"
+   ],
+   "instrumentos": [
+    "sitar",
+    "sarod",
+    "santoor",
+    "bansuri",
+    "sarangi",
+    "shehnai",
+    "veena",
+    "mohan veena",
+    "tabla",
+    "mridangam",
+    "violino carnático"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Hariprasad Chaurasia",
+     "titulo": "Raga Hamsadhwani / Raga Yaman (bansuri)",
+     "conf": "a"
+    },
+    {
+     "artista": "Ali Akbar Khan",
+     "titulo": "Raga Mishra Shivaranjani (sarod)",
+     "conf": "m"
+    },
+    {
+     "artista": "Shivkumar Sharma",
+     "titulo": "Call of the Valley (santoor, 1967)",
+     "conf": "a"
+    },
+    {
+     "artista": "Bismillah Khan",
+     "titulo": "Raga Bhairavi (shehnai)",
+     "conf": "m"
+    },
+    {
+     "artista": "Vishwa Mohan Bhatt e Ry Cooder",
+     "titulo": "A Meeting by the River (1993)",
+     "conf": "a"
+    },
+    {
+     "artista": "L. Subramaniam",
+     "titulo": "Fantasy on Vedic Chants / Spanda",
+     "conf": "m"
+    },
+    {
+     "artista": "Zakir Hussain",
+     "titulo": "Making Music (ECM)",
+     "conf": "m"
+    },
+    {
+     "artista": "Nikhil Banerjee",
+     "titulo": "Raga Charukeshi (sitar)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "bansuri Hariprasad Chaurasia",
+    "santoor Shivkumar Sharma Call of the Valley",
+    "shehnai Bismillah Khan",
+    "sarod Ali Akbar Khan raga",
+    "Carnatic violin Subramaniam",
+    "Indian classical instrumental raga"
+   ],
+   "riscos": "Hoje 5 faixas, todas de Ravi Shankar: variar instrumentos. Ragas longos (20-60 min): usar trechos ou escolher faixas de 8-15 min. Evitar Bollywood cantado e 'Indian meditation' de IA.",
+   "prioridade": "alta",
+   "rodada": 2,
+   "ja_coberto": "parcial (5 faixas, só Ravi Shankar/sitar)",
+   "faixas_alvo": "+6 a +8",
+   "tm": "ia"
+  },
+  {
+   "id": "t-ag",
+   "nome": "Argentina e Rio da Prata",
+   "sub": "Tango, milonga, zamba e harpa paraguaia",
+   "hue": 5,
+   "regiao": "Argentina, Uruguai, Paraguai",
+   "categoria": "tc-la",
+   "generos": [
+    "tango instrumental (orquestas típicas)",
+    "milonga",
+    "tango nuevo",
+    "zamba e chacarera (folclore)",
+    "candombe",
+    "harpa paraguaia",
+    "violão clássico latino-americano"
+   ],
+   "instrumentos": [
+    "bandoneón",
+    "violino",
+    "piano",
+    "contrabaixo",
+    "violão",
+    "harpa paraguaia",
+    "bombo legüero",
+    "charango (norte)"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Astor Piazzolla",
+     "titulo": "Adiós Nonino",
+     "conf": "a"
+    },
+    {
+     "artista": "Astor Piazzolla",
+     "titulo": "Milonga del Ángel",
+     "conf": "a"
+    },
+    {
+     "artista": "Astor Piazzolla",
+     "titulo": "Verano Porteño",
+     "conf": "a"
+    },
+    {
+     "artista": "Osvaldo Pugliese",
+     "titulo": "La Yumba",
+     "conf": "a"
+    },
+    {
+     "artista": "Aníbal Troilo",
+     "titulo": "Quejas de Bandoneón",
+     "conf": "m"
+    },
+    {
+     "artista": "Ángel Villoldo",
+     "titulo": "El Choclo (versão instrumental)",
+     "conf": "a"
+    },
+    {
+     "artista": "Carlos Gardel",
+     "titulo": "Por una Cabeza (versão instrumental)",
+     "conf": "a"
+    },
+    {
+     "artista": "Gato Barbieri",
+     "titulo": "Last Tango in Paris (trilha)",
+     "conf": "a"
+    },
+    {
+     "artista": "Agustín Barrios Mangoré",
+     "titulo": "La Catedral",
+     "conf": "a"
+    },
+    {
+     "artista": "Félix Pérez Cardozo",
+     "titulo": "Pájaro Campana (harpa paraguaia)",
+     "conf": "a"
+    }
+   ],
+   "buscas": [
+    "tango instrumental orquesta típica",
+    "Piazzolla Adiós Nonino",
+    "Pugliese La Yumba",
+    "milonga instrumental bandoneón",
+    "Barrios La Catedral guitarra",
+    "Pájaro Campana arpa paraguaya",
+    "zamba chacarera instrumental guitarra"
+   ],
+   "riscos": "Piazzolla 'Oblivion', 'Libertango' e 'La Cumparsita' já em t-mx: não repetir. Tango é urbano/anos 1900; para fantasia serve em cidades, bailes e noir. Cuidado com 'electro tango' (Gotan Project).",
+   "prioridade": "alta",
+   "rodada": 1,
+   "ja_coberto": "parcial (tango em t-mx: 3 faixas)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "ag"
+  },
+  {
+   "id": "t-mx",
+   "nome": "México e América Latina",
+   "sub": "Mariachi, tango e violão",
+   "hue": 15,
+   "regiao": "México",
+   "categoria": "tc-fr",
+   "tipo": "reforco",
+   "generos": [
+    "mariachi instrumental",
+    "orquestral mexicano (nacionalista)",
+    "valsa mexicana",
+    "violão e música de câmara",
+    "Mexican spanish guitar (Rodrigo y Gabriela)"
+   ],
+   "instrumentos": [
+    "trompete",
+    "violino",
+    "vihuela",
+    "guitarrón",
+    "violão",
+    "orquestra",
+    "marimba chiapaneca"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Mariachi Vargas de Tecalitlán",
+     "titulo": "El Son de la Negra (instrumental)",
+     "conf": "a"
+    },
+    {
+     "artista": "Mariachi Vargas de Tecalitlán",
+     "titulo": "Las Abejas",
+     "conf": "m"
+    },
+    {
+     "artista": "Rodrigo y Gabriela",
+     "titulo": "Tamacun",
+     "conf": "a"
+    },
+    {
+     "artista": "Juventino Rosas",
+     "titulo": "Sobre las Olas (valsa)",
+     "conf": "a"
+    },
+    {
+     "artista": "Manuel M. Ponce",
+     "titulo": "Estrellita (violino/violão)",
+     "conf": "m"
+    },
+    {
+     "artista": "Silvestre Revueltas",
+     "titulo": "Sensemayá",
+     "conf": "a"
+    },
+    {
+     "artista": "Silvestre Revueltas",
+     "titulo": "La Noche de los Mayas",
+     "conf": "m"
+    },
+    {
+     "artista": "Carlos Chávez",
+     "titulo": "Sinfonía India",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "mariachi instrumental",
+    "Mariachi Vargas de Tecalitlán instrumental",
+    "Revueltas Sensemayá",
+    "Rodrigo y Gabriela Tamacun",
+    "Juventino Rosas Sobre las olas",
+    "marimba chiapaneca instrumental"
+   ],
+   "riscos": "Hoje o grupo mistura México + tango. Sugestão (revisão rodada 3): renomear para 'México' e deslocar tango para t-ag. Mariachi tem muita voz: manter versões instrumentais.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "ja_coberto": "parcial (5 faixas, incluindo tango)",
+   "faixas_alvo": "+5 a +7",
+   "tm": "mx"
+  },
+  {
+   "id": "t-mj",
+   "nome": "México regional: son jarocho e huapango",
+   "sub": "Arpa jarocha, jarana, huapango e acordeão norteño",
+   "hue": 10,
+   "regiao": "Veracruz, Huasteca, norte do México, Texas",
+   "categoria": "tc-la",
+   "generos": [
+    "son jarocho instrumental",
+    "huapango huasteco",
+    "música norteña/conjunto",
+    "música de banda sinaloense",
+    "marimba"
+   ],
+   "instrumentos": [
+    "arpa jarocha",
+    "jarana",
+    "requinto jarocho",
+    "violín huasteco",
+    "jarana huasteca",
+    "acordeón",
+    "bajo sexto",
+    "tarima"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "José Pablo Moncayo",
+     "titulo": "Huapango (orquestral)",
+     "conf": "a"
+    },
+    {
+     "artista": "Flaco Jiménez",
+     "titulo": "Viva Seguín (acordeão Tex-Mex)",
+     "conf": "m"
+    },
+    {
+     "artista": "Los Camperos de Valles",
+     "titulo": "Huapango huasteco (instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Veracruz)",
+     "titulo": "El Colás (arpa jarocha)",
+     "conf": "m"
+    },
+    {
+     "artista": "Mono Blanco",
+     "titulo": "Son jarocho instrumental",
+     "conf": "m"
+    },
+    {
+     "artista": "Banda El Recodo",
+     "titulo": "La Mesa del Rincón / marchas instrumentais",
+     "conf": "b",
+     "nota": "banda militar; alguns com voz"
+    },
+    {
+     "artista": "Los Folkloristas",
+     "titulo": "La Bamba (instrumental)",
+     "conf": "b",
+     "nota": "vocal"
+    },
+    {
+     "artista": "Ry Cooder",
+     "titulo": "Paris, Texas (trilha)",
+     "conf": "a",
+     "nota": "slide guitar, cruza com t-fa"
+    }
+   ],
+   "buscas": [
+    "son jarocho instrumental arpa",
+    "huapango huasteco instrumental violin",
+    "Huapango Moncayo",
+    "bajo sexto acordeon instrumental",
+    "Mexican folk instrumental traditional"
+   ],
+   "riscos": "Muito vocal e festivo; difícil achar instrumental no gênero huapango (falsete). O orquestral 'Huapango' de Moncayo é o âncora. Boa para taverna/campo em cenário de 'faroeste mexicano'.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "mj"
+  },
+  {
+   "id": "t-az",
+   "nome": "Pré-hispânico: Azteca e Maia",
+   "sub": "Flautas de barro, huehuetl, ocarinas e caracóis",
+   "hue": 355,
+   "regiao": "Mesoamérica (México, Guatemala, Yucatán)",
+   "categoria": "tc-la",
+   "generos": [
+    "música ritual pré-hispânica (reconstruída)",
+    "orquestral inspirado em Mesoamérica",
+    "percussão ritual",
+    "flautas de barro"
+   ],
+   "instrumentos": [
+    "huehuetl",
+    "teponaztli",
+    "flautas de barro (múltiplas)",
+    "ocarinas",
+    "caracol (concha-trompa)",
+    "ayoyotes",
+    "sonajas",
+    "apito da morte (novidade)"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Carlos Chávez",
+     "titulo": "Xochipilli: An Imagined Aztec Music",
+     "conf": "a"
+    },
+    {
+     "artista": "James Horner",
+     "titulo": "Apocalypto (trilha, 2006)",
+     "conf": "a"
+    },
+    {
+     "artista": "Xavier Quijas Yxayotl",
+     "titulo": "Aztec flutes (álbuns)",
+     "conf": "m"
+    },
+    {
+     "artista": "Silvestre Revueltas",
+     "titulo": "La Noche de los Mayas",
+     "conf": "a"
+    },
+    {
+     "artista": "Tribu",
+     "titulo": "Ritual precolombino (gravações)",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "Aztec flute instrumental traditional",
+    "huehuetl teponaztli drumming",
+    "Mayan ocarina ceremonial music",
+    "Xavier Quijas Yxayotl",
+    "Apocalypto Horner score",
+    "pre-Hispanic Mexico ritual instrumental"
+   ],
+   "riscos": "O MAIOR risco do plano: o que há de 'música azteca' no YouTube é quase só mix new age, 'Aztec death whistle' (novidade) e IA, nada comprovadamente histórico. Aceitar apenas obras de compositores (Chávez, Revueltas, Horner) e artistas nomeados; aviso explícito na ficha. Considerar não criar o grupo se render <5 faixas.",
+   "prioridade": "média",
+   "rodada": 1,
+   "faixas_alvo": "5-8",
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "tm": "az"
+  },
+  {
+   "id": "t-an",
+   "nome": "Andes",
+   "sub": "Quena, zampoña, charango e ronroco",
+   "hue": 20,
+   "regiao": "Peru, Bolívia, Equador, Chile, norte da Argentina",
+   "categoria": "tc-la",
+   "generos": [
+    "huayno",
+    "sanjuanito",
+    "carnavalito",
+    "música andina instrumental",
+    "música incaica (reconstruída)",
+    "folk andino em arranjo de câmara"
+   ],
+   "instrumentos": [
+    "quena",
+    "zampoña (flauta de pã)",
+    "charango",
+    "ronroco",
+    "bombo",
+    "erkencho",
+    "tarka",
+    "cajón"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Daniel Alomía Robles",
+     "titulo": "El Cóndor Pasa (versão instrumental)",
+     "conf": "a"
+    },
+    {
+     "artista": "Los Calchakis",
+     "titulo": "Flûtes indiennes / música andina (Paris, anos 60-70)",
+     "conf": "m"
+    },
+    {
+     "artista": "Los Hermanos Miño Naranjo",
+     "titulo": "Sanjuanito (flauta de pã, Equador)",
+     "conf": "m"
+    },
+    {
+     "artista": "Jaime Torres",
+     "titulo": "Charango (álbuns)",
+     "conf": "m"
+    },
+    {
+     "artista": "Gustavo Santaolalla",
+     "titulo": "The Last of Us / Iguazú (ronroco)",
+     "conf": "a"
+    },
+    {
+     "artista": "Inti-Illimani",
+     "titulo": "Instrumentales (Inti-Illimani, compilação)",
+     "conf": "m",
+     "nota": "maioria vocal"
+    },
+    {
+     "artista": "Savia Andina",
+     "titulo": "Instrumentales",
+     "conf": "b"
+    },
+    {
+     "artista": "Uña Ramos",
+     "titulo": "Flautas del Ande",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "música andina instrumental quena zampoña",
+    "El Condor Pasa instrumental",
+    "Los Calchakis flute indienne",
+    "charango Jaime Torres",
+    "sikuris Aymara instrumental",
+    "ronroco Santaolalla"
+   ],
+   "riscos": "Estereótipo de 'busker de praça' com flauta de pã sobre playback: reconhecível, mas pode soar 'kitsch'. Preferir conjuntos nomeados e quena solo. Também bom para montanhas altas/desfiladeiros em fantasia.",
+   "prioridade": "média",
+   "rodada": 2,
+   "ja_coberto": "não (só El Cóndor Pasa implícito em 0 faixas)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "an"
+  },
+  {
+   "id": "t-co",
+   "nome": "Colômbia e Venezuela",
+   "sub": "Cumbia, vallenato, gaitas e harpa llanera",
+   "hue": 0,
+   "regiao": "Colômbia, Venezuela",
+   "categoria": "tc-la",
+   "generos": [
+    "cumbia instrumental (big band)",
+    "música de gaitas",
+    "vallenato instrumental",
+    "joropo (harpa llanera)",
+    "bambuco/pasillo instrumental",
+    "tamborito"
+   ],
+   "instrumentos": [
+    "gaita (flauta colombiana)",
+    "acordeão",
+    "caja vallenata",
+    "guacharaca",
+    "harpa llanera",
+    "cuatro",
+    "maracas",
+    "tiple",
+    "bandola"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Lucho Bermúdez",
+     "titulo": "Colombia Tierra Querida / Danza Negra (instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Los Gaiteros de San Jacinto",
+     "titulo": "Fuego de Cumbia (2008)",
+     "conf": "m",
+     "nota": "alguma voz"
+    },
+    {
+     "artista": "Pedro Elías Gutiérrez",
+     "titulo": "Alma Llanera (versão instrumental)",
+     "conf": "a"
+    },
+    {
+     "artista": "Juan Vicente Torrealba",
+     "titulo": "Concierto en la Llanura (arpa llanera)",
+     "conf": "m"
+    },
+    {
+     "artista": "Edmar Castañeda",
+     "titulo": "Entre Cuerdas (harpa llanera, jazz)",
+     "conf": "m"
+    },
+    {
+     "artista": "Alfredo Gutiérrez",
+     "titulo": "Vallenato instrumental (acordeão)",
+     "conf": "m"
+    },
+    {
+     "artista": "Gonzalo Yáñez",
+     "titulo": "Bambuco/Pasillo instrumental",
+     "conf": "b"
+    },
+    {
+     "artista": "Los Hermanos Zuleta",
+     "titulo": "Vallenato instrumental",
+     "conf": "b",
+     "nota": "vocal"
+    }
+   ],
+   "buscas": [
+    "cumbia instrumental clásica Lucho Bermúdez",
+    "gaitas colombianas instrumental",
+    "arpa llanera instrumental",
+    "joropo instrumental",
+    "vallenato acordeón instrumental",
+    "pasillo bambuco instrumental"
+   ],
+   "riscos": "Mais dançante/festivo; boa para festival e taverna. Cuidado com 'cumbia moderna' (eletrônica). Vallenato quase sempre tem voz.",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "co"
+  },
+  {
+   "id": "t-cu",
+   "nome": "Cuba",
+   "sub": "Mambo, danzón, descarga e violão de Brouwer",
+   "hue": 355,
+   "regiao": "Cuba",
+   "categoria": "tc-la",
+   "generos": [
+    "son cubano instrumental",
+    "danzón",
+    "mambo",
+    "descarga",
+    "cha-cha-chá",
+    "violão cubano erudito",
+    "jazz afro-cubano"
+   ],
+   "instrumentos": [
+    "tres",
+    "contrabaixo",
+    "piano montuno",
+    "bongô e congas",
+    "trompete",
+    "flauta de charanga",
+    "violino",
+    "violão"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Pérez Prado",
+     "titulo": "Mambo Nº 5",
+     "conf": "a"
+    },
+    {
+     "artista": "Pérez Prado",
+     "titulo": "Cherry Pink and Apple Blossom White",
+     "conf": "a"
+    },
+    {
+     "artista": "Ernesto Lecuona",
+     "titulo": "Malagueña",
+     "conf": "a"
+    },
+    {
+     "artista": "Ernesto Lecuona",
+     "titulo": "Andalucía (The Breeze and I)",
+     "conf": "m"
+    },
+    {
+     "artista": "Israel 'Cachao' López",
+     "titulo": "Descargas (Cuban Jam Sessions, 1957)",
+     "conf": "a"
+    },
+    {
+     "artista": "Chucho Valdés / Irakere",
+     "titulo": "Bacalao con Pan",
+     "conf": "m"
+    },
+    {
+     "artista": "Rubén González",
+     "titulo": "Introducing... Rubén González (piano)",
+     "conf": "a"
+    },
+    {
+     "artista": "Leo Brouwer",
+     "titulo": "Un Día de Noviembre (violão)",
+     "conf": "a"
+    },
+    {
+     "artista": "Enrique Jorrín",
+     "titulo": "La Engañadora (cha-cha-chá)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "Cuban son instrumental",
+    "danzón instrumental",
+    "Cachao descargas",
+    "Lecuona Malagueña piano",
+    "Perez Prado mambo",
+    "Leo Brouwer Un dia de noviembre guitarra"
+   ],
+   "riscos": "Boa para piratas/Caribe de fantasia e cidades portuárias; mambo é do século XX e soa 'cassino'. Danzón/ Lecuona/ Brouwer ficam mais atemporais. Buena Vista Social Club é majoritariamente vocal.",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "cu"
+  },
+  {
+   "id": "t-ja",
+   "nome": "Jamaica e Caribe anglófono",
+   "sub": "Reggae instrumental, ska, steelpan e calypso",
+   "hue": 125,
+   "regiao": "Jamaica, Trinidad e Tobago, Barbados",
+   "categoria": "tc-la",
+   "generos": [
+    "reggae instrumental / dub (melódica)",
+    "ska instrumental",
+    "rocksteady instrumental",
+    "steelpan",
+    "calypso instrumental",
+    "mento"
+   ],
+   "instrumentos": [
+    "melódica",
+    "baixo reggae",
+    "órgão",
+    "bateria one drop",
+    "steelpan",
+    "trompete e trombone de ska",
+    "violão mento",
+    "banjo de mento"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "The Skatalites",
+     "titulo": "Guns of Navarone",
+     "conf": "a"
+    },
+    {
+     "artista": "Augustus Pablo",
+     "titulo": "King Tubby Meets Rockers Uptown",
+     "conf": "a"
+    },
+    {
+     "artista": "Augustus Pablo",
+     "titulo": "East of the River Nile",
+     "conf": "m"
+    },
+    {
+     "artista": "Jackie Mittoo",
+     "titulo": "Darker Shade of Black",
+     "conf": "m"
+    },
+    {
+     "artista": "Sonny Rollins",
+     "titulo": "St. Thomas (calypso jazz)",
+     "conf": "a"
+    },
+    {
+     "artista": "Andy Narell",
+     "titulo": "Down the Road (steelpan)",
+     "conf": "m"
+    },
+    {
+     "artista": "Phase II Pan Groove",
+     "titulo": "Panorama (steelband)",
+     "conf": "m"
+    },
+    {
+     "artista": "Klaus Badelt / Hans Zimmer",
+     "titulo": "He's a Pirate / Pirates of the Caribbean (cruzamento com t-mar)",
+     "conf": "a"
+    }
+   ],
+   "buscas": [
+    "reggae instrumental melodica",
+    "Augustus Pablo",
+    "ska instrumental Skatalites",
+    "steelpan instrumental Trinidad",
+    "calypso instrumental",
+    "mento Jamaica instrumental"
+   ],
+   "riscos": "Reggae e dub são anacrônicos para a maioria dos mundos de fantasia, mas servem a 'ilhas tropicais', costas e festas. Steelpan é de 1930-40. Evitar versões cantadas (Marley). Alto risco de playlists 'lofi reggae'.",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "ja"
+  },
+  {
+   "id": "t-ht",
+   "nome": "Haiti e Caribe francófono/afro",
+   "sub": "Tambores de rara, vodou e ritmos da diáspora",
+   "hue": 350,
+   "regiao": "Haiti, Martinica, Guadalupe, Porto Rico (bomba)",
+   "categoria": "tc-la",
+   "generos": [
+    "rara (processional)",
+    "tambores rituais (sem canto)",
+    "compas instrumental",
+    "biguine",
+    "bomba e plena instrumental"
+   ],
+   "instrumentos": [
+    "tambores (manman, segon, boula)",
+    "vaksin (trompa de bambu)",
+    "tchatcha",
+    "cuatro",
+    "barriles de bomba",
+    "clarineta de biguine"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Tradicional (Haiti)",
+     "titulo": "Rara processional (instrumental)",
+     "conf": "b"
+    },
+    {
+     "artista": "Ensemble Lakou Mizik",
+     "titulo": "tambores rituais",
+     "conf": "b",
+     "nota": "vocal"
+    },
+    {
+     "artista": "Cuatro puertorriqueño",
+     "titulo": "Danza e aguinaldo instrumental",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "rara Haiti bamboo trumpet vaksin",
+    "Puerto Rico bomba instrumental",
+    "biguine Martinique instrumental"
+   ],
+   "riscos": "Tema religioso (vodou) delicado e acervo escasso; manter só em rodada 3 e possivelmente descartar ou fundir em t-cu/t-ja.",
+   "prioridade": "baixa",
+   "rodada": 3,
+   "faixas_alvo": "3-5",
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "tm": "ht"
+  },
+  {
+   "id": "t-usa",
+   "nome": "Apalaches, bluegrass e country",
+   "sub": "Banjo, fiddle, violão e serra enevoada",
+   "hue": 205,
+   "regiao": "EUA (Apalaches, Kentucky, Tennessee, Virgínia)",
+   "categoria": "tc-na",
+   "generos": [
+    "bluegrass",
+    "old-time fiddle",
+    "música dos Apalaches",
+    "country instrumental (finger-picking)",
+    "música do Civil War (Americana)"
+   ],
+   "instrumentos": [
+    "banjo de cinco cordas",
+    "fiddle",
+    "dobro",
+    "bandolim",
+    "violão flatpick",
+    "contrabaixo",
+    "dulcimer dos Apalaches"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Flatt & Scruggs",
+     "titulo": "Foggy Mountain Breakdown",
+     "conf": "a"
+    },
+    {
+     "artista": "Eric Weissberg e Steve Mandell",
+     "titulo": "Dueling Banjos",
+     "conf": "a"
+    },
+    {
+     "artista": "Jay Ungar e Molly Mason",
+     "titulo": "Ashokan Farewell",
+     "conf": "a"
+    },
+    {
+     "artista": "Yo-Yo Ma, Edgar Meyer e Mark O'Connor",
+     "titulo": "Appalachia Waltz",
+     "conf": "a"
+    },
+    {
+     "artista": "Béla Fleck",
+     "titulo": "Whitewater",
+     "conf": "m"
+    },
+    {
+     "artista": "Doc Watson",
+     "titulo": "Black Mountain Rag",
+     "conf": "m"
+    },
+    {
+     "artista": "Chet Atkins",
+     "titulo": "Mr. Sandman",
+     "conf": "m"
+    },
+    {
+     "artista": "Aaron Copland",
+     "titulo": "Appalachian Spring (Suíte)",
+     "conf": "a"
+    }
+   ],
+   "buscas": [
+    "bluegrass instrumental banjo",
+    "old-time fiddle tunes Appalachian",
+    "Appalachia Waltz Yo-Yo Ma",
+    "Ashokan Farewell",
+    "Foggy Mountain Breakdown",
+    "Appalachian dulcimer instrumental"
+   ],
+   "riscos": "Sobreposição parcial com t-fa (faroeste) e t-ir (violino celta): diferenciar por banjo/dobro. Evitar 'country rock' cantado e 'cowboy lo-fi'. Cuidado com 'Dueling Banjos' (conotação do filme Deliverance) — manter como opção opcional.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "usa"
+  },
+  {
+   "id": "t-usn",
+   "nome": "Nova Orleans, ragtime e jazz tradicional",
+   "sub": "Dixieland, second line, ragtime e piano de bordel",
+   "hue": 215,
+   "regiao": "EUA (Louisiana, Mississippi, Missouri)",
+   "categoria": "tc-na",
+   "generos": [
+    "Dixieland",
+    "ragtime",
+    "brass band de Nova Orleans (second line)",
+    "jazz de Nova Orleans (1920s)",
+    "piano stride",
+    "funeral march jazz"
+   ],
+   "instrumentos": [
+    "trompete/cornetim",
+    "clarinete",
+    "trombone",
+    "banjo",
+    "tuba/sousafone",
+    "piano",
+    "bateria de marcha"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Scott Joplin",
+     "titulo": "The Entertainer",
+     "conf": "a"
+    },
+    {
+     "artista": "Scott Joplin",
+     "titulo": "Maple Leaf Rag",
+     "conf": "a"
+    },
+    {
+     "artista": "Jelly Roll Morton",
+     "titulo": "King Porter Stomp",
+     "conf": "a"
+    },
+    {
+     "artista": "Louis Armstrong e seus Hot Five",
+     "titulo": "Potato Head Blues",
+     "conf": "a"
+    },
+    {
+     "artista": "Louis Armstrong e seus Hot Five",
+     "titulo": "West End Blues",
+     "conf": "a"
+    },
+    {
+     "artista": "Sidney Bechet",
+     "titulo": "Petite Fleur",
+     "conf": "a"
+    },
+    {
+     "artista": "Professor Longhair",
+     "titulo": "Tipitina",
+     "conf": "m",
+     "nota": "piano; há voz em versões"
+    },
+    {
+     "artista": "Preservation Hall Jazz Band",
+     "titulo": "When the Saints Go Marching In",
+     "conf": "a"
+    },
+    {
+     "artista": "Original Dixieland Jazz Band",
+     "titulo": "Tiger Rag",
+     "conf": "a"
+    }
+   ],
+   "buscas": [
+    "New Orleans jazz instrumental Dixieland",
+    "ragtime piano Scott Joplin",
+    "brass band second line instrumental",
+    "Preservation Hall Jazz Band",
+    "Louis Armstrong Hot Five instrumental",
+    "jazz funeral march New Orleans"
+   ],
+   "riscos": "Anacronismo forte (1900-1930), adequado para cenários steampunk, 'Gilded Age', cassinos e boates; em fantasia medieval só para cenas leves ou 'cidade-porto'. Armstrong tem muitos títulos cantados: escolher só instrumentais.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "usn"
+  },
+  {
+   "id": "t-usb",
+   "nome": "Blues, delta e gospel instrumental",
+   "sub": "Slide, harmônica, órgão e espiritual sem palavras",
+   "hue": 235,
+   "regiao": "EUA (Delta do Mississippi, Texas, Chicago)",
+   "categoria": "tc-na",
+   "generos": [
+    "blues instrumental",
+    "delta blues (slide)",
+    "Texas blues",
+    "soul instrumental",
+    "gospel instrumental/organ",
+    "spirituals instrumentais"
+   ],
+   "instrumentos": [
+    "violão slide",
+    "guitarra elétrica",
+    "harmônica",
+    "órgão Hammond",
+    "piano de bar",
+    "resonator",
+    "washboard"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Blind Willie Johnson",
+     "titulo": "Dark Was the Night, Cold Was the Ground",
+     "conf": "a",
+     "nota": "gemido sem palavras; Voyager"
+    },
+    {
+     "artista": "Booker T. & the M.G.'s",
+     "titulo": "Green Onions",
+     "conf": "a"
+    },
+    {
+     "artista": "Freddie King",
+     "titulo": "Hide Away",
+     "conf": "a"
+    },
+    {
+     "artista": "Stevie Ray Vaughan",
+     "titulo": "Riviera Paradise",
+     "conf": "a"
+    },
+    {
+     "artista": "Sonny Terry e Brownie McGhee",
+     "titulo": "Hootin' the Blues (harmônica)",
+     "conf": "m"
+    },
+    {
+     "artista": "Ry Cooder",
+     "titulo": "Paris, Texas (trilha)",
+     "conf": "a"
+    },
+    {
+     "artista": "Mississippi Fred McDowell",
+     "titulo": "slide instrumentals",
+     "conf": "m",
+     "nota": "alguma voz"
+    }
+   ],
+   "buscas": [
+    "blues instrumental slide guitar",
+    "Delta blues instrumental",
+    "harmonica blues instrumental",
+    "gospel organ instrumental Hammond",
+    "spiritual instrumental guitar",
+    "Texas blues instrumental"
+   ],
+   "riscos": "Gospel instrumental é raro e as versões 'instrumental worship' são cristãs modernas (cuidado com tom); preferir spirituals/hinos em órgão ou slide. Blues cantado deve ser filtrado; vários 'instrumental' são backing tracks.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "usb"
+  },
+  {
+   "id": "t-cd",
+   "nome": "Canadá",
+   "sub": "Rabeca de Cape Breton, Québec, voyageurs e Métis",
+   "hue": 225,
+   "regiao": "Canadá (Nova Escócia, Québec, Prairies, Terra Nova)",
+   "categoria": "tc-na",
+   "generos": [
+    "Cape Breton fiddle",
+    "música tradicional franco-canadense (quadrille, reel)",
+    "Red River Jig (Métis)",
+    "música de Terra Nova",
+    "trilhas de paisagem canadense"
+   ],
+   "instrumentos": [
+    "fiddle",
+    "gaita-de-foles",
+    "piano de acompanhamento",
+    "pés (podorythmie)",
+    "acordeão diatônico",
+    "bodhran",
+    "bandolim",
+    "harpa celta"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Buddy MacMaster",
+     "titulo": "Judique on the Floor / Cape Breton Fiddle",
+     "conf": "m"
+    },
+    {
+     "artista": "Natalie MacMaster",
+     "titulo": "Fit as a Fiddle (1993)",
+     "conf": "m"
+    },
+    {
+     "artista": "Ashley MacIsaac",
+     "titulo": "Devil in the Kitchen",
+     "conf": "m"
+    },
+    {
+     "artista": "Jean Carignan",
+     "titulo": "Reel de Montréal / Violoneux du Québec",
+     "conf": "m"
+    },
+    {
+     "artista": "Andy DeJarlis",
+     "titulo": "Red River Jig / Drops of Brandy",
+     "conf": "m"
+    },
+    {
+     "artista": "Don Messer",
+     "titulo": "Don Messer's Jubilee (reels e jigs)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Québec)",
+     "titulo": "Reel Saint-Antoine",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "Cape Breton fiddle instrumental",
+    "Québec traditional fiddle reel podorythmie",
+    "Red River Jig Métis fiddle",
+    "Natalie MacMaster fiddle",
+    "voyageur traditional instrumental",
+    "Newfoundland traditional instrumental"
+   ],
+   "riscos": "Cape Breton soa quase idêntico ao celta (t-ir): diferenciar pelo piano e pelo 'drive' do arco. Música indígena canadense (Inuit, Cree) é majoritariamente vocal/ritual: respeitar e evitar cantos sagrados; usar flauta/tambor só em arranjos públicos.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "ja_coberto": "parcial (celta em t-ir)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "cd"
+  },
+  {
+   "id": "t-na",
+   "nome": "Povos nativos da América do Norte",
+   "sub": "Flauta nativa, tambor e paisagem aberta",
+   "hue": 210,
+   "regiao": "EUA e Canadá (Plains, Sudoeste, Subártico)",
+   "categoria": "tc-na",
+   "generos": [
+    "flauta nativa (Native American flute)",
+    "música de paisagem (new age de raiz)",
+    "trilha cinematográfica 'frontier'",
+    "tambor e chocalho (instrumental)"
+   ],
+   "instrumentos": [
+    "flauta nativa (cedro)",
+    "tambor de moldura",
+    "chocalho",
+    "flauta de osso",
+    "violino mestiço (Métis)"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "R. Carlos Nakai",
+     "titulo": "Canyon Trilogy (1989)",
+     "conf": "a"
+    },
+    {
+     "artista": "R. Carlos Nakai",
+     "titulo": "Earth Spirit (1987)",
+     "conf": "a"
+    },
+    {
+     "artista": "R. Carlos Nakai e Peter Kater",
+     "titulo": "Migration (1991)",
+     "conf": "m"
+    },
+    {
+     "artista": "Douglas Spotted Eagle",
+     "titulo": "Sacred Feelings (flauta)",
+     "conf": "m"
+    },
+    {
+     "artista": "Mary Youngblood",
+     "titulo": "Beneath the Raven Moon (1997)",
+     "conf": "m"
+    },
+    {
+     "artista": "Kevin Locke",
+     "titulo": "The Flash of the Mirror (1996)",
+     "conf": "m"
+    },
+    {
+     "artista": "John Barry",
+     "titulo": "Dances with Wolves (tema principal, 1990)",
+     "conf": "a"
+    }
+   ],
+   "buscas": [
+    "R. Carlos Nakai Native American flute",
+    "Native American flute instrumental",
+    "Navajo Hopi traditional instrumental",
+    "Plains flute love flute",
+    "Dances with Wolves John Barry theme"
+   ],
+   "riscos": "Território de 'nativo estilizado' e playlists 'Native American meditation' com IA; usar artistas nativos (Nakai, Youngblood, Locke). Evitar cantos e powwow (ritual). Último dos Moicanos já está em t-cin/t-ir. Ainda há debate sobre 'índio de cinema': preferir autores indígenas.",
+   "prioridade": "alta",
+   "rodada": 1,
+   "ja_coberto": "parcial (trilhas de cinema sobre o tema em t-cin)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "na"
+  },
+  {
+   "id": "t-tr",
+   "nome": "Turquia e Anatólia",
+   "sub": "Saz, ney, kanun e marchas mehter otomanas",
+   "hue": 45,
+   "regiao": "Turquia, Anatólia, Império Otomano",
+   "categoria": "tc-me",
+   "generos": [
+    "música clássica otomana",
+    "mehter (banda militar otomana)",
+    "saz / bağlama",
+    "sufi (ney, semazen)",
+    "taksim",
+    "zeybek e halay instrumental"
+   ],
+   "instrumentos": [
+    "saz/bağlama",
+    "ney",
+    "kanun",
+    "oud",
+    "kemençe",
+    "davul e zurna",
+    "kös (tambores de guerra)",
+    "darbuka"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Tradicional (Turquia)",
+     "titulo": "Mehter Marşı (Jenissary March) — banda mehter",
+     "conf": "a"
+    },
+    {
+     "artista": "Neyzen Niyazi Sayın",
+     "titulo": "Ney Taksim (sufi)",
+     "conf": "m"
+    },
+    {
+     "artista": "Mozart",
+     "titulo": "Rondo alla Turca",
+     "conf": "a"
+    },
+    {
+     "artista": "Omar Faruk Tekbilek",
+     "titulo": "Ottoman Rhythm / Whirling",
+     "conf": "m"
+    },
+    {
+     "artista": "Erkan Oğur",
+     "titulo": "Fuad (kopuz/fretless guitar)",
+     "conf": "a"
+    },
+    {
+     "artista": "Kudsi Erguner",
+     "titulo": "Sufi ney (Ensemble)",
+     "conf": "m"
+    },
+    {
+     "artista": "Mercan Dede",
+     "titulo": "Seyahatname (eletrônico — evitar)",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "mehter marşı Ottoman military band",
+    "ney taksim instrumental",
+    "bağlama saz instrumental",
+    "Ottoman classical instrumental peşrev",
+    "Turkish zurna davul",
+    "Erkan Oğur fretless"
+   ],
+   "riscos": "Mehter é fortemente 'marcha de cerco' e adequado a exércitos; ney sufi (religião) é adequado a templos. Cuidado com 'oriental chill' de DJs e com 'Turkish tourist music' genérico.",
+   "prioridade": "média",
+   "rodada": 2,
+   "ja_coberto": "parcial (oud/ney em t-ar)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "tr"
+  },
+  {
+   "id": "t-pe",
+   "nome": "Pérsia e Irã",
+   "sub": "Santur, tar, kamancheh e setar",
+   "hue": 60,
+   "regiao": "Irã, Pérsia histórica",
+   "categoria": "tc-me",
+   "generos": [
+    "radif (música clássica persa)",
+    "dastgah instrumental",
+    "música de corte e poética sufi (instrumental)",
+    "música tradicional de câmara",
+    "Azerbaijão (mugham instrumental)"
+   ],
+   "instrumentos": [
+    "santur",
+    "tar",
+    "setar",
+    "kamancheh",
+    "ney persa",
+    "tombak",
+    "daf",
+    "barbat"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Hossein Alizadeh e Hamavayan",
+     "titulo": "Raz-e No / Torkaman (câmara)",
+     "conf": "m"
+    },
+    {
+     "artista": "Kayhan Kalhor",
+     "titulo": "The Wind (com Erdal Erzincan)",
+     "conf": "m"
+    },
+    {
+     "artista": "Kayhan Kalhor e Ali Bahrami Fard",
+     "titulo": "Scattering Stars Like Dust / Silent Chants",
+     "conf": "m"
+    },
+    {
+     "artista": "Mohammad Reza Shajarian",
+     "titulo": "Instrumental ensemble (tar e santur) sem voz",
+     "conf": "b",
+     "nota": "vocal"
+    },
+    {
+     "artista": "Parviz Meshkatian",
+     "titulo": "Dastgah Shur (santur)",
+     "conf": "m"
+    },
+    {
+     "artista": "Jalal Zolfonun",
+     "titulo": "Setar (câmara)",
+     "conf": "m"
+    },
+    {
+     "artista": "Mohammad Reza Lotfi",
+     "titulo": "Tar (radif)",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "kamancheh Kayhan Kalhor",
+    "santur Persian instrumental",
+    "Persian classical radif tar",
+    "setar instrumental",
+    "Persian Empire instrumental traditional",
+    "ney Persian"
+   ],
+   "riscos": "Combina com épicos persas, Aladim/Mil e Uma Noites. Cuidado com 'Persian music for sleep' de IA e com marchas militares de filmes (300) que não são persas.",
+   "prioridade": "média",
+   "rodada": 2,
+   "ja_coberto": "parcial (oud árabe em t-ar)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "pe"
+  },
+  {
+   "id": "t-cs",
+   "nome": "Cáucaso e Armênia",
+   "sub": "Duduk, zurna, kamancheh e polifonia georgiana",
+   "hue": 65,
+   "regiao": "Armênia, Geórgia, Azerbaijão",
+   "categoria": "tc-me",
+   "generos": [
+    "duduk",
+    "música de câmara armênia",
+    "mugham (instrumental)",
+    "polifonia georgiana (vocal, a evitar)",
+    "khachaturian e dança caucasiana",
+    "danças de espada (lezginka)"
+   ],
+   "instrumentos": [
+    "duduk",
+    "zurna",
+    "dhol",
+    "kamancheh",
+    "tar",
+    "panduri",
+    "chonguri",
+    "kemenche",
+    "duduk com drone (dam)"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Djivan Gasparyan",
+     "titulo": "I Will Not Be Sad in This World (1989)",
+     "conf": "a"
+    },
+    {
+     "artista": "Djivan Gasparyan e Michael Brook",
+     "titulo": "Black Rock (1998)",
+     "conf": "m"
+    },
+    {
+     "artista": "Aram Khachaturian",
+     "titulo": "Dança da Espada (Gayane)",
+     "conf": "a"
+    },
+    {
+     "artista": "Aram Khachaturian",
+     "titulo": "Adagio de Spartacus e Phrygia",
+     "conf": "m"
+    },
+    {
+     "artista": "Komitas",
+     "titulo": "Armenian Dances (instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Hans Zimmer",
+     "titulo": "Gladiator e The Last Samurai (cruzamento, duduk)",
+     "conf": "b"
+    },
+    {
+     "artista": "Gevorg Dabaghyan",
+     "titulo": "Duduk / Armenian Duduk",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "duduk Djivan Gasparyan",
+    "Armenian duduk instrumental",
+    "Khachaturian Sabre Dance",
+    "Caucasus traditional instrumental",
+    "zurna dhol Caucasian dance"
+   ],
+   "riscos": "Duduk é muito usado em trilhas de cinema (Gladiador) e aparece em playlists 'Armenian relaxing' com IA. Dança da Espada é quase meme: usar com cuidado.",
+   "prioridade": "média",
+   "rodada": 2,
+   "ja_coberto": "não (duduk aparece em trilhas de t-cin)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "cs"
+  },
+  {
+   "id": "t-kl",
+   "nome": "Klezmer e música judaica",
+   "sub": "Clarinete, violino e cimbalom de casamento",
+   "hue": 75,
+   "regiao": "Europa Oriental (Ashkenazi), Israel, Sefarad",
+   "categoria": "tc-me",
+   "generos": [
+    "klezmer (freylekhs, bulgar, doina)",
+    "música sefardita instrumental",
+    "niggun instrumental",
+    "música de casamento do shtetl"
+   ],
+   "instrumentos": [
+    "clarinete",
+    "violino",
+    "acordeão",
+    "cimbalom",
+    "trompete",
+    "tuba",
+    "tsimbl",
+    "oud sefaradita"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Giora Feidman",
+     "titulo": "The Magic of Klezmer / Der Heyser Bulgar",
+     "conf": "m"
+    },
+    {
+     "artista": "Itzhak Perlman",
+     "titulo": "In the Fiddler's House (1995)",
+     "conf": "a"
+    },
+    {
+     "artista": "Klezmatics",
+     "titulo": "Possessed (instrumental)",
+     "conf": "m",
+     "nota": "mistura voz"
+    },
+    {
+     "artista": "Budowitz",
+     "titulo": "Mother Tongue / Doina (klezmer)",
+     "conf": "m"
+    },
+    {
+     "artista": "Andy Statman",
+     "titulo": "Klezmer instrumental (clarinete e mandolim)",
+     "conf": "m"
+    },
+    {
+     "artista": "John Williams",
+     "titulo": "Fiddler on the Roof (A Lenda do Violinista)",
+     "conf": "m",
+     "nota": "Violino"
+    }
+   ],
+   "buscas": [
+    "klezmer instrumental clarinet",
+    "Giora Feidman klezmer",
+    "Itzhak Perlman In the Fiddler's House",
+    "freylekhs bulgar klezmer instrumental",
+    "Sephardic instrumental oud"
+   ],
+   "riscos": "Boa para festas de aldeia na Europa Oriental e taverna. Há grande sobreposição com 'cigano' (t-cig) e Leste Europeu (t-ru); diferenciar pelo clarinete. Música sacra judaica: respeitar.",
+   "prioridade": "média",
+   "rodada": 2,
+   "ja_coberto": "parcial (violino cigano em t-cig; leste em t-ru)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "kl"
+  },
+  {
+   "id": "t-ar",
+   "nome": "Oriente Médio",
+   "sub": "Oud, qanun e ney",
+   "hue": 30,
+   "regiao": "Mundo árabe (Levante, Golfo, Iraque)",
+   "categoria": "tc-fr",
+   "tipo": "reforco",
+   "generos": [
+    "taqsim",
+    "música árabe clássica de câmara",
+    "dabke instrumental",
+    "música de beduínos (rababa)",
+    "jazz oriental (oud)",
+    "trilhas de fantasia árabe (Mil e Uma Noites)"
+   ],
+   "instrumentos": [
+    "oud",
+    "qanun",
+    "ney",
+    "rababa",
+    "buzuq",
+    "violino árabe",
+    "riq e darbuka",
+    "mijwiz"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Munir Bashir",
+     "titulo": "Iraqi Maqam: Taqsim (oud)",
+     "conf": "m"
+    },
+    {
+     "artista": "Rabih Abou-Khalil",
+     "titulo": "Blue Camel / Between Dusk and Dawn",
+     "conf": "m"
+    },
+    {
+     "artista": "Simon Shaheen",
+     "titulo": "Saltanah / Taqasim",
+     "conf": "m"
+    },
+    {
+     "artista": "Mohammed Abdel Wahab",
+     "titulo": "instrumentais clássicos (orquestra)",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "taqsim oud instrumental",
+    "Munir Bashir oud",
+    "Rabih Abou-Khalil",
+    "qanun solo instrumental",
+    "Arabic classical instrumental orchestra"
+   ],
+   "riscos": "Hoje 5 faixas (Marcel Khalifé e Naseer Shamma). Reforçar com Munir Bashir, Rabih Abou-Khalil e conjuntos; manter distinção para t-mg/t-tr/t-pe/t-eg. Reavaliar nomes das novas categorias para não colidir.",
+   "prioridade": "média",
+   "rodada": 3,
+   "ja_coberto": "parcial (5 faixas)",
+   "faixas_alvo": "+3 a +5",
+   "tm": "ar"
+  },
+  {
+   "id": "t-au",
+   "nome": "Aborígene australiano",
+   "sub": "Didgeridoo, bastões e paisagem do deserto",
+   "hue": 18,
+   "regiao": "Austrália (povos Yolŋu, Arrernte, Noongar)",
+   "categoria": "tc-oc",
+   "generos": [
+    "yidaki/didgeridoo (instrumental)",
+    "paisagem sonora do outback",
+    "trilhas australianas (cinema)",
+    "música contemporânea aborígene (violoncelo/didgeridoo)"
+   ],
+   "instrumentos": [
+    "yidaki (didgeridoo)",
+    "bastões de clapping",
+    "bullroarer",
+    "flauta de cana",
+    "violoncelo (William Barton)"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "William Barton",
+     "titulo": "Kalkadungu / Birdsong at Dawn (didgeridoo)",
+     "conf": "m"
+    },
+    {
+     "artista": "David Hudson",
+     "titulo": "Didgeridoo traditional (álbuns)",
+     "conf": "m"
+    },
+    {
+     "artista": "Mark Atkins",
+     "titulo": "Didgeridoo Dreaming (álbuns)",
+     "conf": "m"
+    },
+    {
+     "artista": "Rodney Mumbulla / Djalu Gurruwiwi",
+     "titulo": "Yidaki solo (Yolŋu)",
+     "conf": "m"
+    },
+    {
+     "artista": "David Page / Tiddas",
+     "titulo": "Instrumentais",
+     "conf": "b"
+    },
+    {
+     "artista": "Peter Sculthorpe",
+     "titulo": "Earth Cry / Kakadu",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "didgeridoo traditional yidaki instrumental",
+    "William Barton didgeridoo cello",
+    "Yolngu yidaki Djalu Gurruwiwi",
+    "Peter Sculthorpe Earth Cry",
+    "Aboriginal instrumental"
+   ],
+   "riscos": "O som é universalmente reconhecível. Cuidado com 'didgeridoo meditation/IA' e com música cerimonial restrita (alguns povos limitam gravações públicas); usar só artistas que publicam seus álbuns. Yothu Yindi e Gurrumul são vocais.",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "au"
+  },
+  {
+   "id": "t-ha",
+   "nome": "Havaí",
+   "sub": "Slack-key, ukulele, steel guitar e lagoas",
+   "hue": 190,
+   "regiao": "Havaí",
+   "categoria": "tc-oc",
+   "generos": [
+    "ki hō'alu (slack-key)",
+    "ukulele",
+    "steel guitar havaiano",
+    "hula kahiko (instrumental)",
+    "música de praia e ilhas"
+   ],
+   "instrumentos": [
+    "violão slack-key",
+    "ukulele",
+    "steel guitar",
+    "ipu heke",
+    "pūniu",
+    "pahu (tambor)",
+    "sinos de calabaça"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Gabby Pahinui",
+     "titulo": "Hi'ilawe / Slack Key (instrumentais)",
+     "conf": "m"
+    },
+    {
+     "artista": "Ledward Kaʻapana",
+     "titulo": "Slack key instrumental",
+     "conf": "m"
+    },
+    {
+     "artista": "Keola Beamer",
+     "titulo": "Honolulu City Lights (instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Jake Shimabukuro",
+     "titulo": "While My Guitar Gently Weeps (ukulele)",
+     "conf": "a"
+    },
+    {
+     "artista": "Sol Hoʻopiʻi",
+     "titulo": "Hawaiian steel guitar (1930s)",
+     "conf": "m"
+    },
+    {
+     "artista": "Israel Kamakawiwo'ole",
+     "titulo": "Somewhere over the Rainbow (versão instrumental)",
+     "conf": "b",
+     "nota": "vocal; evitar"
+    },
+    {
+     "artista": "Tradicional (Havaí)",
+     "titulo": "Hula kahiko (pahu e ipu)",
+     "conf": "b",
+     "nota": "contém cantos"
+    }
+   ],
+   "buscas": [
+    "slack key guitar instrumental",
+    "Hawaiian steel guitar instrumental",
+    "ukulele instrumental Jake Shimabukuro",
+    "Hawaiian traditional instrumental",
+    "ki ho'alu instrumental"
+   ],
+   "riscos": "Alto risco de 'tropical lounge' e Elvis (Blue Hawaii). Para fantasia, funciona em ilhas, vilas costeiras e festas.",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "ha"
+  },
+  {
+   "id": "t-po",
+   "nome": "Polinésia e Maori",
+   "sub": "Tambores do Taiti, pūoro Maori e sopros de concha",
+   "hue": 170,
+   "regiao": "Polinésia (Taiti, Samoa, Tonga, Aotearoa)",
+   "categoria": "tc-oc",
+   "generos": [
+    "tambores to'ere/pahu (Taiti)",
+    "taonga pūoro (instrumentos Maori)",
+    "lali (tambores de fenda de Fiji)",
+    "trilhas inspiradas em Moana/Polinésia"
+   ],
+   "instrumentos": [
+    "to'ere",
+    "pahu",
+    "taonga pūoro (kōauau, pūtōrino, pūkāea)",
+    "pūtātara (trompa de concha)",
+    "ukulele",
+    "lali"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Richard Nunns e Hirini Melbourne",
+     "titulo": "Te Hekenga-ā-Rangi (taonga pūoro, 1994)",
+     "conf": "m"
+    },
+    {
+     "artista": "Brian Flintoff",
+     "titulo": "Taonga Pūoro (álbuns)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Taiti)",
+     "titulo": "Tamure / ʻōteʻa (to'ere ensemble)",
+     "conf": "m"
+    },
+    {
+     "artista": "Mark Mancina",
+     "titulo": "Moana: 'Where You Are' (vocal)",
+     "conf": "b"
+    },
+    {
+     "artista": "Hinewehi Mohi",
+     "titulo": "Oceania (instrumentais)",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "taonga pūoro Richard Nunns",
+    "Maori flute kōauau instrumental",
+    "Tahitian drums ote'a instrumental",
+    "Polynesian traditional instrumental",
+    "pūtātara Maori conch"
+   ],
+   "riscos": "Acervo de taonga pūoro é pequeno, mas muito atmosférico (sons de pássaros e vento) — ótimo para 'espiritual/mata'. Músicas de dança do Taiti são muito rítmicas e turísticas. Disney/Moana é pop com voz: evitar.",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "po"
+  },
+  {
+   "id": "t-pt",
+   "nome": "Portugal e Galícia",
+   "sub": "Guitarra portuguesa, fado instrumental e gaita galega",
+   "hue": 145,
+   "regiao": "Portugal, Galícia, Astúrias",
+   "categoria": "tc-eu",
+   "generos": [
+    "fado instrumental (guitarra portuguesa)",
+    "música de câmara portuguesa",
+    "gaita galega e asturiana",
+    "folk da Galícia",
+    "Música de navegadores"
+   ],
+   "instrumentos": [
+    "guitarra portuguesa",
+    "viola de fado",
+    "gaita-de-foles galega",
+    "tamboril",
+    "violão",
+    "cavaquinho",
+    "adufe"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Carlos Paredes",
+     "titulo": "Verdes Anos",
+     "conf": "a"
+    },
+    {
+     "artista": "Carlos Paredes",
+     "titulo": "Movimento Perpétuo",
+     "conf": "m"
+    },
+    {
+     "artista": "Pedro Caldeira Cabral",
+     "titulo": "Guitarra Portuguesa (álbuns)",
+     "conf": "m"
+    },
+    {
+     "artista": "Carlos Núñez",
+     "titulo": "Os Amores Libres / Brotherhood of Stars",
+     "conf": "m"
+    },
+    {
+     "artista": "Mário Pacheco",
+     "titulo": "Fado Instrumental",
+     "conf": "m"
+    },
+    {
+     "artista": "Gaiteiros de Lisboa",
+     "titulo": "Invasões Bárbaras",
+     "conf": "m"
+    },
+    {
+     "artista": "Madredeus",
+     "titulo": "Instrumental / Os Dias da Madredeus",
+     "conf": "b",
+     "nota": "vocal"
+    },
+    {
+     "artista": "Amália Rodrigues",
+     "titulo": "Estranha Forma de Vida (versão instrumental)",
+     "conf": "b",
+     "nota": "vocal"
+    }
+   ],
+   "buscas": [
+    "Carlos Paredes guitarra portuguesa",
+    "fado instrumental guitarra portuguesa",
+    "Carlos Nuñez gaita",
+    "gaita galega instrumental",
+    "música tradicional portuguesa instrumental"
+   ],
+   "riscos": "O fado é essencialmente cantado: restringir a guitarra solo/duo. Bom para portos e cultura marítima (cruza com t-mar). Importante para o usuário (lusófono).",
+   "prioridade": "média",
+   "rodada": 2,
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "faixas_alvo": "6-10",
+   "tm": "pt"
+  },
+  {
+   "id": "t-gb",
+   "nome": "Inglaterra, Gales e Bretanha",
+   "sub": "Morris dance, harpa galesa e bombarde bretã",
+   "hue": 160,
+   "regiao": "Inglaterra, Gales, Bretanha, Cornualha",
+   "categoria": "tc-eu",
+   "generos": [
+    "folk inglês instrumental (morris, country dance)",
+    "harpa galesa (telyn)",
+    "música bretã (bombarde e biniou)",
+    "música de Cornualha",
+    "Renaissance English (Dowland, virginalistas)"
+   ],
+   "instrumentos": [
+    "concertina",
+    "fiddle",
+    "pipe and tabor",
+    "harpa galesa",
+    "bombarde",
+    "biniou kozh",
+    "hurdy-gurdy",
+    "órgão de rua"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Gustav Holst",
+     "titulo": "St Paul's Suite / Brook Green Suite",
+     "conf": "m"
+    },
+    {
+     "artista": "Ralph Vaughan Williams",
+     "titulo": "English Folk Song Suite",
+     "conf": "a"
+    },
+    {
+     "artista": "Alan Stivell",
+     "titulo": "Tri Martolod (versão instrumental)",
+     "conf": "a"
+    },
+    {
+     "artista": "Catrin Finch",
+     "titulo": "Harpa galesa solo (álbuns)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Inglaterra)",
+     "titulo": "Sellenger's Round / Sumer Is Icumen In",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Bretanha)",
+     "titulo": "bagad e bombarde (Bagad Kemper)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "Welsh harp instrumental traditional",
+    "Breton bombarde biniou instrumental",
+    "English folk morris dance tune instrumental",
+    "Cornish traditional instrumental",
+    "Alan Stivell harp instrumental"
+   ],
+   "riscos": "Boa lacuna para fantasia 'Camelot/Round Table'. Folk inglês é muitas vezes cantado; selecionar tunes. Sobreposição leve com t-ir, t-med e t-cla.",
+   "prioridade": "média",
+   "rodada": 2,
+   "ja_coberto": "parcial (Irlanda e Escócia em t-ir; Renascença em t-med)",
+   "tipo": "novo",
+   "faixas_alvo": "6-10",
+   "tm": "gb"
+  },
+  {
+   "id": "t-bl",
+   "nome": "Finlândia, Báltico e Sámi",
+   "sub": "Kantele, kokle e paisagens do norte",
+   "hue": 155,
+   "regiao": "Finlândia, Estônia, Letônia, Lituânia, Sápmi",
+   "categoria": "tc-eu",
+   "generos": [
+    "kantele (Kalevala)",
+    "kokle/kankles",
+    "polka finlandesa",
+    "música das ilhas bálticas",
+    "joik (vocal, a evitar)",
+    "Arvo Pärt (tintinnabuli)"
+   ],
+   "instrumentos": [
+    "kantele",
+    "kokle",
+    "kankles",
+    "jouhikko",
+    "nyckelharpa",
+    "flauta de osso",
+    "tambor sámi"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Arvo Pärt",
+     "titulo": "Spiegel im Spiegel",
+     "conf": "a"
+    },
+    {
+     "artista": "Arvo Pärt",
+     "titulo": "Fratres",
+     "conf": "a"
+    },
+    {
+     "artista": "Värttinä",
+     "titulo": "instrumentais",
+     "conf": "b",
+     "nota": "vocal"
+    },
+    {
+     "artista": "Tradicional (Finlândia)",
+     "titulo": "kantele solo (Kalevala)",
+     "conf": "m"
+    },
+    {
+     "artista": "Tradicional (Letônia)",
+     "titulo": "kokle ensemble",
+     "conf": "b"
+    },
+    {
+     "artista": "Wimme Saari",
+     "titulo": "joik (vocal)",
+     "conf": "b",
+     "nota": "vocal"
+    }
+   ],
+   "buscas": [
+    "kantele instrumental Finnish",
+    "Kalevala music instrumental",
+    "kokle Latvian instrumental",
+    "Baltic folk instrumental",
+    "Arvo Pärt Spiegel im Spiegel"
+   ],
+   "riscos": "Boa parte já coberta por t-nr (Sibelius, nyckelharpa). Jouhikko e kantele são o diferencial; Pärt pode ir para t-sac/t-pia. Prioridade baixa.",
+   "prioridade": "baixa",
+   "rodada": 3,
+   "faixas_alvo": "4-6",
+   "ja_coberto": "parcial (t-nr)",
+   "tipo": "novo",
+   "tm": "bl"
+  },
+  {
+   "id": "t-pl",
+   "nome": "Polônia e Boêmia",
+   "sub": "Mazurca, polonaise, dumka e danças eslavas",
+   "hue": 135,
+   "regiao": "Polônia, República Tcheca, Eslováquia",
+   "categoria": "tc-eu",
+   "generos": [
+    "mazurca/polonaise",
+    "polca boêmia",
+    "danças eslavas",
+    "música de câmara tcheca",
+    "gaita de górale (Tatras)"
+   ],
+   "instrumentos": [
+    "piano",
+    "violino",
+    "gaita (dudy)",
+    "cimbalom",
+    "fiddle górale",
+    "orquestra"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Frédéric Chopin",
+     "titulo": "Polonaise 'Heróica' / Mazurcas",
+     "conf": "a"
+    },
+    {
+     "artista": "Antonín Dvořák",
+     "titulo": "Danças Eslavas Op. 46 e 72",
+     "conf": "a"
+    },
+    {
+     "artista": "Bedřich Smetana",
+     "titulo": "O Moldava (Má Vlast)",
+     "conf": "a"
+    },
+    {
+     "artista": "Leoš Janáček",
+     "titulo": "Sinfonietta",
+     "conf": "a"
+    },
+    {
+     "artista": "Tradicional (Podhale)",
+     "titulo": "Muzyka Górali",
+     "conf": "m"
+    },
+    {
+     "artista": "Wojciech Kilar",
+     "titulo": "Dracula / O Pianista (trilhas)",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "Chopin mazurka",
+    "Dvořák Slavonic Dances",
+    "Smetana Vltava",
+    "Polish górale music instrumental",
+    "Czech folk instrumental"
+   ],
+   "riscos": "Quase tudo já pode estar em t-cla/t-ru; a justificativa do grupo é regional, não nova. Possível apenas como tag em t-ru. Prioridade baixa; decidir na revisão.",
+   "prioridade": "baixa",
+   "rodada": 3,
+   "faixas_alvo": "4-6",
+   "ja_coberto": "parcial (clássico em t-cla e t-ru)",
+   "tipo": "novo",
+   "tm": "pl"
+  },
+  {
+   "id": "t-es",
+   "nome": "Espanha",
+   "sub": "Violão flamenco e guitarra clássica",
+   "hue": 5,
+   "regiao": "Espanha (Andaluzia, Galícia, Castela, País Basco)",
+   "categoria": "tc-fr",
+   "tipo": "reforco",
+   "generos": [
+    "flamenco instrumental (toque)",
+    "guitarra clássica espanhola",
+    "fandango/jota",
+    "música sefardita e moura (Al-Andalus)",
+    "gaita galega (ver t-pt)",
+    "txalaparta basca"
+   ],
+   "instrumentos": [
+    "violão flamenco",
+    "violão clássico",
+    "castanholas",
+    "palmas",
+    "cajón",
+    "bandurria",
+    "laúd"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Vicente Amigo",
+     "titulo": "Tierra / Ciudad de las Ideas",
+     "conf": "m"
+    },
+    {
+     "artista": "Sabicas",
+     "titulo": "Flamenco Fury / Rasgueado",
+     "conf": "m"
+    },
+    {
+     "artista": "Joaquín Rodrigo",
+     "titulo": "Concierto de Aranjuez (Adagio)",
+     "conf": "a"
+    },
+    {
+     "artista": "Isaac Albéniz",
+     "titulo": "Granada / Sevilla",
+     "conf": "a"
+    },
+    {
+     "artista": "Enrique Granados",
+     "titulo": "Danza Española nº 5 'Andaluza'",
+     "conf": "a"
+    },
+    {
+     "artista": "Manuel de Falla",
+     "titulo": "Danza Ritual del Fuego",
+     "conf": "a"
+    },
+    {
+     "artista": "Paco de Lucía",
+     "titulo": "Mi Niño Curro / Zyryab",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "flamenco guitar instrumental",
+    "Vicente Amigo",
+    "Concierto de Aranjuez Adagio",
+    "Granados Danza Española",
+    "Manuel de Falla fire dance"
+   ],
+   "riscos": "Já tem 5 faixas (Paco de Lucía, Tárrega, Albéniz, Sarasate, Ravel). Reforçar com Rodrigo, Granados e Falla; diferença para t-pt e t-fa (Morricone).",
+   "prioridade": "média",
+   "rodada": 3,
+   "ja_coberto": "parcial (5 faixas)",
+   "faixas_alvo": "+3 a +5",
+   "tm": "es"
+  },
+  {
+   "id": "t-cig",
+   "nome": "Cigano e Balcãs",
+   "sub": "Violino, cimbalom e clarinete",
+   "hue": 350,
+   "regiao": "Hungria, Romênia, Sérvia, Bulgária, Macedônia",
+   "categoria": "tc-fr",
+   "tipo": "reforco",
+   "generos": [
+    "verbunkos/csárdás",
+    "doina romena",
+    "brass band dos Balcãs",
+    "música de casamento búlgaro",
+    "flauta de pã romena",
+    "kolo sérvio"
+   ],
+   "instrumentos": [
+    "violino",
+    "cimbalom",
+    "clarinete",
+    "acordeão",
+    "nai (flauta de pã)",
+    "trompetes sérvios",
+    "tarambuka"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Gheorghe Zamfir",
+     "titulo": "Doina de Jale / The Lonely Shepherd (nai)",
+     "conf": "a"
+    },
+    {
+     "artista": "Ivo Papasov",
+     "titulo": "Orpheus Ascending (1989)",
+     "conf": "a"
+    },
+    {
+     "artista": "Goran Bregović",
+     "titulo": "Kalašnjikov (Underground)",
+     "conf": "a"
+    },
+    {
+     "artista": "Taraf de Haïdouks",
+     "titulo": "Dumbala Dumba / Instrumentais",
+     "conf": "m",
+     "nota": "parte vocal"
+    },
+    {
+     "artista": "Boban Marković Orkestar",
+     "titulo": "Goran Bregović / Brass band (instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Béla Bartók",
+     "titulo": "Danças Populares Romenas",
+     "conf": "a"
+    },
+    {
+     "artista": "Franz Liszt",
+     "titulo": "Rapsódia Húngara nº 2",
+     "conf": "a"
+    }
+   ],
+   "buscas": [
+    "Gheorghe Zamfir nai instrumental",
+    "Ivo Papasov wedding band",
+    "Balkan brass band instrumental",
+    "Romanian lautari instrumental",
+    "cimbalom Hungarian instrumental"
+   ],
+   "riscos": "O grupo atual repete 'Csárdás' 3 vezes: diversificar. Algumas faixas são rápidas e festivas (casamento) — úteis para taverna agitada.",
+   "prioridade": "média",
+   "rodada": 3,
+   "ja_coberto": "parcial (5 faixas; 3 são 'Csárdás')",
+   "faixas_alvo": "+4 a +6",
+   "tm": "cig"
+  },
+  {
+   "id": "t-gr",
+   "nome": "Grécia e Mediterrâneo",
+   "sub": "Bouzouki e sirtaki",
+   "hue": 195,
+   "regiao": "Grécia, Chipre, Mediterrâneo oriental",
+   "categoria": "tc-fr",
+   "tipo": "reforco",
+   "generos": [
+    "rebetiko instrumental",
+    "laïkó",
+    "kalamatianos/dança de ilha",
+    "música bizantina instrumental",
+    "Creta (lyra, laouto)"
+   ],
+   "instrumentos": [
+    "bouzouki",
+    "baglamas",
+    "lyra cretense",
+    "laouto",
+    "santouri",
+    "clarineta grega",
+    "tzouras"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Vangelis",
+     "titulo": "Chariots of Fire / Conquest of Paradise (sinte)",
+     "conf": "m",
+     "nota": "ex.: Mythodea"
+    },
+    {
+     "artista": "Psarantonis",
+     "titulo": "Lyra cretense (instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Nikos Skalkottas",
+     "titulo": "36 Greek Dances",
+     "conf": "a"
+    },
+    {
+     "artista": "Manos Hadjidakis",
+     "titulo": "Never on Sunday (instrumental)",
+     "conf": "m"
+    },
+    {
+     "artista": "Markos Vamvakaris",
+     "titulo": "rebetiko instrumental",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "Greek bouzouki instrumental",
+    "Cretan lyra instrumental",
+    "rebetiko instrumental",
+    "Skalkottas Greek Dances"
+   ],
+   "riscos": "Para fantasia grega/mitologia (Olimpo, Troia) falta o antigo: música da Grécia antiga é reconstrução (Petros Tabouris, Atrium Musicae). Marcar como 'reconstrução'.",
+   "prioridade": "baixa",
+   "rodada": 3,
+   "ja_coberto": "parcial (5 faixas)",
+   "faixas_alvo": "+3 a +4",
+   "tm": "gr"
+  },
+  {
+   "id": "t-ca",
+   "nome": "Ásia Central e Mongólia",
+   "sub": "Estepes e cavalaria",
+   "hue": 35,
+   "regiao": "Mongólia, Tuva, Cazaquistão, Uzbequistão, Uigur",
+   "categoria": "tc-fr",
+   "tipo": "reforco",
+   "generos": [
+    "morin khuur",
+    "dombra",
+    "rubab/dutar uigur",
+    "muqam (Rota da Seda)",
+    "urtiin duu (instrumental)",
+    "música da Rota da Seda"
+   ],
+   "instrumentos": [
+    "morin khuur",
+    "dombra",
+    "rubab",
+    "dutar",
+    "doira",
+    "tovshuur",
+    "kobyz",
+    "igil"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Kitarō",
+     "titulo": "Silk Road",
+     "conf": "a"
+    },
+    {
+     "artista": "Yo-Yo Ma e Silk Road Ensemble",
+     "titulo": "Silk Road Journeys (2001)",
+     "conf": "a"
+    },
+    {
+     "artista": "Abdulla Mijit",
+     "titulo": "Muqam / dutar",
+     "conf": "m"
+    }
+   ],
+   "buscas": [
+    "Silk Road ensemble instrumental",
+    "Uyghur dutar rubab instrumental",
+    "Uzbek dutar instrumental",
+    "Kazakh kobyz instrumental"
+   ],
+   "riscos": "O grupo atual (15 faixas) já está forte; incluir 'Rota da Seda' com Uzbequistão/Uigur como complemento. Evitar The HU/rock folk (já presente).",
+   "prioridade": "baixa",
+   "rodada": 3,
+   "ja_coberto": "sim (15 faixas)",
+   "faixas_alvo": "+2 a +4",
+   "tm": "ca"
+  },
+  {
+   "id": "t-cv",
+   "nome": "Cabo Verde e lusofonia africana",
+   "sub": "Morna instrumental, cavaquinho e violão",
+   "hue": 25,
+   "regiao": "Cabo Verde, Angola, Moçambique (lusófona)",
+   "categoria": "tc-af",
+   "generos": [
+    "morna instrumental",
+    "coladeira",
+    "funaná (acordeão)",
+    "semba instrumental",
+    "marrabenta (guitarra)"
+   ],
+   "instrumentos": [
+    "cavaquinho",
+    "violão",
+    "clarinete",
+    "acordeão (gaita)",
+    "ferrinho",
+    "kissange",
+    "marimba"
+   ],
+   "obras_emblematicas": [
+    {
+     "artista": "Bau",
+     "titulo": "Violão cabo-verdiano (álbuns)",
+     "conf": "m"
+    },
+    {
+     "artista": "Mário Lúcio",
+     "titulo": "Instrumentais",
+     "conf": "b"
+    },
+    {
+     "artista": "Waldemar Bastos",
+     "titulo": "semba instrumental (versões)",
+     "conf": "b"
+    },
+    {
+     "artista": "Tchiss Mendes",
+     "titulo": "funaná instrumental",
+     "conf": "b"
+    }
+   ],
+   "buscas": [
+    "morna instrumental violão Cabo Verde",
+    "funaná acordeão instrumental",
+    "semba instrumental Angola",
+    "marrabenta instrumental"
+   ],
+   "riscos": "Acervo fraco para instrumental; candidato a fusão em t-ao ou descarte na revisão.",
+   "prioridade": "baixa",
+   "rodada": 3,
+   "faixas_alvo": "3-5",
+   "tipo": "novo",
+   "ja_coberto": "não",
+   "tm": "cv"
+  }
+ ],
+ "culturas_ja_cobertas_nao_duplicar": {
+  "t-fr": "França",
+  "t-it": "Itália (+Morricone)",
+  "t-es": "Espanha (5 faixas, reforço r3)",
+  "t-ir": "Irlanda/Escócia",
+  "t-de": "Alemanha/Áustria",
+  "t-ru": "Rússia/Leste",
+  "t-gr": "Grécia",
+  "t-ar": "Oriente Médio árabe",
+  "t-ia": "Índia (Ravi Shankar apenas)",
+  "t-cn": "China (5)",
+  "t-jp": "Japão (46)",
+  "t-br": "Brasil choro (6)",
+  "t-mx": "México+tango (5)",
+  "t-nr": "Nórdico/ancestral",
+  "t-ca": "Ásia Central/Mongólia",
+  "t-cig": "Cigano/Balcãs",
+  "t-fa": "Faroeste",
+  "t-mar": "Piratas/mar",
+  "t-med": "Medieval",
+  "t-per": "Tambores/percussão (taiko)"
+ },
+ "culturas_avaliadas_e_descartadas_ou_fundidas": [
+  {
+   "cultura": "Somália/Sudão/Sahel (música tuaregue)",
+   "decisao": "fundida em t-mg"
+  },
+  {
+   "cultura": "Madagascar",
+   "decisao": "fundida em t-al"
+  },
+  {
+   "cultura": "Taiti/Samoa/Fiji/Tonga/Aotearoa",
+   "decisao": "fundida em t-po"
+  },
+  {
+   "cultura": "Uigur/Uzbeque/Kazakh (Rota da Seda)",
+   "decisao": "reforço de t-ca"
+  },
+  {
+   "cultura": "Laos/Camboja/Mianmar",
+   "decisao": "fundida em t-th"
+  },
+  {
+   "cultura": "Paraguai e Uruguai",
+   "decisao": "fundida em t-ag"
+  },
+  {
+   "cultura": "Venezuela",
+   "decisao": "fundida em t-co"
+  },
+  {
+   "cultura": "Inuit/Ártico",
+   "decisao": "descartada (quase só canto de garganta, vocal)"
+  },
+  {
+   "cultura": "Sámi (joik)",
+   "decisao": "descartada (vocal); fica em t-bl só como contexto"
+  },
+  {
+   "cultura": "Gospel instrumental",
+   "decisao": "fundida em t-usb (acervo pequeno)"
+  },
+  {
+   "cultura": "Western/Faroeste",
+   "decisao": "já existe em t-fa; t-usa/t-usb cruzam por tm"
+  },
+  {
+   "cultura": "Estados Unidos: folk dos Apalaches",
+   "decisao": "em t-usa"
+  },
+  {
+   "cultura": "Tango/Piazzolla",
+   "decisao": "parte já em t-mx; foco novo em t-ag"
+  }
+ ]
+}

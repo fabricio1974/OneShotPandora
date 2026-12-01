@@ -1,0 +1,124 @@
+{
+ "resumo": {
+  "ok": 79,
+  "remover": 7,
+  "ajustar": 6,
+  "trocar_link": 1
+ },
+ "itens": [
+  {
+   "id": "s3er-KxerdM",
+   "nome": "Walter Wanderley — Samba de Verão",
+   "veredito": "remover",
+   "motivo": "Órgão Hammond de 1965 é lounge/cocktail, anacrônico e destoa de RPG de mesa (a própria nota admite 'usar pouco'). Metadados do YouTube listam 'Vocalist: Walter Wanderley' (provavelmente erro de crédito, mas sem como ouvir). Vídeo OK/embedável, título correto.",
+   "confianca": "media"
+  },
+  {
+   "id": "HqstcoLPuqU",
+   "nome": "Sivuca — Feira de Mangaio",
+   "veredito": "ajustar",
+   "voc": 1,
+   "motivo": "Descrição credita 'Vocalist, Composer: Sivuca' e 'Composer: Glorinha Gadelha' (letrista); a canção tem letra e a gravação da coletânea Seleção de Ouro (1981) é a versão cantada. A nota 'sanfona instrumental' não procede.",
+   "confianca": "media"
+  },
+  {
+   "id": "FMPAXEcY0v0",
+   "nome": "Naná Vasconcelos — solo de berimbau (Djoliba)",
+   "veredito": "remover",
+   "motivo": "Vídeo de loja de instrumentos (Toulouse), descrição só com links/hashtags; atribuição a Naná vem do título do lojista e não é verificável; risco de ruído, fala ou demonstração. Status OK/embed true, mas não é fonte confiável da obra/intérprete.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "Z1encjBks38",
+   "nome": "Paulo César Pinheiro — Toque de São Bento Grande de Angola",
+   "veredito": "ajustar",
+   "voc": 1,
+   "motivo": "Faixa da trilha 'Capoeira de Besouro' (2010) creditada a Paulo César Pinheiro (letrista/cantor); descrição não confirma instrumental e capoeira costuma ter coro/resposta. Por prudência marcar voc=1 até checagem auditiva.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "5ZynyK8FlMM",
+   "nome": "Ali Farka Touré e Toumani Diabaté — Ali and Toumani",
+   "veredito": "remover",
+   "motivo": "Não é uma faixa: é o curta promocional do álbum 'Ali and Toumani' (descrição: 'Short film for the album'), com links de site/turnê; o álbum tem faixas cantadas por Ali Farka Touré, então voc=0 é injustificado e o nome não corresponde a uma obra. Se mantido, voc=1.",
+   "confianca": "media"
+  },
+  {
+   "id": "sPS09xta9Xo",
+   "nome": "Agustín Barrios Mangoré — La Catedral (violão)",
+   "veredito": "ajustar",
+   "voc": 0,
+   "motivo": "Obra de Barrios, mas o intérprete do vídeo é John Williams (álbum 'The Great Paraguayan', Sony 1995), não Barrios; corrigir nome para 'Barrios — La Catedral (John Williams, violão)'. Instrumental, OK/embed true, 418 s. Atenção: Barrios é paraguaio, confirmar se o grupo t-ag aceita Paraguai.",
+   "confianca": "alta"
+  },
+  {
+   "id": "8NCTjRzYr6U",
+   "nome": "Bheki Mseleku — Celebration",
+   "veredito": "remover",
+   "motivo": "Jazz de quarteto de 1992 (sax tenor, baixo elétrico 'Bass Guitar', bateria): anacrônico demais e não é o que o ouvinte médio associa à África do Sul medieval/fantasia; a própria nota diz 'anacrônico'.",
+   "confianca": "media"
+  },
+  {
+   "id": "_TPpjIDHUMQ",
+   "nome": "Bheki Mseleku — Joy",
+   "veredito": "remover",
+   "motivo": "Mesmo caso de Celebration: jazz moderno (1992, flauta, baixo elétrico), 7:17; fraco como estereótipo cultural e destoa de RPG de mesa. Crédito instrumental confirmado, mas a escolha não se sustenta no critério de cultura/anacronismo.",
+   "confianca": "media"
+  },
+  {
+   "id": "BOY4GZ3eeWk",
+   "nome": "Yoshida Brothers — Rising",
+   "veredito": "remover",
+   "motivo": "É a gravação de 2021 do álbum 'Yoshida Brothers X Les Frères' (colaboração com os pianistas Les Frères, compositor Akira Inoue): fusão contemporânea, não tsugaru shamisen tradicional; destoa do grupo.",
+   "confianca": "media"
+  },
+  {
+   "id": "c1QR2UNi4Do",
+   "nome": "Yoshida Brothers — Storm",
+   "veredito": "trocar_link",
+   "motivo": "Créditos da faixa (álbum STORM, 2002): sintetizador, bateria e programação (Kiminori Yajima/Kazuko Hamano/Kenji Miyamoto), isto é, fusão pop/rock com eletrônica, anacrônica. Substituto verificado (status OK, embed true, 3:25, título Kodo, Yoshida Brothers - Topic; ao vivo 'Hisho' só de shamisen, Japan Tour 2006). Sugestão: em tensao, cena RGM.",
+   "substituto": {
+    "id": "2KJ1z-yCj-o",
+    "titulo": "Kodo",
+    "canal": "Yoshida Brothers - Topic",
+    "duracao_s": 205
+   },
+   "confianca": "media"
+  },
+  {
+   "id": "cerUTxEeTkc",
+   "nome": "James Horner — Words Through The Sky / The Eclipse",
+   "veredito": "ajustar",
+   "voc": 1,
+   "motivo": "Score de filme (Apocalypto, 2006); a descrição não informa vozes e não ouvi, mas o cue do eclipse/sacrifício do filme usa vocal/cantilena étnica; marcar voc=1 por prudência. Hollywood, mas aceitável como 'Maia' para o ouvinte médio.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "4Pd2hOS84Fc",
+   "nome": "Carlos Chávez — Xochipilli",
+   "veredito": "ajustar",
+   "cena": "RAM",
+   "motivo": "A obra é para flautas/piccolo, clarinete, trombone e percussão (timbre agudo); 'G' (grave) não condiz. Crédito do álbum cita 'Mexican Chorus and Orchestra', mas a peça em si é instrumental; voc=0 mantido. Gravação de 1964 (Sony Classical), OK/embed true.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "Pmry5uquwDI",
+   "nome": "Villa-Lobos — Prelúdio nº 1 (Marcin Dylla)",
+   "veredito": "ajustar",
+   "cena": "LGF",
+   "motivo": "Peça de arpejos contínuos e ligados (fluida, não marcada); 'M' não condiz. Vídeo de fabricante de violões (SiccasGuitars), título correto e instrumental; qualidade de gravação de vitrine, mas aceitável.",
+   "confianca": "baixa"
+  },
+  {
+   "id": "2D_ZxqWGJno",
+   "nome": "Nadav Haber — Marrakesh Gnawa Instrumental 2",
+   "veredito": "remover",
+   "motivo": "Canal individual, descrição de uma linha ('original Gnaua musicians'), sem créditos verificáveis; gravação provavelmente de rua com ruído e música gnawa costuma ter canto; 'instrumental' é só o título. Já existe o Amlil (Topic) como fonte melhor no grupo.",
+   "confianca": "baixa"
+  }
+ ],
+ "verificacao": "fetch('/watch?v=ID') para as 93 faixas: playabilityStatus OK e playableInEmbed true em todas; títulos/autores/durações batem com o catálogo; nada foi ouvido",
+ "nao_ok_notas": [
+  "Mantidos como ok mas com ressalva: Wave (Jobim, bossa orquestral próxima de lounge); Quijas Yxayotl (new age, 1994, 3 faixas, risco de sintetizador/vocalização); Mannenberg Revisited e Yakhal' Inkomo (jazz moderno, anacrônico mas icônico); Entremeio (créditos listam 'Vocals' para os 5 músicos, mas é rótulo genérico, título instrumental); Dança das Cabeças (versão EMI 'Retratos' 1976, não a ECM; voc=1 já correto)."
+ ]
+}
