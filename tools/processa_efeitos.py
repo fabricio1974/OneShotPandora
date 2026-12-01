@@ -29,6 +29,11 @@ G = {
  'magia':('Magia','Magia e poções'), 'pocao':('Garrafa e poção borbulhando','Magia e poções'),
  'cr-besouro':('Besouro gigante','Criaturas'), 'cr-gigante':('Gigante','Criaturas'), 'cr-fera':('Fera gutural','Criaturas'), 'cr-ogro':('Ogro','Criaturas'),
  'cr-sombra':('Sombra','Criaturas'), 'cr-gosma':('Gosma','Criaturas'), 'cr-diversas':('Criaturas diversas','Criaturas'),
+ 'feitico-fogo':('Feitiço de fogo','Magia e poções'), 'feitico-gelo':('Feitiço de gelo','Magia e poções'), 'feitico-raio':('Feitiço de raio','Magia e poções'),
+ 'feitico-cura':('Cura e benção','Magia e poções'), 'feitico-sombrio':('Feitiço sombrio','Magia e poções'), 'feitico-vento':('Vento e água (magia)','Magia e poções'), 'feitico':('Feitiços diversos','Magia e poções'),
+ 'explosao':('Explosão','Impactos'), 'fogos':('Estouro e fogos de artifício','Impactos'),
+ 'rugido':('Rugidos e urros','Criaturas'), 'cr-grunhido':('Grunhidos e chiados','Criaturas'), 'cr-asas':('Asas e voo','Criaturas'), 'cr-mordida':('Mordida e ataque de criatura','Criaturas'),
+ 'prato-vidro':('Vidro e pratos','Objetos'), 'sino-gongo':('Sinos e gongos','Objetos'), 'mola-batida':('Mola e batida (armadilha)','Objetos'),
 }
 # pacote -> lista de (regex no caminho relativo, grupo)
 PACOTES = {
@@ -47,6 +52,18 @@ PACOTES = {
    (r'NPC/beetle', 'cr-besouro'), (r'NPC/giant', 'cr-gigante'), (r'NPC/gutteral', 'cr-fera'), (r'NPC/ogre', 'cr-ogro'), (r'NPC/shade', 'cr-sombra'), (r'NPC/slime', 'cr-gosma'), (r'NPC/misc', 'cr-diversas'),
    (r'inventory/(armor|chainmail)', 'armadura'), (r'inventory/beads', 'contas'), (r'inventory/(bottle|bubble)', 'pocao'), (r'inventory/cloth', 'tecido'),
    (r'inventory/coin', 'moedas'), (r'inventory/metal', 'metal-pequeno'), (r'inventory/wood', 'madeira-pequena'), (r'world/door', 'porta')]),
+ 'spell-sounds': dict(autor='Augmentality (OpenGameArt)', lic='OGA-BY 3.0 / CC0 (dá crédito ao autor)', url='https://opengameart.org/content/spell-sounds', r=[
+   (r'fire|flame|burn|inferno', 'feitico-fogo'), (r'ice|frost|freez|cold', 'feitico-gelo'), (r'light|elec|thunder|zap|shock|bolt', 'feitico-raio'),
+   (r'heal|cure|bless|holy|restor|buff', 'feitico-cura'), (r'dark|shadow|curse|death|necro|drain', 'feitico-sombrio'), (r'wind|water|air|gust|wave', 'feitico-vento'), (r'.', 'feitico')]),
+ '80-cc0-rpg-sfx': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/80-cc0-rpg-sfx', r=[
+   (r'fire|flame', 'feitico-fogo'), (r'ice|frost', 'feitico-gelo'), (r'zap|elec|light|thunder', 'feitico-raio'), (r'heal|bless|holy|cure', 'feitico-cura'),
+   (r'dark|curse|shadow', 'feitico-sombrio'), (r'spell|magic|cast|power|buff|charge', 'feitico')]),
+ '25-cc0-bang-firework': dict(autor='OpenGameArt (conferir autor na página)', lic='licença em branco na página; CONFERIR', url='https://opengameart.org/content/25-cc0-bang-firework-sfx', aviso=True, r=[
+   (r'explo|boom|blast', 'explosao'), (r'.', 'fogos')]),
+ '80-cc0-creature-sfx': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/80-cc0-creature-sfx', r=[
+   (r'roar|howl|scream|shout|yell', 'rugido'), (r'wing|flap|fly', 'cr-asas'), (r'bite|attack|claw|slash', 'cr-mordida'), (r'.', 'cr-grunhido')]),
+ '100-cc0-sfx': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/100-cc0-sfx', r=[
+   (r'glass|plate|dish|cup|bottle|clink', 'prato-vidro'), (r'bell|gong|chime', 'sino-gongo'), (r'spring|slam|trap|snap', 'mola-batida')]),
 }
 # categorias da lista CC0 do Freesound -> (id do grupo, nome, categoria)  [as que não estão aqui viram grupo próprio]
 FS_MAP = {
