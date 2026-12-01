@@ -317,6 +317,7 @@ def _carregar_panns():
         return _PANNS["modelo"]
     _PANNS["tentou"] = True
     try:
+        print("  carregando modelo de voz PANNs (na 1ª vez baixa ~300 MB; pode demorar)...", flush=True)
         from panns_inference import AudioTagging, labels
         _PANNS["modelo"] = (AudioTagging(checkpoint_path=None, device="cpu"), labels)
     except Exception as e:
@@ -553,13 +554,49 @@ def selecionar_faixas(args):
     return faixas
 
 
+_prog = {"total": 0, "feitas": 0, "falhas": 0, "inicio": time.time(), "ativos": {}, "lock": threading.Lock()}
+
+
+def _marca(faixa, estado):
+    with _prog["lock"]:
+        _prog["ativos"][faixa["k"]] = (faixa.get("nome", faixa["k"]), estado)
+
+
+def _desmarca(faixa):
+    with _prog["lock"]:
+        _prog["ativos"].pop(faixa["k"], None)
+
+
+def _eta():
+    f = _prog["feitas"] + _prog["falhas"]
+    if not f:
+        return "calculando..."
+    resta = (time.time() - _prog["inicio"]) / f * (_prog["total"] - f)
+    return f"~{int(resta // 60)} min restantes"
+
+
+def _batimento():
+    """A cada 20 s mostra o que está em andamento, para você saber que não travou."""
+    while True:
+        time.sleep(20)
+        with _prog["lock"]:
+            itens = list(_prog["ativos"].values())
+        if itens:
+            print(f"  ... em andamento ({_prog['feitas']}/{_prog['total']} prontas, {_eta()}): " +
+                  " | ".join(f"{n[:45]} [{e}]" for n, e in itens), flush=True)
+
+
 def baixar_uma(faixa):
     """Roda em thread. Retorna (faixa, wav, titulo, canal, duracao) ou (faixa, None, erro...)."""
     k, ultimo = faixa["k"], None
+    _marca(faixa, "baixando")
+    print(f"  [baixando] {faixa.get('nome', k)}", flush=True)
     for vid in [v for v in dict.fromkeys(faixa.get("videos", []) + [k]) if v]:
         while True:
             try:
                 wav, t, c, d = baixar_audio(vid)
+                _marca(faixa, "analisando")
+                print(f"  [baixado] ({formatar_tempo(d)}), analisando: {faixa.get('nome', k)}", flush=True)
                 return faixa, vid, wav, t, c, d, None
             except Exception as e:
                 msg = str(e)
@@ -592,6 +629,8 @@ def main():
     if not pend:
         return
     ok = 0
+    _prog["total"] = len(pend)
+    threading.Thread(target=_batimento, daemon=True).start()
     falhas = []
     futuros = {}
     parar = False
@@ -610,6 +649,8 @@ def main():
                         futuros[proc.submit(analisar_audio_completo, wav)] = (faixa, vid, t, c, d)
                     else:
                         falhas.append((faixa["k"], erro))
+                        _prog["falhas"] += 1
+                        _desmarca(faixa)
                         print(f"  [ERRO DOWNLOAD] {faixa.get('nome')}: {erro}")
                     if not parar:
                         nxt = next(fila, None)
@@ -622,10 +663,14 @@ def main():
                                    "canal_youtube": c, "duracao_video_s": d, **fut.result()}
                         salvar_faixa(args.saida, indice, faixa["k"], analise, dados)
                         ok += 1
+                        _prog["feitas"] = ok
+                        _desmarca(faixa)
                         v = dados[faixa["k"]]["voz"]
-                        print(f"  [OK {ok}/{len(pend)}] {faixa.get('nome')} | voz={v.get('provavel_voz')} panns={v.get('panns_max')}")
+                        print(f"  [OK {ok}/{len(pend)}] {faixa.get('nome')} | voz={v.get('provavel_voz')} panns={v.get('panns_max')} | {_eta()}", flush=True)
                     except Exception as e:
                         falhas.append((faixa["k"], str(e)))
+                        _prog["falhas"] += 1
+                        _desmarca(faixa)
                         print(f"  [ERRO ANÁLISE] {faixa.get('nome')}: {e}")
                     finally:
                         limpar_temp(vid)
