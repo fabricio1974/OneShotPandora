@@ -1,0 +1,256 @@
+{
+ "fatia": 2,
+ "nada_ouvido": true,
+ "aviso": "Nenhuma faixa foi ouvida. Conferência só de metadados do YouTube (título, canal, duração, status, embed, descrição) e conhecimento prévio das obras.",
+ "resumo": {
+  "total": 66,
+  "com_problema_ou_duvida": 16,
+  "trocar_link": 9,
+  "revisar_classe": 7,
+  "remover": 0,
+  "ok_sem_ressalva": 50,
+  "primarios_quebrados": [
+   "es9MQweZzvc",
+   "OjpG8yElRN0",
+   "LARDVXh757w"
+  ],
+  "fallbacks_mortos_em_videos": [
+   "KylMqxLzNGo (Barber)",
+   "xaWglMNo1ro (Dido)",
+   "KE3R8vsxut4 (Chiisana Bōkensha)",
+   "NEbllP2KKWE (Totoro)",
+   "eDfp0wEa5EA (Chihiro)",
+   "2yvVn9PAS8E (Castelo no Céu, privado)",
+   "1HYqPqomK-s (Natsume)"
+  ],
+  "fallbacks_nao_embedaveis": [
+   "PCYLMpKKt-A (Departure)",
+   "j-Cy4DqZelo (Lacrimosa)",
+   "gdpEnkcT7Io (Carrying You)"
+  ],
+  "notas_ok": [
+   "RZY8dFxleWo Town of Beginnings: 735 s, versão estendida/loop, serve para ambiente",
+   "PbTmTN6y288 Girls' Last Tour: 9011 s (2,5 h), compilação da trilha inteira, coerente com o nome",
+   "dK-QO3v41a0 Zarathustra: 97 s, só a abertura, coerente",
+   "Vl2kOqy_Uc4 Confutatis: gravação ao vivo de coral universitário (Grinnell, 2019), correta mas amadora",
+   "OtOd3Aa-xqg Mountains: upload não oficial; o Topic oficial arNkB9vxS3Q (219 s) está em videos[]",
+   "4LP8ALU5Xxc Violet Snow: canal de fã com áudio da OST, ok"
+  ],
+  "substitutos_achados_por": "busca de resultados do YouTube feita com fetch dentro da aba seed (WebSearch não devolveu IDs); cada ID candidato foi conferido por fetch /watch"
+ },
+ "faixas": [
+  {
+   "k": "es9MQweZzvc",
+   "nome": "Evan Call — “Time Flows Ever Onward” (Frieren)",
+   "veredito": "trocar_link",
+   "link_problema": "es9MQweZzvc: UNPLAYABLE (Vídeo indisponível). Fallback H6amqrRuKT4 é cover de piano de 55 s (<60 s).",
+   "substituto": {
+    "id": "Xdk-CGYqlG8",
+    "titulo": "Sousou no Frieren - Time Flows Ever Onward",
+    "canal": "Apollonomelody",
+    "duracao": "139 s"
+   },
+   "classe_proposta": null,
+   "motivo": "Primário quebrado. Substituto já está em videos[], status OK, embedável, 139 s (a faixa oficial tem 140 s). Canal de fã, não oficial. Sugestão: pôr Xdk-CGYqlG8 na frente e tirar H6amqrRuKT4.",
+   "confianca": "media"
+  },
+  {
+   "k": "OjpG8yElRN0",
+   "nome": "Natsume Yūjin-chō — trilha (Makoto Yoshimori)",
+   "veredito": "trocar_link",
+   "link_problema": "OjpG8yElRN0 e 1HYqPqomK-s: UNPLAYABLE (compilações de 808/897 s). Só sobra I1ih0QcvomY, cover de violino solo (não é a trilha original).",
+   "substituto": {
+    "id": "Be4oQrfOKKA",
+    "titulo": "Kimiga Yobu Namae - Natsume Yuujinchou no Theme",
+    "canal": "Makoto Yoshimori - Topic",
+    "duracao": "223 s"
+   },
+   "classe_proposta": null,
+   "motivo": "Primário e 2º vídeo mortos. Substituto achado por busca no YouTube (Topic oficial do compositor), conferido via /watch: status OK, embedável, título certo. Alternativas também conferidas: eMjuXVI-LtQ (166 s) e S0ZLtCdb65c (144 s).",
+   "confianca": "alta"
+  },
+  {
+   "k": "LARDVXh757w",
+   "nome": "Joe Hisaishi — “A Journey (A Dream of Flight)” (Vidas ao Vento)",
+   "veredito": "trocar_link",
+   "link_problema": "LARDVXh757w: UNPLAYABLE (só assinantes Music Premium).",
+   "substituto": {
+    "id": "f7ijtDZUfSI",
+    "titulo": "A Journey - A Dream of Flight (The Wind Rises)",
+    "canal": "Joe Hisaishi - Topic",
+    "duracao": "180 s"
+   },
+   "classe_proposta": null,
+   "motivo": "Primário exige Premium. Substituto já está em videos[], OK, embedável, 180 s, mesma obra. Pôr na frente. (2yvVn9PAS8E em Carrying You é privado, ver resumo.)",
+   "confianca": "alta"
+  },
+  {
+   "k": "b9lMREucSGg",
+   "nome": "Howard Shore — “Concerning Hobbits”",
+   "veredito": "trocar_link",
+   "link_problema": "b9lMREucSGg: título '... | Sheet Music' (canal Toni Rodríguez) indica vídeo de partitura/arranjo, possivelmente não a gravação da trilha.",
+   "substituto": {
+    "id": "CL_3mlOPnGI",
+    "titulo": "Concerning Hobbits",
+    "canal": "Howard Shore - Topic",
+    "duracao": "175 s"
+   },
+   "classe_proposta": null,
+   "motivo": "Topic oficial já está em videos[], OK, embedável, duração coerente (175 s). Alternativa aceitável: aFIZ7t27HAg (178 s, canal de fã com a gravação do filme).",
+   "confianca": "media"
+  },
+  {
+   "k": "mNFD6igIhDw",
+   "nome": "“Tabi no Tochuu” (Spice and Wolf, abertura)",
+   "veredito": "trocar_link",
+   "link_problema": "mNFD6igIhDw é a versão em inglês da AmaLee (cover), não a abertura original em japonês.",
+   "substituto": {
+    "id": "9ydC2pUQpNQ",
+    "titulo": "旅の途中",
+    "canal": "Natsumi Kiyoura - Topic",
+    "duracao": "291 s"
+   },
+   "classe_proposta": null,
+   "motivo": "Original (Natsumi Kiyoura) já está em videos[], OK, embedável, 291 s. voc=1 continua correto.",
+   "confianca": "alta"
+  },
+  {
+   "k": "Cl7SlhXnkJg",
+   "nome": "Flying Witch — trilha original (Makoto Kowata)",
+   "veredito": "trocar_link",
+   "link_problema": "Cl7SlhXnkJg tem 4262 s (71 min), compilação; o nome sugere uma faixa/trilha única.",
+   "substituto": {
+    "id": "PXF4YjekiNU",
+    "titulo": "Flying Witch Original Soundtrack - Makoto Kowata 木幡真琴",
+    "canal": "Isreal Holly",
+    "duracao": "208 s"
+   },
+   "classe_proposta": null,
+   "motivo": "Vídeo funciona (OK, embedável), então só vale trocar se quiserem faixa única; para ambiente longo a compilação serve. Substituto já está em videos[], conferido nos metadados. Não ouvi.",
+   "confianca": "media"
+  },
+  {
+   "k": "F4kH-usK3hg",
+   "nome": "Joe Hisaishi — “The Path of the Wind” (Meu Vizinho Totoro)",
+   "veredito": "trocar_link",
+   "link_problema": "F4kH-usK3hg e LW3yamXZWLM duram 58 s (<60 s); NEbllP2KKWE UNPLAYABLE. O Topic oficial yGYeE-UTtaE também tem 58 s, então 58 s parece ser a duração real da faixa de filme.",
+   "substituto": {
+    "id": "Jk2Yu3RJGPs",
+    "titulo": "Hisaishi: My Neighbor Totoro (Orchestral Stories): The Path of Wind (風のとおり道)",
+    "canal": "ReZenance Music Society",
+    "duracao": "258 s"
+   },
+   "classe_proposta": null,
+   "motivo": "Link funciona; o alerta é só de duração curta para loop. Substituto (conferido via /watch: OK, embedável) é arranjo orquestral mais longo, não a gravação do filme. Alternativas conferidas: GzSlUsWDZjA (262 s), zlrwJjnkpSw (313 s). Decisão do dono.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "IMUskzgFGN8",
+   "nome": "Zelda: Breath of the Wild — “Mipha’s Theme”",
+   "veredito": "trocar_link",
+   "link_problema": "IMUskzgFGN8 e S6LRtGtBygI são covers de piano do canal NintenMusic (110 s/84 s), não a trilha original.",
+   "substituto": {
+    "id": "cFtB0YuQOtg",
+    "titulo": "Reunion with Mipha (Mipha’s Theme) | Breath of the Wild - Original Soundtrack",
+    "canal": "Aff56",
+    "duracao": "108 s"
+   },
+   "classe_proposta": null,
+   "motivo": "Substituto achado por busca no YouTube, conferido via /watch (OK, embedável). Upload não oficial da OST; pode ser derrubado por copyright. Alternativa conferida: W65cdepG8Q0 (107 s, Peaches Lamb). Se o cover servir, manter.",
+   "confianca": "media"
+  },
+  {
+   "k": "iXk35ubUgY8",
+   "nome": "Lorien Testard — “Une vie à peindre” (Expedition 33)",
+   "veredito": "trocar_link",
+   "link_problema": "iXk35ubUgY8 é gravação in-game de 1260 s (21 min) do canal Finding Purposes: a descrição lista intro, fases 1 a 4 da batalha, tela de vitória e outro. Não é a faixa da OST.",
+   "substituto": {
+    "id": "bvnAAgdgltQ",
+    "titulo": "Clair Obscur: Expedition 33 (Original Soundtrack) 145 - Une vie à peindre",
+    "canal": "Sandfall Interactive",
+    "duracao": "660 s"
+   },
+   "classe_proposta": {
+    "em": "saudade",
+    "md": "c",
+    "cena": "LAF"
+   },
+   "motivo": "Substituto oficial conferido: OK, embedável, 660 s. A descrição do vídeo atual diz que é o tema do chefe final Renoir (4 fases), então md deveria ser c (não p). Emoção mantida; a cena (LAF) não foi alterada por mim e precisa de ouvido: pode ser rápida em combate. Alternativa conferida: MLd3E6_f5Rg (660 s).",
+   "confianca": "media"
+  },
+  {
+   "k": "oEtmFgonY3E",
+   "nome": "Lorien Testard — “Une vie à t’aimer” (Expedition 33)",
+   "veredito": "revisar_classe",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": {
+    "em": "saudade",
+    "md": "c",
+    "cena": "LAF"
+   },
+   "motivo": "Link ótimo (Sandfall oficial, 660 s, OK). Mas o vídeo alternativo se chama 'Renoir Boss Theme - Une vie à t'aimer (Ingame Ver.)' e a letra é o confronto Maelle/Renoir, então é tema de chefe: md=p parece errado. Cena (LAF) mantida e a conferir de ouvido.",
+   "confianca": "media"
+  },
+  {
+   "k": "XVIVOoeocMY",
+   "nome": "Lorien Testard — “Paintress” (Expedition 33)",
+   "veredito": "revisar_classe",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "A descrição oficial traz letra cantada ('Kasoi dalé u...'), então voc deveria ser 1 (hoje null). Em/md/cena plausíveis para chefe, não ouvi.",
+   "confianca": "alta"
+  },
+  {
+   "k": "STNAvpNtGF0",
+   "nome": "Lorien Testard — “Our Drafts Unite” (Expedition 33)",
+   "veredito": "revisar_classe",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "A faixa vem da 'Cast Reveal Edition' (2024) e os créditos incluem vozes (Alice Duport-Percier, Nikos Mavridis, Ben Trigg), então voc provavelmente é 1 (hoje null). Também não achei evidência de que seja música de combate (faixa de apresentação do elenco, 93 s): md=c/RAM incerto.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "t-0mhtjEATE",
+   "nome": "Lorien Testard — “Lost Voice” (Expedition 33)",
+   "veredito": "revisar_classe",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Link OK (Sandfall, 153 s, voc 1 correto: cantoras Alice Duport-Percier e Axelle Verner). Duvido de md=c/RGF: o vídeo alternativo se chama 'Lost Voice (Forgotten battlefield version)', sugerindo peça de exploração/ambiente; não consegui confirmar. Precisa ouvir.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "FpYzRZKu5tw",
+   "nome": "Lorien Testard — “Verso” (Expedition 33)",
+   "veredito": "revisar_classe",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Link OK (Sandfall, 191 s). A descrição só diz 'Composed by Lorien Testard'; não achei nada que confirme tema de combate (md=c, RGM). Precisa ouvir.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "anD2aeIrMOs",
+   "nome": "Lorien Testard — “Get Up! For Lumière!” (Expedition 33)",
+   "veredito": "revisar_classe",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Link OK (Topic, 239 s). O título do álbum é 'Spring Meadows - Get Up! For Lumière!', e 'Battling Breeze' é o tema de batalha da mesma área, então este pode ser o tema de exploração (md=p). Não confirmado.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "FP4duz43t_A",
+   "nome": "MONACA — “Kainé / Salvation” (NieR)",
+   "veredito": "revisar_classe",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Link OK (MONACA Topic, 183 s, NieR Gestalt/Replicant). Faixa conhecida como vocal melancólico; duvido de md=c/RGF, mas só pela memória, sem confirmar. Precisa ouvir.",
+   "confianca": "baixa"
+  }
+ ]
+}

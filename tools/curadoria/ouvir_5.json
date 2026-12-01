@@ -1,0 +1,288 @@
+{
+ "fatia": 5,
+ "aviso": "NADA FOI OUVIDO. Verificacao so por metadados YouTube (titulo, canal, duracao, status, embed, descricao) e conhecimento previo da obra.",
+ "itens": [
+  {
+   "k": "xfHLvHhaA2E",
+   "nome": "Morricone — Era uma Vez no Oeste (tema principal)",
+   "veredito": "trocar_link",
+   "link_problema": "UNPLAYABLE: Video indisponivel (canal Ennio Morricone - Topic), unico video da faixa",
+   "substituto": {
+    "id": "i3Q8h-fDfEI",
+    "titulo": "Once Upon A Time In The West Theme (Ennio Morricone)",
+    "canal": "JokerRecordings",
+    "duracao": "3:42 (222 s)"
+   },
+   "classe_proposta": null,
+   "motivo": "Link quebrado. Substituto verificado via pagina: status OK, embedavel, 222 s, titulo/descricao batem (tema do filme de Leone 1968). Nao ouvido: nao confirmo que e a gravacao original com a voz de Edda Dell'Orso (voc:1 pressupoe isso). Alternativa tambem OK/embedavel: 2s0-wbXC3pQ (Imre Jenei, 223 s) e FiP-6bx-8Hc (Musica e Oltre, 223 s). Evitar RqJL5DOMQpg (versao de flauta de pa, sem voz).",
+   "confianca": "media"
+  },
+  {
+   "k": "rlAZfQZhpNE",
+   "nome": "Winter Blizzard Storm Ambience (grupos: Neve/frio e Vento em montanha)",
+   "veredito": "trocar_link",
+   "link_problema": "UNPLAYABLE: gravacao da transmissao ao vivo indisponivel (l=2848719, ex-live, canal Nature Therapy)",
+   "substituto": {
+    "id": "sGkh1W5cbH4",
+    "titulo": "Winter Storm Ambience with Icy Howling Wind Sounds for Sleeping, Relaxing and Studying Background",
+    "canal": "Relaxing Soundzzz",
+    "duracao": "6:00:21"
+   },
+   "classe_proposta": null,
+   "motivo": "Mesmo ID usado em dois grupos; quebrado nos dois. Sugestao: grupo 'Neve / frio' = sGkh1W5cbH4 (6 h, 'heavy snowstorm in the cold mountains', sem pessoas/trafego); grupo 'Vento em montanha' = mtmB30Prqvs (Relaxing Soundzzz, 'Cold Howling Snowstorm Ambience in the Mountains of Austria', 8:00:32). Ambos status OK e embedaveis; sem musica segundo a descricao (nao ouvido). Duas opcoes extras OK: sdMzQFY3yDk (Blizzard Gorge, 10 h).",
+   "confianca": "media",
+   "substitutos_por_grupo": {
+    "Neve / frio": {
+     "id": "sGkh1W5cbH4",
+     "titulo": "Winter Storm Ambience with Icy Howling Wind",
+     "canal": "Relaxing Soundzzz",
+     "duracao": "6:00:21"
+    },
+    "Vento em montanha": {
+     "id": "mtmB30Prqvs",
+     "titulo": "Cold Howling Snowstorm Ambience in the Mountains of Austria",
+     "canal": "Relaxing Soundzzz",
+     "duracao": "8:00:32"
+    }
+   }
+  },
+  {
+   "k": "q7f8SZVBZQg",
+   "nome": "Haunted Graveyard Ambience",
+   "veredito": "trocar_link",
+   "link_problema": "ERROR: Este video nao esta disponivel",
+   "substituto": {
+    "id": "yKAFQP0c_m0",
+    "titulo": "Graveyard | Ambience | 2 hours",
+    "canal": "Ambience Lab",
+    "duracao": "1:59:59"
+   },
+   "classe_proposta": null,
+   "motivo": "Link morto. Substituto OK/embedavel, 2 h, titulo certo, audio de Jamie Nord (tag de ambiencia RPG, tom menos 'Halloween' que o original). Nao ouvido: nao garanto ausencia de musica; descricao nao diz. Alternativas OK: tu_mMqKt_lU (Sound Illusion, 2 h, tema Halloween), hQbT4IzUa1U (NaturAtmos, 2 h, Halloween).",
+   "confianca": "media"
+  },
+  {
+   "k": "DDV-DX2wQwY",
+   "nome": "[ASMR/AMBIENCE] Creaky Pirate Ship at Sea in a Storm",
+   "veredito": "trocar_link",
+   "link_problema": "ERROR: Este video nao esta disponivel",
+   "substituto": {
+    "id": "beOw8MEojQ4",
+    "titulo": "Sailing Ship | High Seas Ambience | 1 Hour",
+    "canal": "Michael Ghelfi Studios",
+    "duracao": "1:00:01"
+   },
+   "classe_proposta": null,
+   "motivo": "Link morto. Substituto OK/embedavel, 1 h, canal voltado a RPG, descricao cita madeira rangendo, gaivotas, vento nas velas, correntes (sem tempestade). Para versao com tempestade: DDIbTuhIWtQ (Holocron Music, 'Pirates Ship (Heavy Thunder, Waves and Rain)', 63 min, OK/embedavel; faixa de distribuidora, nao ouvido). Nao ouvido; sem confirmar ausencia de musica.",
+   "confianca": "media"
+  },
+  {
+   "k": "6Ec2KRVHpQ8",
+   "nome": "Dragon roar sound effect (no copyright)",
+   "veredito": "trocar_link",
+   "link_problema": "Duracao 4 s: inutil para loop; 'no copyright' nao e licenca verificavel (canal world of sound effects)",
+   "substituto": {
+    "id": "8LISkSH6SyY",
+    "titulo": "DRAGON'S LAIR | Burning Torches, Growling Dragon, Cave Sounds | ASMR Ambience",
+    "canal": "RPG Ambient Sounds",
+    "duracao": "1:00:01"
+   },
+   "classe_proposta": null,
+   "motivo": "Status OK/embedavel, mas 4 s nao serve como ambiente em loop; se a ideia for efeito pontual, manter como one-shot fora da lista de ambientes. Substituto sugerido (OK/embedavel, 1 h, caverna + dragao rosnando + tochas); alternativa DgqAq6teBmE (Questing Sound, 'Cave Sounds with Dragon', 1 h, OK). Nao ouvidos; podem ter pouca variacao/rosnados ocasionais.",
+   "confianca": "media"
+  },
+  {
+   "k": "YgLzytpL6_g",
+   "nome": "Old Library Ambience for Studying",
+   "veredito": "trocar_link",
+   "link_problema": "Duracao 170 s (2:51): curto demais para loop; descricao e de ambiente de estudo moderno",
+   "substituto": {
+    "id": "4vIQON2fDWM",
+    "titulo": "Library Sounds | Study Ambience | 2 hours",
+    "canal": "The Guild of Ambience",
+    "duracao": "2:00:00"
+   },
+   "classe_proposta": null,
+   "motivo": "Substituto OK/embedavel, 2 h, biblioteca antiga com tomos arcanos (fantasia). Canal conhecido por ambientes sem musica, mas nao ouvido. Alternativa mais explicitamente medieval: rRwlHdEDl-s (Realms of Ambience, 3:06:54) - titulo diz 'Medieval Study Music', entao tem musica provavel; evitar.",
+   "confianca": "media"
+  },
+  {
+   "k": "ks03fM48Pcc",
+   "nome": "Medieval Battle Ambience with Heavy Crowd and Sword Fighting",
+   "veredito": "revisar_classe",
+   "link_problema": "Duracao 61 s (faixa de biblioteca de SFX da Sound Ideas, auto-gerada)",
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Limite do corte de 60 s: loop de 1 min fica repetitivo, e o grupo e 'campo de batalha DISTANTE' mas o titulo diz multidao pesada e espadas (proximo, com gritos). Sugiro mudar de grupo para 'Batalha / combate' ou remover do grupo 'distante'. Status OK, embedavel.",
+   "confianca": "alta"
+  },
+  {
+   "k": "3S1_mb0cRhg",
+   "nome": "10 Hours Medieval Battle Sounds - Medieval Battle Ambience",
+   "veredito": "revisar_classe",
+   "link_problema": "Compilacao de 10 h (36749 s); descricao diz 'collection of soundscapes' com clashes e war horns",
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Provavel mistura de varios sons (cornetas, espadas, vozes) e nao 'distante'; status OK/embedavel. Risco de trechos com musica nao descartavel sem ouvir. Reclassificar para 'Batalha' ou buscar um ambiente de batalha ao longe.",
+   "confianca": "media"
+  },
+  {
+   "k": "-L9YokiUoTQ",
+   "nome": "Tabletop Audio - Forest: Day",
+   "veredito": "revisar_classe",
+   "link_problema": "Canal 'Arthur' e re-upload nao oficial (descricao so cita tabletopaudio.com); alternativa 0f_z7AYpsdY e outro re-upload (canal 'Marco')",
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Video OK/embedavel, 600 s (10 min), titulo bate. Mas a propria nota do catalogo diz que Tabletop Audio so permite link/embed do conteudo deles; um re-upload de terceiro nao e autorizado. Recomendo linkar o site oficial ou usar outro ambiente de floresta (ex.: 6Em9tLXbhfo, ja no catalogo). Decisao do usuario.",
+   "confianca": "alta"
+  },
+  {
+   "k": "0GCSMvtuUyU",
+   "nome": "Pirate Village Ambience with Ocean Waves, Creaky Ship...",
+   "veredito": "revisar_classe",
+   "link_problema": "Descricao: 'listen to the pirates as they go about their daily village life' - tem vozes",
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Status OK/embedavel, 2:05:26, canal Realms of Ambience, 'No Music' no titulo. Mas inclui vozes de piratas, entao nao e puro 'navio rangendo'; melhor encaixe e 'Porto / vila portuaria'. Se o grupo exige so rangidos, preferir beOw8MEojQ4.",
+   "confianca": "media"
+  },
+  {
+   "k": "n4xnCuMkm-w",
+   "nome": "Harbor Sounds with Seagulls, Foghorn, Buoy Bell, Crashing Waves",
+   "veredito": "revisar_classe",
+   "link_problema": "10 h (36001 s); buzina de nevoeiro/boia moderna",
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Status OK/embedavel, sem musica segundo a descricao. A buzina de nevoeiro pontual e anacronica para medieval/fantasia; aceitavel se o usuario tolerar. Baixo risco.",
+   "confianca": "media"
+  },
+  {
+   "k": "I-nsSqg17ZE",
+   "nome": "volcano lava sounds (9) hrs gentle animated lava ambience",
+   "veredito": "revisar_classe",
+   "link_problema": "9 h; so lava, sem forja (grupo 'Vulcao / forja')",
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Status OK/embedavel. Serve para vulcao/lava, nao para forja (martelo, fole). Considerar renomear o grupo ou buscar um ambiente de ferreiro.",
+   "confianca": "alta"
+  },
+  {
+   "k": "1a6VgkE7Sjw",
+   "nome": "Tradicional — medley de shanties (acordeao)",
+   "veredito": "revisar_classe",
+   "link_problema": "Medley 169 s, canal pessoal Jackson Parodi (Leave Her Johnny, Drunken Sailor, Wellerman, Spanish Ladies, Barbary Coast)",
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "OK/embedavel, mas sao shanties de verso/coro e o titulo nao diz 'instrumental'; nao ouvi, entao nao sei se ha canto. Se houver, voc:1 (ou remover). Confianca baixa; conferir de ouvido.",
+   "confianca": "baixa",
+   "classe_proposta_nota": "em/md/cena atuais (alegria/p/RMM) plausiveis"
+  },
+  {
+   "k": "k3PqqcmWYas",
+   "nome": "Howard Shore — Many Meetings",
+   "veredito": "revisar_classe",
+   "link_problema": "Nenhum problema de link (Howard Shore - Topic, 185 s, OK)",
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Pelo que sei da trilha, o trecho de Rivendell traz vocalise feminino (sem letra inteligivel); aviso original ja sugeria voc:1. Nao ouvi; marcar voc:1 salvo conferencia. Classe (maravilha/p/LMF) plausivel.",
+   "confianca": "media"
+  },
+  {
+   "k": "nWqI45o-7Y0",
+   "nome": "Adrian von Ziegler — In Vino Veritas",
+   "veredito": "trocar_link",
+   "link_problema": "Nenhum quebrado: k aponta para re-upload (Audio Cafe)",
+   "substituto": {
+    "id": "XkGdhRYYvrA",
+    "titulo": "Medieval Tavern Music - In Vino Veritas",
+    "canal": "Adrian von Ziegler",
+    "duracao": "224 s"
+   },
+   "classe_proposta": null,
+   "motivo": "Os dois videos estao OK/embedaveis (223/224 s). Sugestao opcional: usar como principal o canal oficial do artista (XkGdhRYYvrA). Classe alegria/p/RMM plausivel (musica de taverna).",
+   "confianca": "alta"
+  },
+  {
+   "k": "guJHiF2RSyo",
+   "nome": "Adrian von Ziegler — Forest Rites",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Canal oficial, 199 s, OK/embedavel. Serie 'Celtic Fantasy Music' as vezes traz vocais; nao ouvi, nao confirmo voc:null. Classe solenidade/p/LMF e palpite pelo titulo (confianca baixa).",
+   "confianca": "baixa"
+  },
+  {
+   "k": "WPpVMmTt74Q",
+   "nome": "D&D Ambience - [CoS] - Catacombs",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Sword Coast Soundscapes (canal de ambientes de D&D), 2:55:11, OK/embedavel; descricao so narra o cenario. Nao confirmei ausencia de musica de fundo; baixa duvida.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "6Em9tLXbhfo",
+   "nome": "D&D Ambience - Forest Daytime",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Mesmo canal, 2:55:20, OK/embedavel; ha versao so-audio no Bandcamp. Sem confirmar musica.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "Mf01HW8I6ls",
+   "nome": "Inside Winterfell - Cozy Castle Interior Ambience",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "2 h, OK/embedavel, canal Candlelight Castle; descricao fala 'gentle castle sounds'; nao confirmo ausencia de musica. Marca de franquia (GoT) so no titulo.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "1nS7vjVUjBg",
+   "nome": "Cave Sounds for Deep Sleep",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "80 min, OK/embedavel; estilo ASMR, pode ter drone suave. Sem confirmar.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "97i48UzoDlg",
+   "nome": "Peaceful Village Medieval Ambience (Night)",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "10 h, OK/embedavel; descricao fala em 'soothing melodies of nature' (provavelmente figurado); sem confirmar ausencia de musica.",
+   "confianca": "baixa"
+  }
+ ],
+ "resumo": {
+  "total_faixas": 63,
+  "musicas": 34,
+  "ambientes": 29,
+  "listadas": 21,
+  "por_veredito": {
+   "trocar_link": 7,
+   "revisar_classe": 8,
+   "ok": 6
+  },
+  "ok_sem_ressalva": 42,
+  "links_quebrados": [
+   "xfHLvHhaA2E",
+   "rlAZfQZhpNE",
+   "q7f8SZVBZQg",
+   "DDV-DX2wQwY"
+  ],
+  "ids_alternativos_quebrados_sem_impacto": [
+   "H0L0RvADHz8",
+   "O_Wt6man7vk"
+  ]
+ }
+}

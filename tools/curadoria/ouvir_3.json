@@ -1,0 +1,178 @@
+{
+ "fatia": 3,
+ "resumo": {
+  "total": 66,
+  "ok": 59,
+  "ok_com_nota": 7,
+  "trocar_link": 4,
+  "revisar_classe": 2,
+  "remover": 1,
+  "observacao": "Nenhuma faixa foi ouvida; conferência só de metadados do YouTube (window.__R) e conhecimento das obras. Todos os 66 vídeos principais tinham status OK e embedável, exceto Kiki (BAtLdmalqhg). Reservas quebrados: 4qcSPwMyFRQ, kKPcytAG_7s, BAtLdmalqhg. Reserva de 8 s: F2l01rUZQmc."
+ },
+ "faixas": [
+  {
+   "k": "hKRUPYrAQoE",
+   "nome": "Two Steps From Hell — “Victory”",
+   "veredito": "revisar_classe",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": {
+    "em": "esperanca",
+    "md": "c",
+    "cena": "RAM"
+   },
+   "motivo": "Link OK (Two Steps From Hell, 329 s, embedável). Dúvida só na classe: Victory é uma faixa de trailer, ritmo marcado e coro em crescendo, costuma servir de combate/triunfo; md='p' parece fraco. Nada foi ouvido, é só conhecimento da obra.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "vsMWVW4xtwI",
+   "nome": "John Williams — “A Marcha Imperial”",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Vídeo principal (DG, Williams e Filarmônica de Viena, 229 s) está certo. O vídeo reserva F2l01rUZQmc tem só 8 s (canal Game Block): remover da lista de videos.",
+   "confianca": "alta"
+  },
+  {
+   "k": "52iOdAVU4C8",
+   "nome": "Mussorgsky — “Uma Noite no Monte Calvo”",
+   "veredito": "trocar_link",
+   "link_problema": "52iOdAVU4C8",
+   "substituto": {
+    "id": "iCEDfZgDPS8",
+    "titulo": "Mussorgsky - Night on Bald Mountain",
+    "canal": "The Wicked North",
+    "duracao": 580
+   },
+   "classe_proposta": null,
+   "motivo": "O principal (AVROTROS, ao vivo) dura 1035 s (17 min), longo demais para a peça (cerca de 10 a 12 min na versão Rimsky-Korsakov); pode incluir aplausos, introdução ou outra obra. O reserva tem 580 s, status OK e embedável, mas o canal é desconhecido e o intérprete não aparece no título. Ouvir antes de decidir.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "gcQVMhL-PgY",
+   "nome": "Bernard Herrmann — “The Murder” (Psicose)",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Link certo (Herrmann, Topic), mas dura só 63 s: curta demais para fundo sem loop. O reserva AMk3IYxErGE (271 s) é 'Alternative Version by AMJ', provavelmente edição de fã, e não equivale à gravação original.",
+   "confianca": "media"
+  },
+  {
+   "k": "oK3J0xI_KaY",
+   "nome": "Hisaishi/Kimura — “Itsumo Nando Demo” (Viagem de Chihiro)",
+   "veredito": "revisar_classe",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Vídeo OK, mas o canal é ToWiMe (fã, descrição credita só Joe Hisaishi) e o título diz 'Always with me'. O nome da faixa cita Kimura, o que sugere versão cantada, mas o campo voc está nulo. Duração 199 s contra 239 s no reserva com letra. Confirmar de ouvido se há voz e acertar voc. Classe (saudade/p/LMF) plausível.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "CkL1hdL40i0",
+   "nome": "Tallis — “Spem in alium” (40 vozes)",
+   "veredito": "trocar_link",
+   "link_problema": "CkL1hdL40i0",
+   "substituto": {
+    "id": "3YdZYYZ11Wg",
+    "titulo": "\"Spem in alium\", Thomas Tallis - Tallis Scholars",
+    "canal": "narciso machuca",
+    "duracao": 597
+   },
+   "classe_proposta": null,
+   "motivo": "O principal é o upload automático da Gimell, mas dura 298 s e o título é '1. Spem in Alium'; o motete inteiro costuma durar cerca de 10 min, então pode estar truncado. O reserva tem 597 s, também Tallis Scholars, status OK e embedável. Reupload de usuário, não oficial.",
+   "confianca": "media"
+  },
+  {
+   "k": "BAtLdmalqhg",
+   "nome": "Hisaishi — Tema de “Kiki” (LSO)",
+   "veredito": "trocar_link",
+   "link_problema": "BAtLdmalqhg",
+   "substituto": {
+    "id": "0FqSkUuyF58",
+    "titulo": "Kiki's Delivery Service (from 'Kiki's Delivery Service')",
+    "canal": "Joe Hisaishi - Topic",
+    "duracao": 270
+   },
+   "classe_proposta": null,
+   "motivo": "O principal está UNPLAYABLE (Vídeo indisponível). O reserva tem status OK e é embedável. A descrição confirma Hisaishi com a London Symphony Orchestra, álbum Dream Songs: The Essential Joe Hisaishi, o que bate com 'LSO'.",
+   "confianca": "alta"
+  },
+  {
+   "k": "Ep0_KTp8ofU",
+   "nome": "Tradicional (França) — “French Accordion Waltz & Cancan” (acordeão)",
+   "veredito": "remover",
+   "link_problema": "Ep0_KTp8ofU",
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "O vídeo é uma coletânea de 4678 s (78 min, 'Vintage Paris Musette Music for Café, Dance & Relaxation', playlist de estilo genérico), não uma faixa única. Não achei substituto verificável (a busca só trouxe sites de música royalty-free, nenhum ID do YouTube), então não proponho ID. Sugestão: remover, ou o usuário escolher uma valsa musette específica. Classe alegria/p/RMM seria plausível para uma.",
+   "confianca": "media"
+  },
+  {
+   "k": "NJCLYpgZQdg",
+   "nome": "Yann Tiersen — “La Valse d’Amélie”",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "OK, mas o principal é cover de acordeão (Stefan Bauer), não a gravação de Tiersen. uNRmUAdoAyk (Iain Hemstock, 157 s, OK) parece ser a versão original ao piano. Aceitável se a ideia for acordeão; se quiser a original, usar o reserva.",
+   "confianca": "media"
+  },
+  {
+   "k": "v15cfwcjPuk",
+   "nome": "Louiguy — “La Vie en Rose” (versão instrumental)",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Status OK e embedável, 114 s. A descrição diz 'Instrumental version performed by Laura Sullivan, filmed in Paris' (pianista de canal de aulas), então não há voz. Falta só ouvir a qualidade. O reserva PpJ3SzhzZrs é cover de acordeão (157 s).",
+   "confianca": "media"
+  },
+  {
+   "k": "T1ygjowGaPo",
+   "nome": "Nino Rota — “The Godfather Waltz / Love Theme”",
+   "veredito": "trocar_link",
+   "link_problema": "T1ygjowGaPo",
+   "substituto": {
+    "id": "PPskYVBqdNw",
+    "titulo": "The Godfather - Main Title (The Godfather Waltz) - HQ - Nino Rota",
+    "canal": "Lollipop",
+    "duracao": 226
+   },
+   "classe_proposta": null,
+   "motivo": "O principal é 'TAB Fingerstyle for Guitar' (canal Guitar Globe), um arranjo de violão para tablatura, não a trilha de Rota. O reserva (226 s, OK, embedável) é 'Main Title (The Godfather Waltz)', provavelmente a gravação do filme, mas é upload de usuário e traz só a valsa. Não confirmei que seja a gravação original.",
+   "confianca": "media"
+  },
+  {
+   "k": "vTFngQBB3uQ",
+   "nome": "Rachmaninoff — Vocalise",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Principal (Aida Garifullina, soprano, 480 s, OK, embedável) coerente com voc=1. O reserva 4qcSPwMyFRQ está UNPLAYABLE: remover da lista de videos.",
+   "confianca": "alta"
+  },
+  {
+   "k": "6lRqY7eu0BU",
+   "nome": "Morricone — Tema de Amor de “Cinema Paradiso”",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Principal (EnnioMorriconeVEVO, 169 s) OK. O reserva kKPcytAG_7s está UNPLAYABLE: remover da lista de videos.",
+   "confianca": "alta"
+  },
+  {
+   "k": "3uhWP_EaQ_k",
+   "nome": "Sarasate — “Zigeunerweisen” (Op. 20)",
+   "veredito": "ok",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": null,
+   "motivo": "Obra e duração certas (559 s), OK e embedável, mas o intérprete é a Portland Youth Philharmonic (orquestra jovem): pode ter qualidade irregular. O reserva (HenriVieuxtemps, 520 s) é de intérprete não informado. Ouvir para decidir.",
+   "confianca": "baixa"
+  }
+ ]
+}

@@ -93,3 +93,7 @@ presets=[{'id':'p-cidade1','nome':'Cidade 1','keys':cena('LMM',6)+cena('RMF',3)}
 out={'versao':4,'faixas':F,'vistas':vistas,'presets':presets,'legado':d['legado']}
 json.dump(out,open('/home/claude/oneshotpandora/musicrpg/catalogo/musicas.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(F),sum(1 for t in F if t.get('voc')),'vocais;',{i:len(keys_t(i)) for i in TEMAS}); print([ (p['nome'],len(p['keys'])) for p in presets]); print([byk[k]['nome'] for k in mansao])
+
+# conferência de links (YouTube real): aplica trocas depois da geração
+import subprocess, sys, pathlib
+subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "aplica_ouvir.py")], check=False)

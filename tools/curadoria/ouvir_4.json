@@ -1,0 +1,226 @@
+{
+ "resumo": {
+  "total": 66,
+  "ok": 52,
+  "trocar_link": 12,
+  "revisar_classe": 1,
+  "remover": 1,
+  "nota": "Nada foi ouvido; conferência só por metadados do YouTube, descrições e conhecimento das obras."
+ },
+ "faixas": [
+  {
+   "k": "x9nTTU-pMX8",
+   "nome": "Norbert Gälle — “Böhmischer Traum” (polca)",
+   "veredito": "trocar_link",
+   "link_problema": "x9nTTU-pMX8: status ERROR, 'Este vídeo não está disponível'",
+   "substituto": {
+    "id": "vl91FrIMGHI",
+    "titulo": "N. Gälle: Böhmischer Traum | Musikkapelle Terenten",
+    "canal": "Musikkapelle Terenten",
+    "duracao": 272
+   },
+   "classe_proposta": null,
+   "motivo": "Primário indisponível; o alternativo já listado em videos[] está OK/embedável, título e compositor certos, banda de metais (sem 'mit Gesang' no título). Voz não verificável por áudio.",
+   "confianca": "media"
+  },
+  {
+   "k": "p-ijCe1xRWQ",
+   "nome": "Ravi Shankar — “Raga Yaman Kalyan” (sitar, 1974)",
+   "veredito": "trocar_link",
+   "link_problema": "p-ijCe1xRWQ: removido por violar os Termos de Serviço",
+   "substituto": {
+    "id": "Dy3cnSKtgcA",
+    "titulo": "Raga Yaman Kalyan | Ravi Shankar And Alla Rakha | Music Festival From India 1974 | Remastered HD",
+    "canal": "Raga Mala",
+    "duracao": 1556
+   },
+   "classe_proposta": null,
+   "motivo": "Substituto verificado (OK, embedável, 1974, Ravi Shankar e Alla Rakha; descrição lista outros sitaristas no festival, então pode ser conjunto). 26 min, raga longo. Alternativa: hFUXIsu3xdg (Perennial Records, 1500 s, OK, embedável, sem ano 1974 no título).",
+   "confianca": "media"
+  },
+  {
+   "k": "cDG9g62nOlw",
+   "nome": "Tradicional (Ásia Central) — dombra cazaque e morin khuur (dueto)",
+   "veredito": "trocar_link",
+   "link_problema": "cDG9g62nOlw: status ERROR, indisponível",
+   "substituto": {
+    "id": "qGsds6rmZGE",
+    "titulo": "Kazakh and Mongolian musical instruments’ duet.",
+    "canal": "camertonboys",
+    "duracao": 316
+   },
+   "classe_proposta": null,
+   "motivo": "Substituto OK/embedável; descrição: canção cazaque tocada por músico mongol de morin khuur, em dueto de instrumentos cazaque e mongol. Possível que haja voz (a descrição cita 'song'); não verificável sem ouvir, conferir.",
+   "confianca": "media"
+  },
+  {
+   "k": "CcZw2yeKZho",
+   "nome": "Naseer Shamma — “Master of Oud” (oud)",
+   "veredito": "trocar_link",
+   "link_problema": "CcZw2yeKZho: 4158 s (69 min), canal ABchart, compilação",
+   "substituto": {
+    "id": "NshsrZO_k4Y",
+    "titulo": "Naseer Shamma Oud Taqasim 2",
+    "canal": "veyselmuzikevi",
+    "duracao": 248
+   },
+   "classe_proposta": null,
+   "motivo": "Duração de compilação, incoerente com faixa única. Substituto é um taqasim solo curto (OK, embedável). Atribuição a Shamma pelo título do vídeo.",
+   "confianca": "media"
+  },
+  {
+   "k": "rQphif7Lh8E",
+   "nome": "Ravi Shankar — “Morning Meditation Ragas” (sitar)",
+   "veredito": "remover",
+   "link_problema": "rQphif7Lh8E: 3163 s (53 min), canal Saregama, compilação/álbum",
+   "substituto": null,
+   "motivo": "Vídeo OK e embedável, mas é compilação de 53 min; título do vídeo é o do álbum, não de uma faixa. Se um fundo longo for desejável, pode ficar; caso contrário remover. Já há outros dois ragas de Shankar no slice.",
+   "confianca": "media"
+  },
+  {
+   "k": "DcH3NMvXFI8",
+   "nome": "Tradicional (Grécia) — “Taximi e Zeibekiko” (bouzouki)",
+   "veredito": "trocar_link",
+   "link_problema": "DcH3NMvXFI8: embedável = false",
+   "substituto": {
+    "id": "KdbrEaTDLwY",
+    "titulo": "Taksimi",
+    "canal": "Manolis Hiotis - Topic",
+    "duracao": 138
+   },
+   "classe_proposta": null,
+   "motivo": "Não embedável. Substituto: taksimi de bouzouki de Manolis Hiotis (Alpha Records, auto-gerado, OK, embedável); renomear para 'Manolis Hiotis — Taksimi (bouzouki)'. Não cobre o zeibekiko do original.",
+   "confianca": "media"
+  },
+  {
+   "k": "P-FjnA22FNI",
+   "nome": "Pixinguinha — “Cochichando” (Choro da Gávea)",
+   "veredito": "trocar_link",
+   "link_problema": "P-FjnA22FNI: embedável = false",
+   "substituto": {
+    "id": "fS4J4PAHgnA",
+    "titulo": "Cochichando",
+    "canal": "Jacob do Bandolim - Topic",
+    "duracao": 165
+   },
+   "classe_proposta": null,
+   "motivo": "Não embedável. Busca por 'Choro da Gávea' só devolveu o mesmo vídeo. Substituto: gravação RCA de Jacob do Bandolim (composição de Pixinguinha, OK, embedável); renomear o intérprete. Outro: NvSE4R0qLQk (Nailor Proveta, 346 s).",
+   "confianca": "alta"
+  },
+  {
+   "k": "clZ9t9zDcfc",
+   "nome": "Tchaikovsky — “O Lago dos Cisnes”",
+   "veredito": "trocar_link",
+   "link_problema": "clZ9t9zDcfc: 1416 s (23,6 min), RelaxVideoFM; suíte com Scene, Waltz, Hungarian dance etc.",
+   "substituto": {
+    "id": "efkb0sFlu3I",
+    "titulo": "Tchaikovsky: Swan Lake, Op. 20, Act 2 - No. 10 Scène (Moderato)",
+    "canal": "Netherlands Radio Philharmonic Orchestra - Topic",
+    "duracao": 165
+   },
+   "classe_proposta": null,
+   "motivo": "Compilação de várias peças, não faixa única. Substituto é a Scène (tema dos cisnes), Fistoulari/Decca, 2:45, coerente com saudade/lento. Renomear para 'Cena (Ato II)'.",
+   "confianca": "alta"
+  },
+  {
+   "k": "y3Nz87N1Cds",
+   "nome": "Borodin — “Danças Polovtsianas” (Allegro con spirito)",
+   "veredito": "trocar_link",
+   "link_problema": "y3Nz87N1Cds: álbum Ormandy 'Tchaikovsky 1812 / Borodin'; gravação Ormandy dessas danças costuma ter coro (não confirmado)",
+   "substituto": {
+    "id": "P2GnwI1xgF4",
+    "titulo": "Prince Igor: Polovtsian Dances: g. Allegro con spirito",
+    "canal": "Berliner Philharmoniker - Topic",
+    "duracao": 85
+   },
+   "classe_proposta": null,
+   "motivo": "Risco de coro (voc). Karajan/Berliner (álbum 'Invitation to the Dance', 1972) é versão orquestral. Substituto OK/embedável, 85 s. Se preferir a peça inteira sem coro: 5yIiHzMN1kQ (710 s). Ambos precisam de confirmação auditiva.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "nn2_wIKW4wY",
+   "nome": "Tradicional (Irlanda) — “Mourne Silent Valley” (instrumental celta)",
+   "veredito": "trocar_link",
+   "link_problema": "nn2_wIKW4wY: canal Acure8 Celtic Tunes, descrição estilo texto de prompt; provável música gerada, não tradicional",
+   "substituto": {
+    "id": "RL69holjacc",
+    "titulo": "Uilleann Pipes - Slow Air - An Bonnán Buí- Chris McMullan",
+    "canal": "Chris McMullan",
+    "duracao": 340
+   },
+   "classe_proposta": null,
+   "motivo": "'Mourne Silent Valley' não é peça tradicional conhecida; descrição ('deeply melancholic... gentle harp weaves') sugere geração por IA. Substituto: slow air tradicional (An Bonnán Buí) em uilleann pipes, OK/embedável; saudade/lento coerente. Alternativa: 4i3QEkc4hTw (Port na bPúcaí, 300 s).",
+   "confianca": "media"
+  },
+  {
+   "k": "FLUQ7REEHII",
+   "nome": "Rimsky-Korsakov — “O Voo do Besouro”",
+   "veredito": "trocar_link",
+   "link_problema": "FLUQ7REEHII: canal 'Synth Philharmonic', 98 s; provável orquestra sintetizada",
+   "substituto": {
+    "id": "Q-kw9X7Glbo",
+    "titulo": "Rimsky Korsakov: Flight of the Bumblebee",
+    "canal": "Czech Symphony Orchestra - Topic",
+    "duracao": 91
+   },
+   "classe_proposta": null,
+   "motivo": "Título diz 'Original Orchestra', mas o canal sugere sintetizador. Substituto é orquestra real (Topic, OK, embedável). Alternativa: kh6gSLInIXo (Neeme Järvi, 212 s). Classe tensao/c plausível.",
+   "confianca": "media"
+  },
+  {
+   "k": "h6cMS165MZQ",
+   "nome": "Trevor Morris — “Ragnar’s Theme” (Vikings)",
+   "veredito": "trocar_link",
+   "link_problema": "h6cMS165MZQ: canal Eredus, 461 s; descrição: mix de fã com 4 faixas (Dreams of the Past, Ragnar Says Goodbye to Gyda, etc.)",
+   "substituto": {
+    "id": "6EFeBiT5B6o",
+    "titulo": "The Vikings are Told of Ragnar's Death | The Vikings III (Music from the TV Series)",
+    "canal": "SonySoundtracksVEVO",
+    "duracao": 130
+   },
+   "classe_proposta": null,
+   "motivo": "'Ragnar's Theme' é nome do mix, não faixa oficial. Substituto é faixa oficial de Trevor Morris, mas o título sugere cena de luto; 'tensao/c' pode não caber (sem ouvir, baixa confiança). Alternativa: manter o mix e renomear.",
+   "confianca": "baixa"
+  },
+  {
+   "k": "3bgxx3MnOTc",
+   "nome": "Tradicional (mundo árabe) — “Oud Taqsim” (oud solo)",
+   "veredito": "trocar_link",
+   "link_problema": "3bgxx3MnOTc: 'Siddharth Kasyap feat. Jayanti Gosher... SK Music Works'; produção moderna indiana, com batida rítmica",
+   "substituto": {
+    "id": "XM1CqAUHKy8",
+    "titulo": "naseer shamma --- dasht taqsim",
+    "canal": "skalatka",
+    "duracao": 210
+   },
+   "classe_proposta": null,
+   "motivo": "Descrição diz que o oud toca com 'rhythmic bounce', ou seja, não é solo nem tradicional. Substituto: taqsim solo de Shamma, OK/embedável (canal skalatka, mesmo do 5Thvk4h_25g).",
+   "confianca": "media"
+  },
+  {
+   "k": "ghh09xhRvSM",
+   "nome": "Tradicional (Japão) — “Sakura” (koto, shakuhachi, cordas e taiko)",
+   "veredito": "revisar_classe",
+   "link_problema": null,
+   "substituto": null,
+   "classe_proposta": {
+    "em": "maravilha",
+    "md": "p",
+    "cena": "LMM"
+   },
+   "motivo": "Link OK (163 s, embedável, ao vivo, sem voz no título). 'tensao' parece estranho para Sakura; arranjo com taiko pode ser dramático, então 'maravilha' é só palpite. Precisa de audição.",
+   "confianca": "baixa"
+  }
+ ],
+ "notas_ok": {
+  "x85lDFtWKBg": "video tem Flowers Waltz + Sugar Plum Fairy (Lanchbery), 588 s; aceitável",
+  "g4gV84CwM7c": "atribuição 'Tradicional' discutível (tema do filme Evdokia, Manos Loizos); video OK",
+  "jJJqJhyG750": "20 min, raga longo, OK",
+  "V7NisVEE0oM": "34 min, raga longo, OK",
+  "Bx4aK-YsPeU": "8 min; pode ser suíte estendida",
+  "mTrhmhAQnsM": "10:21; mais longo que a faixa do álbum, pode ter intro",
+  "0xyxdtuDJk0": "334 s, tema 1960; alternativa jLTHW0ZwK7U 125 s",
+  "lgh68Swuak0": "Paillard, Orchestre de Chambre (Topic): ok, não é teclado sintético pelo selo Universal",
+  "9HHbijDEHd8": "gaita de um amador com música de fundo de terceiros; áudio pode misturar playback"
+ }
+}
