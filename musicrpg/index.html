@@ -244,11 +244,7 @@ kbd{font:600 .78rem var(--sans);background:var(--painel2);border:1px solid var(-
 .onb{border:1px solid var(--latao);border-radius:14px;padding:12px 14px;margin:0 0 14px;background:var(--painel)}
 .onb p{margin:0 0 8px;color:var(--texto)}
 .onb .acoes{margin-top:6px}
-.rap{width:100%;max-width:980px;margin:0 auto 6px;display:flex;gap:6px}
-.rap button{flex:1 1 0;min-width:0;min-height:44px;font-weight:600;padding:6px 8px;white-space:nowrap}
-.rap button[aria-pressed=true]{background:var(--latao);border-color:var(--latao);color:#18150d}
-#rapC{border-color:#b9604f}#rapC[aria-pressed=true]{background:#d9806e;border-color:#d9806e}
-#rapP{border-color:#5f9a7b}#rapP[aria-pressed=true]{background:#8fc2a4;border-color:#8fc2a4}
+.mini-bar button.ic-b.on{color:var(--latao)}
 .np.carregando #npSub::after{content:' · carregando…'}
 .toast{transition:opacity .2s}
 .toast.sai{opacity:0}
@@ -358,16 +354,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
   <div class="g-topo" id="gTopo" hidden><span class="g-alca" aria-hidden="true"></span><button type="button" id="gFecha" class="ic-b" aria-label="Fechar o player completo" title="Fechar (ou arraste esta barra para baixo)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="gaveta" id="gaveta" hidden role="region" aria-label="Player completo"></div>
   <div class="fixas" id="fixas" role="group" aria-label="Cenas fixadas" hidden></div>
-  <div class="rap" role="group" aria-label="Atalhos rápidos">
-    <button type="button" id="rapC" aria-pressed="false" title="Tocar agora uma música de combate (toque de novo para outra)"><svg class="ic" aria-hidden="true"><use href="#i-swords"/></svg>Combate</button>
-    <button type="button" id="rapP" aria-pressed="false" title="Tocar agora uma música tranquila (toque de novo para outra)"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>Calma</button>
-    <button type="button" id="rapT" title="Pausar ou continuar música e ambientes"><svg class="ic cheio" aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar</span></button>
-  </div>
   <div class="in">
     <button class="np" id="miniNp" type="button" aria-expanded="false" aria-label="Abrir ou fechar o player completo"><b id="npNome">Nada tocando</b><span id="npSub">Escolha uma lista e toque.</span></button>
     <button class="ic-b pill" id="mTemp" type="button" hidden aria-label="Temporizador de sono ativo: toque para cancelar" title="Temporizador de sono: toque para cancelar"></button>
     <button class="ic-b" id="mAmb" type="button" hidden aria-label="Parar o ambiente" title="Parar o ambiente"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></button>
     <button class="ic-b" id="mAbrir" type="button" aria-expanded="false" aria-label="Abrir o player completo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-down" style="transform-origin:center"/></svg></button>
+    <button class="ic-b" id="mSort" type="button" aria-label="Tocar uma música aleatória de combate ou calma" title="Música aleatória: combate ou calma (toque de novo para outra)"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
     <button class="ic-b" id="mAnt" type="button" aria-label="Anterior"><svg class="ic cheio" aria-hidden="true"><use href="#i-skip-back"/></svg></button>
     <button class="ic-b" id="mPlay" type="button" aria-label="Tocar ou pausar"><svg class="ic cheio" aria-hidden="true"><use href="#i-play"/></svg></button>
     <button class="ic-b" id="mProx" type="button" aria-label="Próxima"><svg class="ic cheio" aria-hidden="true"><use href="#i-skip-forward"/></svg></button>
@@ -724,7 +716,7 @@ function tic(){
 function aoMudar(){
   const t = atual && TR.get(atual.k);
   $('npNome').textContent = t ? t.nome : 'Nada tocando';
-  $('npSub').textContent = t ? ctxNome(atual.ctx) : 'Toque em Combate ou Calma, ou escolha uma lista.';
+  $('npSub').textContent = t ? ctxNome(atual.ctx) : 'Toque no botão de setas cruzadas para uma música aleatória, ou escolha uma lista.';
   $('miniNp').classList.toggle('carregando', !!(t && carregaMus));
   $('mPlay').innerHTML = ic(tocando ? 'pause' : 'play', true);
   $('mPlay').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
@@ -742,7 +734,7 @@ function redesenhaGaveta(){
   if (u2 && g.dataset.k !== antes) { const li = u2.querySelector('li.atual'); if (li) { const dr = li.getBoundingClientRect().top - u2.getBoundingClientRect().top; if (dr < 0 || dr > u2.clientHeight - li.offsetHeight) u2.scrollTop += dr - u2.clientHeight / 2; } }
   if (sel) { try { const el = g.querySelector(sel); if (el && el !== document.activeElement) el.focus({preventScroll:true}); } catch (e) {} }
 }
-/* atalhos rápidos da barra: Combate, Calma e Pausar tudo */
+/* botão aleatório da barra (combate ou calma); teclas C e T continuam escolhendo o tipo */
 const RAP = {c: 'Combate', p: 'Calma'};
 function rapido(m){
   if (!est || !DADOS) return; const ctx = 'q-' + m;
@@ -756,13 +748,9 @@ function rapido(m){
   toast(RAP[m] + ': ' + nomeMus());
 }
 function rapidoUi(){
-  if (!est) return; const c = atual && atual.ctx === 'q-c', p = atual && atual.ctx === 'q-p';
-  $('rapC').setAttribute('aria-pressed', String(!!c)); $('rapP').setAttribute('aria-pressed', String(!!p));
-  const tem = tocando || ambTocando(), algo = !!atual || CAM.length > 0, b = $('rapT');
-  b.disabled = !algo; b.querySelector('span').textContent = (tem || !algo) ? 'Pausar' : 'Continuar'; b.querySelector('use').setAttribute('href', tem ? '#i-pause' : '#i-play');
-  b.setAttribute('aria-label', tem ? 'Pausar música e ambientes' : 'Continuar música e ambientes');
+  if (!est) return; const m = $('mSort'); if (m) m.classList.toggle('on', !!atual && (atual.ctx === 'q-c' || atual.ctx === 'q-p'));
 }
-$('rapC').onclick = () => rapido('c'); $('rapP').onclick = () => rapido('p'); $('rapT').onclick = () => { pausaTudo(); };
+$('mSort').onclick = () => rapido(Math.random() < .5 ? 'c' : 'p');
 function marcaAtual(){
   document.querySelectorAll('#painel .faixa:not(.amb)').forEach(li => { const on = !!atual && li.dataset.k === atual.k && li.dataset.ctx === atual.ctx; li.classList.toggle('atual', on); const ico = li.querySelector('.ico'); if (ico && ico.dataset.on !== String(on)) { ico.dataset.on = String(on); ico.innerHTML = icoUm(on); } });
   document.querySelectorAll('#painel details.grupo').forEach(d => d.classList.toggle('tocando', !!atual && d.dataset.ctx === atual.ctx));
@@ -1275,7 +1263,7 @@ function setVol(v){
 }
 function onbHtml(){
   if (est.dicaOk || est.cenas.length || est.recentes.length) return '';
-  return '<div class="onb"><p><b>Primeira vez por aqui?</b> Toque em <b>Combate</b> ou <b>Calma</b>, na barra de baixo, para ouvir algo na hora. Para um clima completo (música + ambiente), abra a aba <b>Cenas</b>: já tem taverna, estrada, masmorra e outras prontas. Fixe suas cenas favoritas na barra com o alfinete.</p><div class="acoes"><button type="button" data-a="irCenas">Ver cenas prontas</button><button type="button" data-a="onbOk">Entendi</button></div></div>';
+  return '<div class="onb"><p><b>Primeira vez por aqui?</b> Toque no botão de <b>música aleatória</b> (setas cruzadas), na barra de baixo, para ouvir algo de combate ou de calma na hora. Para um clima completo (música + ambiente), abra a aba <b>Cenas</b>: já tem taverna, estrada, masmorra e outras prontas. Fixe suas cenas favoritas na barra com o alfinete.</p><div class="acoes"><button type="button" data-a="irCenas">Ver cenas prontas</button><button type="button" data-a="onbOk">Entendi</button></div></div>';
 }
 function desenha2(){
   const p = $('painel');

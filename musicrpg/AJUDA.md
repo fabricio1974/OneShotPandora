@@ -5,7 +5,7 @@ Site de música e sons para mesa de RPG medieval. As músicas e os ambientes toc
 ## Começar
 1. Abra o site, escolha seu perfil ou crie um nome. Não tem senha: quem souber o nome abre o mesmo perfil. Tudo que você mexe fica salvo nele.
 2. Quem já tem cenas abre direto na aba **Cenas**; perfil novo abre em **Músicas**.
-3. Na barra de baixo, **Combate** e **Calma** tocam algo na hora (toque de novo para outra). **Pausar** para ou continua tudo.
+3. Na barra de baixo, o botão de setas cruzadas toca na hora uma música aleatória de combate ou de calma (toque de novo para outra). No teclado, C sorteia combate e T sorteia calma.
 
 ## As quatro abas
 - **Músicas**: lista por tipo de cena, emoção ou temática; busca; filtros de combate/tranquila; "Só instrumental".
