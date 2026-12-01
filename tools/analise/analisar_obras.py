@@ -37,10 +37,10 @@ ARQUIVO_CACHE_DURACOES = "cache_duracoes_obras.json"
 PASTA_TEMP = "temp_audio"
 
 DOWNLOADS_SIMULTANEOS = 2          # 1 = mais seguro; 2-3 = mais rápido (maior chance de limite do YouTube)
-ANALISES_SIMULTANEAS = 3           # processos de CPU
+ANALISES_SIMULTANEAS = max(2, (os.cpu_count() or 4) - 1)   # processos de CPU (usa os núcleos que tiver)
 INTERVALO_MIN_ENTRE_PEDIDOS_S = 3.0  # vale para TODAS as threads juntas
 INTERVALO_MAX_ENTRE_PEDIDOS_S = 6.0
-DURACAO_MAXIMA_S = 300             # baixa/analisa só os primeiros N segundos
+DURACAO_MAXIMA_S = int(os.environ.get('MRPG_DUR', 120))             # baixa/analisa só os primeiros N segundos (120 basta para classificar; use --duracao 300 p/ mais)
 JANELA_SEGUNDOS = 15
 ESPERA_BLOQUEIO_INICIAL_S = 120    # 1ª espera ao ser limitado; dobra a cada novo limite (teto 30 min)
 USAR_COOKIES_FIREFOX = False       # só liga se você apertar ENTER no aviso (sua própria sessão)
@@ -318,6 +318,7 @@ def _carregar_panns():
     _PANNS["tentou"] = True
     try:
         print("  carregando modelo de voz PANNs (na 1ª vez baixa ~300 MB; pode demorar)...", flush=True)
+        import torch; torch.set_num_threads(1)
         from panns_inference import AudioTagging, labels
         _PANNS["modelo"] = (AudioTagging(checkpoint_path=None, device="cpu"), labels)
     except Exception as e:
@@ -334,7 +335,9 @@ def analisar_voz(y, sr):
     banda = S[(f >= 200) & (f < 3500)].sum() / (S.sum() + 1e-9)
     # modulação lenta de f0 (vibrato/portamento) na faixa vocal em trechos curtos
     try:
-        seg = h[: min(len(h), 30 * sr)]
+        if _carregar_panns():
+            raise RuntimeError('pyin dispensado: PANNs presente')
+        seg = h[: min(len(h), 10 * sr)]
         f0, vf, _ = librosa.pyin(seg, fmin=80, fmax=1000, sr=sr, frame_length=2048)
         voz_frac = float(np.nanmean(vf)) if vf is not None else 0.0
         v = f0[~np.isnan(f0)]
@@ -457,9 +460,10 @@ def baixar_audio(video_id):
     os.makedirs(PASTA_TEMP, exist_ok=True)
     base = os.path.join(PASTA_TEMP, video_id)
     o = opcoes_base_ytdlp()
-    o.update({"format": "bestaudio/best", "outtmpl": base + ".%(ext)s",
+    o.update({"format": "bestaudio[abr<=96]/worstaudio/bestaudio/best", "outtmpl": base + ".%(ext)s",
               "download_ranges": download_range_func(None, [(0, DURACAO_MAXIMA_S)]),
-              "postprocessors": [{"key": "FFmpegExtractAudio", "preferredcodec": "wav", "preferredquality": "192"}]})
+              "postprocessors": [{"key": "FFmpegExtractAudio", "preferredcodec": "wav", "preferredquality": "192"}],
+              "postprocessor_args": {"extractaudio": ["-ac", "1", "-ar", "22050"], "ffmpeg": ["-ac", "1", "-ar", "22050"]}})
     respeitar_intervalo()
     with yt_dlp.YoutubeDL(o) as ydl:
         info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=True)
@@ -590,13 +594,14 @@ def baixar_uma(faixa):
     """Roda em thread. Retorna (faixa, wav, titulo, canal, duracao) ou (faixa, None, erro...)."""
     k, ultimo = faixa["k"], None
     _marca(faixa, "baixando")
+    t0 = time.time()
     print(f"  [baixando] {faixa.get('nome', k)}", flush=True)
     for vid in [v for v in dict.fromkeys(faixa.get("videos", []) + [k]) if v]:
         while True:
             try:
                 wav, t, c, d = baixar_audio(vid)
                 _marca(faixa, "analisando")
-                print(f"  [baixado] ({formatar_tempo(d)}), analisando: {faixa.get('nome', k)}", flush=True)
+                print(f"  [baixado em {time.time()-t0:.0f}s] ({formatar_tempo(d)}), analisando: {faixa.get('nome', k)}", flush=True)
                 return faixa, vid, wav, t, c, d, None
             except Exception as e:
                 msg = str(e)
@@ -617,9 +622,12 @@ def main():
     ap.add_argument("--grupos", default="")
     ap.add_argument("--so-obras", action="store_true")
     ap.add_argument("--limite", type=int, default=0)
+    ap.add_argument("--duracao", type=int, default=DURACAO_MAXIMA_S, help="segundos analisados por faixa")
     ap.add_argument("--downloads", type=int, default=DOWNLOADS_SIMULTANEOS)
     ap.add_argument("--analises", type=int, default=ANALISES_SIMULTANEAS)
     args = ap.parse_args()
+    os.environ['MRPG_DUR'] = str(args.duracao)   # os processos filhos herdam
+    globals()['DURACAO_MAXIMA_S'] = args.duracao
 
     faixas = selecionar_faixas(args)
     os.makedirs(args.saida, exist_ok=True)
