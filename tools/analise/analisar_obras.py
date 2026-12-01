@@ -545,6 +545,9 @@ def selecionar_faixas(args):
     alvo = {g[2:] if g.startswith("t-") else g for g in ids}
     if alvo:
         faixas = [f for f in faixas if alvo & set(f.get("tm", []))]
+    if alvo and not faixas:
+        print("ATENÇÃO: nenhuma faixa desses grupos no catálogo. O seu musicas.json provavelmente é antigo (sem as trilhas de obras).")
+        print("Baixe a versão atual: https://fabricio1974.github.io/OneShotPandora/musicrpg/catalogo/musicas.json")
     if args.limite:
         faixas = faixas[: args.limite]
     return faixas
