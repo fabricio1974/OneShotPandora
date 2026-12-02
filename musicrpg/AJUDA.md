@@ -7,7 +7,7 @@ Site de música e sons para mesa de RPG medieval. As músicas e os ambientes toc
 2. Quem já tem cenas abre direto na aba **Cenas**; perfil novo abre em **Músicas**.
 3. Na barra de baixo, o botão de setas cruzadas toca na hora uma música aleatória de combate ou de calma (toque de novo para outra). No teclado, C sorteia combate e T sorteia calma.
 
-## As cinco abas
+## As seis abas
 - **Músicas**: lista por tipo de cena, emoção ou temática; busca; filtros de combate/tranquila; "Só instrumental".
 - **Pastas**: suas pastas e as Favoritas. Estrela numa música para guardá-la; adicione música do YouTube por link.
 - **Ambientes**: mixer de até 4 camadas (chuva + taverna + fogo...). Volume por camada, mudo, trocar, tirar. **Presets do mixer** guardam só as camadas, sem música.
@@ -36,3 +36,4 @@ Na aba Cenas: **Troca suave** (0, 2, 4 ou 8 s) baixa o som atual e sobe o novo (
 - Se um vídeo sair do ar do YouTube, o site avisa e pula ou tira a camada.
 - Não há sons pontuais (espada, porta), sons aleatórios, crossfade real nem tema claro.
 - Sem conexão com o banco, o perfil fica só neste aparelho.
+- **Configurações**: escolha entre 8 temas (Floresta, Pergaminho, Aurora, Masmorra, Arcana, Gelo, Brasa e Alto contraste), ligue ou desligue os sons de clique (gerados pelo navegador, com 4 estilos e volume próprio), a ondulação dos botões e a largura/espaçamento da tela. Tudo fica salvo neste aparelho.
