@@ -96,6 +96,41 @@
    "sub": "Yoko Kanno / Seatbelts — jazz instrumental",
    "hue": 15,
    "categoria": "tc-obras"
+  },
+  {
+   "id": "t-got",
+   "nome": "Game of Thrones",
+   "sub": "Ramin Djawadi — Game of Thrones (série)",
+   "hue": 20,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-vinland",
+   "nome": "Vinland Saga",
+   "sub": "Yutaka Yamada — Vinland Saga",
+   "hue": 350,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-skyrim",
+   "nome": "Skyrim",
+   "sub": "Jeremy Soule — The Elder Scrolls V: Skyrim",
+   "hue": 190,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-howl",
+   "nome": "O Castelo Animado",
+   "sub": "Joe Hisaishi — Howl's Moving Castle",
+   "hue": 340,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-hollow",
+   "nome": "Hollow Knight",
+   "sub": "Christopher Larkin — Hollow Knight",
+   "hue": 225,
+   "categoria": "tc-obras"
   }
  ]
 }
