@@ -1,0 +1,54 @@
+[
+ {
+  "grupo": "t-mononoke",
+  "id": "y1MyXypbVho",
+  "nome": "Joe Hisaishi — “The Legend of Ashitaka” (Princess Mononoke)",
+  "canal": "Joe Hisaishi - Topic",
+  "duracao_s": 118,
+  "voc": 0,
+  "em": "solenidade",
+  "md": "c",
+  "cena": "LGF",
+  "nota": "Tema de abertura da jornada do herói; solene e contido, bom para partida ou presságio.",
+  "conf": "media"
+ },
+ {
+  "grupo": "t-mononoke",
+  "id": "VoTHIsSybZc",
+  "nome": "Joe Hisaishi — “Ashitaka and San” (Princess Mononoke)",
+  "canal": "Joe Hisaishi - Topic",
+  "duracao_s": 235,
+  "voc": 0,
+  "em": "maravilha",
+  "md": "c",
+  "cena": "LGF",
+  "nota": "Cena de encontro com a natureza e criaturas antigas; lírica e suave, entre floresta e mistério.",
+  "conf": "media"
+ },
+ {
+  "grupo": "t-mononoke",
+  "id": "K99AdGzW4_o",
+  "nome": "Joe Hisaishi — “Battle Drums” (Princess Mononoke)",
+  "canal": "Joe Hisaishi - Topic",
+  "duracao_s": 167,
+  "voc": 0,
+  "em": "tensao",
+  "md": "c",
+  "cena": "RAM",
+  "nota": "Percussão de guerra e marcha; combate coletivo ou cerco.",
+  "conf": "media"
+ },
+ {
+  "grupo": "t-mononoke",
+  "id": "b3MKF81G3NM",
+  "nome": "Joe Hisaishi — “The Demon God” (Princess Mononoke)",
+  "canal": "Joe Hisaishi - Topic",
+  "duracao_s": 136,
+  "voc": 0,
+  "em": "tensao",
+  "md": "p",
+  "cena": "RGM",
+  "nota": "Ameaça sobrenatural e maldição; confronto com entidade corrompida.",
+  "conf": "media"
+ }
+]

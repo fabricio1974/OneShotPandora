@@ -75,6 +75,27 @@
    "sub": "Jeremy Zuckerman, Benjamin Wynn — The Legend of Korra",
    "hue": 100,
    "categoria": "tc-obras"
+  },
+  {
+   "id": "t-mononoke",
+   "nome": "Princesa Mononoke",
+   "sub": "Joe Hisaishi — Mononoke-hime (Studio Ghibli, 1997)",
+   "hue": 135,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-chihiro",
+   "nome": "A Viagem de Chihiro",
+   "sub": "Joe Hisaishi — Sen to Chihiro no Kamikakushi",
+   "hue": 190,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-bebop",
+   "nome": "Cowboy Bebop",
+   "sub": "Yoko Kanno / Seatbelts — jazz instrumental",
+   "hue": 15,
+   "categoria": "tc-obras"
   }
  ]
 }

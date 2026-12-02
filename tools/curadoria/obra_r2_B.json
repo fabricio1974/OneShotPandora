@@ -1,0 +1,80 @@
+[
+ {
+  "grupo": "t-chihiro",
+  "id": "jVzVfltnmYA",
+  "nome": "Joe Hisaishi — “The Dragon Boy / The Bottomless Pit” (A Viagem de Chihiro)",
+  "canal": "Topic",
+  "duracao_s": 248,
+  "voc": 0,
+  "em": "maravilha",
+  "md": "p",
+  "cena": "RAM",
+  "nota": "Voo, descoberta e perigo suave.",
+  "conf": "media"
+ },
+ {
+  "grupo": "t-chihiro",
+  "id": "-ZleCZAeINY",
+  "nome": "Joe Hisaishi — “One Summer’s Day” (A Viagem de Chihiro)",
+  "canal": "não conferido",
+  "duracao_s": 0,
+  "voc": 0,
+  "em": "saudade",
+  "md": "p",
+  "cena": "LGF",
+  "nota": "Tema principal, piano delicado.",
+  "conf": "baixa"
+ },
+ {
+  "grupo": "t-chihiro",
+  "id": "hBWE0balNDs",
+  "nome": "Joe Hisaishi — “The Sixth Station” (A Viagem de Chihiro)",
+  "canal": "não conferido",
+  "duracao_s": 0,
+  "voc": 0,
+  "em": "calma",
+  "md": "p",
+  "cena": "LGF",
+  "nota": "Travessia calma sobre a água.",
+  "conf": "baixa"
+ },
+ {
+  "grupo": "t-chihiro",
+  "id": "5SyW5s-1CAc",
+  "nome": "Joe Hisaishi — “The Sixth Station” (A Viagem de Chihiro), outra gravação",
+  "canal": "não conferido",
+  "duracao_s": 0,
+  "voc": 0,
+  "em": "calma",
+  "md": "p",
+  "cena": "LGF",
+  "nota": "Versão alternativa; confira de ouvido.",
+  "conf": "baixa"
+ },
+ {
+  "grupo": "t-bebop",
+  "id": "Amsp6S2lUwo",
+  "nome": "Seatbelts — “Spokey Dokey” (Cowboy Bebop)",
+  "canal": "Topic",
+  "duracao_s": 245,
+  "voc": 0,
+  "em": "tensao",
+  "md": "p",
+  "cena": "LMM",
+  "nota": "Jazz tenso, perseguição de bar.",
+  "conf": "media"
+ },
+ {
+  "grupo": "t-bebop",
+  "id": "DybCZvW1mBo",
+  "nome": "Seatbelts — “Space Lion” (Cowboy Bebop)",
+  "canal": "não conferido",
+  "duracao_s": 0,
+  "voc": 0,
+  "em": "tristeza",
+  "md": "p",
+  "cena": "LMF",
+  "nota": "Tema espacial e solitário.",
+  "conf": "baixa"
+ }
+]
