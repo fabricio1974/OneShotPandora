@@ -128,57 +128,5 @@
   "cena": "LGM",
   "nota": "Cotidiano caloroso e leve.",
   "conf": "alta"
- },
- {
-  "grupo": "t-hollow",
-  "id": "NSlkW1fFkyo",
-  "nome": "Christopher Larkin — “Dirtmouth” (Hollow Knight)",
-  "canal": "Amellifera (fã, não oficial)",
-  "duracao_s": 0,
-  "voc": 0,
-  "em": "saudade",
-  "md": "p",
-  "cena": "LGF",
-  "nota": "Vila quieta no topo do mundo subterrâneo.",
-  "conf": "baixa"
- },
- {
-  "grupo": "t-hollow",
-  "id": "nC3Dd3eqZy8",
-  "nome": "Christopher Larkin — “Reflection” (Hollow Knight)",
-  "canal": "Amellifera (fã, não oficial)",
-  "duracao_s": 0,
-  "voc": 0,
-  "em": "tristeza",
-  "md": "p",
-  "cena": "LGF",
-  "nota": "Piano contemplativo.",
-  "conf": "baixa"
- },
- {
-  "grupo": "t-hollow",
-  "id": "243Uguc-6mQ",
-  "nome": "Christopher Larkin — “Enter Hallownest” (Hollow Knight)",
-  "canal": "Amellifera (fã, não oficial)",
-  "duracao_s": 0,
-  "voc": 0,
-  "em": "maravilha",
-  "md": "p",
-  "cena": "LGF",
-  "nota": "Chegada ao reino arruinado.",
-  "conf": "baixa"
- },
- {
-  "grupo": "t-hollow",
-  "id": "eX4de4BH5lM",
-  "nome": "Christopher Larkin — “Crossroads” (Hollow Knight)",
-  "canal": "Amellifera (fã, não oficial)",
-  "duracao_s": 0,
-  "voc": 0,
-  "em": "calma",
-  "md": "p",
-  "cena": "LGF",
-  "nota": "Exploração suave de cavernas.",
-  "conf": "baixa"
  }
 ]
