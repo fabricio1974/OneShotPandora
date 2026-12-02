@@ -258,18 +258,5 @@
   "cena": "LGM",
   "nota": "Batalha longa e sombria; assalto a fortaleza ou campo de guerra.",
   "conf": "alta"
- },
- {
-  "grupo": "t-gr",
-  "id": "uHZlO53obi0",
-  "nome": "Tyler Bates — “Remember Us” (300, Esparta)",
-  "canal": "SoundtracksOriginal",
-  "duracao_s": 0,
-  "voc": 0,
-  "em": "solenidade",
-  "md": "c",
-  "cena": "RGM",
-  "nota": "Último combate espartano; defesa de desfiladeiro; pode ter coro, não conferi.",
-  "conf": "baixa"
  }
 ]
