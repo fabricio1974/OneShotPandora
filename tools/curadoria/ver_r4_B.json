@@ -1,0 +1,12 @@
+[
+ {"id":"6LASz6HAL7E","veredito":"ajustar","motivo":"ID/titulo/canal/duracao conferem (Topic, 9:49, Sony Classical, Season 6). Descricao nao cita coro; a nota 'coro discreto' nao foi confirmada, remover da nota. Cena de funeral/vigilia, nao combate.","canal":"Ramin Djawadi - Topic","duracao_s":589,"voc":0,"em":"solenidade","cena":"LGF","md":"p"},
+ {"id":"dgckySCJD1w","veredito":"ok","motivo":"ID/titulo/canal/duracao conferem (Topic, 2:22, TuneCore, Skyrim OST). Descricao nao cita vocal.","canal":"Jeremy Soule - Topic","duracao_s":142,"voc":0},
+ {"id":"QCUTaycAGHo","veredito":"remover","motivo":"Titulo confere, canal Hroldar, mas descricao poetica ('a hymn from the North', Dark Folk) sugere producao de IA/dark folk possivelmente vocal; duracao nao obtida; nao confirmavel como instrumental."},
+ {"id":"SrsV7KfowvE","veredito":"ok","motivo":"ID/titulo/canal conferem (video oficial, atorecords). Duo de violoes, instrumental. Duracao nao obtida (bot-protection), fica 0.","canal":"atorecords","duracao_s":0,"voc":0},
+ {"id":"bJDTHoCL3wg","veredito":"ok","motivo":"ID/titulo/canal conferem; descricao so lista metais e percussao (sem coro). Duracao nao obtida.","canal":"BRASS of the Royal Concertgebouw Orchestra","duracao_s":0,"voc":0},
+ {"id":"oY-ujQ_JyzQ","veredito":"ok","motivo":"Duracao 10:33 confirmada (Topic, Gavin Greenaway/Lyndhurst Orchestra, UMG). Faixa longa e instrumental; indicar uso so para batalha longa.","canal":"Gavin Greenaway - Topic","duracao_s":633,"voc":0},
+ {"id":"-ZleCZAeINY","veredito":"ajustar","motivo":"Canal e duracao conferidos (Topic, 4:04). E gravacao orquestral LSO (Roman Simovic), nao piano como na nota.","canal":"Joe Hisaishi - Topic","duracao_s":244,"voc":0,"nome":"Joe Hisaishi — “One Summer’s Day” (A Viagem de Chihiro, LSO)"},
+ {"id":"hBWE0balNDs","veredito":"remover","motivo":"Video de fa (canal ToWiMe, animacao em After Effects), nao e upload oficial; duracao nao obtida. Substituir pelo 5SyW5s-1CAc (Topic)."},
+ {"id":"5SyW5s-1CAc","veredito":"ajustar","motivo":"Upload oficial Topic, 3:51, arranjo de piano de Nicolas Horvath (Wayo Records 2023), instrumental. Passa a ser a unica Sixth Station do grupo.","canal":"Joe Hisaishi - Topic","duracao_s":231,"voc":0,"nome":"Joe Hisaishi — “The Sixth Station” (A Viagem de Chihiro, piano Nicolas Horvath)"},
+ {"id":"CvPzyyli2-U","veredito":"remover","motivo":"Canal 'Naelo AI Art Studio', conteudo generico de 'stress relief/yoga/workouts': provavel mix de IA/biblioteca, nao e combate real; duracao nao obtida."}
+]
