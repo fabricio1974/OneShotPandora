@@ -523,6 +523,56 @@ details.tiradas.card{margin-top:0}
 
 @media (min-width:821px){.campo input[type=text],.campo select,.campo button,.linkbox input,.linkbox button,.cena-tools input{min-height:44px}.presets .campo{gap:8px}}
 .pronta .chip{display:inline-flex;align-items:center;min-height:42px;padding:0 16px}
+
+/* gaveta como folha: a barra inteira sobe para o topo junto com a alça */
+.g-topo{height:22px;margin-top:-4px;cursor:pointer}
+#gFecha{display:none}
+.mini-bar.aberta #gFecha{display:inline-flex}
+.mini-bar:not(.aberta) .in{touch-action:none}
+.mini-bar.aberta{height:100dvh;padding-top:max(8px,env(safe-area-inset-top));border-top:0;overflow:hidden}
+.mini-bar.aberta .g-topo{order:1;height:44px;margin-top:0}
+.mini-bar.aberta .in{order:2}
+.mini-bar.aberta .fixas{order:3;margin:6px auto 0}
+.mini-bar.aberta .gaveta{order:4;flex:1 1 0;min-height:0;max-height:none;margin:8px auto 0;border-bottom:0;border-top:1px solid var(--linha);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.mini-bar.aberta .bar{display:none}
+html.g-aberta{overflow:hidden}
+html.g-aberta .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+/* sons ativos (ambientes + loops locais) */
+.ativos .camada .cam-nome span{font-size:.78rem}
+.jogo .chip,.ativos .chip,.fila .chip{font:600 .75rem var(--sans);border-color:var(--linha);color:var(--suave);padding:1px 8px;margin-left:6px}
+.cena-btn .tag-on{font:700 .68rem var(--sans);color:var(--sobre);background:var(--latao);border-radius:999px;padding:1px 8px;margin-bottom:2px}
+.cena-btn[aria-pressed=true]{background:color-mix(in srgb,var(--latao) 18%,var(--painel2))}
+.pad-cel.solo{position:relative}
+.fxfav{position:absolute;top:6px;right:6px;min-width:36px;min-height:36px;width:36px;height:36px;padding:0;border-radius:10px;background:var(--painel);border:1px solid var(--linha);justify-content:center}
+.fxfav.on{border-color:var(--latao);color:var(--latao)}
+/* aba Jogar */
+.jogo{display:grid;gap:14px;max-width:1180px;margin:0 auto}
+.j-col{display:grid;gap:14px;align-content:start;min-width:0}
+@media (min-width:900px){.jogo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}}
+.j-agora{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.j-np{flex:1 1 200px;min-width:0;display:grid;gap:2px}
+.j-np b{font:700 1.2rem/1.2 var(--serif);overflow-wrap:anywhere}
+.j-np span{color:var(--suave);font-size:.86rem;overflow-wrap:anywhere}
+.j-ctl{display:flex;gap:8px;align-items:center;margin-left:auto}
+.j-ctl button{min-width:48px;min-height:48px;border-radius:999px;padding:0}
+.j-ctl .grande{min-width:64px;min-height:64px;background:var(--latao);border-color:var(--latao);color:var(--sobre)}
+.j-ctl .grande .ic{width:1.7em;height:1.7em}
+.j-rap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.j-grande{min-height:88px;border-radius:16px;flex-direction:column;gap:6px;font:700 1.15rem var(--serif)}
+.j-grande .ic{width:1.7em;height:1.7em}
+.j-grande.on{background:var(--latao);border-color:var(--latao);color:var(--sobre)}
+.j-cenas{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.j-cena{min-height:76px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;border-radius:14px;border-color:var(--latao);background:var(--painel2);padding:10px 14px;min-width:0}
+.j-cena b{font:700 1.05rem/1.15 var(--serif);overflow-wrap:anywhere}
+.j-cena span{color:var(--suave);font-size:.78rem;overflow-wrap:anywhere}
+.j-cena[aria-pressed=true]{background:var(--latao);color:var(--sobre)}
+.j-cena[aria-pressed=true] span{color:inherit;opacity:.85}
+.j-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.jogo h3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+@media (max-width:640px){
+  nav.abas{grid-template-columns:repeat(4,1fr)}
+  nav.abas button{flex-direction:column;gap:2px;font-size:.78rem;min-height:54px;padding:6px 1px}
+}
 </style>
 </head>
 <body>
@@ -584,7 +634,8 @@ details.tiradas.card{margin-top:0}
 
   <main id="app" hidden>
     <nav class="abas" role="tablist" aria-label="Seções">
-      <button role="tab" id="aba-mus" aria-selected="true" data-aba="mus"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg><span>Músicas</span></button>
+      <button role="tab" id="aba-jogo" aria-selected="true" data-aba="jogo" title="Mesa de jogo: combate, calma, cenas e efeitos a um toque"><svg class="ic" aria-hidden="true"><use href="#i-swords"/></svg><span>Jogar</span></button>
+      <button role="tab" id="aba-mus" aria-selected="false" data-aba="mus"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg><span>Músicas</span></button>
             <button role="tab" id="aba-mesa" aria-selected="false" data-aba="mesa" title="Pastas, favoritas e músicas por link"><svg class="ic" aria-hidden="true"><use href="#i-s-folder"/></svg><span>Pastas</span></button>
       <button role="tab" id="aba-cen" aria-selected="false" data-aba="cen" title="Cenários e efeitos: chuva, taverna, vento…"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg><span>Ambientes</span></button>
       <button role="tab" id="aba-pads" aria-selected="false" data-aba="pads" title="Mesa de som: pads de ambientes, um toque liga e desliga"><svg class="ic" aria-hidden="true"><use href="#i-s-grid"/></svg><span>Pads</span></button>
@@ -598,7 +649,7 @@ details.tiradas.card{margin-top:0}
 
 <div class="mini-bar" id="miniBar" hidden>
   <div class="bar" id="miniProg"></div>
-  <div class="g-topo" id="gTopo" hidden><span class="g-alca" aria-hidden="true"></span><button type="button" id="gFecha" class="ic-b" aria-label="Fechar o player completo" title="Fechar (ou arraste esta barra para baixo)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="g-topo" id="gTopo" role="button" tabindex="0" aria-label="Alça do player: arraste para cima para abrir, para baixo para fechar"><span class="g-alca" aria-hidden="true"></span><button type="button" id="gFecha" class="ic-b" aria-label="Fechar o player completo" title="Fechar (ou arraste a alça para baixo)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="gaveta" id="gaveta" hidden role="region" aria-label="Player completo"></div>
   <div class="fixas" id="fixas" role="group" aria-label="Cenas fixadas" hidden></div>
   <div class="in">
@@ -638,7 +689,7 @@ const EMO = {tristeza:['Tristeza',215], saudade:['Saudade',320], esperanca:['Esp
 const MODO = {c:['Combate','swords'], p:['Tranquila','leaf']};
 const bdHtml = t => (t.em || t.md) ? '<span class="bd" role="img" aria-label="' + esc((t.em ? EMO[t.em][0] : '') + (t.em && t.md ? ' · ' : '') + (t.md ? MODO[t.md][0] : '')) + '" style="--he:' + (t.em ? EMO[t.em][1] : 200) + '" title="' + esc((t.em ? EMO[t.em][0] : '') + (t.em && t.md ? ' · ' : '') + (t.md ? MODO[t.md][0] : '')) + '">' + (t.md ? ic(MODO[t.md][1]) : '') + '</span>' : '';
 const LS_ULT = 'musicrpg-ultimo', LS_EST = 'musicrpg-estado-';
-let DADOS = null, GN = new Map(), TR = new Map(), GRP = new Map(), perfil = null, est = null, aba = 'mus', busca = '';
+let DADOS = null, GN = new Map(), TR = new Map(), GRP = new Map(), perfil = null, est = null, aba = 'jogo', busca = '';
 let RAMPA = {}, musSobe = false, tempAte = 0, volAntes = 70;
 let AMB = null, AMBERRO = false, ambBuscaTxt = '', ambSoFav = false, arrastando = '';
 let cenaEd = '', linkCena = null, recebida = null, hashPend = location.hash;
@@ -759,6 +810,7 @@ async function entrar(nome, exibicao){
   if (![0, 2, 4, 8].includes(est.trans)) est.trans = 4;
   est.vol = VOL(est.vol, 70); est.ambVol = VOL(est.ambVol, 50); if (!['add', 'um'].includes(est.ambModo)) est.ambModo = 'add';
   est.ambFav = [...new Set((Array.isArray(est.ambFav) ? est.ambFav : []).filter(CH11))].slice(0, 100);
+  est.fxFav = [...new Set((Array.isArray(est.fxFav) ? est.fxFav : []).filter(x => typeof x === 'string' && x.length < 80))].slice(0, 24);
   est.cenas.forEach(c => { if (Array.isArray(c.ambs)) { c.ambs = ambsLimpa(c.ambs); if (!c.ambs.length) delete c.ambs; } else delete c.ambs; });
   est.custom.forEach(c => { if (!TR.has(c.k)) TR.set(c.k, {k:c.k, nome:c.nome, momento:'Adicionada por você', videos:[c.k], cena:'', custom:1}); });
   if (!Array.isArray(est.pastas)) { est.pastas = DADOS.presets.map(p => ({id:p.id, nome:p.nome, keys:p.keys.slice()})); salva(); }
@@ -770,7 +822,7 @@ async function entrar(nome, exibicao){
   avLocal(perfil.nome, est.avatar); desenhaAv();
   $('euNome').textContent = perfil.exibicao; $('eu').hidden = false; $('telaPerfis').hidden = true; $('app').hidden = false; $('miniBar').hidden = false;
   status(offline ? 'só neste aparelho (sem conexão)' : 'salvo no perfil', offline);
-  aba = est.cenas.length ? 'cenas' : 'mus'; busca = ''; abas(); desenha(); aoMudar();   // quem já tem cenas abre direto nelas
+  aba = 'jogo'; busca = ''; abas(); desenha(); aoMudar();   // abre na mesa de jogo
   clearInterval(tTic); tTic = setInterval(tic, 500);
   procuraHash();
 }
@@ -897,11 +949,31 @@ function rampa(q, de, para, ms, fim){
     if (f >= 1) { paraRampa(q); if (fim) fim(); }
   }, 100);
 }
+const fxNome = g => { const x = FXG.get(g); return x ? x.nome : g; };
+/* lista única de tudo que está em loop agora: camadas de ambiente (YouTube) e loops locais (offline) */
+function camadasAtivasHtml(){
+  const L = [];
+  CAM.forEach(c => {
+    const f = ambFaixa(c.k), nome = f ? f.nome : c.k, st = c.mudo ? 'silenciado' : c.tocando ? 'tocando' : 'carregando…';
+    L.push('<li class="camada" data-i="' + c.i + '"><div class="cam-ic">' + ic(iconeSom(nome)) + '</div><div class="cam-nome"><b>' + esc(nome) + '</b><span>Ambiente em loop · ' + st + '</span></div><div class="cam-ctl">' +
+      '<button type="button" class="mini' + (c.mudo ? ' on' : '') + '" data-a="camMudo" data-i="' + c.i + '" aria-pressed="' + c.mudo + '" aria-label="Silenciar: ' + esc(nome) + '" title="Silenciar">' + ic(c.mudo ? 'volume-x' : 'volume-2') + '</button>' +
+      '<input type="range" class="camvol" data-i="' + c.i + '" min="0" max="100" value="' + c.vol + '" style="--p:' + c.vol + '%" aria-label="Volume: ' + esc(nome) + '">' +
+      '<button type="button" class="mini" data-a="camTira" data-i="' + c.i + '" aria-label="Parar: ' + esc(nome) + '" title="Parar este ambiente">' + ic('x') + '</button></div></li>');
+  });
+  FXLOOP.forEach((a, g) => {
+    const v = +a.dataset.v || 100, nome = fxNome(g);
+    L.push('<li class="camada" data-g="' + esc(g) + '"><div class="cam-ic">' + ic(iconeSom(nome, g)) + '</div><div class="cam-nome"><b>' + esc(nome) + '</b><span>Loop local (funciona offline) · tocando</span></div><div class="cam-ctl"><span class="sp" aria-hidden="true"></span>' +
+      '<input type="range" class="fxvol" data-g="' + esc(g) + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume: ' + esc(nome) + '">' +
+      '<button type="button" class="mini" data-a="fxLoopPara" data-g="' + esc(g) + '" aria-label="Parar: ' + esc(nome) + '" title="Parar este loop">' + ic('x') + '</button></div></li>');
+  });
+  return L.length ? '<ul class="camadas">' + L.join('') + '</ul>' : '<p class="dica" style="margin:0">Nenhum ambiente nem loop tocando agora.</p>';
+}
 function ambUi(){
-  const n = CAM.length, b = $('mAmb'); b.hidden = !n;
-  if (n) { const t = (n > 1 ? 'Parar as ' + n + ' camadas de ambiente: ' : 'Parar o ambiente: ') + nomesAmb(CAM).join(', '); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('leaf') + (n > 1 ? '<small>' + n + '</small>' : ''); }
+  const n = CAM.length + FXLOOP.size, b = $('mAmb'); b.hidden = !n;
+  if (n) { const t = (n > 1 ? 'Parar os ' + n + ' sons de fundo em loop: ' : 'Parar o som de fundo em loop: ') + nomesAmb(CAM).concat([...FXLOOP.keys()].map(fxNome)).join(', '); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('leaf') + (n > 1 ? '<small>' + n + '</small>' : ''); }
   if (est && (aba === 'cen' || aba === 'pads')) { const ae = document.activeElement; if (ae && $('painel').contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) { if (aba === 'cen') mixAtualiza(); } else redesenha(); }
-  else if (est && aba === 'cenas') redesenha();
+  else if (est && (aba === 'cenas' || aba === 'jogo')) redesenha();
+  if (gavetaAberta && est && !gDrag) redesenhaGaveta();
   rapidoUi(); fixasUi(); mediaSessao();
 }
 $('mAmb').onclick = () => ambParar(true);
@@ -976,12 +1048,13 @@ function aoMudar(){
   $('mPlay').innerHTML = ic(tocando ? 'pause' : 'play', true);
   $('mPlay').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
   if (gavetaAberta && est && !gDrag) { const r = $('seek'); if (!(r && r.dataset.arrasta)) redesenhaGaveta(); }
-  if (est) { marcaAtual(); rapidoUi(); fixasUi(); if (aba === 'cenas') redesenha(); }
+  if (est) { marcaAtual(); rapidoUi(); fixasUi(); if (aba === 'cenas' || aba === 'jogo') redesenha(); }
   mediaSessao();
 }
 /* a gaveta é refeita a cada mudança do player; guarda rolagem, foco e a capa para não piscar nem voltar ao topo */
 function redesenhaGaveta(){
-  const g = $('gaveta'), ul = g.querySelector('.fila .faixas'), st = g.scrollTop, st2 = ul ? ul.scrollTop : 0, capa = g.querySelector('.capa'), antes = g.dataset.k || '', ae = document.activeElement;
+  const g = $('gaveta'); { const a0 = document.activeElement; if (a0 && a0.type === 'range' && a0.id !== 'seek' && g.contains(a0) && a0.dataset.arrasta !== '0' && a0.matches(':active')) return; }
+  const ul = g.querySelector('.fila .faixas'), st = g.scrollTop, st2 = ul ? ul.scrollTop : 0, capa = g.querySelector('.capa'), antes = g.dataset.k || '', ae = document.activeElement;
   let sel = null; try { if (ae && g.contains(ae)) sel = seletorFoco(ae); } catch (e) {}
   g.innerHTML = desenhaGaveta(); g.dataset.k = atual ? atual.ctx + '|' + atual.k : '';
   const nova = g.querySelector('.capa'); if (capa && nova && capa.getAttribute('style') === nova.getAttribute('style')) nova.replaceWith(capa);
@@ -1027,28 +1100,51 @@ function menuFaixa(a, ctx, k){
   const modo = a === 'fechar' ? (ant || 'pst').split('|')[0] : a, li = [...document.querySelectorAll('#painel li.faixa[data-k]')].find(x => x.dataset.k === k && x.dataset.ctx === ctx);
   const bt = li && li.querySelector('[data-a="' + (modo === 'eng' ? 'eng' : 'pst') + '"]'); if (bt) bt.focus({preventScroll:true});
 }
-function abreGaveta(v){
-  gavetaAberta = v; $('gaveta').hidden = !v; $('gTopo').hidden = !v; gReset(); $('mAbrir').setAttribute('aria-expanded', String(v)); $('miniNp').setAttribute('aria-expanded', String(v));
-  if (v) { $('gaveta').innerHTML = desenhaGaveta(); $('gaveta').dataset.k = atual ? atual.ctx + '|' + atual.k : ''; }
+let gAnim = 0, barFechada = 84, gSuprime = false;
+function abreGaveta(v, imediato){
+  const b = $('miniBar'), g = $('gaveta'), app = $('app'), h0 = b.offsetHeight; clearTimeout(gAnim);
+  const anima = !imediato && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  b.style.transform = ''; b.style.opacity = '';
+  gavetaAberta = v; $('mAbrir').setAttribute('aria-expanded', String(v)); $('miniNp').setAttribute('aria-expanded', String(v));
+  if (v) {
+    g.hidden = false; g.innerHTML = desenhaGaveta(); g.dataset.k = atual ? atual.ctx + '|' + atual.k : '';
+    b.classList.add('aberta'); document.documentElement.classList.add('g-aberta'); if (app) app.inert = true;
+    if (anima) { b.style.transition = 'none'; b.style.height = h0 + 'px'; void b.offsetHeight; b.style.transition = 'height .28s cubic-bezier(.2,.8,.2,1)'; b.style.height = '100dvh'; gAnim = setTimeout(() => { b.style.transition = ''; b.style.height = ''; }, 320); }
+    else { b.style.transition = ''; b.style.height = ''; }
+  } else {
+    const fim = () => { b.classList.remove('aberta'); document.documentElement.classList.remove('g-aberta'); if (app) app.inert = false; g.hidden = true; b.style.transition = ''; b.style.height = ''; };
+    if (anima && b.classList.contains('aberta')) { b.style.transition = 'none'; b.style.height = b.offsetHeight + 'px'; void b.offsetHeight; b.style.transition = 'height .24s ease'; b.style.height = barFechada + 'px'; gAnim = setTimeout(fim, 260); }
+    else fim();
+  }
 }
-function fechaGaveta(){ abreGaveta(false); }
-/* gesto de descer: arrastar a alça (pointer events: mouse, toque e caneta) fecha a gaveta; um toque na alça também */
+function fechaGaveta(imediato){ abreGaveta(false, imediato === true); }
+/* alça: arrastar para cima abre, para baixo fecha; um toque alterna. Na barra fechada, deslizar para cima a partir dos controles também abre. */
 let gDrag = null;
-function gReset(){ ['gaveta', 'gTopo'].forEach(i => { const e = $(i); e.style.transform = ''; e.style.opacity = ''; e.style.transition = ''; }); }
-$('gTopo').addEventListener('pointerdown', ev => {
-  if (ev.target.closest('button') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
-  gDrag = {id: ev.pointerId, y0: ev.clientY, dy: 0, t0: performance.now()}; try { $('gTopo').setPointerCapture(ev.pointerId); } catch (e) {}
+const gReset = () => { const b = $('miniBar'); b.style.transform = ''; b.style.opacity = ''; };
+$('miniBar').addEventListener('pointerdown', ev => {
+  if (ev.target.closest('#gFecha') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+  const alca = !!ev.target.closest('#gTopo'), corpo = !gavetaAberta && !!ev.target.closest('.in') && (!ev.target.closest('button') || !!ev.target.closest('#miniNp'));
+  if (!alca && !corpo) return;
+  gDrag = {id: ev.pointerId, y0: ev.clientY, dy: 0, t0: performance.now(), alca, aberta: gavetaAberta};
+  if (alca) { try { $('gTopo').setPointerCapture(ev.pointerId); } catch (e) {} }
 });
 document.addEventListener('pointermove', ev => {
-  if (!gDrag || ev.pointerId !== gDrag.id) return; gDrag.dy = Math.max(0, ev.clientY - gDrag.y0);
-  ['gaveta', 'gTopo'].forEach(i => { const e = $(i); e.style.transition = 'none'; e.style.transform = 'translateY(' + gDrag.dy + 'px)'; e.style.opacity = String(Math.max(.35, 1 - gDrag.dy / 320)); });
+  if (!gDrag || ev.pointerId !== gDrag.id) return; gDrag.dy = ev.clientY - gDrag.y0;
+  if (gDrag.aberta && gDrag.dy > 0) { const b = $('miniBar'); b.style.transition = 'none'; b.style.transform = 'translateY(' + gDrag.dy + 'px)'; b.style.opacity = String(Math.max(.4, 1 - gDrag.dy / 400)); }
 });
 const gFim = ev => {
-  if (!gDrag || ev.pointerId !== gDrag.id) return; const d = gDrag, dt = Math.max(1, performance.now() - d.t0); gDrag = null;
-  const fecha = ev.type === 'pointerup' && (d.dy > 70 || (d.dy > 24 && d.dy / dt > 0.4) || d.dy < 6 && dt < 400);   // descer bastante, flick rápido ou toque
-  gReset(); if (fecha) { fechaGaveta(); $('miniNp').focus({preventScroll:true}); }
+  if (!gDrag || ev.pointerId !== gDrag.id) return; const d = gDrag, dt = Math.max(1, performance.now() - d.t0), b = $('miniBar'); gDrag = null;
+  const ok = ev.type === 'pointerup', tap = Math.abs(d.dy) < 6 && dt < 400, v = Math.abs(d.dy) / dt;
+  const sobe = d.dy < -36 || (d.dy < -14 && v > .4), desce = d.dy > 70 || (d.dy > 24 && v > .4);
+  if (Math.abs(d.dy) > 8) gSuprime = true; setTimeout(() => { gSuprime = false; }, 400);
+  if (!d.aberta) { if (ok && (sobe || (tap && d.alca))) abreGaveta(true); return; }
+  if (ok && (desce || (tap && d.alca))) {
+    b.style.transition = 'transform .2s ease, opacity .2s'; b.style.transform = 'translateY(' + Math.max(60, innerHeight - barFechada) + 'px)';
+    setTimeout(() => { b.style.transition = ''; gReset(); abreGaveta(false, true); $('miniNp').focus({preventScroll:true}); }, 210);
+  } else { b.style.transition = 'transform .15s ease, opacity .15s'; gReset(); setTimeout(() => { b.style.transition = ''; }, 170); }
 };
 document.addEventListener('pointerup', gFim); document.addEventListener('pointercancel', gFim);
+$('gTopo').addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abreGaveta(!gavetaAberta, true); } });
 $('gFecha').onclick = () => { fechaGaveta(); $('miniNp').focus({preventScroll:true}); };
 function faixaHtml(ctx, k, simples){
   const t = TR.get(k); if (!t) return '';
@@ -1099,8 +1195,8 @@ document.addEventListener('click', ev => {
   requestAnimationFrame(() => { const r = sm.getBoundingClientRect(), barra = $('miniBar').offsetHeight; if (r.top < 60 || r.top > innerHeight - barra - 160) window.scrollBy({top: r.top - (document.querySelector('nav.abas').offsetHeight + 10), behavior: reduzido() ? 'auto' : 'smooth'}); });
 }, true);
 function desenhaGaveta(){
-  const t = atual && TR.get(atual.k);
-  if (!t) return '<div class="vazio">Nada tocando ainda. Escolha uma lista e toque.</div>';
+  const t = atual && TR.get(atual.k), ativos = '<div class="fila ativos" style="margin-top:14px"><h3>Ambientes e loops ativos <span class="chip">' + (CAM.length + FXLOOP.size) + '</span></h3>' + camadasAtivasHtml() + '</div>';
+  if (!t) return '<div class="vazio">Nada tocando ainda. Escolha uma lista e toque.</div>' + ativos;
   const l = lista(atual.ctx), fav = est.fav.includes(atual.k), h = ctxHue(atual.ctx);
   const b = (a, lab, cls, ex) => '<button type="button" data-a="' + a + '" aria-label="' + lab + '"' + (cls ? ' class="' + cls + '"' : '') + (ex || '') + '>';
   return '<div class="pl"><div class="capa" style="background-image:url(https://i.ytimg.com/vi/' + t.videos[Math.min(vi, t.videos.length - 1)] + '/mqdefault.jpg)"></div>' +
@@ -1117,9 +1213,9 @@ function desenhaGaveta(){
     '<div class="sec"><button type="button" data-a="mudo" aria-label="Silenciar ou voltar o som">' + ic(est.vol ? 'volume-2' : 'volume-x') + '</button><input type="range" id="vol" min="0" max="100" value="' + est.vol + '" style="--p:' + est.vol + '%" aria-label="Volume">' +
       '<button type="button" data-a="fade">' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="parar">' + ic('square', true) + 'Parar</button>' +
       '<button type="button" data-a="favPl" class="mini' + (fav ? ' on' : '') + '" aria-pressed="' + fav + '" aria-label="Adicionar aos favoritos" title="Adicionar aos favoritos">' + ic(fav ? 'check' : 'plus') + '</button></div></div>' +
-    '<div class="fila"><h3>Fila: ' + esc(ctxNome(atual.ctx)) + ' (' + l.length + ')</h3><ul class="faixas" style="--h:' + h + '">' + l.map(k => faixaFila(atual.ctx, k)).join('') + '</ul></div></div>';
+    ativos + '<div class="fila"><h3>Fila: ' + esc(ctxNome(atual.ctx)) + ' (' + l.length + ')</h3><ul class="faixas" style="--h:' + h + '">' + l.map(k => faixaFila(atual.ctx, k)).join('') + '</ul></div></div>';
 }
-function faixaFila(ctx, k){ const t = TR.get(k), on = atual && atual.k === k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr" data-ctx="' + ctx + '" data-k="' + k + '"><button type="button" class="tocar" data-a="tocar"><span class="ico">' + ic('play', true, 'i-play') + ic('music', false, 'i-eq') + '</span><span class="t"><b>' + esc(t.nome) + '</b></span>' + bdHtml(t) + '</button></li>'; }
+function faixaFila(ctx, k){ const t = TR.get(k), on = atual && atual.k === k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr" data-ctx="' + ctx + '" data-k="' + k + '"><button type="button" class="tocar" data-a="tocar"><span class="ico" data-on="' + !!on + '">' + icoUm(on) + '</span><span class="t"><b>' + esc(t.nome) + '</b></span>' + bdHtml(t) + '</button></li>'; }
 const VISOES = [['cena', 'Tipo de cena'], ['emocao', 'Emoção'], ['tema', 'Temática']];
 function resultadoMus(){
   const q = busca.trim();
@@ -1204,7 +1300,7 @@ let FX = null, FXERRO = false, FXG = new Map(), FXON = new Set(), FXLOOP = new M
 let FXVOL = 80; try { const v = +localStorage.getItem('musicrpg-fxvol'); if (v >= 0 && v <= 100 && localStorage.getItem('musicrpg-fxvol') !== null) FXVOL = v; } catch (e) {}
 function fxCarrega(){
   if (FX || fxCarrega.p) return fxCarrega.p; FXERRO = false;
-  fxCarrega.p = fetch('catalogo/efeitos.json?v=2', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { FX = d; FXG = new Map(d.grupos.map(g => [g.id, g])); if (est && aba === 'pads') redesenha(); })
+  fxCarrega.p = fetch('catalogo/efeitos.json?v=2', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { FX = d; FXG = new Map(d.grupos.map(g => [g.id, g])); if (est && (aba === 'pads' || aba === 'jogo' || aba === 'cenas')) redesenha(); ambUi(); })
     .catch(() => { FXERRO = true; fxCarrega.p = null; if (est && aba === 'pads') redesenha(); }); return fxCarrega.p;
 }
 const fxSrc = (g, v) => 'sons/fx/' + v.a;
@@ -1220,7 +1316,7 @@ function fxToca(gid){
     const v = fxSorteia(g), a = new Audio(fxSrc(g, v)); a.loop = true; a.volume = Math.min(1, FXVOL / 100); a.dataset.v = '100';
     a.onerror = () => { FXLOOP.delete(gid); FXON.delete(gid); fxMarca(gid); toast('Não consegui abrir este som: ' + g.nome); };
     FXLOOP.set(gid, a); FXON.add(gid); fxMarca(gid); a.play().catch(() => { FXLOOP.delete(gid); FXON.delete(gid); fxMarca(gid); toast('O navegador bloqueou o som. Toque de novo.'); });
-    if (aba === 'pads') redesenha(); return;
+    ambUi(); if (aba === 'pads') redesenha(); return;
   }
   const v = fxSorteia(g), a = new Audio(fxSrc(g, v)); a.volume = Math.min(1, FXVOL / 100);
   const fim = () => { FXON.delete(gid); fxMarca(gid); };
@@ -1233,13 +1329,14 @@ function fxAplicaCena(L){
     L.forEach(x => { if (!FXG.has(x.g)) return; if (!FXLOOP.has(x.g)) fxToca(x.g); const a = FXLOOP.get(x.g); if (a) a.dataset.v = String(x.v); }); fxAplicaVol(); if (aba === 'pads') redesenha(); });
 }
 function fxParaLoop(gid, redesenhar){
-  const a = FXLOOP.get(gid); if (a) { try { a.pause(); } catch (e) {} FXLOOP.delete(gid); } FXON.delete(gid); fxMarca(gid); if (redesenhar && aba === 'pads') redesenha();
+  const a = FXLOOP.get(gid); if (a) { try { a.pause(); } catch (e) {} FXLOOP.delete(gid); } FXON.delete(gid); fxMarca(gid); if (redesenhar && aba === 'pads') redesenha(); ambUi();
 }
 function fxPara(){ [...FXLOOP.keys()].forEach(g => fxParaLoop(g)); }
 function fxAplicaVol(){ FXLOOP.forEach(a => { a.volume = Math.min(1, FXVOL / 100 * (+a.dataset.v || 100) / 100); }); }
 function padFxHtml(g){
   const on = FXON.has(g.id), loop = g.tipo === 'ambiente', a = FXLOOP.get(g.id), v = a ? +a.dataset.v : 100;
   return '<div class="pad-cel solo' + (on ? ' on' : '') + (loop ? ' loop' : '') + '" data-g="' + esc(g.id) + '"><button type="button" class="pad" data-a="fxToca" data-g="' + esc(g.id) + '" title="' + esc(g.nome) + '" aria-pressed="' + on + '" aria-label="' + esc(g.nome + (loop ? ' (loop: toque para ligar e desligar)' : ' (' + g.v.length + (g.v.length > 1 ? ' variações' : ' variação') + ')')) + '"><i class="led" aria-hidden="true"></i>' + ic(iconeSom(g.nome, g.id, g.cat), false, 'pad-ic') + '<b>' + esc(g.nome) + '</b><small>' + (loop ? 'loop' : g.v.length > 1 ? g.v.length + ' variações' : '') + '</small></button>' +
+    '<button type="button" class="fxfav' + (est.fxFav.includes(g.id) ? ' on' : '') + '" data-a="fxFav" data-g="' + esc(g.id) + '" aria-pressed="' + est.fxFav.includes(g.id) + '" aria-label="' + (est.fxFav.includes(g.id) ? 'Tirar da aba Jogar: ' : 'Pôr na aba Jogar: ') + esc(g.nome) + '" title="' + (est.fxFav.includes(g.id) ? 'Tirar da aba Jogar' : 'Pôr na aba Jogar (acesso rápido)') + '">' + ic(est.fxFav.includes(g.id) ? 'check' : 'plus') + '</button>' +
     (loop && on ? '<input type="range" class="fxvol pad-vol" data-g="' + esc(g.id) + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume: ' + esc(g.nome) + '">' : '') + '</div>';
 }
 function padsFxGrade(){
@@ -1324,7 +1421,7 @@ function redesenha(){
   desenha();
 }
 let fixasHtmlAnt = '';
-const cenaAtiva = c => { const L = camadasValidas(c).map(x => x.k).sort().join(), M = CAM.map(x => x.k).sort().join(); return (c.k ? !!(atual && atual.k === c.k) : true) && (c.k || L) && L === M; };
+const cenaAtiva = c => { const L = camadasValidas(c).map(x => x.k).sort().join(), M = CAM.map(x => x.k).sort().join(), FL = (c.fx || []).map(x => x.g).sort().join(), FM = [...FXLOOP.keys()].sort().join(); return (c.k ? !!(atual && atual.k === c.k) : true) && (c.k || L || FL) && L === M && FL === FM; };
 function fixasUi(){
   const e = $('fixas'); if (!est) return; const fx = est.cenas.filter(c => c.fv);
   const h = fx.map(c => '<button type="button" data-a="cena" data-id="' + esc(c.id) + '" aria-pressed="' + cenaAtiva(c) + '" aria-label="Tocar a cena ' + esc(c.nome) + '" title="' + esc(c.nome) + '">' + ic('pin', true) + '<span>' + esc(c.nome) + '</span></button>').join('');
@@ -1333,9 +1430,10 @@ function fixasUi(){
 const nomeMus = () => { const t = atual && TR.get(atual.k); return t ? t.nome : ''; };
 const nomeAmb = () => nomesAmb(CAM).join(' + ');
 function cenasHtml(){
+  fxCarrega();
   const m = nomeMus(), a = nomeAmb(), algo = !!(m || a || FXLOOP.size), tem = tocando || ambTocando();
   const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
-  const agora = '<div class="card"><h3>Agora na mesa</h3><div class="agora"><div class="lin"><span>' + ic('music') + ' Música: <b>' + (m ? esc(m) : 'nada tocando') + '</b></span></div><div class="lin"><span>' + ic('leaf') + ' Ambiente: <b>' + (a ? esc(a) : 'nenhum') + '</b></span></div>' + (FXLOOP.size ? '<div class="lin"><span>' + ic('wifi-off') + ' Loops locais: <b>' + FXLOOP.size + '</b></span></div>' : '') + '</div>' +
+  const agora = '<div class="card"><h3>Agora na mesa</h3><div class="agora"><div class="lin"><span>' + ic('music') + ' Música: <b>' + (m ? esc(m) : 'nada tocando') + '</b></span></div><div class="lin"><span>' + ic('leaf') + ' Ambiente: <b>' + (a ? esc(a) : 'nenhum') + '</b></span></div>' + '</div><h4 style="margin:10px 0 6px;font:600 .95rem var(--sans);color:var(--suave)">Sons em loop agora</h4><div class="ativos">' + camadasAtivasHtml() + '</div>' +
     '<div class="vols">' + vol('cvol', est.vol ? 'volume-2' : 'volume-x', 'Música', est.vol) + vol('cambvol', 'leaf', 'Ambientes', est.ambVol) + '</div>' +
     '<div class="acoes"><button type="button" data-a="pausaTudo"' + (algo ? '' : ' disabled') + '>' + ic(tem ? 'pause' : 'play', true) + (tem ? 'Pausar tudo' : 'Continuar tudo') + '</button>' +
     '<button type="button" data-a="baixaTudo"' + (tem ? '' : ' disabled') + '>' + ic('timer-reset') + 'Baixar tudo aos poucos</button>' +
@@ -1347,7 +1445,7 @@ function cenasHtml(){
       '<button type="button" class="mini grip" data-grip="' + esc(c.id) + '" aria-label="Arrastar para mudar a ordem: ' + esc(c.nome) + '" title="Arrastar para mudar a ordem">' + ic('grip-vertical') + '</button>' + mb('cenaAntes', 'arrow-left', 'Mover para antes', i === 0) + mb('cenaDepois', 'arrow-right', 'Mover para depois', i === n - 1) +
       '<button type="button" class="mini' + (c.fv ? ' on' : '') + '" data-a="cenaFix" data-id="' + esc(c.id) + '" aria-pressed="' + !!c.fv + '" aria-label="Fixar na barra: ' + esc(c.nome) + '" title="' + (c.fv ? 'Tirar da barra' : 'Fixar na barra (1 toque)') + '">' + ic('pin', !!c.fv) + '</button>' + mb('cenaRen', 'pencil', 'Renomear') + mb('cenaLink', 'link', 'Link para compartilhar') +
       '<button type="button" class="mini" data-a="cenaDel" data-id="' + esc(c.id) + '" aria-label="' + (conf ? 'Confirmar exclusão da cena ' : 'Excluir a cena ') + esc(c.nome) + '" title="' + (conf ? 'Toque de novo para confirmar' : 'Excluir cena') + '"' + (conf ? ' style="border-color:var(--perigo);color:var(--perigo)"' : '') + '>' + ic(conf ? 'x' : 'trash-2') + '</button>';
-    return '<div class="cena" data-cid="' + esc(c.id) + '"' + (cenaEd === c.id ? '' : ' draggable="true"') + '><button type="button" class="cena-btn" data-a="cena" data-id="' + esc(c.id) + '"><b>' + esc(c.nome) + '</b><span>' + (t ? ic('music') + ' ' + esc(t.nome) : '') + '</span><span>' + (c.fx && c.fx.length ? ic('wifi-off') + ' ' + c.fx.length + (c.fx.length > 1 ? ' loops locais' : ' loop local') + ' (offline)' : '') + '</span><span>' + (LA.length ? ic('leaf') + ' ' + esc(LA[0]) + (LA.length > 1 ? ' + ' + (LA.length - 1) + (LA.length > 2 ? ' camadas' : ' camada') : '') : '') + '</span>' + (i < 9 ? '<kbd>tecla ' + (i + 1) + '</kbd>' : '') + '</button><div class="cena-tools">' + tools + '</div></div>';
+    return '<div class="cena" data-cid="' + esc(c.id) + '"' + (cenaEd === c.id ? '' : ' draggable="true"') + '><button type="button" class="cena-btn" data-a="cena" data-id="' + esc(c.id) + '" aria-pressed="' + cenaAtiva(c) + '">' + (cenaAtiva(c) ? '<em class="tag-on">tocando agora</em>' : '') + '<b>' + esc(c.nome) + '</b><span>' + (t ? ic('music') + ' ' + esc(t.nome) : '') + '</span><span>' + (c.fx && c.fx.length ? ic('wifi-off') + ' ' + esc(c.fx.map(x => fxNome(x.g)).join(', ')) + ' (loop local, offline)' : '') + '</span><span>' + (LA.length ? ic('leaf') + ' ' + esc(LA[0]) + (LA.length > 1 ? ' + ' + (LA.length - 1) + (LA.length > 2 ? ' camadas' : ' camada') : '') : '') + '</span>' + (i < 9 ? '<kbd>tecla ' + (i + 1) + '</kbd>' : '') + '</button><div class="cena-tools">' + tools + '</div></div>';
   }).join('');
   const lk = linkCena ? '<div class="linkbox"><label for="linkCopia" style="width:100%;font-size:.88rem;color:var(--suave)">Link da cena “' + esc(linkCena.nome) + '”' + (linkCena.aviso ? ' (' + esc(linkCena.aviso) + ')' : '') + ':</label><input type="text" id="linkCopia" readonly value="' + esc(linkCena.url) + '" aria-label="Link para compartilhar a cena"><button type="button" data-a="linkCopiar">' + ic('link') + 'Copiar</button><button type="button" data-a="linkFecha">Fechar</button></div>' : '';
   const cenas = '<div class="card"><h3>Cenas salvas</h3>' + lk + (cs ? '<div class="cenas-grid">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena ainda. Deixe tocando o que você quer (uma música, um ambiente ou os dois), dê um nome e salve. Depois é um toque só para voltar a esse clima.</p>') +
@@ -1609,6 +1707,29 @@ function onbHtml(){
   if (est.dicaOk || est.cenas.length || est.recentes.length) return '';
   return '<div class="onb"><p><b>Primeira vez por aqui?</b> Toque no botão de <b>música aleatória</b> (setas cruzadas), na barra de baixo, para ouvir algo de combate ou de calma na hora. Para um clima completo (música + ambiente), abra a aba <b>Cenas</b>: já tem taverna, estrada, masmorra e outras prontas. Fixe suas cenas favoritas na barra com o alfinete.</p><div class="acoes"><button type="button" data-a="irCenas">Ver cenas prontas</button><button type="button" data-a="onbOk">Entendi</button></div></div>';
 }
+
+function jogoHtml(){
+  fxCarrega();
+  const t = atual && TR.get(atual.k), tem = tocando || ambTocando(), algo = !!(t || CAM.length || FXLOOP.size);
+  const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
+  const agora = '<section class="card j-agora" aria-label="Tocando agora"><div class="j-np"><b>' + (t ? esc(t.nome) : 'Nada tocando') + '</b><span>' + (t ? esc(ctxNome(atual.ctx)) : 'Toque em Combate, Calma ou numa cena.') + '</span></div>' +
+    '<div class="j-ctl"><button type="button" data-a="ant" aria-label="Anterior">' + ic('skip-back', true) + '</button><button type="button" class="grande" data-a="play" aria-label="' + (tocando ? 'Pausar' : 'Tocar') + '">' + ic(tocando ? 'pause' : 'play', true) + '</button><button type="button" data-a="prox" aria-label="Próxima">' + ic('skip-forward', true) + '</button></div></section>';
+  const rap = '<section class="j-rap" aria-label="Música na hora"><button type="button" class="j-grande' + (atual && atual.ctx === 'q-c' ? ' on' : '') + '" data-a="rapC">' + ic('swords') + 'Combate</button><button type="button" class="j-grande' + (atual && atual.ctx === 'q-p' ? ' on' : '') + '" data-a="rapP">' + ic('leaf') + 'Calma</button></section>';
+  const cs = est.cenas.slice().sort((a, b) => (b.fv ? 1 : 0) - (a.fv ? 1 : 0)).map(c => {
+    const T = c.k && TR.get(c.k), LA = nomesAmb(camadasValidas(c)), fxn = (c.fx || []).map(x => fxNome(x.g)), det = [T ? T.nome : '', ...LA.slice(0, 1), ...fxn.slice(0, 1)].filter(Boolean).join(' · ');
+    return '<button type="button" class="j-cena" data-a="cena" data-id="' + esc(c.id) + '" aria-pressed="' + cenaAtiva(c) + '">' + '<b>' + (c.fv ? ic('pin', true) + ' ' : '') + esc(c.nome) + '</b><span>' + esc(det) + '</span></button>';
+  }).join('');
+  const cenas = '<section class="card" aria-label="Cenas"><h3>Cenas</h3>' + (cs ? '<div class="j-cenas">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena salva ainda. Monte um clima (música + ambientes + efeitos em loop), salve na aba Cenas e ele aparece aqui como botão.</p>') +
+    '<div class="j-acoes"><button type="button" data-a="irCenas">' + ic('s-layers') + 'Gerenciar cenas</button></div></section>';
+  const fxF = FX ? est.fxFav.map(id => FXG.get(id)).filter(Boolean) : [];
+  const efeitos = '<section class="card" aria-label="Efeitos rápidos"><h3>Efeitos rápidos</h3>' + (!FX ? (FXERRO ? '<p class="dica" style="margin:0">Não consegui carregar os efeitos. Verifique a conexão.</p>' : '<div class="esq" role="status" aria-label="Carregando efeitos"><i></i><i></i><i></i></div>') :
+    fxF.length ? '<div class="pads fx" style="--pad-min:150px">' + fxF.map(padFxHtml).join('') + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhum efeito aqui ainda. Na aba Pads, toque no “+” do canto de um efeito (espada, porta, trovão…) para ele aparecer aqui.</p>') +
+    '<div class="j-acoes"><button type="button" data-a="irPads">' + ic('s-grid') + 'Abrir Pads</button></div></section>';
+  const ativos = '<section class="card ativos" aria-label="Sons ativos"><h3>Sons ativos <span class="chip">' + (CAM.length + FXLOOP.size) + ' em loop</span></h3>' + camadasAtivasHtml() +
+    '<div class="vols" style="margin-top:12px">' + vol('cvol', est.vol ? 'volume-2' : 'volume-x', 'Música', est.vol) + vol('cambvol', 'leaf', 'Ambientes', est.ambVol) + vol('fxvolG', 'volume-2', 'Efeitos', FXVOL) + '</div>' +
+    '<div class="j-acoes"><button type="button" data-a="pausaTudo"' + (algo ? '' : ' disabled') + '>' + ic(tem ? 'pause' : 'play', true) + (tem ? 'Pausar tudo' : 'Continuar tudo') + '</button><button type="button" data-a="baixaTudo"' + (tem ? '' : ' disabled') + '>' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="paraTudo"' + (algo ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div></section>';
+  return '<div class="jogo"><div class="j-col">' + agora + rap + cenas + '</div><div class="j-col">' + efeitos + ativos + '</div></div>';
+}
 function desenha2(){
   const p = $('painel');
   if (aba === 'mus') {
@@ -1632,6 +1753,8 @@ function desenha2(){
     const ocultas = DADOS.faixas.filter(t => t.voc).length;
     $('dicaInstr').textContent = est.soInstr ? ocultas + ' músicas com voz ou coral estão ocultas. Desligue “Só instrumental” para vê-las (óperas e corais entram aí).' : 'Mostrando também as músicas com voz.';
     $('res').innerHTML = resultadoMus();
+  } else if (aba === 'jogo') {
+    p.dataset.aba = 'jogo'; p.innerHTML = jogoHtml();
   } else if (aba === 'mesa') {
     p.dataset.aba = 'mesa'; p.innerHTML = mesaHtml();
   } else if (aba === 'cenas') {
@@ -1660,7 +1783,7 @@ function vaiPara(a){
   scrollTo(0, Math.min(SCR[a] || 0, Math.max(0, document.documentElement.scrollHeight - innerHeight)));
 }
 document.querySelector('nav.abas').addEventListener('click', e => { const b = e.target.closest('button[data-aba]'); if (b) vaiPara(b.dataset.aba); });
-$('miniNp').onclick = () => abreGaveta(!gavetaAberta); $('mAbrir').onclick = () => abreGaveta(!gavetaAberta);
+$('miniNp').onclick = () => { if (gSuprime) return; abreGaveta(!gavetaAberta); }; $('mAbrir').onclick = () => abreGaveta(!gavetaAberta);
 $('mPlay').onclick = alterna; $('mProx').onclick = () => proxima(); $('mAnt').onclick = anterior;
 document.addEventListener('toggle', ev => {
   if (ev.target.id === 'detFiltros') { filtrosAb = ev.target.open; return; }
@@ -1726,6 +1849,10 @@ function clique(ev){
   else if (a === 'buscaMais') { buscaTudo = true; $('res').innerHTML = resultadoMus(); }
   else if (a === 'irCenas') vaiPara('cenas');
   else if (a === 'irMus') vaiPara('mus');
+  else if (a === 'irCenas') vaiPara('cenas'); else if (a === 'irPads') vaiPara('pads');
+  else if (a === 'rapC') rapido('c'); else if (a === 'rapP') rapido('p');
+  else if (a === 'fxLoopPara') fxParaLoop(b.dataset.g, true);
+  else if (a === 'fxFav') { const g = b.dataset.g, i = est.fxFav.indexOf(g); if (i < 0) { if (est.fxFav.length >= 24) { toast('Limite de 24 efeitos na aba Jogar.'); return; } est.fxFav.push(g); toast('Efeito na aba Jogar: ' + fxNome(g)); } else est.fxFav.splice(i, 1); salva(); desenha(); }
   else if (a === 'onbOk') { est.dicaOk = true; salva(); desenha(); }
   else if (a === 'ambRetry') { ambCarrega(); redesenha(); }
   else if (a === 'preTocar') { if (!AMB) { toast('Os ambientes ainda estão carregando. Tente de novo em instantes.'); return; } adicionaPronta(b.dataset.id, true); const c = est.cenas.find(x => x.pre === b.dataset.id); if (c) { salva(); aplicaCena(c.id); } else toast('Não consegui montar esta cena (limite de 40 cenas?).'); }
@@ -2036,7 +2163,7 @@ function carregaCatalogo(){
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */
-(() => { const b = $('miniBar'), g = $('gaveta'), t = $('gTopo'), f = () => { document.documentElement.style.setProperty('--barH', Math.max(0, b.offsetHeight - (g.hidden ? 0 : g.offsetHeight + t.offsetHeight + 9)) + 'px'); }; if (window.ResizeObserver) { const ro = new ResizeObserver(f); ro.observe(b); ro.observe(g); ro.observe(t); } addEventListener('resize', f); f(); })();
+(() => { const b = $('miniBar'), f = () => { if (gavetaAberta || b.classList.contains('aberta')) return; barFechada = b.offsetHeight; document.documentElement.style.setProperty('--barH', barFechada + 'px'); }; if (window.ResizeObserver) new ResizeObserver(f).observe(b); addEventListener('resize', f); f(); })();
 ambCarrega(); carregaCatalogo();
 })();
 </script>

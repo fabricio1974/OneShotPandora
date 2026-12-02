@@ -4,10 +4,11 @@ Site de música e sons para mesa de RPG medieval. As músicas e os ambientes toc
 
 ## Começar
 1. Abra o site, escolha seu perfil ou crie um nome. Não tem senha: quem souber o nome abre o mesmo perfil. Tudo que você mexe fica salvo nele.
-2. Quem já tem cenas abre direto na aba **Cenas**; perfil novo abre em **Músicas**.
+2. O site abre na aba **Jogar**, a mesa de jogo: botões grandes de Combate e Calma, suas cenas, efeitos rápidos e tudo que está em loop agora.
 3. Na barra de baixo, o botão de setas cruzadas toca na hora uma música aleatória de combate ou de calma (toque de novo para outra). No teclado, C sorteia combate e T sorteia calma.
 
-## As seis abas
+## As sete abas
+- **Jogar**: tela principal para a hora do jogo. Combate e Calma tocam uma música na hora; as cenas viram botões (fixadas primeiro); **Efeitos rápidos** são os pads que você pôs aqui com o **+** do canto, na aba Pads; **Sons ativos** lista cada ambiente e cada loop tocando, com volume e botão para parar, além de Pausar, Baixar aos poucos e Parar tudo.
 - **Músicas**: lista por tipo de cena, emoção ou temática; busca; filtros de combate/tranquila; "Só instrumental".
 - **Pastas**: suas pastas e as Favoritas. Toque no **+** de uma música para adicioná-la a uma pasta ou aos favoritos; adicione música do YouTube por link. Cada pasta (e as Favoritas) pode ter uma imagem: toque em “Adicionar imagem”, escolha o arquivo, arraste e use o zoom (o corte é sempre quadrado, sem esticar). “Recolher todas” fecha as listas abertas. Para a foto do seu perfil, toque no círculo ao lado de “Mesa de…” no alto.
 - **Ambientes**: mixer de até 4 camadas (chuva + taverna + fogo...). Volume por camada, mudo, trocar, tirar. **Presets do mixer** guardam só as camadas, sem música.
@@ -22,7 +23,7 @@ Site de música e sons para mesa de RPG medieval. As músicas e os ambientes toc
 - **Backup**: baixa um arquivo com cenas, pastas, favoritas, músicas por link e presets. Importar soma ao que você tem, nunca apaga.
 
 ## Player completo
-Toque no título na barra (ou na seta) para abrir. Feche com o X, com Esc ou arrastando a alça do topo para baixo.
+Abra tocando na alça acima da barra, no título ou na seta, ou arrastando a alça para cima. A barra de controles sobe junto com a alça para o topo e o player ocupa a tela. Feche com o X, com Esc ou arrastando a alça para baixo. A lista “Ambientes e loops ativos” mostra tudo que está em repetição.
 
 ## Teclas (computador)
 Espaço tocar/pausar, N próxima, P anterior, J / L voltar/avançar 10 s, + / − volume, M silenciar, A parar os ambientes, C combate, T calma, 1 a 9 cenas, ? ajuda.
