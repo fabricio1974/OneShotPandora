@@ -637,6 +637,14 @@ def salvar_faixa(pasta, indice, k, analise, dados):
     salvar_json(os.path.join(pasta, "indice.json"), indice)
 
 
+def registra_falha(pasta, k, erro):
+    """Guarda faixas que não baixaram (vídeo indisponível etc.); o gera_veredito.py usa isto."""
+    c = os.path.join(pasta, "falhas.json")
+    d = carregar_json(c, {})
+    d[k] = {"erro": str(erro)[:300], "quando": time.strftime("%Y-%m-%d %H:%M")}
+    salvar_json(c, d)
+
+
 def selecionar_faixas(args):
     cat = carregar_json(args.catalogo, {})
     faixas = cat.get("faixas", [])
@@ -644,6 +652,11 @@ def selecionar_faixas(args):
     alvo = {g[2:] if g.startswith("t-") else g for g in ids}
     if alvo:
         faixas = [f for f in faixas if alvo & set(f.get("tm", []))]
+    if getattr(args, "revisar", False):
+        faixas = [f for f in faixas if "não conferida" in (f.get("aviso") or "")]
+    if getattr(args, "lista", ""):
+        ks = {l.strip() for l in open(args.lista, encoding="utf-8") if l.strip()}
+        faixas = [f for f in faixas if f["k"] in ks]
     if alvo and not faixas:
         print("ATENÇÃO: nenhuma faixa desses grupos no catálogo. O seu musicas.json provavelmente é antigo (sem as trilhas de obras).")
         print("Baixe a versão atual: https://fabricio1974.github.io/OneShotPandora/musicrpg/catalogo/musicas.json")
@@ -715,6 +728,8 @@ def main():
     ap.add_argument("--saida", default=PASTA_SAIDA)
     ap.add_argument("--grupos", default="")
     ap.add_argument("--so-obras", action="store_true")
+    ap.add_argument("--revisar", action="store_true", help="só as faixas marcadas 'não conferida de ouvido' (as adicionadas por curadoria sem escuta)")
+    ap.add_argument("--lista", default="", help="arquivo .txt com um id (k) por linha para analisar só esses")
     ap.add_argument("--limite", type=int, default=0)
     ap.add_argument("--sem-voz", action="store_true", help="não usa o modelo de voz (não precisa do PANNs); a voz fica para depois")
     ap.add_argument("--duracao", type=int, default=DURACAO_MAXIMA_S, help="segundos analisados por faixa")
@@ -764,6 +779,7 @@ def main():
                     else:
                         falhas.append((faixa["k"], erro))
                         _prog["falhas"] += 1
+                        registra_falha(args.saida, faixa["k"], erro)
                         _desmarca(faixa)
                         print(f"  [ERRO DOWNLOAD] {faixa.get('nome')}: {erro}")
                     if not parar:
