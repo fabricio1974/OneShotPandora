@@ -124,6 +124,48 @@
    "sub": "Joe Hisaishi — Howl's Moving Castle",
    "hue": 340,
    "categoria": "tc-obras"
+  },
+  {
+   "id": "t-fma",
+   "nome": "Fullmetal Alchemist: Brotherhood",
+   "sub": "Akira Senju — trilha instrumental",
+   "hue": 30,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-lotr",
+   "nome": "O Senhor dos Anéis",
+   "sub": "Howard Shore — A Sociedade do Anel (instrumentais)",
+   "hue": 120,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-koh",
+   "nome": "Kingdom of Heaven",
+   "sub": "Harry Gregson-Williams — trilha instrumental",
+   "hue": 45,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-glad",
+   "nome": "Gladiador",
+   "sub": "Hans Zimmer — trilha instrumental",
+   "hue": 20,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-witcher",
+   "nome": "The Witcher 3",
+   "sub": "Marcin Przybyłowicz & Mikolai Stroinski",
+   "hue": 200,
+   "categoria": "tc-obras"
+  },
+  {
+   "id": "t-ff",
+   "nome": "Final Fantasy VII",
+   "sub": "Nobuo Uematsu — trilha do jogo",
+   "hue": 190,
+   "categoria": "tc-obras"
   }
  ]
 }
