@@ -669,6 +669,8 @@ html.bar-min .mini-bar{transform:translateY(105%);visibility:hidden;transition:t
 .j-tag .ic{width:.95em;height:.95em}
 .j-tag.c{border-color:#d85a52;color:#ffb3ad}.j-tag.p{border-color:#5ab87a;color:#a5e6bb}
 .j-tag .pt{width:8px;height:8px;border-radius:50%;background:hsl(var(--he) 65% 55%)}
+details.grupo.com-img{position:relative;isolation:isolate}
+details.grupo.com-img>.bgx{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 12%,transparent 88%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 48%,transparent),color-mix(in srgb,var(--painel2) 48%,transparent)),var(--bgimg2);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos2,50% 50%);background-repeat:no-repeat}
 </style>
 </head>
 <body>
@@ -2295,13 +2297,17 @@ function meusCarrega(){
   FIDB.abre().then(db => { const st = db.transaction('f').objectStore('f'), rk = st.getAllKeys(), rv = st.getAll();
     rv.onsuccess = () => { rk.result.forEach((k, i) => { if (rv.result[i] instanceof Blob) MEUS.set(k, {url: URL.createObjectURL(rv.result[i]), blob: rv.result[i]}); }); fundoRefresh(); if (aba === 'cfg') redesenha(); }; }).catch(() => {});
 }
-const fundoF = (id, m) => { const o = FUNDOS && FUNDOS.fundos[id]; if (!o) return null; const l = o.local && o.local[m]; return l || o[m] || null; };
-const ajDe = key => { const a = (CFG.fundoAj && CFG.fundoAj[key]) || {}, ps = key.split(':'), l = FUNDOS && FUNDOS.fundos[ps[0]] && FUNDOS.fundos[ps[0]].local && FUNDOS.fundos[ps[0]].local[ps[1]] || {}, n = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; return {x: n(a.x, typeof l.x === 'number' ? l.x : 50, 0, 100), y: n(a.y, typeof l.y === 'number' ? l.y : 50, 0, 100), z: n(a.z, 100, 100, 300)}; };
+const hashK = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const fundoLista = (id, m) => { const o = FUNDOS && FUNDOS.fundos[id]; if (!o) return []; const l = o.local && o.local[m]; if (l) return Array.isArray(l) ? l : [l]; return (m !== 'g' && o[m]) ? [o[m]] : []; };
+const fundoF = (id, m, seed) => { const L = fundoLista(id, m); if (!L.length) return null; return (L.length === 1 || seed == null) ? L[0] : L[hashK(id + m + seed) % L.length]; };
+const GIDX = {};
+const gIdx = (k, n) => { if (!(k in GIDX)) GIDX[k] = Math.floor(Math.random() * n); return GIDX[k] % n; };
+const ajDe = (key, fo) => { const a = (CFG.fundoAj && CFG.fundoAj[key]) || {}, ps = key.split(':'), l = fo || fundoF(ps[0], ps[1]) || {}, n = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; return {x: n(a.x, typeof l.x === 'number' ? l.x : 50, 0, 100), y: n(a.y, typeof l.y === 'number' ? l.y : 50, 0, 100), z: n(a.z, 100, 100, 300)}; };
 const ajEstilo = a => 'background-position:' + a.x + '% ' + a.y + '%;transform-origin:' + a.x + '% ' + a.y + '%;transform:scale(' + (a.z / 100) + ')';
 function fundoDe(t){
   if (!FUNDOS || !t || !t.tm || CFG.fundos === false) return null;
   const id = t.tm.find(x => FUNDOS.fundos[x]); if (!id) return null; const m = t.md === 'c' ? 'c' : 'p';
-  return {id, m, key: id + ':' + m, f: fundoF(id, m)};
+  return {id, m, key: id + ':' + m, f: fundoF(id, m, t.k)};
 }
 const fundoSrc = d => { const o = MEUS.get(d.key); return o ? o.url : fundoUrl(d.f); };
 function aplicaAj(el, a){ el.style.backgroundPosition = a.x + '% ' + a.y + '%'; el.style.transformOrigin = a.x + '% ' + a.y + '%'; el.style.transform = 'scale(' + (a.z / 100) + ')'; }
@@ -2309,13 +2315,13 @@ function fundoUi(){ document.documentElement.classList.remove('tem-fundo'); }   
 function fundoRefresh(){ if (est && (aba === 'mus' || aba === 'pastas' || aba === 'jogo')) redesenha(); }
 /* imagem do balão: faixa -> imagem da obra (calma/combate); grupo de obra -> imagem de calma; pasta -> imagem escolhida pela pessoa */
 function balaoDe(d){
-  if (!d) return ''; const o = MEUS.get(d.key), a = ajDe(d.key), url = o ? o.url : fundoUrl(d.f, 640);
+  if (!d) return ''; const o = MEUS.get(d.key), a = ajDe(d.key, d.f), url = o ? o.url : fundoUrl(d.f, 640);
   return ' bg" style="' + esc('--bgimg:url("' + url + '");--bgpos:' + a.x + '% ' + a.y + '%') + '"';
 }
 function balaoFaixa(t){ return balaoDe(fundoDe(t)); }
 function balaoGrupo(id){
   if (!FUNDOS || CFG.fundos === false || !id.startsWith('t-') || !FUNDOS.fundos[id.slice(2)]) return '';
-  const k = id.slice(2), lg = FUNDOS.fundos[k].local && FUNDOS.fundos[k].local.g; return lg ? balaoDe({key: k + ':g', f: lg}) : balaoDe({key: k + ':p', f: fundoF(k, 'p')});
+  const k = id.slice(2), Lg = fundoLista(k, 'g'); return Lg.length ? balaoDe({key: k + ':g', f: Lg[gIdx(k, Lg.length)]}) : balaoDe({key: k + ':p', f: fundoF(k, 'p', k)});
 }
 async function fundoEscolhe(key, file){
   if (!file || !/^image\//.test(file.type)) { toast('Escolha um arquivo de imagem (JPG, PNG ou WebP).'); return; }
@@ -2343,8 +2349,27 @@ function fundoPainel(id, m){
     '<div class="acoes" style="margin:8px 0 0"><button type="button" data-a="fundoArq" data-key="' + key + '">' + ic('image') + (meu ? 'Trocar imagem' : 'Usar minha imagem') + '</button>' +
     (meu ? '<button type="button" data-a="fundoDel" data-key="' + key + '">' + ic('trash-2') + 'Voltar à padrão</button>' : '') + '<button type="button" data-a="fundoRes" data-key="' + key + '">' + ic('rotate-ccw') + 'Centralizar</button></div></div>';
 }
+/* imagem de fundo das obras abertas troca devagar (fade) entre as imagens "geral" da obra */
+function fundoGira(){
+  if (document.hidden || !FUNDOS || CFG.fundos === false || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  document.querySelectorAll('details.grupo.com-img[open]').forEach(d => {
+    const gid = d.dataset.g || d.dataset.gb || ''; if (!gid.startsWith('t-') || d._gx) return;
+    const k = gid.slice(2), L = fundoLista(k, 'g'); if (L.length < 2) return;
+    const r = d.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const ni = (gIdx(k, L.length) + 1) % L.length, f = L[ni], url = fundoUrl(f, 640), a = ajDe(k + ':g', f), css = 'url("' + url + '")', pos = a.x + '% ' + a.y + '%';
+    d._gx = true; const im = new Image();
+    im.onload = () => {
+      if (!d.isConnected) { d._gx = false; return; }
+      const x = document.createElement('i'); x.className = 'bgx'; x.setAttribute('aria-hidden', 'true'); x.style.setProperty('--bgimg2', css); x.style.setProperty('--bgpos2', pos); d.appendChild(x);
+      void x.offsetWidth; x.style.opacity = '1';
+      setTimeout(() => { d.style.setProperty('--bgimg', css); d.style.setProperty('--bgpos', pos); GIDX[k] = ni; x.remove(); d._gx = false; }, 1500);
+    };
+    im.onerror = () => { d._gx = false; }; im.src = url;
+  });
+}
+setInterval(fundoGira, 22000);
 meusCarrega();
-fetch('catalogo/fundos.json?v=2', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { FUNDOS = d; fundoRefresh(); }).catch(() => {});
+fetch('catalogo/fundos.json?v=3', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { FUNDOS = d; fundoRefresh(); }).catch(() => {});
 function fundosHtml(){
   const f = FUNDOS && FUNDOS.fundos, seg = (v, r) => '<button type="button" data-a="cfgOpc" data-c="fundoInt" data-v="' + v + '" aria-pressed="' + (CFG.fundoInt === v) + '">' + r + '</button>';
   let cred = '', editor = '';

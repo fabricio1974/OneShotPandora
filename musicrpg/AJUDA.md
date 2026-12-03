@@ -62,3 +62,6 @@ Os pads são quadrados e maiores, com a lixeira no canto de cima à esquerda e o
 
 ## Aba Jogar: música tocando
 A janela "Tocando agora" mostra a imagem da obra (combate ou calma), o título com o artista e etiquetas: a obra/tema, Combate ou Tranquila e a emoção.
+
+## Várias imagens por obra
+Cada obra pode ter várias imagens de geral, calma e combate. Cada música recebe uma delas por sorteio, que não muda de uma visita para outra. O fundo da obra aberta troca devagar, com um fade, entre as imagens gerais. Quem prefere movimento reduzido no aparelho não vê a troca.

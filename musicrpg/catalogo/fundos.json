@@ -68,6 +68,56 @@
     "arq": "Ivan Aivazovsky - The Ninth Wave - WGA00095.jpg",
     "titulo": "A Nona Onda (1850)",
     "autor": "Ivan Aivazovsky"
+   },
+   "local": {
+    "g": [
+     {
+      "src": "imagens/mia/geral-1.jpg",
+      "sm": "imagens/mia/geral-1-sm.jpg",
+      "x": 50,
+      "y": 62
+     },
+     {
+      "src": "imagens/mia/geral-2.jpg",
+      "sm": "imagens/mia/geral-2-sm.jpg",
+      "x": 60,
+      "y": 62
+     },
+     {
+      "src": "imagens/mia/geral-3.jpg",
+      "sm": "imagens/mia/geral-3-sm.jpg",
+      "x": 50,
+      "y": 55
+     }
+    ],
+    "p": [
+     {
+      "src": "imagens/mia/calma-1.jpg",
+      "sm": "imagens/mia/calma-1-sm.jpg",
+      "x": 50,
+      "y": 25
+     },
+     {
+      "src": "imagens/mia/calma-2.jpg",
+      "sm": "imagens/mia/calma-2-sm.jpg",
+      "x": 50,
+      "y": 50
+     }
+    ],
+    "c": [
+     {
+      "src": "imagens/mia/combate-1.jpg",
+      "sm": "imagens/mia/combate-1-sm.jpg",
+      "x": 50,
+      "y": 45
+     },
+     {
+      "src": "imagens/mia/combate-2.jpg",
+      "sm": "imagens/mia/combate-2-sm.jpg",
+      "x": 50,
+      "y": 38
+     }
+    ]
    }
   },
   "dororo": {
