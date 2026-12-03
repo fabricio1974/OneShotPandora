@@ -15,7 +15,7 @@ CATS = {'obra': ('tc-cb-obras', 'Combate · Obras', 'Jogos, animes, filmes e sé
 def slug(t): return re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFD', t.lower()).encode('ascii', 'ignore').decode()).strip('-')[:24] or 'x'
 ID = re.compile(r'^[A-Za-z0-9_-]{11}$')
 novos = []; rej = 0
-for arq in sorted(glob.glob(str(RAIZ/'curadoria'/'combate2_*.json'))):
+for arq in sorted(glob.glob(str(RAIZ/'curadoria'/'combate[23]_*.json'))):
     for x in json.load(open(arq, encoding='utf-8')):
         i = x.get('id', '')
         if not ID.match(i) or i in existentes: rej += 1; continue
