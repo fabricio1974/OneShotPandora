@@ -36,12 +36,15 @@ html[data-larg=estreita]{--larg:980px}html[data-larg=ampla]{--larg:1560px}
 html[data-dens=compacta]{--e:12px}
 *{box-sizing:border-box}
 .creditos{grid-column:1/-1;margin:4px 0 0;font-size:.8rem;color:var(--suave)}.creditos a{color:inherit}
-.faixa.bg,details.grupo>summary.com-img{background-image:linear-gradient(90deg,var(--painel) 0%,transparent 55%),linear-gradient(color-mix(in srgb,var(--painel) 62%,transparent),color-mix(in srgb,var(--painel) 62%,transparent)),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos,50% 50%);background-repeat:no-repeat}
+.faixa.bg{background-image:linear-gradient(90deg,var(--painel) 0%,transparent 55%),linear-gradient(color-mix(in srgb,var(--painel) 62%,transparent),color-mix(in srgb,var(--painel) 62%,transparent)),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos,50% 50%);background-repeat:no-repeat}
 .faixa.bg{background-color:var(--painel2);border-radius:12px;overflow:hidden}
 .faixa.bg>button.tocar{background:transparent;border-color:transparent}
 .faixa.bg>button.mini{background:color-mix(in srgb,var(--painel) 75%,transparent)}
-details.grupo>summary.com-img{background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 30%,transparent 70%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 45%,transparent),color-mix(in srgb,var(--painel2) 45%,transparent)),var(--bgimg)}
-.faixa .t b,details.grupo>summary.com-img h3{text-shadow:0 1px 3px var(--painel2)}
+details.grupo.com-img{background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 30%,transparent 70%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 45%,transparent),color-mix(in srgb,var(--painel2) 45%,transparent)),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,center;background-repeat:no-repeat}
+details.grupo.com-img[open]{background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 18%,transparent 82%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 72%,transparent),color-mix(in srgb,var(--painel2) 72%,transparent)),var(--bgimg)}
+details.grupo>summary:focus-visible{outline:none}
+details.grupo:has(>summary:focus-visible){outline:2px solid var(--latao);outline-offset:2px}
+.faixa .t b,details.grupo.com-img>summary h3{text-shadow:0 1px 3px var(--painel2)}
 .faixa .t b{font-size:1.02rem}.faixa .av{color:var(--latao);font-weight:400;cursor:help}
 .j-topo{display:flex;justify-content:flex-end;margin:0 0 8px}.j-ed{margin-bottom:12px}.j-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.j-cab h3{margin:0!important}
 .j-cenas.cmp .j-cena span{display:none}.pads.fx.cmp .pad b,.pads.fx.cmp .pad small,.pads.fx.cmp .fxdel,.pads.fx.cmp .fxfav{display:none}
@@ -1366,12 +1369,13 @@ function grupoCorpo(g){
     (l.length ? '<ul class="faixas">' + l.map(k => faixaHtml(g.id, k)).join('') + '</ul>' : '<div class="vazio" style="padding:14px">Nenhuma música visível aqui' + '' + (est.modoG || est.emoF.length ? ' (filtros de combate/emoção ligados)' : '') + '.</div>') +
     (tira.length ? '<details class="tiradas"><summary>Tiradas (' + tira.length + ')</summary>' + tira.map(k => '<div class="lin"><span>' + esc(TR.get(k).nome) + '</span><button type="button" data-a="volta" data-k="' + k + '">' + ic('rotate-ccw') + 'Restaurar</button></div>').join('') + '</details>' : '');
 }
-const sumBg = b => b ? ' class="com-img"' + b.replace(/^ bg"/, '') : '';
+const bgSep = b => { const m = / bg" style="(.*)"$/.exec(b || ''); return m ? {cls: ' com-img', sty: ';' + m[1]} : {cls: '', sty: ''}; };
 const pastaBg = id => est.imgs && est.imgs[id] && CFG.fundos !== false ? ' bg" style="' + esc('--bgimg:url("' + est.imgs[id] + '");--bgpos:50% 50%') + '"' : '';
 function grupoHtml(g){
   const l = lista(g.id), tocandoG = atual && atual.ctx === g.id, ab = est.abertas.includes(g.id);
-  return '<details class="grupo' + (tocandoG ? ' tocando' : '') + '" data-g="' + g.id + '" data-ctx="' + g.id + '" style="--h:' + g.hue + '"' + (ab ? ' open' : '') + '>' +
-    '<summary' + sumBg(balaoGrupo(g.id)) + '><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(g.nome) + '</h3>' + (g.tags.length ? '<div class="tags">' + g.tags.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div><span class="n">' + l.length + '</span>' + setaIc() + '</summary>' +
+  const bg = bgSep(balaoGrupo(g.id));
+  return '<details class="grupo' + (tocandoG ? ' tocando' : '') + bg.cls + '" data-g="' + g.id + '" data-ctx="' + g.id + '" style="--h:' + g.hue + bg.sty + '"' + (ab ? ' open' : '') + '>' +
+    '<summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(g.nome) + '</h3>' + (g.tags.length ? '<div class="tags">' + g.tags.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div><span class="n">' + l.length + '</span>' + setaIc() + '</summary>' +
     '<div class="corpo"' + (ab ? '>' + grupoCorpo(g) : ' data-lazy="g">') + '</div></details>';
 }
 function catHtml(c){
@@ -1434,7 +1438,8 @@ function resultadoMus(){
 }
 function pastaHtml(id, nome, fixa){
   const l = lista(id), ctx = id, tocandoG = atual && atual.ctx === ctx;
-  return '<details class="grupo' + (tocandoG ? ' tocando' : '') + '" data-g="' + esc(id) + '" data-ctx="' + esc(ctx) + '" style="--h:45"' + (est.abertas.includes(id) ? ' open' : '') + '><summary' + sumBg(pastaBg(id)) + '><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(nome) + '</h3></div><span class="n">' + l.length + '</span>' + setaIc() + '</summary><div class="corpo">' +
+  const bg = bgSep(pastaBg(id));
+  return '<details class="grupo' + (tocandoG ? ' tocando' : '') + bg.cls + '" data-g="' + esc(id) + '" data-ctx="' + esc(ctx) + '" style="--h:45' + bg.sty + '"' + (est.abertas.includes(id) ? ' open' : '') + '><summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(nome) + '</h3></div><span class="n">' + l.length + '</span>' + setaIc() + '</summary><div class="corpo">' +
     (fixa ? '<div class="pasta-ed"><button type="button" data-a="imgPasta" data-p="' + esc(id) + '">' + ic('image') + (est.imgs[id] ? 'Trocar imagem' : 'Adicionar imagem') + '</button></div>' : '<div class="pasta-ed"><input data-nome="' + esc(id) + '" value="' + esc(nome) + '" maxlength="40" aria-label="Nome da pasta"><button type="button" data-a="renomear" data-p="' + esc(id) + '">Renomear</button><button type="button" data-a="imgPasta" data-p="' + esc(id) + '">' + ic('image') + (est.imgs[id] ? 'Trocar imagem' : 'Adicionar imagem') + '</button><button type="button" class="perigo" data-a="excluirPasta" data-p="' + esc(id) + '" style="border-color:var(--perigo);color:var(--perigo)">' + (confirma === id ? 'Confirmar exclusão' : 'Excluir pasta') + '</button></div>') +
     '<div class="centro" style="gap:10px;flex-wrap:wrap"><div class="seg modo" style="margin:0" role="group" aria-label="Filtrar pasta">' + [['', 'Todas', 'filter'], ['c', 'Combate', 'swords'], ['p', 'Tranquilas', 'leaf']].map(m => '<button type="button" data-modop="' + esc(id) + '|' + m[0] + '" aria-pressed="' + ((est.modo[id] || '') === m[0]) + '">' + ic(m[2]) + m[1] + '</button>').join('') + '</div><button type="button" class="play-grande" data-a="lista" data-ctx="' + esc(ctx) + '"' + (l.length ? '' : ' disabled') + '>' + ic('play', true) + (tocandoG ? 'Próxima desta pasta' : 'Tocar esta pasta') + '</button></div>' +
     (l.length ? '<ul class="faixas">' + l.map(k => faixaHtml(ctx, k)).join('') + '</ul>' : '<div class="vazio" style="padding:14px">' + (est.modo[id] ? 'Nenhuma faixa desta pasta é ' + (est.modo[id] === 'c' ? 'de combate' : 'tranquila') + '.' : 'Pasta vazia. Em Músicas, toque no + de uma faixa e escolha esta pasta.') + '</div>') + '</div></details>';
