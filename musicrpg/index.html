@@ -1045,7 +1045,7 @@ async function cenAplica(p, m, musica){
   if (!AMB) { try { await (ambP || ambCarrega()); } catch (e) {} }
   const L = (M.ambs || []).map(x => ({k: x[0], v: VOL(x[1], 60), m: 0})).filter(x => AMB && ambFaixa(x.k)).slice(0, MAXC);
   if (L.length) camAplica(L); else if (AMB) { camAplica([]); }
-  fxAplicaCena((M.fx || []).map(x => ({g: x[0], v: VOL(x[1], 80)})));
+  fxAplicaCena((M.fx || []).map(x => ({g: x[0], v: VOL(x[1], 80)}))); fxrImporta(p, true);
   salva(); toast(c.nome + ' · ' + (m === 'c' ? 'Combate' : 'Calma')); desenha();
 }
 function cenJogoHtml(){
@@ -1199,7 +1199,7 @@ function limpaEstado(){
   E.fav = ks(E.fav).slice(0, 600); E.rem = ks(E.rem).slice(0, 600);
   const vistos = new Set();
   E.custom = (Array.isArray(E.custom) ? E.custom : []).filter(c => c && CH11(c.k) && !vistos.has(c.k) && vistos.add(c.k)).slice(0, 200).map(c => ({k: c.k, nome: TXT(c.nome, 120) || 'Música do YouTube (' + c.k + ')'}));
-  if (Array.isArray(E.pastas)) { const ids = new Set(); E.pastas = E.pastas.filter(p => p && ID_OK(p.id, 32) && !ids.has(p.id) && ids.add(p.id)).slice(0, MAXPASTAS).map(p => ({id: p.id, nome: TXT(p.nome, 40) || 'Pasta', keys: ks(p.keys).slice(0, 600), ...(ID_OK(p.cen, 40) ? {cen: p.cen} : {}), ...(ambsLimpa(p.amb).length ? {amb: ambsLimpa(p.amb)} : {}), ...(Array.isArray(p.fx) && p.fx.some(x => x && ID_OK(x.g, 40)) ? {fx: p.fx.filter(x => x && ID_OK(x.g, 40)).slice(0, 6).map(x => ({g: x.g, v: VOL(x.v, 100)}))} : {})})); }
+  if (Array.isArray(E.pastas)) { const ids = new Set(); E.pastas = E.pastas.filter(p => p && ID_OK(p.id, 32) && !ids.has(p.id) && ids.add(p.id)).slice(0, MAXPASTAS).map(p => ({id: p.id, nome: TXT(p.nome, 40) || 'Pasta', keys: ks(p.keys).slice(0, 600), ...(ID_OK(p.cen, 40) ? {cen: p.cen} : {}), ...(ambsLimpa(p.amb).length ? {amb: ambsLimpa(p.amb)} : {}), ...(Array.isArray(p.fxr) && p.fxr.some(x => ID_OK(x, 40)) ? {fxr: [...new Set(p.fxr.filter(x => ID_OK(x, 40)))].slice(0, 12)} : {}), ...(Array.isArray(p.fx) && p.fx.some(x => x && ID_OK(x.g, 40)) ? {fx: p.fx.filter(x => x && ID_OK(x.g, 40)).slice(0, 6).map(x => ({g: x.g, v: VOL(x.v, 100)}))} : {})})); }
   { const im = {}; Object.keys(obj0(E.imgs)).forEach(id => { if ((id === 'fav' || ID_OK(id, 32)) && IMG_OK(E.imgs[id])) im[id] = E.imgs[id]; }); E.imgs = im; E.avatar = IMG_OK(E.avatar) ? E.avatar : ''; }
   E.cartao = cartaoOk(E.cartao); E.jogoLay = layOk(E.jogoLay);
   { const fc = {}, num = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; Object.keys(obj0(E.fxCfg)).slice(0, 150).forEach(id => { if (!ID_OK(id, 40)) return; const q = obj0(E.fxCfg[id]); fc[id] = {loop: q.loop === true, iv: Math.round(num(q.iv, 8, 1, 600) * 10) / 10, al: Math.round(num(q.al, 30, 0, 100)), av: Math.round(num(q.av, 0, 0, 50)), ap: Math.round(num(q.ap, 0, 0, 30))}; }); E.fxCfg = fc; }
@@ -1959,19 +1959,22 @@ function pastaHtml(id, nome, fixa){
 
 function pastaCfg(p){
   const c = p.cen && CENM.get(p.cen);
-  if (c) { const M = cenModoDe(p) === 'c' ? c.combate : c.calmo; return {amb: (M.ambs || []).map(x => ({k: x[0], v: x[1]})), fx: (M.fx || []).map(x => ({g: x[0], v: x[1]})), cen: true}; }
-  return {amb: p.amb || [], fx: p.fx || [], cen: false};
+  if (c) { const M = cenModoDe(p) === 'c' ? c.combate : c.calmo; return {amb: (M.ambs || []).map(x => ({k: x[0], v: x[1]})), fx: (M.fx || []).map(x => ({g: x[0], v: x[1]})), fxr: M.fxr || [], cen: true}; }
+  return {amb: p.amb || [], fx: p.fx || [], fxr: p.fxr || [], cen: false};
 }
 function pastaSecHtml(p){
   if (!p) return '';
-  const C = pastaCfg(p), A = C.amb.map(x => { const f = AMB && ambFaixa(x.k); return f ? f.nome : (AMB ? '' : 'carregando…'); }).filter(Boolean), F = C.fx.map(x => FXG.size ? fxNome(x.g) : x.g);
-  if (C.fx.length && !FXG.size && !pastaSecHtml.p) pastaSecHtml.p = fxCarrega().then(() => { if (aba === 'mesa') redesenha(); }).catch(() => {});
+  const C = pastaCfg(p), A = C.amb.map(x => { const f = AMB && ambFaixa(x.k); return f ? f.nome : (AMB ? '' : 'carregando…'); }).filter(Boolean), F = C.fx.map(x => FXG.size ? fxNome(x.g) : x.g), R = (C.fxr || []).map(g => FXG.size ? fxNome(g) : g);
+  if ((C.fx.length || C.fxr.length) && !FXG.size && !pastaSecHtml.p) pastaSecHtml.p = fxCarrega().then(() => { if (aba === 'mesa') redesenha(); }).catch(() => {});
   const lst = (tit, a, vazio) => '<div class="pasta-cfg"><b>' + tit + '</b>' + (a.length ? '<ul>' + a.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '<span class="dica">' + vazio + '</span>') + '</div>';
-  return '<div class="pasta-sec">' + lst('Ambientes desta pasta', A, 'Nenhum. Deixe ambientes tocando e use “Guardar”.') + lst('Pads desta pasta', F, 'Nenhum. Deixe pads em loop tocando e use “Guardar”.') +
-    (C.cen ? '<span class="dica">Vêm do cenário e mudam com o modo Calma/Combate.</span>' : '<div class="acoes" style="margin:6px 0 0"><button type="button" data-a="pastaGuarda" data-p="' + esc(p.id) + '">' + ic('download') + 'Guardar ambientes e pads tocando agora</button>' + (C.amb.length || C.fx.length ? '<button type="button" data-a="pastaLimpaCfg" data-p="' + esc(p.id) + '">' + ic('x') + 'Limpar</button>' : '') + '</div>') + '</div>';
+  return '<div class="pasta-sec">' + lst('Ambientes desta pasta', A, 'Nenhum. Deixe ambientes tocando e use “Guardar”.') + lst('Pads desta pasta', F, 'Nenhum. Deixe pads em loop tocando e use “Guardar”.') + lst('Pads de disparo (ogro, esqueleto…)', R, 'Nenhum. Marque pads com a estrela na aba Pads e use “Guardar favoritos”.') + (C.fxr.length ? '<div class="acoes" style="margin:0"><button type="button" data-a="pastaFxr" data-p="' + esc(p.id) + '">' + ic('star') + 'Pôr na aba Jogar</button></div>' : '') +
+    (C.cen ? '<span class="dica">Vêm do cenário e mudam com o modo Calma/Combate.</span>' : '<div class="acoes" style="margin:6px 0 0"><button type="button" data-a="pastaGuarda" data-p="' + esc(p.id) + '">' + ic('download') + 'Guardar ambientes e pads tocando agora</button><button type="button" data-a="pastaGuardaFxr" data-p="' + esc(p.id) + '">' + ic('star') + 'Guardar favoritos da aba Jogar como pads de disparo</button>' + (C.amb.length || C.fx.length || C.fxr.length ? '<button type="button" data-a="pastaLimpaCfg" data-p="' + esc(p.id) + '">' + ic('x') + 'Limpar</button>' : '') + '</div>') + '</div>';
+}
+function fxrImporta(p, calado){
+  const C = pastaCfg(p); if (!C.fxr.length) return; const ok = () => { const novos = C.fxr.filter(g => FXG.has(g)); if (!novos.length) return; est.fxFav = [...new Set([...novos, ...est.fxFav])].slice(0, 24); salva(); if (!calado) toast('Pads de disparo na aba Jogar: ' + novos.length); desenha(); }; if (FXG.size) ok(); else fxCarrega().then(ok).catch(() => {});
 }
 async function pastaAplicaCfg(p){
-  const C = pastaCfg(p); if (!C.amb.length && !C.fx.length) return;
+  fxrImporta(p, true); const C = pastaCfg(p); if (!C.amb.length && !C.fx.length) return;
   if (!AMB) { try { await (ambP || ambCarrega()); } catch (e) {} }
   const L = C.amb.map(x => ({k: x.k, v: VOL(x.v, 60), m: 0})).filter(x => AMB && ambFaixa(x.k)).slice(0, MAXC); if (L.length) camAplica(L);
   if (C.fx.length) fxAplicaCena(C.fx.map(x => ({g: x.g, v: VOL(x.v, 80)}))); desenha();
@@ -2860,8 +2863,10 @@ function clique(ev){
   else if (a === 'cenImp') { const c = CENM.get(b.dataset.id); if (c) { const ja = est.pastas.some(x => x.cen === c.id), pp = cenImporta(c.id); if (pp) { salva(); toast(ja ? c.nome + ' já está nas suas pastas.' : 'Cenário importado: ' + c.nome + '. Veja em Pastas.'); desenha(); } } }
   else if (a === 'cenTocar') { const pp = cenImporta(b.dataset.id); if (pp) cenAplica(pp, b.dataset.m === 'c' ? 'c' : 'p', true); }
   else if (a === 'pastaGuarda') { const pp = pastaDe(b.dataset.p); if (pp) { const A = CAM.filter(c => ambFaixa(c.k)).map(c => ({k: c.k, v: c.vol, m: 0})), F = [...FXLOOP.entries()].map(([g, x]) => ({g, v: +x.dataset.v || 100})).slice(0, 6); if (!A.length && !F.length) toast('Deixe ambientes ou pads em loop tocando para guardar.'); else { if (A.length) pp.amb = A; else delete pp.amb; if (F.length) pp.fx = F; else delete pp.fx; salva(); toast('Guardado na pasta ' + pp.nome + '.'); desenha(); } } }
-  else if (a === 'pastaLimpaCfg') { const pp = pastaDe(b.dataset.p); if (pp) { delete pp.amb; delete pp.fx; salva(); desenha(); } }
-  else if (a === 'lista' && !pastaCen(ctx) && pastaDe(ctx) && (pastaDe(ctx).amb || pastaDe(ctx).fx) && !(atual && atual.ctx === ctx)) { const l = lista(ctx); if (l.length) tocar(ctx, est.aleat ? l[Math.floor(Math.random() * l.length)] : l[0]); pastaAplicaCfg(pastaDe(ctx)); }
+  else if (a === 'pastaFxr') { const pp = pastaDe(b.dataset.p); if (pp) fxrImporta(pp); }
+  else if (a === 'pastaGuardaFxr') { const pp = pastaDe(b.dataset.p); if (pp) { if (!est.fxFav.length) toast('Marque pads com a estrela na aba Pads primeiro.'); else { pp.fxr = est.fxFav.slice(0, 12); salva(); toast('Pads de disparo guardados na pasta ' + pp.nome + '.'); desenha(); } } }
+  else if (a === 'pastaLimpaCfg') { const pp = pastaDe(b.dataset.p); if (pp) { delete pp.amb; delete pp.fx; delete pp.fxr; salva(); desenha(); } }
+  else if (a === 'lista' && !pastaCen(ctx) && pastaDe(ctx) && (pastaDe(ctx).amb || pastaDe(ctx).fx || pastaDe(ctx).fxr) && !(atual && atual.ctx === ctx)) { const l = lista(ctx); if (l.length) tocar(ctx, est.aleat ? l[Math.floor(Math.random() * l.length)] : l[0]); pastaAplicaCfg(pastaDe(ctx)); }
   else if (a === 'lista') { if (atual && atual.ctx === ctx) proxima(); else { const l = lista(ctx); if (l.length) tocar(ctx, est.aleat ? l[Math.floor(Math.random() * l.length)] : l[0]); } }
   else if (a === 'tocar') { tocar(ctx, k); }
   else if (a === 'pst' || a === 'eng') menuFaixa(a, ctx, k);

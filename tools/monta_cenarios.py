@@ -7,6 +7,21 @@ M = json.load(open(R/'catalogo'/'musicas.json', encoding='utf-8')); A = json.loa
 mk = {f['k']: f for f in M['faixas']}; ak = {x['k'] for g in A['grupos'] for x in g['faixas']}; ek = {g['id'] for g in E['grupos']}
 grp = {g['id']: g for c in M['vistas']['tema'] for g in c['grupos']}
 perd = []
+CUR = {c['id']: c['nome'] + ' ' + c.get('desc', '') + ' ' + c['cat'] for c in raw['cenarios']}
+
+def auto_fxr(cid, nome, modo):
+    t = (cid + ' ' + (CUR.get(cid, ''))).lower(); r = []
+    if nome == 'combate':
+        r += ['espada-choque', 'espada-golpe', 'impacto-leve']
+        for kws, gs in ((('cripta','cemit','morto','assombr','necro','terror','ravenloft','strahd','gotic','ritual','berserk','souls'), ['morto-vivo','cr-sombra']), (('floresta','selva','bosque','mononoke','pantano','feywild','druida'), ['cr-fera','fs-lobo-uivando']), (('montanha','gigante','vulcao','tundra','neve'), ['cr-gigante','cr-ogro']), (('dragao','vulcao','witcher','skyrim','tolkien','senhor'), ['fs-rugido-de-dragao-monstro','rugido']), (('caverna','subterr','masmorra','esgoto','underdark','ruina'), ['cr-gosma','cr-grunhido','cr-ogro']), (('mar','navio','pirata','porto','costa'), ['madeira-impacto','fs-explosao']), (('mago','torre','biblioteca','arcan','magia','feerico','planos'), ['feitico-fogo','feitico-raio']), (('castelo','cerco','guerra','batalha','arena','campo','viking'), ['placa','fs-flecha','fs-explosao']), (('ladrao','heist','guilda','cidade','taverna','mercado'), ['faca','soco','quebra'])):
+            if any(k in t for k in kws): r += gs
+    else:
+        for kws, gs in ((('taverna','cidade','mercado','vila'), ['moedas','porta']), (('masmorra','cripta','caverna','ruina'), ['trinco','passos-pedra']), (('floresta','estrada','planicie'), ['passos-grama'])):
+            if any(k in t for k in kws): r += gs
+    out = []
+    for g in r:
+        if g not in out: out.append(g)
+    return out[:8]
 def limpa(modo, cid, nome):
     global perd
     ks = []
@@ -15,7 +30,8 @@ def limpa(modo, cid, nome):
         elif k not in mk: perd.append((cid, nome, 'musica', k))
     ambs = [[k, v] for k, v in modo.get('ambs', []) if k in ak]; perd += [(cid, nome, 'amb', k) for k, v in modo.get('ambs', []) if k not in ak]
     fx = [[g, v] for g, v in modo.get('fx', []) if g in ek]; perd += [(cid, nome, 'fx', g) for g, v in modo.get('fx', []) if g not in ek]
-    return {'keys': ks[:int(modo.get('max', 16))], 'ambs': ambs[:4], 'fx': fx[:6], 'vol': modo.get('vol', 60), 'ambVol': modo.get('ambVol', 45)}
+    fxr = [g for g in modo.get('fxr', auto_fxr(cid, nome, modo)) if g in ek][:8]
+    return {'fxr': fxr, 'keys': ks[:int(modo.get('max', 16))], 'ambs': ambs[:4], 'fx': fx[:6], 'vol': modo.get('vol', 60), 'ambVol': modo.get('ambVol', 45)}
 cens = []
 for c in raw['cenarios']:
     o = {'id': c['id'], 'nome': c['nome'], 'cat': c['cat'], 'desc': c.get('desc', ''), 'calmo': limpa(c['calmo'], c['id'], 'calmo'), 'combate': limpa(c['combate'], c['id'], 'combate')}
