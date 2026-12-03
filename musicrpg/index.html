@@ -35,6 +35,10 @@
 html[data-larg=estreita]{--larg:980px}html[data-larg=ampla]{--larg:1560px}
 html[data-dens=compacta]{--e:12px}
 *{box-sizing:border-box}
+.creditos{grid-column:1/-1;margin:4px 0 0;font-size:.8rem;color:var(--suave)}.creditos a{color:inherit}
+.fa-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}@media (max-width:640px){.fa-duo{grid-template-columns:minmax(0,1fr)}}
+.fa-prev{width:100%;max-height:240px;margin:0 auto;border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:var(--painel2)}.fa-prev i{display:block;width:100%;height:100%;background:center/cover no-repeat}
+.fa-l{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center;margin-top:6px;font-size:.88rem;color:var(--suave)}
 #fundoImg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}#fundoImg i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.6s ease}#fundoImg i.on{opacity:var(--fundoOp,.3)}#fundoImg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--fundo) 0,transparent 28%,transparent 55%,var(--fundo) 100%)}html:not(.tem-fundo) #fundoImg{display:none}#app{position:relative;z-index:1}@media (prefers-reduced-motion:reduce){#fundoImg i{transition:none}}
 body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 var(--sans);padding:0 max(16px,env(safe-area-inset-left)) calc(var(--barH,86px) + 20px) max(16px,env(safe-area-inset-right))}
 button{font:inherit;color:inherit;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background-color .15s,transform .08s}
@@ -544,6 +548,18 @@ html.g-aberta .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 .cena-btn .tag-on{font:700 .68rem var(--sans);color:var(--sobre);background:var(--latao);border-radius:999px;padding:1px 8px;margin-bottom:2px}
 .cena-btn[aria-pressed=true]{background:color-mix(in srgb,var(--latao) 18%,var(--painel2))}
 .pad-cel.solo{position:relative}
+.fxdel{position:absolute;top:6px;left:6px;min-width:36px;min-height:36px;width:36px;height:36px;padding:0;border-radius:10px;background:var(--painel);border:1px solid var(--linha);justify-content:center;z-index:1}
+.fxdel:hover,.fxdel:focus-visible{border-color:var(--perigo);color:var(--perigo)}
+#modal{position:fixed;inset:0;z-index:30;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}
+#modal[hidden]{display:none}
+#modal .cx{background:var(--painel);color:var(--texto);border:1px solid var(--linha);border-radius:14px;padding:18px;width:min(440px,100%);max-height:88vh;overflow:auto;box-shadow:0 10px 40px #000a}
+#modal h2{margin:0 0 8px;font:600 1.4rem var(--serif)}
+#modal p{margin:0 0 6px;color:var(--suave);overflow-wrap:anywhere}
+#modal label{display:block;font-size:.85rem;color:var(--suave);margin:12px 0 4px}
+#modal select{width:100%}
+#modal .mb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+#modal .perigo{border-color:var(--perigo);color:var(--perigo)}
+@media (max-width:460px){#mAbrir{display:none}}
 .fxfav{position:absolute;top:6px;right:6px;min-width:36px;min-height:36px;width:36px;height:36px;padding:0;border-radius:10px;background:var(--painel);border:1px solid var(--linha);justify-content:center}
 .fxfav.on{border-color:var(--latao);color:var(--latao)}
 /* aba Jogar */
@@ -646,8 +662,7 @@ html.g-aberta .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
     </nav>
     <section id="painel" role="tabpanel" aria-labelledby="aba-mus"></section>
   </main>
-  <footer>Ícones: <a href="https://lucide.dev" style="color:inherit">Lucide</a> (licença ISC, em <a href="LICENSE-lucide.txt" style="color:inherit">LICENSE-lucide.txt</a>). Músicas tocadas pelo YouTube.</footer>
-</div>
+  </div>
 
 <div class="mini-bar" id="miniBar" hidden>
   <div class="bar" id="miniProg"></div>
@@ -665,6 +680,7 @@ html.g-aberta .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
     <div class="ctl-d">
     <button class="ic-b pill" id="mTemp" type="button" hidden aria-label="Temporizador de sono ativo: toque para cancelar" title="Temporizador de sono: toque para cancelar"></button>
     <button class="ic-b" id="mAmb" type="button" hidden aria-label="Parar o ambiente" title="Parar o ambiente"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></button>
+    <button class="ic-b" id="mLix" type="button" aria-label="Excluir esta música (vai para a lixeira)" title="Excluir esta música" disabled><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
     <button class="ic-b" id="mAbrir" type="button" aria-expanded="false" aria-label="Abrir o player completo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-down" style="transform-origin:center"/></svg></button>
     </div>
   </div>
@@ -672,6 +688,7 @@ html.g-aberta .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 <div id="yt"></div><div id="yt2"></div><div id="yt3"></div><div id="yt4"></div><div id="yt5"></div>
 <input type="file" id="bkFile" accept=".json,application/json" hidden aria-label="Arquivo de backup para importar">
 <div class="toast" id="toast" hidden role="status"></div>
+<div id="modal" hidden></div>
 
 <script>
 (() => {
@@ -707,7 +724,7 @@ async function rpc(nome, corpo, ms){
   } finally { clearTimeout(t); }
 }
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '').slice(0, 24);
-const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[], imgs:{}, avatar:''});
+const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[], imgs:{}, avatar:'', lix:[], fxLix:[], ambLix:[], ed:{}});
 const estadoLocal = n => { try { return JSON.parse(localStorage.getItem(LS_EST + n)); } catch (e) { return null; } };
 function status(t, off){ const e = $('estado'); e.textContent = t; e.className = 'estado' + (off ? ' off' : ''); }
 function salvaJa(){
@@ -739,8 +756,8 @@ function chavesCtx(id){
   const g = GRP.get(id); return g ? g.keys : [];
 }
 function lista(id){
-  if (id === 'q-c' || id === 'q-p') return DADOS.faixas.filter(t => t.md === id[2] && !est.rem.includes(t.k) && !(est.soInstr && t.voc)).map(t => t.k);   // atalhos Combate/Calma: respeitam só "instrumental" e as tiradas
-  let ks = chavesCtx(id).filter(k => TR.has(k));
+  if (id === 'q-c' || id === 'q-p') return DADOS.faixas.filter(t => viva(t.k) && t.md === id[2] && !est.rem.includes(t.k) && !(est.soInstr && t.voc)).map(t => t.k);   // atalhos Combate/Calma: respeitam só "instrumental" e as tiradas
+  let ks = chavesCtx(id).filter(viva);
   if (!ehPasta(id)) { ks = ks.filter(k => !est.rem.includes(k)); if (est.soInstr) ks = ks.filter(k => !TR.get(k).voc); if (est.emoF.length) ks = ks.filter(k => est.emoF.includes(TR.get(k).em)); }
   const m = ehPasta(id) ? est.modo[id] : est.modoG;
   if (m) ks = ks.filter(k => { const md = TR.get(k).md; return !md || md === m; });
@@ -748,6 +765,92 @@ function lista(id){
 }
 const emPasta = k => est.fav.includes(k) || est.pastas.some(p => p.keys.includes(k));
 function novoId(){ return 'p-' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36); }
+
+/* ---------- lixeira, edição e janelas ---------- */
+let modalFoco = null;
+function modalAbre(html){
+  const m = $('modal'); modalFoco = document.activeElement; m.innerHTML = '<div class="cx" role="dialog" aria-modal="true">' + html + '</div>'; m.hidden = false;
+  const f = m.querySelector('[data-foco]') || m.querySelector('button, select'); if (f) f.focus({preventScroll: true});
+}
+function modalFecha(){ const m = $('modal'); if (m.hidden) return; m.hidden = true; m.innerHTML = ''; if (modalFoco && modalFoco.isConnected) { try { modalFoco.focus({preventScroll: true}); } catch (e) {} } modalFoco = null; }
+const modalBts = (ok, rot, k, extra) => '<div class="mb"><button type="button" data-a="modalNao" data-foco>Cancelar</button><button type="button" class="' + (extra || 'perigo') + '" data-a="' + ok + '"' + (k ? ' data-k="' + esc(k) + '"' : '') + '>' + rot + '</button></div>';
+function lixPergunta(k){
+  const t = TR.get(k); if (!t) return;
+  modalAbre('<h2>Excluir esta música?</h2><p><b>' + esc(t.nome) + '</b> vai para a lixeira e some de todas as listas, pastas e cenas. Dá para restaurar em Configurações.</p>' + modalBts('lixoSim', ic('trash-2') + 'Excluir', k));
+}
+function lixSim(k){
+  modalFecha(); if (!viva(k)) return;
+  const era = atual && atual.k === k; let prox = null, cx = null;
+  if (era) {
+    const t = TR.get(k);
+    if (atual.sm) { prox = escolheSmart(t); if (prox) cx = ctxDe(prox, null); }
+    else { const l = lista(atual.ctx), i = l.indexOf(k); prox = l[i + 1] || l[i - 1] || null; cx = atual.ctx; }
+  }
+  const sm = era && atual.sm;
+  est.lix.push(k); est.fav = est.fav.filter(x => x !== k);
+  if (era) { if (prox) tocar(cx, prox, true, false, sm); else pararTudo(); }
+  aberto = ''; salva(); toast('Na lixeira: ' + TR.get(k).nome); desenha(); aoMudar();
+}
+const idsCom = (pref, k) => [...GRP.entries()].filter(([id, g]) => id.startsWith(pref) && g.keys.includes(k)).map(([id]) => id);
+function grupoMover(k, pref, novos){
+  GRP.forEach((g, id) => { if (id.startsWith(pref)) { const i = g.keys.indexOf(k); if (i >= 0) g.keys.splice(i, 1); } });
+  novos.forEach(id => { const g = GRP.get(id); if (g && !g.keys.includes(k)) g.keys.push(k); });
+}
+const ORIG = new Map();
+function voltaOrig(k){
+  const o = ORIG.get(k), t = TR.get(k); if (!o) return; ORIG.delete(k); if (!t) return;
+  ['em', 'md', 'tm'].forEach(f => { if (o[f] === undefined) delete t[f]; else t[f] = o[f]; });
+  grupoMover(k, 'e-', o.eg); grupoMover(k, 't-', o.tg);
+}
+function desfazEdicoes(){ [...ORIG.keys()].forEach(voltaOrig); }
+function aplicaEd(k){
+  const t = TR.get(k); if (!t) return; voltaOrig(k);
+  const e = est.ed[k]; if (!e || !Object.keys(e).length) return;
+  ORIG.set(k, {em: t.em, md: t.md, tm: t.tm, eg: idsCom('e-', k), tg: idsCom('t-', k)});
+  if (e.em !== undefined) { t.em = e.em || undefined; if (!t.em) delete t.em; grupoMover(k, 'e-', e.em ? ['e-' + e.em] : []); }
+  if (e.md !== undefined) { if (e.md) t.md = e.md; else delete t.md; }
+  if (e.tema !== undefined) { grupoMover(k, 't-', e.tema ? [e.tema] : []); t.tm = e.tema ? [e.tema.slice(2)] : []; }
+}
+function edAbre(k){
+  const t = TR.get(k); if (!t) return;
+  const temaAtual = (idsCom('t-', k)[0]) || '', ed = !!est.ed[k];
+  const opEm = ['<option value=""' + (!t.em ? ' selected' : '') + '>Sem emoção</option>'].concat(Object.keys(EMO).map(e => '<option value="' + e + '"' + (t.em === e ? ' selected' : '') + '>' + EMO[e][0] + '</option>')).join('');
+  const opMd = [['p', 'Calma'], ['c', 'Combate'], ['', 'Sem tipo']].map(m => '<option value="' + m[0] + '"' + ((t.md || '') === m[0] ? ' selected' : '') + '>' + m[1] + '</option>').join('');
+  const opTema = '<option value=""' + (!temaAtual ? ' selected' : '') + '>Sem temática</option>' + DADOS.vistas.tema.map(c => '<optgroup label="' + esc(c.nome) + '">' + c.grupos.map(g => '<option value="' + g.id + '"' + (g.id === temaAtual ? ' selected' : '') + '>' + esc(g.nome) + '</option>').join('') + '</optgroup>').join('');
+  modalAbre('<h2>Editar música</h2><p><b>' + esc(t.nome) + '</b></p>' +
+    '<label for="edMd">Tipo</label><select id="edMd">' + opMd + '</select><label for="edEm">Emoção</label><select id="edEm">' + opEm + '</select><label for="edTema">Temática</label><select id="edTema" data-ini="' + esc(temaAtual) + '">' + opTema + '</select>' +
+    '<div class="mb">' + (ed ? '<button type="button" data-a="edRest" data-k="' + esc(k) + '">' + ic('rotate-ccw') + 'Voltar ao original</button>' : '') + '<button type="button" data-a="modalNao">Cancelar</button><button type="button" class="prim" data-a="edSalva" data-k="' + esc(k) + '" data-foco>Salvar</button></div>');
+}
+function edSalva(k){
+  const t = TR.get(k); if (!t) return modalFecha();
+  const em = $('edEm').value, md = $('edMd').value, tema = $('edTema').value, o = ORIG.get(k) || {em: t.em, md: t.md}, e = Object.assign({}, est.ed[k]);
+  const dif = (novo, orig, campo) => { if ((novo || '') !== (orig || '')) e[campo] = novo; else delete e[campo]; };
+  dif(em, o.em, 'em'); dif(md, o.md, 'md');
+  if (tema !== $('edTema').dataset.ini) e.tema = tema;   // só mexe nas temáticas se a pessoa trocou
+  if (Object.keys(e).length) est.ed[k] = e; else delete est.ed[k];
+  aplicaEd(k); modalFecha(); salva(); toast('Música editada: ' + t.nome); desenha(); aoMudar();
+}
+function edRest(k){ delete est.ed[k]; aplicaEd(k); modalFecha(); salva(); toast('Voltou ao original'); desenha(); aoMudar(); }
+const ambNomeK = k => { if (AMB) for (const g of AMB.grupos) { const f = g.faixas.find(x => x.k === k); if (f) return f.nome; } return k; };
+function padPergunta(tipo, id){
+  const nome = tipo === 'fx' ? fxNome(id) : ambNomeK(id);
+  modalAbre('<h2>Excluir este pad?</h2><p><b>' + esc(nome) + '</b> vai para a lixeira e some da aba Pads. Dá para restaurar em Configurações.</p><div class="mb"><button type="button" data-a="modalNao" data-foco>Cancelar</button><button type="button" class="perigo" data-a="padLixoSim" data-t="' + tipo + '" data-g="' + esc(id) + '">' + ic('trash-2') + 'Excluir</button></div>');
+}
+function padLixoSim(tipo, id){
+  modalFecha();
+  if (tipo === 'fx') { if (FXLOOP.has(id)) fxParaLoop(id); if (!est.fxLix.includes(id)) est.fxLix.push(id); est.fxFav = est.fxFav.filter(x => x !== id); }
+  else { if (CAM.some(c => c.k === id)) ambClica(id); if (!est.ambLix.includes(id)) est.ambLix.push(id); est.ambFav = est.ambFav.filter(x => x !== id); }
+  salva(); toast('Pad na lixeira'); desenha();
+}
+function lixHtml(){
+  const m = est.lix.filter(k => TR.has(k)), f = est.fxLix, a = est.ambLix;
+  const lin = (nome, at) => '<div class="lin"><span>' + esc(nome) + '</span><button type="button" ' + at + '>' + ic('rotate-ccw') + 'Restaurar</button></div>';
+  const n = m.length + f.length + a.length;
+  return '<section class="card larga"><h3>Lixeira <span class="chip">' + n + '</span></h3>' + (n ? '' : '<p class="sub">Vazia.</p>') +
+    (m.length ? '<h4 class="gt">Músicas</h4>' + m.map(k => lin(TR.get(k).nome, 'data-a="lixVolta" data-k="' + esc(k) + '"')).join('') : '') +
+    (f.length ? '<h4 class="gt">Pads de efeito</h4>' + f.map(g => lin(fxNome(g), 'data-a="padVolta" data-t="fx" data-g="' + esc(g) + '"')).join('') : '') +
+    (a.length ? '<h4 class="gt">Pads de ambiente</h4>' + a.map(k => lin(ambNomeK(k), 'data-a="padVolta" data-t="amb" data-g="' + esc(k) + '"')).join('') : '') + '</section>';
+}
 
 /* ---------- perfis ---------- */
 async function mostraPerfis(){
@@ -813,8 +916,16 @@ async function entrar(nome, exibicao){
   est.vol = VOL(est.vol, 70); est.ambVol = VOL(est.ambVol, 50); if (!['add', 'um'].includes(est.ambModo)) est.ambModo = 'add';
   est.ambFav = [...new Set((Array.isArray(est.ambFav) ? est.ambFav : []).filter(CH11))].slice(0, 100);
   est.fxFav = [...new Set((Array.isArray(est.fxFav) ? est.fxFav : []).filter(x => typeof x === 'string' && x.length < 80))].slice(0, 24);
+  const lixA = (a, max) => [...new Set((Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && x.length < 80))].slice(0, max);
+  est.lix = lixA(est.lix, 1500); est.fxLix = lixA(est.fxLix, 400); est.ambLix = lixA(est.ambLix, 1500);
   est.cenas.forEach(c => { if (Array.isArray(c.ambs)) { c.ambs = ambsLimpa(c.ambs); if (!c.ambs.length) delete c.ambs; } else delete c.ambs; });
   est.custom.forEach(c => { if (!TR.has(c.k)) TR.set(c.k, {k:c.k, nome:c.nome, momento:'Adicionada por você', videos:[c.k], cena:'', custom:1}); });
+  desfazEdicoes(); if (!est.ed || typeof est.ed !== 'object' || Array.isArray(est.ed)) est.ed = {};
+  Object.keys(est.ed).forEach(k => { const e = est.ed[k], n = {}; if (!TR.has(k) || !e || typeof e !== 'object') { delete est.ed[k]; return; }
+    if (typeof e.em === 'string' && (e.em === '' || EMO[e.em])) n.em = e.em; if (typeof e.md === 'string' && ['', 'c', 'p'].includes(e.md)) n.md = e.md;
+    if (typeof e.tema === 'string' && (e.tema === '' || (e.tema.startsWith('t-') && GRP.has(e.tema)))) n.tema = e.tema;
+    if (Object.keys(n).length) est.ed[k] = n; else delete est.ed[k]; });
+  Object.keys(est.ed).forEach(aplicaEd);
   if (!Array.isArray(est.pastas)) { est.pastas = DADOS.presets.map(p => ({id:p.id, nome:p.nome, keys:p.keys.slice()})); salva(); }
   if (est.presetsVer !== DADOS.versao) {   // catálogo novo: completa as pastas pré-configuradas sem apagar o que a pessoa fez
     DADOS.presets.forEach(pr => { const p = est.pastas.find(x => x.id === pr.id); if (p) pr.keys.forEach(k => { if (!p.keys.includes(k)) p.keys.push(k); }); });
@@ -979,6 +1090,7 @@ function ambUi(){
   rapidoUi(); fixasUi(); mediaSessao();
 }
 $('mAmb').onclick = () => ambParar(true);
+$('mLix').onclick = () => { if (atual) lixPergunta(atual.k); };
 function iniciaYT(){
   ytp = new YT.Player('yt', {height:'200', width:'200', playerVars:{playsinline:1, controls:0, disablekb:1, rel:0}, events:{
     onReady: () => { ytPronto = true; ytp.setVolume(est ? est.vol : 70); if (ytPend) { ytPend = false; carrega(musSobe); } },
@@ -998,20 +1110,35 @@ function carrega(sobe){
 }
 
 /* ---------- reprodução ---------- */
-function tocar(ctx, k, semHist, auto){
+function tocar(ctx, k, semHist, auto, sm){
   if (!ytp && !ytPend) carregaYT();
-  if (atual && !semHist) { hist.push({ctx: atual.ctx, k: atual.k}); if (hist.length > 50) hist.shift(); }
+  if (atual && !semHist) { hist.push({ctx: atual.ctx, k: atual.k, sm: !!atual.sm}); if (hist.length > 50) hist.shift(); }
   const ms = transMs(), saindo = !auto && tocando && ytPronto && ms > 0 && est.vol > 0;
   const rc = (ctx === 'busca' || ctx === 'q-c' || ctx === 'q-p') ? ctxDe(k, null) : ctx;
-  atual = {ctx, k}; vi = 0; est.ult = {ctx: rc, k};
+  atual = {ctx, k, sm: !!sm}; vi = 0; est.ult = {ctx: rc, k};
   carregaMus = true; clearTimeout(tCarrega);
   tCarrega = setTimeout(() => { if (carregaMus) { carregaMus = false; aoMudar(); toast('A música está demorando para começar. Se não tocar, confira a conexão ou toque em Tocar (o navegador pode ter bloqueado o som).'); } }, 9000);
   est.recentes = [{ctx: rc, k}].concat(est.recentes.filter(r => r.k !== k)).slice(0, 12);
   salva(); aoMudar();
   if (saindo) rampa('m', ytp.getVolume(), 0, ms / 2, () => carrega(true)); else carrega(true);
 }
+/* Próxima inteligente (cenas): mantém calma/combate, depois emoção, depois tema; só troca de tema se não houver outra faixa do mesmo modo nele. */
+const viva = k => TR.has(k) && !est.lix.includes(k);
+function escolheSmart(t){
+  const rec = new Set(est.recentes.slice(0, 8).map(r => r.k)); rec.add(t.k);
+  const base = DADOS.faixas.filter(x => viva(x.k) && x.k !== t.k && !est.rem.includes(x.k) && !(est.soInstr && x.voc));
+  const mm = base.filter(x => x.md === t.md), A = mm.length ? mm : base, tm = t.tm || [];   // 1º calma/combate
+  const noTema = tm.length ? A.filter(x => (x.tm || []).some(y => tm.includes(y))) : [];
+  const P = noTema.length ? noTema : A;                                                       // 3º só sai da temática se ela não tiver mais nenhuma do mesmo tipo
+  const pick = L => L[Math.floor(Math.random() * L.length)];
+  const novas = P.filter(x => !rec.has(x.k)), pool = novas.length ? novas : P;
+  const emo = pool.filter(x => x.em === t.em);                                                // 2º mesma emoção, dentro do que sobrou
+  return pick(emo.length ? emo : pool).k;
+}
 function proxima(auto){
-  if (!atual) return; const l = lista(atual.ctx); if (!l.length) { pararTudo(); return; }
+  if (!atual) return;
+  if (atual.sm) { const t = TR.get(atual.k); const k = t && escolheSmart(t); if (k) { tocar(ctxDe(k, null), k, false, auto, true); return; } }
+  const l = lista(atual.ctx); if (!l.length) { pararTudo(); return; }
   const i = l.indexOf(atual.k); let k;
   if ((est.aleat || atual.ctx === 'q-c' || atual.ctx === 'q-p') && l.length > 1) { do { k = l[Math.floor(Math.random() * l.length)]; } while (k === atual.k); }
   else { if (auto && est.rep === 'off' && i === l.length - 1) { pararTudo(); return; } k = l[(i + 1) % l.length]; }
@@ -1021,7 +1148,7 @@ function anterior(){
   if (!atual) return;
   let seg = 0; try { seg = ytp.getCurrentTime(); } catch (e) {}
   if (seg > 3 || !hist.length) { if (ytPronto) ytp.seekTo(0, true); return; }
-  const h = hist.pop(); tocar(h.ctx, h.k, true);
+  let h; while ((h = hist.pop()) && !viva(h.k)); if (!h) { if (ytPronto) ytp.seekTo(0, true); return; } tocar(h.ctx, h.k, true, false, h.sm);
 }
 function fim(){ if (est.rep === 'faixa') { ytp.seekTo(0, true); ytp.playVideo(); } else proxima(true); }
 function pararTudo(){ paraRampa('m'); musSobe = false; carregaMus = false; clearTimeout(tCarrega); atual = null; tocando = false; try { if (ytp && ytPronto) { ytp.stopVideo(); ytp.setVolume(est ? est.vol : 70); } } catch (e) {} aoMudar(); }
@@ -1045,7 +1172,8 @@ function tic(){
 function aoMudar(){
   const t = atual && TR.get(atual.k);
   $('npNome').textContent = t ? t.nome : 'Nada tocando';
-  $('npSub').textContent = t ? ctxNome(atual.ctx) : 'Toque no botão de setas cruzadas para uma música aleatória, ou escolha uma lista.';
+  $('npSub').textContent = t ? ctxNome(atual.ctx) : '';
+  $('mLix').disabled = !t;
   $('miniNp').classList.toggle('carregando', !!(t && carregaMus));
   $('mPlay').innerHTML = ic(tocando ? 'pause' : 'play', true);
   $('mPlay').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
@@ -1156,7 +1284,7 @@ function faixaHtml(ctx, k, simples){
   const icone = '<span class="ico" data-on="' + !!on + '">' + icoUm(on) + '</span>';
   let menu = '';
   if (mEng) { const lv = ehPasta(ctx) && ctx !== 'busca' ? lista(ctx) : [], ix = lv.indexOf(k);
-    menu = '<div class="menu">' + (ehPasta(ctx) && ctx !== 'busca' ? '<button type="button" data-a="sobe"' + (ix <= 0 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-up') + 'Subir</button><button type="button" data-a="desce"' + (ix < 0 || ix >= lv.length - 1 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-down') + 'Descer</button><button type="button" class="perigo" data-a="tirarPasta">' + ic('trash-2') + 'Tirar desta pasta</button>' : '<button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button>') + '<button type="button" data-a="fechar">Fechar</button></div>'; }
+    menu = '<div class="menu">' + (ehPasta(ctx) && ctx !== 'busca' ? '<button type="button" data-a="sobe"' + (ix <= 0 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-up') + 'Subir</button><button type="button" data-a="desce"' + (ix < 0 || ix >= lv.length - 1 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-down') + 'Descer</button><button type="button" class="perigo" data-a="tirarPasta">' + ic('trash-2') + 'Tirar desta pasta</button>' : '<button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button>') + '<button type="button" data-a="edita">' + ic('pencil') + 'Editar emoção e tema</button><button type="button" class="perigo" data-a="lixo">' + ic('trash-2') + 'Excluir do catálogo</button><button type="button" data-a="fechar">Fechar</button></div>'; }
   if (mPst) menu = '<div class="menu"><button type="button" data-a="inpasta" data-p="fav" class="' + (est.fav.includes(k) ? 'on' : '') + '" aria-pressed="' + est.fav.includes(k) + '">' + ic(est.fav.includes(k) ? 'check' : 'plus') + 'Favoritas</button>' + est.pastas.map(p => '<button type="button" data-a="inpasta" data-p="' + esc(p.id) + '" class="' + (p.keys.includes(k) ? 'on' : '') + '" aria-pressed="' + p.keys.includes(k) + '">' + esc(p.nome) + '</button>').join('') + '<button type="button" data-a="fechar">Fechar</button></div>';
   return '<li class="faixa' + (on ? ' atual' : '') + '" data-ctx="' + esc(ctx) + '" data-k="' + esc(k) + '">' +
     '<button type="button" class="tocar" data-a="tocar">' + icone + '<span class="t"><b>' + esc(t.nome) + '</b>' + (t.momento || t.aviso ? '<span>' + esc((t.momento || '') + (t.aviso ? (t.momento ? ' ' : '') + '⚠ Não conferida de ouvido: ' + t.aviso : '')) + '</span>' : '') + '</span>' + bdHtml(t) + '</button>' +
@@ -1168,20 +1296,20 @@ const setaIc = () => ic('chevron-down', false, 'seta');
 const rotLista = (ctx, on) => ctx === 'busca' ? (on ? 'Tocar outra dos resultados' : 'Tocar resultados') : (ehPasta(ctx) ? (on ? 'Tocar outra desta pasta' : 'Tocar esta pasta') : (on ? 'Tocar outra desta lista' : 'Tocar esta lista'));
 /* Listas grandes: o corpo de categorias e grupos fechados só é montado quando a pessoa abre (data-lazy). Isso mantém cada redesenho abaixo de ~100 ms mesmo com 300 músicas. */
 function grupoCorpo(g){
-  const l = lista(g.id), tira = g.keys.filter(k => est.rem.includes(k)), tocandoG = atual && atual.ctx === g.id;
+  const l = lista(g.id), tira = g.keys.filter(k => viva(k) && est.rem.includes(k)), tocandoG = atual && atual.ctx === g.id;
   return '<div class="centro"><button type="button" class="play-grande" data-a="lista" data-ctx="' + g.id + '"' + (l.length ? '' : ' disabled') + '>' + ic('play', true) + rotLista(g.id, tocandoG) + '</button></div>' +
-    (l.length ? '<ul class="faixas">' + l.map(k => faixaHtml(g.id, k)).join('') + '</ul>' : '<div class="vazio" style="padding:14px">Nenhuma música visível aqui' + (est.soInstr ? ' (as com voz estão ocultas pelo filtro “Só instrumental”)' : '') + (est.modoG || est.emoF.length ? ' (filtros de combate/emoção ligados)' : '') + '.</div>') +
+    (l.length ? '<ul class="faixas">' + l.map(k => faixaHtml(g.id, k)).join('') + '</ul>' : '<div class="vazio" style="padding:14px">Nenhuma música visível aqui' + '' + (est.modoG || est.emoF.length ? ' (filtros de combate/emoção ligados)' : '') + '.</div>') +
     (tira.length ? '<details class="tiradas"><summary>Tiradas (' + tira.length + ')</summary>' + tira.map(k => '<div class="lin"><span>' + esc(TR.get(k).nome) + '</span><button type="button" data-a="volta" data-k="' + k + '">' + ic('rotate-ccw') + 'Restaurar</button></div>').join('') + '</details>' : '');
 }
 function grupoHtml(g){
   const l = lista(g.id), tocandoG = atual && atual.ctx === g.id, ab = est.abertas.includes(g.id);
   return '<details class="grupo' + (tocandoG ? ' tocando' : '') + '" data-g="' + g.id + '" data-ctx="' + g.id + '" style="--h:' + g.hue + '"' + (ab ? ' open' : '') + '>' +
-    '<summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(g.nome) + '</h3>' + (g.sub ? '<p>' + esc(g.sub) + '</p>' : '') + (g.tags.length ? '<div class="tags">' + g.tags.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div><span class="n">' + l.length + '</span>' + setaIc() + '</summary>' +
+    '<summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(g.nome) + '</h3>' + (g.tags.length ? '<div class="tags">' + g.tags.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div><span class="n">' + l.length + '</span>' + setaIc() + '</summary>' +
     '<div class="corpo"' + (ab ? '>' + grupoCorpo(g) : ' data-lazy="g">') + '</div></details>';
 }
 function catHtml(c){
   const n = c.grupos.reduce((s, g) => s + lista(g.id).length, 0), ab = est.abertas.includes(c.id);
-  return '<details class="cat" data-g="' + c.id + '" style="--h:' + c.hue + '"' + (ab ? ' open' : '') + '><summary><div class="tt"><h2>' + esc(c.nome) + '</h2>' + (c.sub ? '<p>' + esc(c.sub) + '</p>' : '') + '</div><span class="n">' + n + ' músicas</span>' + setaIc() + '</summary><div class="corpo"' + (ab ? '>' + c.grupos.map(grupoHtml).join('') : ' data-lazy="cat">') + '</div></details>';
+  return '<details class="cat" data-g="' + c.id + '" style="--h:' + c.hue + '"' + (ab ? ' open' : '') + '><summary><div class="tt"><h2>' + esc(c.nome) + '</h2>' + '' + '</div><span class="n">' + n + ' músicas</span>' + setaIc() + '</summary><div class="corpo"' + (ab ? '>' + c.grupos.map(grupoHtml).join('') : ' data-lazy="cat">') + '</div></details>';
 }
 function enche(d){
   const c = d.querySelector(':scope > .corpo[data-lazy]'); if (!c || !est) return;
@@ -1199,7 +1327,7 @@ document.addEventListener('click', ev => {
 }, true);
 function desenhaGaveta(){
   const t = atual && TR.get(atual.k), ativos = '<div class="fila ativos" style="margin-top:14px"><h3>Ambientes e loops ativos <span class="chip">' + (CAM.length + FXLOOP.size) + '</span></h3>' + camadasAtivasHtml() + '</div>';
-  if (!t) return '<div class="vazio">Nada tocando ainda. Escolha uma lista e toque.</div>' + ativos;
+  if (!t) return '<div class="vazio">Nada tocando.</div>' + ativos;
   const l = lista(atual.ctx), fav = est.fav.includes(atual.k), h = ctxHue(atual.ctx);
   const b = (a, lab, cls, ex) => '<button type="button" data-a="' + a + '" aria-label="' + lab + '"' + (cls ? ' class="' + cls + '"' : '') + (ex || '') + '>';
   return '<div class="pl"><div class="capa" style="background-image:url(https://i.ytimg.com/vi/' + t.videos[Math.min(vi, t.videos.length - 1)] + '/mqdefault.jpg)"></div>' +
@@ -1215,7 +1343,8 @@ function desenhaGaveta(){
       b('rep', 'Repetir: ' + ({lista:'esta lista', faixa:'só esta música', off:'desligado'})[est.rep], est.rep === 'off' ? '' : 'on') + ic(est.rep === 'faixa' ? 'repeat-1' : 'repeat') + '</button></div>' +
     '<div class="sec"><button type="button" data-a="mudo" aria-label="Silenciar ou voltar o som">' + ic(est.vol ? 'volume-2' : 'volume-x') + '</button><input type="range" id="vol" min="0" max="100" value="' + est.vol + '" style="--p:' + est.vol + '%" aria-label="Volume">' +
       '<button type="button" data-a="fade">' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="parar">' + ic('square', true) + 'Parar</button>' +
-      '<button type="button" data-a="favPl" class="mini' + (fav ? ' on' : '') + '" aria-pressed="' + fav + '" aria-label="Adicionar aos favoritos" title="Adicionar aos favoritos">' + ic(fav ? 'check' : 'plus') + '</button></div></div>' +
+      '<button type="button" data-a="favPl" class="mini' + (fav ? ' on' : '') + '" aria-pressed="' + fav + '" aria-label="Adicionar aos favoritos" title="Adicionar aos favoritos">' + ic(fav ? 'check' : 'plus') + '</button>' +
+      '<button type="button" data-a="edita" data-k="' + esc(atual.k) + '" class="mini" aria-label="Editar emoção e tema" title="Editar emoção e tema">' + ic('pencil') + '</button></div></div>' +
     ativos + '<div class="fila"><h3>Fila: ' + esc(ctxNome(atual.ctx)) + ' (' + l.length + ')</h3><ul class="faixas" style="--h:' + h + '">' + l.map(k => faixaFila(atual.ctx, k)).join('') + '</ul></div></div>';
 }
 function faixaFila(ctx, k){ const t = TR.get(k), on = atual && atual.k === k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr" data-ctx="' + ctx + '" data-k="' + k + '"><button type="button" class="tocar" data-a="tocar"><span class="ico" data-on="' + !!on + '">' + icoUm(on) + '</span><span class="t"><b>' + esc(t.nome) + '</b></span>' + bdHtml(t) + '</button></li>'; }
@@ -1225,7 +1354,7 @@ function resultadoMus(){
   if (q) {
     const l = lista('busca'), MAXB = 50, mostra = buscaTudo ? l : l.slice(0, MAXB), filtros = est.soInstr || est.modoG || est.emoF.length;
     return '<div class="dica">' + l.length + ' resultado(s) para “' + esc(q) + '”.</div>' + (l.length ? '<div class="centro"><button type="button" class="play-grande" style="--h:45" data-a="lista" data-ctx="busca">' + ic('play', true) + rotLista('busca', atual && atual.ctx === 'busca') + '</button></div><ul class="faixas" style="--h:45">' + mostra.map(k => faixaHtml('busca', k)).join('') + '</ul>' + (mostra.length < l.length ? '<div class="centro" style="margin-top:10px"><button type="button" data-a="buscaMais">Mostrar os outros ' + (l.length - mostra.length) + '</button></div>' : '') :
-      '<div class="vazio">Nada encontrado para “' + esc(q) + '”. Tente uma palavra só (taverna, floresta, Satie…).' + (filtros ? '<br>Há filtros ligados' + (est.soInstr ? ' (inclusive “Só instrumental”)' : '') + ' que podem estar escondendo músicas.' : '') + '<div class="acoes" style="justify-content:center"><button type="button" data-a="limpaBusca">Limpar a busca</button>' + (est.modoG || est.emoF.length ? '<button type="button" data-a="limpaFiltros">Limpar filtros de combate e emoção</button>' : '') + '</div></div>');
+      '<div class="vazio">Nada encontrado para “' + esc(q) + '”. ' + (filtros ? '<br>Há filtros ligados' + (est.soInstr ? ' (inclusive “Só instrumental”)' : '') + ' que podem estar escondendo músicas.' : '') + '<div class="acoes" style="justify-content:center"><button type="button" data-a="limpaBusca">Limpar a busca</button>' + (est.modoG || est.emoF.length ? '<button type="button" data-a="limpaFiltros">Limpar filtros de combate e emoção</button>' : '') + '</div></div>');
   }
   const tot = DADOS.vistas[est.visao].reduce((s, c) => s + c.grupos.reduce((t, g) => t + lista(g.id).length, 0), 0);
   if (!tot) return '<div class="vazio">Nenhuma música com esses filtros.' + (est.soInstr ? '<br>“Só instrumental” também está ligado.' : '') + '<div class="acoes" style="justify-content:center"><button type="button" data-a="limpaFiltros">Limpar filtros de combate e emoção</button></div></div>';
@@ -1259,7 +1388,7 @@ function ambListaHtml(){
   if (!ambSoFav) AMB.grupos.forEach(g => { const fx = g.faixas.filter(f => ambCasa(g, f, q)); if (fx.length) h += grupo(g.id, g.nome, g.hue, fx); });
   const cc = busca ? AMB.cc0.filter(c => q.every(w => norm(c.cat + ' ' + c.nome).includes(w))) : AMB.cc0;
   if (!h && (busca || ambSoFav)) h = '<div class="vazio">' + (ambSoFav && !busca ? 'Nenhum ambiente favorito ainda. Toque na estrela de um ambiente.' : 'Nenhum ambiente encontrado para “' + esc(ambBuscaTxt.trim()) + '”.') + '</div>';
-  const cc0 = ambSoFav ? '' : '<details class="tiradas"' + (busca && cc.length ? ' open' : '') + '><summary>Efeitos em seleção: ' + cc.length + (busca ? ' de ' + AMB.cc0.length : '') + ' sons livres (CC0) para baixar depois</summary><p class="dica">Ainda não tocam aqui: são arquivos que serão guardados no site para formar ambientes com sons que aparecem aos poucos. Cada link abre a página do som, com a licença.</p>' +
+  const cc0 = ambSoFav ? '' : '<details class="tiradas"' + (busca && cc.length ? ' open' : '') + '><summary>Efeitos em seleção: ' + cc.length + (busca ? ' de ' + AMB.cc0.length : '') + ' sons livres (CC0) para baixar depois</summary><p class="dica">Ainda não tocam aqui. Cada link abre a página do som, com a licença.</p>' +
     cc.filter(c => /^https:\/\//.test(c.url)).map(c => '<div class="lin"><span>' + esc(c.cat) + ' · ' + esc(c.nome) + '</span><a href="' + esc(c.url) + '" target="_blank" rel="noopener" style="color:var(--latao)">abrir</a></div>').join('') + '</details>';
   return h + cc0;
 }
@@ -1277,8 +1406,8 @@ function mixerInner(){
   }).join('');
   return '<h3>Mixer de ambientes <span class="chip">' + n + ' de ' + MAXC + '</span></h3><div class="mix-topo">' + modo + '</div>' +
     (n ? '<ul class="camadas">' + linhas + '</ul><div class="camada geral"><div class="cam-ic">' + ic('leaf') + '</div><div class="cam-nome"><b>Volume geral</b><span>todas as camadas juntas</span></div><div class="cam-ctl"><span class="sp" aria-hidden="true"></span><input type="range" id="ambvol" min="0" max="100" value="' + est.ambVol + '" style="--p:' + est.ambVol + '%" aria-label="Volume geral dos ambientes"><span class="sp fim" aria-hidden="true"></span></div></div><div class="acoes"><button type="button" data-a="ambParar">' + ic('square', true) + 'Parar todas as camadas</button></div>' :
-      '<p class="dica" style="margin:8px 0 0">Nenhuma camada tocando. Toque num ambiente da lista abaixo; no modo “Somar camada”, cada toque põe mais uma (chuva + taverna + fogo, por exemplo).</p>') +
-    presetsHtml() + '<p class="dica" style="margin:10px 0 0">Até ' + MAXC + ' camadas ao mesmo tempo.</p><details class="tiradas"><summary>Limites do mixer</summary><p class="dica" style="margin:8px 0 0">Cada camada é um vídeo do YouTube a mais, então em celular simples use poucas. O navegador pode pedir um toque na tela para liberar o som. Vídeos ainda não conferidos de ouvido.</p></details>';
+      '<p class="dica" style="margin:8px 0 0">Nenhuma camada tocando.</p>') +
+    presetsHtml() + '';
 }
 function presetsHtml(){
   const n = CAM.length, ms = est.mixers;
@@ -1338,7 +1467,8 @@ function fxPara(){ [...FXLOOP.keys()].forEach(g => fxParaLoop(g)); }
 function fxAplicaVol(){ FXLOOP.forEach(a => { a.volume = Math.min(1, FXVOL / 100 * (+a.dataset.v || 100) / 100); }); }
 function padFxHtml(g){
   const on = FXON.has(g.id), loop = g.tipo === 'ambiente', a = FXLOOP.get(g.id), v = a ? +a.dataset.v : 100;
-  return '<div class="pad-cel solo' + (on ? ' on' : '') + (loop ? ' loop' : '') + '" data-g="' + esc(g.id) + '"><button type="button" class="pad" data-a="fxToca" data-g="' + esc(g.id) + '" title="' + esc(g.nome) + '" aria-pressed="' + on + '" aria-label="' + esc(g.nome + (loop ? ' (loop: toque para ligar e desligar)' : ' (' + g.v.length + (g.v.length > 1 ? ' variações' : ' variação') + ')')) + '"><i class="led" aria-hidden="true"></i>' + ic(iconeSom(g.nome, g.id, g.cat), false, 'pad-ic') + '<b>' + esc(g.nome) + '</b><small>' + (loop ? 'loop' : g.v.length > 1 ? g.v.length + ' variações' : '') + '</small></button>' +
+  return '<div class="pad-cel solo' + (on ? ' on' : '') + (loop ? ' loop' : '') + '" data-g="' + esc(g.id) + '"><button type="button" class="pad" data-a="fxToca" data-g="' + esc(g.id) + '" title="' + esc(g.nome) + '" aria-pressed="' + on + '" aria-label="' + esc(g.nome + (loop ? ' (loop: toque para ligar e desligar)' : ' (' + g.v.length + (g.v.length > 1 ? ' variações' : ' variação') + ')')) + '"><i class="led" aria-hidden="true"></i>' + ic(iconeSom(g.nome, g.id, g.cat), false, 'pad-ic') + '<b>' + esc(g.nome) + '</b><small>' + (loop ? 'loop' : '') + '</small></button>' +
+    '<button type="button" class="fxdel" data-a="padLixo" data-t="fx" data-g="' + esc(g.id) + '" aria-label="Excluir: ' + esc(g.nome) + '" title="Excluir este pad">' + ic('trash-2') + '</button>' +
     '<button type="button" class="fxfav' + (est.fxFav.includes(g.id) ? ' on' : '') + '" data-a="fxFav" data-g="' + esc(g.id) + '" aria-pressed="' + est.fxFav.includes(g.id) + '" aria-label="' + (est.fxFav.includes(g.id) ? 'Tirar da aba Jogar: ' : 'Pôr na aba Jogar: ') + esc(g.nome) + '" title="' + (est.fxFav.includes(g.id) ? 'Tirar da aba Jogar' : 'Pôr na aba Jogar (acesso rápido)') + '">' + ic(est.fxFav.includes(g.id) ? 'check' : 'plus') + '</button>' +
     (loop && on ? '<input type="range" class="fxvol pad-vol" data-g="' + esc(g.id) + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume: ' + esc(g.nome) + '">' : '') + '</div>';
 }
@@ -1346,7 +1476,7 @@ function padsFxGrade(){
   if (!FX) return FXERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os efeitos.</b><span>Verifique a conexão.</span><button type="button" data-a="fxRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando efeitos"><i></i><i></i><i></i></div>';
   const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean);
   const cats = []; FX.grupos.forEach(g => { if (!cats.includes(g.cat)) cats.push(g.cat); });
-  const L = FX.grupos.filter(g => (!fxCat || g.cat === fxCat) && (!q.length || q.every(w => norm(g.cat + ' ' + g.nome).includes(w))));
+  const L = FX.grupos.filter(g => !est.fxLix.includes(g.id) && (!fxCat || g.cat === fxCat) && (!q.length || q.every(w => norm(g.cat + ' ' + g.nome).includes(w))));
   return '<div class="pads-cats" role="group" aria-label="Categoria de efeitos"><button type="button" data-a="fxCat" data-c="" aria-pressed="' + (!fxCat) + '">Todos</button>' + cats.map(c => '<button type="button" data-a="fxCat" data-c="' + esc(c) + '" aria-pressed="' + (fxCat === c) + '">' + esc(c) + '</button>').join('') + '</div>' +
     '<div class="pads fx">' + (L.length ? L.map(padFxHtml).join('') : '<div class="vazio" style="grid-column:1/-1">Nenhum efeito encontrado.</div>') + '</div>';
 }
@@ -1361,11 +1491,12 @@ function padHtml(x, rot){
   return '<div class="' + cls + '"><button type="button" class="pad" data-a="amb" data-k="' + esc(x.k) + '" title="' + esc(x.nome) + '" aria-label="' + esc((rot || x.nome) + ': ' + x.nome) + '" aria-pressed="' + on + '"><i class="led" aria-hidden="true"></i>' + ic(iconeSom(rot, x.nome), false, 'pad-ic') + '<b>' + esc(rot || x.nome) + '</b></button>' +
     (on ? '<input type="range" class="camvol pad-vol" data-i="' + c.i + '" min="0" max="100" value="' + c.vol + '" style="--p:' + c.vol + '%" aria-label="Volume: ' + esc(x.nome) + '">' : '') +
     '<div class="pad-lado"><button type="button" class="mini' + (on && c.mudo ? ' on' : '') + '"' + (on ? ' data-a="camMudo" data-i="' + c.i + '"' : ' disabled') + ' aria-pressed="' + (on && c.mudo) + '" aria-label="Silenciar: ' + esc(x.nome) + '" title="Silenciar">' + ic(on && c.mudo ? 'volume-x' : 'volume-2') + '</button>' +
-    '<button type="button" class="mini' + (fav ? ' on' : '') + '" data-a="ambFav" data-k="' + esc(x.k) + '" aria-pressed="' + fav + '" aria-label="Adicionar aos favoritos: ' + esc(x.nome) + '" title="Adicionar aos favoritos">' + ic(fav ? 'check' : 'plus') + '</button></div></div>';
+    '<button type="button" class="mini' + (fav ? ' on' : '') + '" data-a="ambFav" data-k="' + esc(x.k) + '" aria-pressed="' + fav + '" aria-label="Adicionar aos favoritos: ' + esc(x.nome) + '" title="Adicionar aos favoritos">' + ic(fav ? 'check' : 'plus') + '</button>' +
+    '<button type="button" class="mini" data-a="padLixo" data-t="amb" data-g="' + esc(x.k) + '" aria-label="Excluir: ' + esc(x.nome) + '" title="Excluir este pad">' + ic('trash-2') + '</button></div></div>';
 }
 function padsGrade(){
   const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean), vistos = new Set(), todas = [];
-  AMB.grupos.forEach(g => g.faixas.forEach(f => { if (!vistos.has(f.k)) { vistos.add(f.k); todas.push({f, g, n: g.faixas.indexOf(f) + 1}); } }));
+  AMB.grupos.forEach(g => g.faixas.forEach(f => { if (!vistos.has(f.k) && !est.ambLix.includes(f.k)) { vistos.add(f.k); todas.push({f, g, n: g.faixas.indexOf(f) + 1}); } }));
   const rot = t => t.g.nome.replace(/\s*\/\s*/g, ' / ') + (t.g.faixas.length > 1 ? ' ' + t.n : '');
   let L = todas.filter(t => ambCasa(t.g, t.f, q));
   if (ambSoFav) L = est.ambFav.map(k => L.find(t => t.f.k === k)).filter(Boolean);
@@ -1451,14 +1582,13 @@ function cenasHtml(){
     return '<div class="cena" data-cid="' + esc(c.id) + '"' + (cenaEd === c.id ? '' : ' draggable="true"') + '><button type="button" class="cena-btn" data-a="cena" data-id="' + esc(c.id) + '" aria-pressed="' + cenaAtiva(c) + '">' + (cenaAtiva(c) ? '<em class="tag-on">tocando agora</em>' : '') + '<b>' + esc(c.nome) + '</b><span>' + (t ? ic('music') + ' ' + esc(t.nome) : '') + '</span><span>' + (c.fx && c.fx.length ? ic('wifi-off') + ' ' + esc(c.fx.map(x => fxNome(x.g)).join(', ')) + ' (loop local, offline)' : '') + '</span><span>' + (LA.length ? ic('leaf') + ' ' + esc(LA[0]) + (LA.length > 1 ? ' + ' + (LA.length - 1) + (LA.length > 2 ? ' camadas' : ' camada') : '') : '') + '</span>' + (i < 9 ? '<kbd>tecla ' + (i + 1) + '</kbd>' : '') + '</button><div class="cena-tools">' + tools + '</div></div>';
   }).join('');
   const lk = linkCena ? '<div class="linkbox"><label for="linkCopia" style="width:100%;font-size:.88rem;color:var(--suave)">Link da cena “' + esc(linkCena.nome) + '”' + (linkCena.aviso ? ' (' + esc(linkCena.aviso) + ')' : '') + ':</label><input type="text" id="linkCopia" readonly value="' + esc(linkCena.url) + '" aria-label="Link para compartilhar a cena"><button type="button" data-a="linkCopiar">' + ic('link') + 'Copiar</button><button type="button" data-a="linkFecha">Fechar</button></div>' : '';
-  const cenas = '<div class="card"><h3>Cenas salvas</h3>' + lk + (cs ? '<div class="cenas-grid">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena ainda. Deixe tocando o que você quer (uma música, um ambiente ou os dois), dê um nome e salve. Depois é um toque só para voltar a esse clima.</p>') +
+  const cenas = '<div class="card"><h3>Cenas salvas</h3>' + lk + (cs ? '<div class="cenas-grid">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena salva.</p>') +
     '<form class="campo" id="formCena" autocomplete="off"><input type="text" id="cenaNome" maxlength="40" placeholder="Nome da cena (ex.: Taverna, Chefe final)" aria-label="Nome da nova cena"><button type="submit"' + (algo ? '' : ' disabled') + '>' + ic('plus') + 'Salvar o que está tocando</button></form>' +
-    '<div class="dica" style="margin:8px 0 0">A cena guarda só o que estiver tocando agora (música, as camadas de ambiente com o volume de cada uma, e os volumes gerais). O que não estiver tocando fica como está ao aplicar a cena. Para mudar a ordem, arraste pela alça (⋮⋮) ou use as setas. O alfinete fixa a cena na barra de baixo, para tocar com um toque de qualquer aba.</div></div>';
+    '</div>';
   const tr = '<div class="card"><h3>Transição e temporizador</h3><div class="campo"><label for="transSel">Troca suave:</label><select id="transSel">' + [[0, 'desligada'], [2, 'curta (2 s)'], [4, 'média (4 s)'], [8, 'longa (8 s)']].map(o => '<option value="' + o[0] + '"' + (est.trans === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
-    '<div class="dica" style="margin:6px 0 10px">Ao trocar de música ou de ambiente, o som atual baixa e o novo sobe. É uma descida seguida de subida, não um cruzamento verdadeiro: cada camada tem o seu player do YouTube, mas a troca acontece na mesma camada.</div>' +
     '<div class="campo">' + (tempAte ? '<span>' + ic('timer-reset') + ' Baixando tudo em <b class="tempRest">' + fmt((tempAte - Date.now()) / 1000) + '</b></span><button type="button" data-a="tempCancel">Cancelar</button>' :
       '<label for="tempMin">Temporizador de sono:</label><select id="tempMin">' + [15, 30, 45, 60, 90].map(n => '<option value="' + n + '">' + n + ' minutos</option>').join('') + '</select><button type="button" data-a="tempIni">' + ic('timer-reset') + 'Iniciar</button>') + '</div></div>';
-  const rec = est.recentes.filter(r => TR.has(r.k));
+  const rec = est.recentes.filter(r => viva(r.k));
   const hi = '<div class="card"><h3>Tocadas há pouco</h3>' + (rec.length ? '<ul class="rec">' + rec.map(r => '<li class="faixa" style="grid-template-columns:1fr;--h:' + ctxHue(r.ctx) + '" data-ctx="' + esc(r.ctx) + '" data-k="' + esc(r.k) + '"><button type="button" class="tocar" data-a="tocar"><span class="ico">' + icoUm(false) + '</span><span class="t"><b>' + esc(TR.get(r.k).nome) + '</b><span>' + esc(ctxNome(r.ctx)) + '</span></span></button></li>').join('') + '</ul>' : '<p class="dica" style="margin:0">As músicas que você tocar aparecem aqui, para voltar a elas rápido.</p>') + '</div>';
   const at = [['Espaço', 'tocar ou pausar a música'], ['N / P', 'próxima / anterior'], ['J / L', 'voltar / avançar 10 s'], ['+ / −', 'volume da música'], ['M', 'silenciar a música'], ['A', 'parar todas as camadas de ambiente'], ['C / T', 'música de combate / tranquila na hora'], ['1 a 9', 'aplicar a cena de mesmo número'], ['?', 'mostrar esta lista']];
   const atalhos = '<details class="tiradas"><summary>Atalhos de teclado</summary><dl class="atalhos">' + at.map(x => '<dt><kbd>' + x[0] + '</kbd></dt><dd style="margin:0">' + x[1] + '</dd>').join('') + '</dl></details>';
@@ -1483,8 +1613,8 @@ function aplicaObj(c){
   if (typeof c.vol === 'number') est.vol = Math.max(0, Math.min(100, c.vol)); if (typeof c.ambVol === 'number') est.ambVol = Math.max(0, Math.min(100, c.ambVol));
   const aviso = [];
   if (c.k) {
-    if (!TR.has(c.k)) aviso.push('uma música da cena não existe mais');
-    else { const cx = ctxDe(c.k, c.ctx); if (atual && atual.k === c.k) { if (ytPronto) { ytp.setVolume(est.vol); if (!tocando) ytp.playVideo(); } } else tocar(cx, c.k); }
+    if (!viva(c.k)) aviso.push('uma música da cena não existe mais ou está na lixeira');
+    else { const cx = ctxDe(c.k, c.ctx); if (atual && atual.k === c.k) { if (ytPronto) { ytp.setVolume(est.vol); if (!tocando) ytp.playVideo(); } } else tocar(cx, c.k, false, false, !ehPasta(cx)); }
   } else if (ytPronto && tocando) { try { ytp.setVolume(est.vol); } catch (e) {} }
   const L = camadasDe(c);
   if (L.length) {
@@ -1566,7 +1696,7 @@ function prontasHtml(){
     const t = TR.get(p.k), f = AMB && ambFaixa(p.amb), nx = (p.extra || []).filter(x => AMB && ambFaixa(x[0])).length, tem = est.cenas.some(c => c.pre === p.id);
     return '<div class="pronta"><div class="t"><b>' + esc(p.nome) + '</b><span>' + (t ? esc(t.nome) : '') + '</span><span>' + (f ? esc(f.nome) + (nx ? ' + ' + nx + (nx > 1 ? ' camadas' : ' camada') : '') : '') + '</span></div>' + '<div class="acoes" style="margin:0;flex:none">' + '<button type="button" data-a="preTocar" data-id="' + p.id + '">' + ic('play', true) + 'Tocar</button>' + (tem ? '<span class="chip">adicionada</span>' : '<button type="button" data-a="preAdd" data-id="' + p.id + '">' + ic('plus') + 'Adicionar</button>') + '</div></div>';
   }).join('');
-  return '<details class="tiradas card' + (est.cenas.length ? '' : ' destaque') + '" data-g="pre-cenas"' + (ab ? ' open' : '') + '><summary><b>Cenas prontas medievais</b> (' + PRONTAS.length + ')</summary><p class="dica" style="margin:8px 0">' + (est.cenas.length ? 'Pontos de partida: música e ambiente (com uma camada extra, como chuva ou vento) já escolhidos do catálogo. Depois de adicionar você pode renomear e trocar a ordem.' : 'Você ainda não tem cenas. Comece por estas: música e ambiente já escolhidos do catálogo, prontos para tocar com um toque.') + ' Foram escolhidas pelo nome e pelo clima, sem ouvir: se alguma não combinar, salve a sua por cima.</p>' + rows +
+  return '<details class="tiradas card' + (est.cenas.length ? '' : ' destaque') + '" data-g="pre-cenas"' + (ab ? ' open' : '') + '><summary><b>Cenas prontas medievais</b> (' + PRONTAS.length + ')</summary><p class="dica" style="margin:8px 0">Escolhidas pelo nome e pelo clima, sem ouvir. Se alguma não combinar, salve a sua por cima.</p>' + rows +
     '<div class="acoes"><button type="button" data-a="preTodas">' + ic('plus') + 'Adicionar todas</button></div></details>';
 }
 /* backup em JSON: gera e importa (mescla, nunca apaga o que você já tem) */
@@ -1619,7 +1749,7 @@ function backupImporta(texto){
   if (r.cenas || r.pastas || r.faixas || r.custom || r.mixers) { salva(); desenha(); }
   return r;
 }
-const backupHtml = () => '<div class="card"><h3>Backup das cenas e pastas</h3><p class="dica" style="margin:0 0 8px">Baixe um arquivo com suas cenas, pastas, favoritas e músicas adicionadas por link. Ao importar, o que está no arquivo é somado ao que você já tem; nada é apagado. O perfil já guarda tudo no banco, então isto serve de cópia de segurança ou para levar para outro perfil.</p><div class="acoes" style="margin-top:0"><button type="button" data-a="bkExp">' + ic('download') + 'Baixar backup (JSON)</button><button type="button" data-a="bkImp">' + ic('upload') + 'Importar backup</button></div></div>';
+const backupHtml = () => '<div class="card"><h3>Backup das cenas e pastas</h3><div class="acoes" style="margin-top:0"><button type="button" data-a="bkExp">' + ic('download') + 'Baixar backup (JSON)</button><button type="button" data-a="bkImp">' + ic('upload') + 'Importar backup</button></div></div>';
 /* link de compartilhamento: só letras, números e hífens no hash.
    Os IDs do YouTube têm "_" e "-", então cada ID (66 bits) vai em base 62. Formato 1: #cena-1-<música|x>-<ambiente|x>-<vol>-<volamb>-<nome em hex|x>. Formato 2 (várias camadas): #cena-2-<música|x>-<vol>-<volamb>-<nome em hex|x>(-<ambiente>-<[m]vol da camada>){1,4} */
 const B64A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', B62A = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
@@ -1706,10 +1836,7 @@ function setVol(v){
   est.vol = Math.max(0, Math.min(100, Math.round(v))); if (ytPronto && !RAMPA.m) ytp.setVolume(est.vol); salva();
   ['vol', 'cvol'].forEach(i => { const e = $(i); if (e) { e.value = est.vol; e.style.setProperty('--p', est.vol + '%'); } });
 }
-function onbHtml(){
-  if (est.dicaOk || est.cenas.length || est.recentes.length) return '';
-  return '<div class="onb"><p><b>Primeira vez por aqui?</b> Toque no botão de <b>música aleatória</b> (setas cruzadas), na barra de baixo, para ouvir algo de combate ou de calma na hora. Para um clima completo (música + ambiente), abra a aba <b>Cenas</b>: já tem taverna, estrada, masmorra e outras prontas. Fixe suas cenas favoritas na barra com o alfinete.</p><div class="acoes"><button type="button" data-a="irCenas">Ver cenas prontas</button><button type="button" data-a="onbOk">Entendi</button></div></div>';
-}
+function onbHtml(){ return ''; }
 
 function jogoHtml(){
   fxCarrega();
@@ -1722,11 +1849,11 @@ function jogoHtml(){
     const T = c.k && TR.get(c.k), LA = nomesAmb(camadasValidas(c)), fxn = (c.fx || []).map(x => fxNome(x.g)), det = [T ? T.nome : '', ...LA.slice(0, 1), ...fxn.slice(0, 1)].filter(Boolean).join(' · ');
     return '<button type="button" class="j-cena" data-a="cena" data-id="' + esc(c.id) + '" aria-pressed="' + cenaAtiva(c) + '">' + '<b>' + (c.fv ? ic('pin', true) + ' ' : '') + esc(c.nome) + '</b><span>' + esc(det) + '</span></button>';
   }).join('');
-  const cenas = '<section class="card" aria-label="Cenas"><h3>Cenas</h3>' + (cs ? '<div class="j-cenas">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena salva ainda. Monte um clima (música + ambientes + efeitos em loop), salve na aba Cenas e ele aparece aqui como botão.</p>') +
+  const cenas = '<section class="card" aria-label="Cenas"><h3>Cenas</h3>' + (cs ? '<div class="j-cenas">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena salva.</p>') +
     '<div class="j-acoes"><button type="button" data-a="irCenas">' + ic('s-layers') + 'Gerenciar cenas</button></div></section>';
-  const fxF = FX ? est.fxFav.map(id => FXG.get(id)).filter(Boolean) : [];
+  const fxF = FX ? est.fxFav.map(id => FXG.get(id)).filter(g => g && !est.fxLix.includes(g.id)) : [];
   const efeitos = '<section class="card" aria-label="Efeitos rápidos"><h3>Efeitos rápidos</h3>' + (!FX ? (FXERRO ? '<p class="dica" style="margin:0">Não consegui carregar os efeitos. Verifique a conexão.</p>' : '<div class="esq" role="status" aria-label="Carregando efeitos"><i></i><i></i><i></i></div>') :
-    fxF.length ? '<div class="pads fx" style="--pad-min:150px">' + fxF.map(padFxHtml).join('') + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhum efeito aqui ainda. Na aba Pads, toque no “+” do canto de um efeito (espada, porta, trovão…) para ele aparecer aqui.</p>') +
+    fxF.length ? '<div class="pads fx" style="--pad-min:150px">' + fxF.map(padFxHtml).join('') + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhum efeito aqui. Use o + de um pad na aba Pads.</p>') +
     '<div class="j-acoes"><button type="button" data-a="irPads">' + ic('s-grid') + 'Abrir Pads</button></div></section>';
   const ativos = '<section class="card ativos" aria-label="Sons ativos"><h3>Sons ativos <span class="chip">' + (CAM.length + FXLOOP.size) + ' em loop</span></h3>' + camadasAtivasHtml() +
     '<div class="vols" style="margin-top:12px">' + vol('cvol', est.vol ? 'volume-2' : 'volume-x', 'Música', est.vol) + vol('cambvol', 'leaf', 'Ambientes', est.ambVol) + vol('fxvolG', 'volume-2', 'Efeitos', FXVOL) + '</div>' +
@@ -1745,7 +1872,7 @@ function desenha2(){
         chips = '<div class="chips" id="chips"><div class="seg modo" role="group" aria-label="Combate ou tranquila">' + [['', 'Todas', 'filter'], ['c', 'Combate', 'swords'], ['p', 'Tranquilas', 'leaf']].map(m => '<button type="button" data-modog="' + m[0] + '" aria-pressed="false">' + ic(m[2]) + m[1] + '</button>').join('') + '</div>' + Object.keys(EMO).map(k => '<button type="button" class="ce" data-emo="' + k + '" style="--he:' + EMO[k][1] + '" aria-pressed="false"><i></i>' + EMO[k][0] + '</button>').join('') + '</div>';
       p.innerHTML = '<div id="onb"></div>' + (CFG.filtroRec
         ? '<div class="barra">' + campo + rec + '</div><details class="filtros" id="detFiltros"' + (filtrosAb ? ' open' : '') + '><summary>' + ic('filter') + '<b>Filtros</b><span class="n" id="nFiltros"></span>' + setaIc() + '</summary><div class="barra">' + segV + instr + '</div>' + chips + '</details>'
-        : '<div class="barra">' + segV + campo + instr + rec + '</div>' + chips) + '<div class="dica" id="dicaInstr"></div><div id="res"></div>';
+        : '<div class="barra">' + segV + campo + instr + rec + '</div>' + chips) + '<div id="res"></div>';
     }
     $('onb').innerHTML = onbHtml();
     p.querySelectorAll('[data-visao]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.visao === est.visao)));
@@ -1753,8 +1880,6 @@ function desenha2(){
     const nf = $('nFiltros'); if (nf) { const n = (est.soInstr ? 1 : 0) + (est.modoG ? 1 : 0) + est.emoF.length; nf.textContent = n ? n + (n > 1 ? ' ligados' : ' ligado') : 'nenhum'; }
     p.querySelectorAll('[data-modog]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modog === est.modoG)));
     p.querySelectorAll('[data-emo]').forEach(b => b.setAttribute('aria-pressed', String(est.emoF.includes(b.dataset.emo))));
-    const ocultas = DADOS.faixas.filter(t => t.voc).length;
-    $('dicaInstr').textContent = est.soInstr ? ocultas + ' músicas com voz ou coral estão ocultas. Desligue “Só instrumental” para vê-las (óperas e corais entram aí).' : 'Mostrando também as músicas com voz.';
     $('res').innerHTML = resultadoMus();
   } else if (aba === 'jogo') {
     p.dataset.aba = 'jogo'; p.innerHTML = jogoHtml();
@@ -1801,6 +1926,8 @@ document.addEventListener('input', ev => {
   else if (t.id === 'ambvol' || t.id === 'cambvol') { est.ambVol = +t.value; t.style.setProperty('--p', t.value + '%'); CAM.forEach(aplicaVolCam); salva(); const o = $(t.id === 'ambvol' ? 'cambvol' : 'ambvol'); if (o) { o.value = est.ambVol; o.style.setProperty('--p', est.ambVol + '%'); } }
   else if (t.classList && t.classList.contains('camvol')) { const c = camDe(+t.dataset.i); if (c) { c.vol = +t.value; t.style.setProperty('--p', t.value + '%'); aplicaVolCam(c); } }
   else if (t.id === 'cfgVolSom') { CFG.volSom = +t.value; t.style.setProperty('--p', t.value + '%'); cfgSalva(); clearTimeout(cfgVolT); cfgVolT = setTimeout(() => { if (CFG.som) somUi('clique', true); }, 120); }
+  else if (t.dataset && t.dataset.fa) { const key = t.dataset.key, a = ajDe(key), v = +t.value; a[t.dataset.fa] = v; CFG.fundoAj[key] = a; t.style.setProperty('--p', ((v - t.min) / (t.max - t.min) * 100) + '%'); cfgSalva();
+    const pv = document.querySelector('[data-prev="' + key + '"]'); if (pv) aplicaAj(pv, a); fundoUi(); }
   else if (t.id === 'ambBusca') { ambBuscaTxt = t.value; $('ambRes').innerHTML = aba === 'pads' ? padsConteudo() : ambListaHtml(); }
   else if (t.id === 'fxvolG') { FXVOL = +t.value; t.style.setProperty('--p', t.value + '%'); try { localStorage.setItem('musicrpg-fxvol', String(FXVOL)); } catch (e) {} fxAplicaVol(); }
   else if (t.classList && t.classList.contains('fxvol')) { const a = FXLOOP.get(t.dataset.g); if (a) { a.dataset.v = t.value; t.style.setProperty('--p', t.value + '%'); fxAplicaVol(); } }
@@ -1814,6 +1941,8 @@ document.addEventListener('change', async ev => {
     catch (e) { toast('Não consegui importar: ' + (e.message || 'arquivo inválido') + '.'); }
     return;
   }
+  if (ev.target.id === 'fundoObra') { fundoObra = ev.target.value; fundoEdAberto = true; redesenha(); return; }
+  if (ev.target.id === 'fundoFile') { const f = ev.target.files && ev.target.files[0], key = ev.target.dataset.key; ev.target.value = ''; if (f && key) fundoEscolhe(key, f); return; }
   if (ev.target.id === 'transSel') { est.trans = +ev.target.value; salva(); } if (ev.target.id === 'seek') { if (ytPronto) ytp.seekTo(+ev.target.value, true); delete ev.target.dataset.arrasta; }
 });
 function ytId(u){ const m = String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || String(u).trim().match(/^([\w-]{11})$/); return m ? m[1] : null; }
@@ -1866,6 +1995,19 @@ function clique(ev){
   else if (a === 'tirarPasta') {
     const arr = ctx === 'fav' ? est.fav : (pastaDe(ctx) || {keys: []}).keys, i = arr.indexOf(k); if (i >= 0) arr.splice(i, 1); aberto = ''; salva(); desenha(); aoMudar();
   }
+  else if (a === 'fundoArq') { const fi = $('fundoFile'); if (fi) { fi.dataset.key = b.dataset.key; fundoEdAberto = true; fi.click(); } }
+  else if (a === 'fundoDel') fundoRemove(b.dataset.key);
+  else if (a === 'fundoRes') { delete CFG.fundoAj[b.dataset.key]; cfgSalva(); fundoUi(); redesenha(); }
+  else if (a === 'lixo') { aberto = ''; lixPergunta(k); }
+  else if (a === 'edita') { aberto = ''; edAbre(k); }
+  else if (a === 'modalNao') modalFecha();
+  else if (a === 'lixoSim') lixSim(k);
+  else if (a === 'edSalva') edSalva(k);
+  else if (a === 'edRest') edRest(k);
+  else if (a === 'lixVolta') { est.lix = est.lix.filter(x => x !== k); salva(); toast('Restaurada: ' + (TR.get(k) ? TR.get(k).nome : '')); desenha(); }
+  else if (a === 'padLixo') padPergunta(b.dataset.t, b.dataset.g);
+  else if (a === 'padLixoSim') padLixoSim(b.dataset.t, b.dataset.g);
+  else if (a === 'padVolta') { const L = b.dataset.t === 'fx' ? 'fxLix' : 'ambLix'; est[L] = est[L].filter(x => x !== b.dataset.g); salva(); desenha(); }
   else if (a === 'volta') { est.rem = est.rem.filter(x => x !== k); salva(); desenha(); }
   else if (a === 'renomear') { const p = pastaDe(b.dataset.p), inp = document.querySelector('input[data-nome="' + b.dataset.p + '"]'); if (p && inp && inp.value.trim()) { p.nome = inp.value.trim(); salva(); desenha(); aoMudar(); } }
   else if (a === 'excluirPasta') { if (confirma !== b.dataset.p) { confirma = b.dataset.p; desenha(); } else { delete est.imgs[b.dataset.p]; est.pastas = est.pastas.filter(p => p.id !== b.dataset.p); est.abertas = est.abertas.filter(x => x !== b.dataset.p); confirma = ''; if (atual && atual.ctx === b.dataset.p) pararTudo(); salva(); desenha(); } }
@@ -1925,15 +2067,16 @@ function clique(ev){
   else if (a === 'fade') baixaAosPoucos();
   else if (a === 'parar') pararSuave();
 }
-document.addEventListener('click', ev => { if (ev.target.closest('#painel, #gaveta, #fixas, #euAv')) clique(ev); });
+document.addEventListener('click', ev => { if (ev.target.id === 'modal') { modalFecha(); return; } if (ev.target.closest('#painel, #gaveta, #fixas, #euAv, #modal')) clique(ev); });
 
 
 /* ---------- configurações: temas, sons da interface (sintetizados, sem arquivos) e resposta ao clique ---------- */
 const TEMAS = [['floresta', 'Floresta', 'Verde escuro e latão'], ['pergaminho', 'Pergaminho', 'Claro, tom de papel'], ['aurora', 'Aurora', 'Claro, verde suave'], ['masmorra', 'Masmorra', 'Pedra e vermelho'], ['arcana', 'Arcana', 'Roxo e violeta'], ['gelo', 'Gelo', 'Azul nórdico'], ['brasa', 'Brasa', 'Forja e laranja'], ['contraste', 'Alto contraste', 'Preto e amarelo'], ['dracula', 'Dracula', 'Roxo e rosa, clássico'], ['nord', 'Nord', 'Azul gelo e cinza'], ['solarizado', 'Solarized escuro', 'Petróleo e amarelo'], ['solarizadoclaro', 'Solarized claro', 'Creme e azul'], ['gruvbox', 'Gruvbox escuro', 'Retrô, marrom e âmbar'], ['gruvboxclaro', 'Gruvbox claro', 'Retrô, papel e laranja'], ['mocha', 'Catppuccin Mocha', 'Pastel escuro, malva'], ['latte', 'Catppuccin Latte', 'Pastel claro, malva'], ['tokyo', 'Tokyo Night', 'Noite urbana, azul'], ['rosepine', 'Rosé Pine', 'Ameixa, rosa e ouro'], ['monokai', 'Monokai', 'Editor clássico, neon'], ['onedark', 'One Dark', 'Editor Atom, azul'], ['everforest', 'Everforest', 'Floresta suave, verde']];
 const ESTILOS_SOM = {suave: ['Suave', 'sine', 520], madeira: ['Madeira', 'triangle', 260], cristal: ['Cristal', 'sine', 1040], retro: ['Retrô', 'square', 440]};
-const CFG0 = {tema: 'floresta', som: true, volSom: 40, estilo: 'suave', ondas: true, larg: '', dens: '', filtroRec: false, fundos: true, fundoInt: 'media'};
+const CFG0 = {tema: 'floresta', som: true, volSom: 40, estilo: 'suave', ondas: true, larg: '', dens: '', filtroRec: false, fundos: true, fundoInt: 'media', fundoAj: {}};
 let CFG = Object.assign({}, CFG0); let filtrosAb = false;
 try { Object.assign(CFG, JSON.parse(localStorage.getItem('musicrpg-cfg') || '{}')); } catch (e) {}
+if (!CFG.fundoAj || typeof CFG.fundoAj !== 'object' || Array.isArray(CFG.fundoAj)) CFG.fundoAj = {};
 if (!TEMAS.some(t => t[0] === CFG.tema)) CFG.tema = 'floresta';
 if (!ESTILOS_SOM[CFG.estilo]) CFG.estilo = 'suave';
 function cfgSalva(){ try { localStorage.setItem('musicrpg-cfg', JSON.stringify(CFG)); } catch (e) {} }
@@ -1947,30 +2090,73 @@ let FUNDOS = null, fundoK = '', fundoTrocas = 0;
 const INT_FUNDO = {suave: .18, media: .3, forte: .48};
 function fundoUrl(f){ return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f.arq.replace(/ /g, '_')) + '?width=1280'; }
 function fundoPagina(f){ return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.arq.replace(/ /g, '_')); }
-function fundoDaFaixa(t){
-  if (!FUNDOS || !t || !t.tm || CFG.fundos === false) return null;
-  const e = t.tm.map(x => FUNDOS.fundos[x]).find(Boolean); return e ? e[t.md === 'c' ? 'c' : 'p'] : null;
+const FIDB = {abre: () => new Promise((ok, no) => { try { const r = indexedDB.open('musicrpg-fundos', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } })};
+const idbOp = (modo, fn) => FIDB.abre().then(db => new Promise((ok, no) => { const tx = db.transaction('f', modo), st = tx.objectStore('f'), r = fn(st); tx.oncomplete = () => ok(r && r.result); tx.onerror = () => no(tx.error); }));
+const MEUS = new Map();   // 'obra:p|c' -> {url, blob}: imagens que a pessoa escolheu (ficam só neste aparelho)
+function meusCarrega(){
+  FIDB.abre().then(db => { const st = db.transaction('f').objectStore('f'), rk = st.getAllKeys(), rv = st.getAll();
+    rv.onsuccess = () => { rk.result.forEach((k, i) => { if (rv.result[i] instanceof Blob) MEUS.set(k, {url: URL.createObjectURL(rv.result[i]), blob: rv.result[i]}); }); fundoK = null; fundoUi(); if (aba === 'cfg') redesenha(); }; }).catch(() => {});
 }
+const ajDe = key => { const a = (CFG.fundoAj && CFG.fundoAj[key]) || {}, n = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; return {x: n(a.x, 50, 0, 100), y: n(a.y, 50, 0, 100), z: n(a.z, 100, 100, 300)}; };
+const ajEstilo = a => 'background-position:' + a.x + '% ' + a.y + '%;transform-origin:' + a.x + '% ' + a.y + '%;transform:scale(' + (a.z / 100) + ')';
+function fundoDe(t){
+  if (!FUNDOS || !t || !t.tm || CFG.fundos === false) return null;
+  const id = t.tm.find(x => FUNDOS.fundos[x]); if (!id) return null; const m = t.md === 'c' ? 'c' : 'p';
+  return {id, m, key: id + ':' + m, f: FUNDOS.fundos[id][m]};
+}
+const fundoSrc = d => { const o = MEUS.get(d.key); return o ? o.url : fundoUrl(d.f); };
+function aplicaAj(el, a){ el.style.backgroundPosition = a.x + '% ' + a.y + '%'; el.style.transformOrigin = a.x + '% ' + a.y + '%'; el.style.transform = 'scale(' + (a.z / 100) + ')'; }
 function fundoUi(){
-  const box = $('fundoImg'); if (!box) return; const t = atual && TR.get(atual.k), f = fundoDaFaixa(t), h = document.documentElement;
+  const box = $('fundoImg'); if (!box) return; const t = atual && TR.get(atual.k), d = fundoDe(t), h = document.documentElement;
   box.style.setProperty('--fundoOp', INT_FUNDO[CFG.fundoInt] || .3);
-  const camadas = box.querySelectorAll('i'), url = f ? fundoUrl(f) : '';
-  if (url === fundoK) return; fundoK = url;
-  if (!f) { camadas.forEach(c => c.classList.remove('on')); h.classList.remove('tem-fundo'); return; }
-  const img = new Image(), meu = ++fundoTrocas;
-  img.onload = () => { if (meu !== fundoTrocas) return; const n = fundoTrocas % 2, nova = camadas[n], velha = camadas[1 - n]; nova.style.backgroundImage = 'url("' + url + '")'; h.classList.add('tem-fundo'); nova.classList.add('on'); velha.classList.remove('on'); };
+  const camadas = box.querySelectorAll('i'), url = d ? fundoSrc(d) : '';
+  if (url === fundoK) { const on = box.querySelector('i.on'); if (on && d) aplicaAj(on, ajDe(d.key)); return; }
+  fundoK = url;
+  if (!d) { camadas.forEach(c => c.classList.remove('on')); h.classList.remove('tem-fundo'); return; }
+  const img = new Image(), meu = ++fundoTrocas, aj = ajDe(d.key);
+  img.onload = () => { if (meu !== fundoTrocas) return; const n = fundoTrocas % 2, nova = camadas[n], velha = camadas[1 - n]; nova.style.backgroundImage = 'url("' + url + '")'; aplicaAj(nova, aj); h.classList.add('tem-fundo'); nova.classList.add('on'); velha.classList.remove('on'); };
   img.onerror = () => { if (meu !== fundoTrocas) return; fundoK = ''; camadas.forEach(c => c.classList.remove('on')); h.classList.remove('tem-fundo'); };
   img.src = url;
 }
+async function fundoEscolhe(key, file){
+  if (!file || !/^image\//.test(file.type)) { toast('Escolha um arquivo de imagem (JPG, PNG ou WebP).'); return; }
+  if (file.size > 25e6) { toast('Imagem grande demais (máximo 25 MB).'); return; }
+  try {
+    const bmp = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(bmp.width * k)); cv.height = Math.max(1, Math.round(bmp.height * k)); cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .86)); if (!blob) throw new Error('falha ao converter');
+    await idbOp('readwrite', st => st.put(blob, key));
+    const ant = MEUS.get(key); if (ant) URL.revokeObjectURL(ant.url);
+    MEUS.set(key, {url: URL.createObjectURL(blob), blob}); fundoK = null; fundoUi(); redesenha(); toast('Imagem salva neste aparelho.');
+  } catch (e) { toast('Não consegui usar esta imagem.'); }
+}
+async function fundoRemove(key){
+  try { await idbOp('readwrite', st => st.delete(key)); } catch (e) {}
+  const ant = MEUS.get(key); if (ant) URL.revokeObjectURL(ant.url); MEUS.delete(key); fundoK = null; fundoUi(); redesenha();
+}
+let fundoObra = '', fundoEdAberto = false;
+function fundoPainel(id, m){
+  const key = id + ':' + m, f = FUNDOS.fundos[id][m], a = ajDe(key), meu = MEUS.has(key), url = fundoSrc({key, f}), prop = Math.max(.45, Math.min(2.2, innerWidth / Math.max(1, innerHeight)));
+  const sl = (c, rot, mn, mx, v) => '<label class="fa-l"><span>' + rot + '</span><input type="range" data-fa="' + c + '" data-key="' + key + '" min="' + mn + '" max="' + mx + '" value="' + v + '" style="--p:' + ((v - mn) / (mx - mn) * 100) + '%" aria-label="' + rot + ' (' + (m === 'c' ? 'combate' : 'calma') + ')"></label>';
+  return '<div class="fa"><h4 class="gt">' + (m === 'c' ? 'Combate' : 'Calma') + '</h4>' +
+    '<div class="fa-prev" style="aspect-ratio:' + prop.toFixed(3) + '" aria-hidden="true"><i data-prev="' + key + '" style="background-image:url(&quot;' + esc(url) + '&quot;);' + ajEstilo(a) + '"></i></div>' +
+    sl('x', 'Horizontal', 0, 100, a.x) + sl('y', 'Vertical', 0, 100, a.y) + sl('z', 'Zoom', 100, 300, a.z) +
+    '<div class="acoes" style="margin:8px 0 0"><button type="button" data-a="fundoArq" data-key="' + key + '">' + ic('image') + (meu ? 'Trocar imagem' : 'Usar minha imagem') + '</button>' +
+    (meu ? '<button type="button" data-a="fundoDel" data-key="' + key + '">' + ic('trash-2') + 'Voltar à padrão</button>' : '') + '<button type="button" data-a="fundoRes" data-key="' + key + '">' + ic('rotate-ccw') + 'Centralizar</button></div></div>';
+}
+meusCarrega();
 fetch('catalogo/fundos.json?v=1', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { FUNDOS = d; fundoUi(); }).catch(() => {});
 function fundosHtml(){
   const f = FUNDOS && FUNDOS.fundos, seg = (v, r) => '<button type="button" data-a="cfgOpc" data-c="fundoInt" data-v="' + v + '" aria-pressed="' + (CFG.fundoInt === v) + '">' + r + '</button>';
-  let cred = '';
+  let cred = '', editor = '';
+  if (f) { const ids = Object.keys(f); if (!f[fundoObra]) fundoObra = ids[0];
+    editor = '<details class="tiradas"' + (fundoEdAberto ? ' open' : '') + ' data-fed><summary>Trocar a imagem e ajustar o corte</summary><div class="linha-c"><label for="fundoObra">Obra</label><select id="fundoObra">' + ids.map(i => '<option value="' + i + '"' + (i === fundoObra ? ' selected' : '') + '>' + esc((GRP.get('t-' + i) || {nome: i}).nome) + '</option>').join('') + '</select></div>' +
+      '<div class="fa-duo">' + fundoPainel(fundoObra, 'p') + fundoPainel(fundoObra, 'c') + '</div><input type="file" id="fundoFile" accept="image/*" hidden aria-label="Escolher imagem de fundo"></details>'; }
   if (f) { const vis = new Map(); Object.keys(f).forEach(k => ['p', 'c'].forEach(m => { const x = f[k][m]; if (!vis.has(x.arq)) vis.set(x.arq, x); }));
     cred = '<details class="tiradas"><summary>Créditos das imagens (domínio público)</summary><div class="dica" style="margin:8px 0 0">' + [...vis.values()].map(x => '<div class="lin"><span>' + esc(x.autor) + ' — ' + esc(x.titulo) + '</span><a href="' + fundoPagina(x) + '" target="_blank" rel="noopener">Commons</a></div>').join('') + '</div></details>'; }
-  return '<section class="card"><h3>Fundo das músicas</h3><p class="sub">Cada obra (anime) tem duas imagens de fundo: uma para as faixas calmas e outra para as de combate. São pinturas e gravuras de domínio público, não arte oficial dos animes. As imagens vêm da internet; sem rede, o fundo simplesmente não aparece.</p>' +
+  return '<section class="card"><h3>Fundo das músicas</h3><p class="sub">Uma imagem para calma e outra para combate, por obra. As padrão são obras de domínio público.</p>' +
     '<div class="sw"><div><b>Mostrar fundo</b><span>Troca a imagem conforme a música que está tocando.</span></div><button type="button" class="tog" role="switch" data-a="cfgTog" data-k="fundos" aria-checked="' + (CFG.fundos !== false) + '" aria-label="Mostrar fundo"></button></div>' +
-    '<div class="linha-c"><label>Intensidade</label><div class="seg" role="group" aria-label="Intensidade do fundo">' + seg('suave', 'Suave') + seg('media', 'Média') + seg('forte', 'Forte') + '</div></div>' + cred + '</section>';
+    '<div class="linha-c"><label>Intensidade</label><div class="seg" role="group" aria-label="Intensidade do fundo">' + seg('suave', 'Suave') + seg('media', 'Média') + seg('forte', 'Forte') + '</div></div>' + editor + cred + '</section>';
 }
 let AC = null, ultSom = 0;
 function acx(){ if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume().catch(() => {}); return AC; }
@@ -2085,7 +2271,7 @@ async function offApaga(){ try { await caches.delete(FXC); } catch (e) {} OFF.n 
 function offHtml(){
   const tot = fxArquivos().length || 339, cenasFx = [...new Set(est.cenas.flatMap(c => (c.fx || []).map(x => x.g)))];
   const sw = OFF.sw === 'ativo' ? 'O site está guardado: abre mesmo sem internet.' : OFF.sw === 'sem' ? 'Este navegador ou endereço não permite o modo offline.' : 'Preparando o modo offline…';
-  return '<section class="card larga"><h3>Modo offline</h3><p class="sub">Funciona sem internet: o site, os catálogos, os efeitos e os loops de ambiente locais (aba Pads). <b>Não funciona sem internet:</b> músicas e ambientes do YouTube. Fica guardado só neste aparelho.</p>' +
+  return '<section class="card larga"><h3>Modo offline</h3><p class="sub">Sem internet funcionam o site, os catálogos e os efeitos locais. Músicas e ambientes do YouTube precisam de rede.</p>' +
     '<div class="linha-c"><label>' + ic(navigator.onLine ? 'wifi' : 'wifi-off') + ' Conexão</label><span>' + (navigator.onLine ? 'Online' : 'Sem internet agora') + '</span></div>' +
     '<div class="linha-c"><label>Site</label><span>' + sw + '</span></div>' +
     '<div class="linha-c"><label>Efeitos guardados</label><span><b>' + OFF.n + '</b> de ' + tot + ' arquivos (cerca de 19 MB no total)</span></div>' +
@@ -2093,7 +2279,7 @@ function offHtml(){
     '<div class="rc-ac"><button type="button" data-a="offTodos"' + (OFF.baixando ? ' disabled' : '') + '>' + ic('download') + 'Baixar todos os efeitos</button>' +
     '<button type="button" data-a="offCenas"' + (OFF.baixando || !cenasFx.length ? ' disabled' : '') + (cenasFx.length ? '' : ' title="Salve uma cena com loops locais (Pads) para usar isto"') + '>' + ic('s-layers') + 'Só os das minhas cenas (' + cenasFx.length + ')</button>' +
     '<button type="button" class="perigo" data-a="offApaga"' + (OFF.baixando || !OFF.n ? ' disabled' : '') + '>' + ic('trash') + 'Apagar guardados</button></div>' +
-    '<p class="sub" style="margin-top:10px">Dica: salve uma cena (aba Cenas) com loops de ambiente ligados na aba Pads. A cena passa a ligar esses loops sozinha e funciona offline depois de baixar.</p></section>';
+    '</section>';
 }
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { OFF.sw = 'ativo'; if (aba === 'cfg' && est) redesenha(); }).catch(() => { OFF.sw = 'sem'; });
@@ -2105,23 +2291,25 @@ function cfgHtml(){
   const tog = (k, tit, desc) => '<div class="sw"><div><b>' + tit + '</b><span>' + desc + '</span></div><button type="button" class="tog" role="switch" data-a="cfgTog" data-k="' + k + '" aria-checked="' + !!CFG[k] + '" aria-label="' + tit + '"></button></div>';
   const seg = (c, rot, ops) => '<div class="seg" role="group" aria-label="' + rot + '">' + ops.map(o => '<button type="button" data-a="cfgOpc" data-c="' + c + '" data-v="' + o[0] + '" aria-pressed="' + (CFG[c] === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
   return '<div class="cfg">' +
-    '<section class="card larga"><h3>Aparência</h3><p class="sub">Escolha as cores do site. Fica salvo neste aparelho.</p><h4 class="gt">Temas do Music RPG</h4><div class="temas">' +
+    '<section class="card larga"><h3>Aparência</h3><h4 class="gt">Temas do Music RPG</h4><div class="temas">' +
       TEMAS.slice(0, 8).map(t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>').join('') + '</div><h4 class="gt">Paletas conhecidas</h4><p class="sub">Esquemas de cores populares entre quem programa e escreve, adaptados ao site.</p><div class="temas">' +
       TEMAS.slice(8).map(t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>').join('') + '</div></section>' +
-    '<section class="card"><h3>Lista de músicas</h3><p class="sub">Como a aba Músicas se organiza.</p>' +
-      tog('filtroRec', 'Filtros recolhíveis', 'Esconde a organização, “só instrumental”, combate e emoções atrás de um botão “Filtros”, deixando só a busca no alto.') + '</section>' +
-    '<section class="card"><h3>Sons da interface</h3><p class="sub">Toques curtos ao clicar, gerados pelo próprio navegador (não são arquivos). Não afetam a música nem os efeitos.</p>' +
+    '<section class="card"><h3>Lista de músicas</h3>' +
+      tog('filtroRec', 'Filtros recolhíveis', 'Deixa só a busca no alto; o resto fica atrás do botão Filtros.') + '</section>' +
+    '<section class="card"><h3>Sons da interface</h3>' +
       tog('som', 'Sons de clique', 'Liga e desliga todos os sons da interface.') +
       '<div class="linha-c"><label for="cfgVolSom">Volume</label><input type="range" id="cfgVolSom" min="0" max="100" value="' + CFG.volSom + '" style="--p:' + CFG.volSom + '%" aria-label="Volume dos sons da interface"></div>' +
       '<div class="linha-c"><label>Estilo</label>' + seg('estilo', 'Estilo do som', Object.keys(ESTILOS_SOM).map(k => [k, ESTILOS_SOM[k][0]])) + '<button type="button" data-a="cfgTestar"' + (CFG.som ? '' : ' disabled title="Ligue os sons de clique para testar"') + '>Testar</button></div></section>' +
-    '<section class="card"><h3>Resposta ao clique</h3><p class="sub">O efeito visual quando você toca num botão.</p>' +
-      tog('ondas', 'Ondulação nos botões', 'Um círculo suave se espalha a partir do toque. Some sozinho se o sistema pede menos movimento.') + '</section>' +
-    '<section class="card"><h3>Exibição</h3><p class="sub">Pensado para computador.</p>' +
+    '<section class="card"><h3>Resposta ao clique</h3>' +
+      tog('ondas', 'Ondulação nos botões', 'Um círculo suave a partir do toque.') + '</section>' +
+    '<section class="card"><h3>Exibição</h3>' +
       '<div class="linha-c"><label>Largura</label>' + seg('larg', 'Largura do conteúdo', [['estreita', 'Estreita'], ['', 'Padrão'], ['ampla', 'Ampla']]) + '</div>' +
       '<div class="linha-c"><label>Espaçamento</label>' + seg('dens', 'Espaçamento', [['', 'Confortável'], ['compacta', 'Compacto']]) + '</div></section>' +
     fundosHtml() +
+    lixHtml() +
     offHtml() +
-    '<section class="card"><h3>Restaurar</h3><p class="sub">Volta tema, sons e exibição ao padrão. Suas músicas, pastas e cenas não mudam.</p><button type="button" data-a="cfgReset">' + ic('rotate-ccw') + 'Restaurar padrões</button></section></div>';
+    '<section class="card"><h3>Restaurar</h3><button type="button" data-a="cfgReset">' + ic('rotate-ccw') + 'Restaurar padrões</button></section>' +
+    '<p class="creditos">Ícones: <a href="https://lucide.dev" rel="noopener">Lucide</a> (ISC, <a href="LICENSE-lucide.txt">licença</a>). Músicas tocadas pelo YouTube.</p></div>';
 }
 /* ícone de cada som: a primeira regra que casar com o nome vence */
 const ICONES_SOM = [
@@ -2165,6 +2353,7 @@ mediaAcoes();
 
 /* ---------- atalhos de teclado ---------- */
 document.addEventListener('keydown', ev => {
+  if (!$('modal').hidden) { if (ev.key === 'Escape') { ev.preventDefault(); modalFecha(); } else if (ev.key === 'Tab') { const f = [...$('modal').querySelectorAll('button, select')]; if (f.length) { const i = f.indexOf(document.activeElement), j = ev.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === f.length - 1 ? 0 : i + 1); ev.preventDefault(); f[j].focus(); } } return; }
   if (!est || ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented) return;
   const t = ev.target, tag = t && t.tagName;
   if (t && t.id === 'cenaRen' && ev.key === 'Escape') { cenaEd = ''; desenha(); return; }
