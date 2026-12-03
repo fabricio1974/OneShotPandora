@@ -643,6 +643,22 @@ html.bar-min .mini-bar{transform:translateY(105%);visibility:hidden;transition:t
   html.abas-off #abasBt{display:inline-flex}
 }
 @media (prefers-reduced-motion:reduce){nav.abas,html.bar-min .mini-bar{transition:none!important}}
+/* pads maiores e quadrados; + e lixeira nos cantos; volume e parar ficam na mesa de som */
+.pads-wrap .pads{--pad-min:148px}
+@media (min-width:900px){.pads-wrap .pads{--pad-min:190px}}
+.pads-wrap .pad-cel.solo .pad{aspect-ratio:1/1;min-height:0;width:100%;justify-content:center;gap:10px;padding:46px 10px 14px;font-size:1rem}
+.pads-wrap .pad-ic{width:42px;height:42px}
+.pads-wrap .pad .led{left:50%;top:12px;transform:translateX(-50%)}
+.pad-cel.loop .pad::after{top:auto;bottom:10px;right:10px}
+.pad-cel.solo.carr .pad{background:var(--pad-car);color:var(--pad-on-t)}
+.pad-cel.solo.mudo .pad{background:var(--pad-mudo);color:var(--pad-t)}
+.pads-lado h4.tocando-ag{margin:14px 0 8px;font-size:.95rem}
+.pads-lado .camadas{margin:0;padding:0}
+.pads-lado .camada{grid-template-columns:40px minmax(0,1fr);padding:8px 10px}
+.pads-lado .camada .cam-ic{width:40px;height:40px}
+.pads-lado .camada .cam-ctl{grid-column:1/-1;display:flex;gap:6px;align-items:center}
+.pads-lado .camada .cam-ctl .camvol,.pads-lado .camada .cam-ctl .fxvol{flex:1 1 auto;min-width:0}
+@media (min-width:900px){.pads-lado{max-height:calc(100vh - 90px);overflow:auto}}
 </style>
 </head>
 <body>
@@ -1628,8 +1644,7 @@ function padFxHtml(g){
   const on = FXON.has(g.id), loop = g.tipo === 'ambiente', a = FXLOOP.get(g.id), v = a ? +a.dataset.v : 100;
   return '<div class="pad-cel solo' + (on ? ' on' : '') + (loop ? ' loop' : '') + '" data-g="' + esc(g.id) + '"><button type="button" class="pad" data-a="fxToca" data-g="' + esc(g.id) + '" title="' + esc(g.nome) + '" aria-pressed="' + on + '" aria-label="' + esc(g.nome + (loop ? ' (loop: toque para ligar e desligar)' : ' (' + g.v.length + (g.v.length > 1 ? ' variações' : ' variação') + ')')) + '"><i class="led" aria-hidden="true"></i>' + ic(iconeSom(g.nome, g.id, g.cat), false, 'pad-ic') + '<b>' + esc(g.nome) + '</b><small>' + (loop ? 'loop' : '') + '</small></button>' +
     '<button type="button" class="fxdel" data-a="padLixo" data-t="fx" data-g="' + esc(g.id) + '" aria-label="Excluir: ' + esc(g.nome) + '" title="Excluir este pad">' + ic('trash-2') + '</button>' +
-    '<button type="button" class="fxfav' + (est.fxFav.includes(g.id) ? ' on' : '') + '" data-a="fxFav" data-g="' + esc(g.id) + '" aria-pressed="' + est.fxFav.includes(g.id) + '" aria-label="' + (est.fxFav.includes(g.id) ? 'Tirar da aba Jogar: ' : 'Pôr na aba Jogar: ') + esc(g.nome) + '" title="' + (est.fxFav.includes(g.id) ? 'Tirar da aba Jogar' : 'Pôr na aba Jogar (acesso rápido)') + '">' + ic(est.fxFav.includes(g.id) ? 'check' : 'plus') + '</button>' +
-    (loop && on ? '<input type="range" class="fxvol pad-vol" data-g="' + esc(g.id) + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume: ' + esc(g.nome) + '">' : '') + '</div>';
+    '<button type="button" class="fxfav' + (est.fxFav.includes(g.id) ? ' on' : '') + '" data-a="fxFav" data-g="' + esc(g.id) + '" aria-pressed="' + est.fxFav.includes(g.id) + '" aria-label="' + (est.fxFav.includes(g.id) ? 'Tirar da aba Jogar: ' : 'Pôr na aba Jogar: ') + esc(g.nome) + '" title="' + (est.fxFav.includes(g.id) ? 'Tirar da aba Jogar' : 'Pôr na aba Jogar (acesso rápido)') + '">' + ic('plus') + '</button></div>';
 }
 function padsFxGrade(){
   if (!FX) return FXERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os efeitos.</b><span>Verifique a conexão.</span><button type="button" data-a="fxRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando efeitos"><i></i><i></i><i></i></div>';
@@ -1646,12 +1661,10 @@ function fxCreditos(){
 }
 function padHtml(x, rot){
   const c = CAM.find(y => y.k === x.k), on = !!c, fav = est.ambFav.includes(x.k);
-  const cls = 'pad-cel' + (on ? ' on' : '') + (on && !c.tocando && !c.mudo ? ' carr' : '') + (on && c.mudo ? ' mudo' : '');
+  const cls = 'pad-cel solo' + (on ? ' on' : '') + (on && !c.tocando && !c.mudo ? ' carr' : '') + (on && c.mudo ? ' mudo' : '');
   return '<div class="' + cls + '"><button type="button" class="pad" data-a="amb" data-k="' + esc(x.k) + '" title="' + esc(x.nome) + '" aria-label="' + esc((rot || x.nome) + ': ' + x.nome) + '" aria-pressed="' + on + '"><i class="led" aria-hidden="true"></i>' + ic(iconeSom(rot, x.nome), false, 'pad-ic') + '<b>' + esc(rot || x.nome) + '</b></button>' +
-    (on ? '<input type="range" class="camvol pad-vol" data-i="' + c.i + '" min="0" max="100" value="' + c.vol + '" style="--p:' + c.vol + '%" aria-label="Volume: ' + esc(x.nome) + '">' : '') +
-    '<div class="pad-lado"><button type="button" class="mini' + (on && c.mudo ? ' on' : '') + '"' + (on ? ' data-a="camMudo" data-i="' + c.i + '"' : ' disabled') + ' aria-pressed="' + (on && c.mudo) + '" aria-label="Silenciar: ' + esc(x.nome) + '" title="Silenciar">' + ic(on && c.mudo ? 'volume-x' : 'volume-2') + '</button>' +
-    '<button type="button" class="mini' + (fav ? ' on' : '') + '" data-a="ambFav" data-k="' + esc(x.k) + '" aria-pressed="' + fav + '" aria-label="Adicionar aos favoritos: ' + esc(x.nome) + '" title="Adicionar aos favoritos">' + ic(fav ? 'check' : 'plus') + '</button>' +
-    '<button type="button" class="mini" data-a="padLixo" data-t="amb" data-g="' + esc(x.k) + '" aria-label="Excluir: ' + esc(x.nome) + '" title="Excluir este pad">' + ic('trash-2') + '</button></div></div>';
+    '<button type="button" class="fxdel" data-a="padLixo" data-t="amb" data-g="' + esc(x.k) + '" aria-label="Excluir: ' + esc(x.nome) + '" title="Excluir este pad">' + ic('trash-2') + '</button>' +
+    '<button type="button" class="fxfav' + (fav ? ' on' : '') + '" data-a="ambFav" data-k="' + esc(x.k) + '" aria-pressed="' + fav + '" aria-label="Adicionar aos favoritos: ' + esc(x.nome) + '" title="Adicionar aos favoritos">' + ic('plus') + '</button></div>';
 }
 function padsGrade(){
   const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean), vistos = new Set(), todas = [];
@@ -1668,7 +1681,8 @@ function padsLado(){
   return '<h3>Mesa de som <span class="chip">' + n + ' de ' + MAXC + '</span></h3>' + (padsVis === 'amb' ? modo : '') +
     '<div class="vols">' + (padsVis === 'amb' ? '<label>' + ic('v-ambiente') + '<span style="min-width:72px">Ambientes</span><input type="range" id="ambvol" min="0" max="100" value="' + est.ambVol + '" style="--p:' + est.ambVol + '%" aria-label="Volume geral dos ambientes"></label>' : '') +
     '<label>' + ic('v-efeito') + '<span style="min-width:72px">Efeitos</span><input type="range" id="fxvolG" min="0" max="100" value="' + FXVOL + '" style="--p:' + FXVOL + '%" aria-label="Volume geral dos efeitos"></label></div>' +
-    '<div class="acoes" style="margin:0 0 10px"><button type="button" data-a="ambParar"' + (n || nloop ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div>' + (padsVis === 'amb' ? presetsHtml() : '') + fxCreditos();
+    '<div class="acoes" style="margin:0 0 10px"><button type="button" data-a="ambParar"' + (n || nloop ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div>' +
+    '<h4 class="gt tocando-ag">Tocando agora <span class="chip">' + (n + nloop) + '</span></h4>' + camadasAtivasHtml() + (padsVis === 'amb' ? presetsHtml() : '') + fxCreditos();
 }
 function padsConteudo(){ return padsVis === 'fx' ? padsFxGrade() : (AMB ? padsGrade() : (AMBERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os ambientes.</b><span>Verifique a conexão.</span><button type="button" data-a="ambRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando pads"><i></i><i></i><i></i></div>')); }
 function padsHtml(){

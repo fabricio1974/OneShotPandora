@@ -56,3 +56,6 @@ O botão + do player manda a música para uma pasta. Na primeira vez você escol
 
 ## Mais catálogo na tela (celular)
 Ao rolar para baixo, as abas do topo se escondem; elas voltam quando você chega ao topo ou toca na setinha pequena no meio da borda de cima. O player de baixo tem uma setinha à direita da alça para recolher; um botão redondo no canto inferior direito traz o player de volta.
+
+## Pads
+Os pads são quadrados e maiores, com a lixeira no canto de cima à esquerda e o + no canto de cima à direita. O volume, o silenciar e o parar de cada som ficam na Mesa de som, na lista "Tocando agora" (ambientes do YouTube e loops de efeitos).
