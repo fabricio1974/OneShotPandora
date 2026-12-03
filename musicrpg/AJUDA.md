@@ -75,11 +75,11 @@ Cada obra pode ter várias imagens de geral, calma e combate. Cada música receb
 ## Fila do player (aba aberta pelo botão de baixo)
 - A faixa "Próxima" saiu. Agora uma etiqueta "Próxima" aparece sobre a capa, com o nome da música que vem a seguir, e a mesma etiqueta marca a linha dela na lista.
 - A lista não tem mais rolagem própria: role a janela do player para ver todas as músicas (100 por vez; "Mostrar todas" abre o resto).
-- Para mudar a ordem, arraste pela alça à esquerda da música (ou foque a alça e use as setas do teclado). O X tira a música da lista. Isso vale só para a sessão e não altera as pastas.
+- Para mudar a ordem, segure a própria música e arraste (no toque, segure uns 0,4 s parado antes de arrastar; um toque rápido continua tocando a música). Também dá para arrastar pela alça à direita do X, ou focá-la e usar as setas do teclado. O X tira a música da lista. Isso vale só para a sessão e não altera as pastas.
 - Com a ordem aleatória ligada, a próxima é sorteada e a ordem manual não é usada.
 - Embaixo da lista: "Salvar como nova pasta", "Substituir uma pasta" (pede confirmação) e "Voltar à ordem original".
 
 ## Layout da aba Jogar (Configurações)
-- Em Configurações, "Layout da aba Jogar": para cada janela dá para mostrar ou esconder, subir ou descer na ordem, escolher a posição (esquerda, direita ou linha inteira) e definir uma altura mínima de até 900 px.
+- Na aba Jogar, a engrenagem tem o botão "Editar layout", que leva direto a este ponto de Configurações. Lá, em "Layout da aba Jogar": para cada janela dá para mostrar ou esconder, subir ou descer na ordem, escolher a posição (esquerda, direita ou linha inteira) e definir uma altura mínima de até 900 px.
 - Cada janela, e a aba inteira, aceita uma imagem de fundo com controle de quanto escurecer. As imagens ficam só neste aparelho; as posições e tamanhos ficam salvos no perfil.
 - "Restaurar posições e tamanhos" volta ao padrão sem apagar as imagens.
