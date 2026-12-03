@@ -78,6 +78,7 @@ PACOTES = {
    (r'shield', 'golpe-escudo'), (r'clash|parry|block|sword|blade', 'espada-choque'), (r'.', 'espada-golpe')]),
  'steps-wood-stone-leaves-gravel-mud': dict(autor='OpenGameArt (conferir autor na página)', lic='CC0 segundo a coleção CC0 Sounds Library; CONFERIR', url='https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud', aviso=True, r=[
    (r'wood', 'passos-madeira'), (r'stone|rock', 'passos-pedra'), (r'leaf|leaves|grass', 'passos-grama'), (r'gravel|mud', 'passos-cascalho'), (r'.', 'passos-botas')]),
+ 'trovoes-recortados': dict(autor='Bansemer (Freesound 647422) e WuxiaScrub (OpenGameArt rain-long-thunder), recortados em trovões separados', lic='CC0 (as duas fontes)', url='https://opengameart.org/content/rain-long-thunder', r=[(r'.', 'trovao')]),
  'rain-long-thunder': dict(autor='WuxiaScrub (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/rain-long-thunder', r=[(r'thunder|trov', 'trovao'), (r'rain|chuva', 'fs-chuva'), (r'.', 'trovao')]),
  'rain-loopable': dict(autor='OpenGameArt (ver página)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/rain-loopable', r=[(r'.', 'fs-chuva')]),
  'rain-on-window-loop': dict(autor='OpenGameArt (ver página)', lic='CC0 (uma das licenças da página)', url='https://opengameart.org/content/rain-on-window-loop', r=[(r'.', 'fs-chuva')]),
