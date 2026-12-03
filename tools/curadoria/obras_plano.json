@@ -166,6 +166,13 @@
    "sub": "Nobuo Uematsu — trilha do jogo",
    "hue": 190,
    "categoria": "tc-obras"
+  },
+  {
+   "id": "t-kimiuso",
+   "nome": "Your Lie in April",
+   "sub": "Masaru Yokoyama — piano e trilha instrumental",
+   "hue": 330,
+   "categoria": "tc-obras"
   }
  ]
 }
