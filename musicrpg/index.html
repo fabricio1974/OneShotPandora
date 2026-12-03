@@ -35,6 +35,7 @@
 html[data-larg=estreita]{--larg:980px}html[data-larg=ampla]{--larg:1560px}
 html[data-dens=compacta]{--e:12px}
 *{box-sizing:border-box}
+#fundoImg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}#fundoImg i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.6s ease}#fundoImg i.on{opacity:var(--fundoOp,.3)}#fundoImg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--fundo) 0,transparent 28%,transparent 55%,var(--fundo) 100%)}html:not(.tem-fundo) #fundoImg{display:none}#app{position:relative;z-index:1}@media (prefers-reduced-motion:reduce){#fundoImg i{transition:none}}
 body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 var(--sans);padding:0 max(16px,env(safe-area-inset-left)) calc(var(--barH,86px) + 20px) max(16px,env(safe-area-inset-right))}
 button{font:inherit;color:inherit;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background-color .15s,transform .08s}
 summary,a,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -632,7 +633,8 @@ html.g-aberta .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
     <div class="dica" id="notaLink" hidden>Você abriu um link de cena. Escolha seu perfil (ou crie um) e a cena aparece na aba Cenas, pronta para tocar.</div>
   </section>
 
-  <main id="app" hidden>
+  <div id="fundoImg" aria-hidden="true"><i></i><i></i></div>
+<main id="app" hidden>
     <nav class="abas" role="tablist" aria-label="Seções">
       <button role="tab" id="aba-jogo" aria-selected="true" data-aba="jogo" title="Mesa de jogo: combate, calma, cenas e efeitos a um toque"><svg class="ic" aria-hidden="true"><use href="#i-swords"/></svg><span>Jogar</span></button>
       <button role="tab" id="aba-mus" aria-selected="false" data-aba="mus"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg><span>Músicas</span></button>
@@ -1048,6 +1050,7 @@ function aoMudar(){
   $('mPlay').innerHTML = ic(tocando ? 'pause' : 'play', true);
   $('mPlay').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
   if (gavetaAberta && est && !gDrag) { const r = $('seek'); if (!(r && r.dataset.arrasta)) redesenhaGaveta(); }
+  fundoUi();
   if (est) { marcaAtual(); rapidoUi(); fixasUi(); if (aba === 'cenas' || aba === 'jogo') redesenha(); }
   mediaSessao();
 }
@@ -1869,8 +1872,8 @@ function clique(ev){
   else if (a === 'favPl') { const i = est.fav.indexOf(atual.k); if (i < 0) est.fav.push(atual.k); else est.fav.splice(i, 1); salva(); aoMudar(); if (aba === 'mesa') desenha(); }
   else if (a === 'amb') ambClica(k);
   else if (a === 'cfgTema') { CFG.tema = b.dataset.t; cfgSalva(); cfgAplica(); desenha(); }
-  else if (a === 'cfgTog') { CFG[k] = !CFG[k]; cfgSalva(); desenha(); if (k === 'som' && CFG.som) somUi('ok'); }
-  else if (a === 'cfgOpc') { CFG[b.dataset.c] = b.dataset.v; cfgSalva(); cfgAplica(); desenha(); if (b.dataset.c === 'estilo' && CFG.som) somUi('clique', true); }
+  else if (a === 'cfgTog') { CFG[k] = k === 'fundos' ? CFG[k] === false : !CFG[k]; cfgSalva(); if (k === 'fundos') fundoK = null; desenha(); if (k === 'fundos') fundoUi(); if (k === 'som' && CFG.som) somUi('ok'); }
+  else if (a === 'cfgOpc') { CFG[b.dataset.c] = b.dataset.v; cfgSalva(); cfgAplica(); desenha(); fundoUi(); if (b.dataset.c === 'estilo' && CFG.som) somUi('clique', true); }
   else if (a === 'cfgTestar') { if (!CFG.som) return; ['clique', 'liga', 'desliga', 'pad', 'ok'].forEach((t, i) => setTimeout(() => somUi(t, true), i * 280)); }
   else if (a === 'imgPasta') { const id = b.dataset.p; recortaImg('Imagem da pasta', 'quadrado', !!est.imgs[id], url => { est.imgs[id] = url; salva(); desenha(); toast('Imagem da pasta salva.'); }, () => { delete est.imgs[id]; salva(); desenha(); }, b); }
   else if (a === 'imgEu') { recortaImg('Foto do perfil', 'redondo', !!est.avatar, url => { est.avatar = url; avLocal(perfil.nome, url); desenhaAv(); salva(); toast('Foto do perfil salva.'); }, () => { est.avatar = ''; avLocal(perfil.nome, ''); desenhaAv(); salva(); }, b); }
@@ -1928,7 +1931,7 @@ document.addEventListener('click', ev => { if (ev.target.closest('#painel, #gave
 /* ---------- configurações: temas, sons da interface (sintetizados, sem arquivos) e resposta ao clique ---------- */
 const TEMAS = [['floresta', 'Floresta', 'Verde escuro e latão'], ['pergaminho', 'Pergaminho', 'Claro, tom de papel'], ['aurora', 'Aurora', 'Claro, verde suave'], ['masmorra', 'Masmorra', 'Pedra e vermelho'], ['arcana', 'Arcana', 'Roxo e violeta'], ['gelo', 'Gelo', 'Azul nórdico'], ['brasa', 'Brasa', 'Forja e laranja'], ['contraste', 'Alto contraste', 'Preto e amarelo'], ['dracula', 'Dracula', 'Roxo e rosa, clássico'], ['nord', 'Nord', 'Azul gelo e cinza'], ['solarizado', 'Solarized escuro', 'Petróleo e amarelo'], ['solarizadoclaro', 'Solarized claro', 'Creme e azul'], ['gruvbox', 'Gruvbox escuro', 'Retrô, marrom e âmbar'], ['gruvboxclaro', 'Gruvbox claro', 'Retrô, papel e laranja'], ['mocha', 'Catppuccin Mocha', 'Pastel escuro, malva'], ['latte', 'Catppuccin Latte', 'Pastel claro, malva'], ['tokyo', 'Tokyo Night', 'Noite urbana, azul'], ['rosepine', 'Rosé Pine', 'Ameixa, rosa e ouro'], ['monokai', 'Monokai', 'Editor clássico, neon'], ['onedark', 'One Dark', 'Editor Atom, azul'], ['everforest', 'Everforest', 'Floresta suave, verde']];
 const ESTILOS_SOM = {suave: ['Suave', 'sine', 520], madeira: ['Madeira', 'triangle', 260], cristal: ['Cristal', 'sine', 1040], retro: ['Retrô', 'square', 440]};
-const CFG0 = {tema: 'floresta', som: true, volSom: 40, estilo: 'suave', ondas: true, larg: '', dens: '', filtroRec: false};
+const CFG0 = {tema: 'floresta', som: true, volSom: 40, estilo: 'suave', ondas: true, larg: '', dens: '', filtroRec: false, fundos: true, fundoInt: 'media'};
 let CFG = Object.assign({}, CFG0); let filtrosAb = false;
 try { Object.assign(CFG, JSON.parse(localStorage.getItem('musicrpg-cfg') || '{}')); } catch (e) {}
 if (!TEMAS.some(t => t[0] === CFG.tema)) CFG.tema = 'floresta';
@@ -1939,6 +1942,36 @@ function cfgAplica(){
   ['larg', 'dens'].forEach(k => CFG[k] ? h.setAttribute('data-' + k, CFG[k]) : h.removeAttribute('data-' + k));
 }
 cfgAplica();
+/* ---------- fundos (plano de fundo por obra: calma x combate) ---------- */
+let FUNDOS = null, fundoK = '', fundoTrocas = 0;
+const INT_FUNDO = {suave: .18, media: .3, forte: .48};
+function fundoUrl(f){ return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f.arq.replace(/ /g, '_')) + '?width=1280'; }
+function fundoPagina(f){ return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.arq.replace(/ /g, '_')); }
+function fundoDaFaixa(t){
+  if (!FUNDOS || !t || !t.tm || CFG.fundos === false) return null;
+  const e = t.tm.map(x => FUNDOS.fundos[x]).find(Boolean); return e ? e[t.md === 'c' ? 'c' : 'p'] : null;
+}
+function fundoUi(){
+  const box = $('fundoImg'); if (!box) return; const t = atual && TR.get(atual.k), f = fundoDaFaixa(t), h = document.documentElement;
+  box.style.setProperty('--fundoOp', INT_FUNDO[CFG.fundoInt] || .3);
+  const camadas = box.querySelectorAll('i'), url = f ? fundoUrl(f) : '';
+  if (url === fundoK) return; fundoK = url;
+  if (!f) { camadas.forEach(c => c.classList.remove('on')); h.classList.remove('tem-fundo'); return; }
+  const img = new Image(), meu = ++fundoTrocas;
+  img.onload = () => { if (meu !== fundoTrocas) return; const n = fundoTrocas % 2, nova = camadas[n], velha = camadas[1 - n]; nova.style.backgroundImage = 'url("' + url + '")'; h.classList.add('tem-fundo'); nova.classList.add('on'); velha.classList.remove('on'); };
+  img.onerror = () => { if (meu !== fundoTrocas) return; fundoK = ''; camadas.forEach(c => c.classList.remove('on')); h.classList.remove('tem-fundo'); };
+  img.src = url;
+}
+fetch('catalogo/fundos.json?v=1', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { FUNDOS = d; fundoUi(); }).catch(() => {});
+function fundosHtml(){
+  const f = FUNDOS && FUNDOS.fundos, seg = (v, r) => '<button type="button" data-a="cfgOpc" data-c="fundoInt" data-v="' + v + '" aria-pressed="' + (CFG.fundoInt === v) + '">' + r + '</button>';
+  let cred = '';
+  if (f) { const vis = new Map(); Object.keys(f).forEach(k => ['p', 'c'].forEach(m => { const x = f[k][m]; if (!vis.has(x.arq)) vis.set(x.arq, x); }));
+    cred = '<details class="tiradas"><summary>Créditos das imagens (domínio público)</summary><div class="dica" style="margin:8px 0 0">' + [...vis.values()].map(x => '<div class="lin"><span>' + esc(x.autor) + ' — ' + esc(x.titulo) + '</span><a href="' + fundoPagina(x) + '" target="_blank" rel="noopener">Commons</a></div>').join('') + '</div></details>'; }
+  return '<section class="card"><h3>Fundo das músicas</h3><p class="sub">Cada obra (anime) tem duas imagens de fundo: uma para as faixas calmas e outra para as de combate. São pinturas e gravuras de domínio público, não arte oficial dos animes. As imagens vêm da internet; sem rede, o fundo simplesmente não aparece.</p>' +
+    '<div class="sw"><div><b>Mostrar fundo</b><span>Troca a imagem conforme a música que está tocando.</span></div><button type="button" class="tog" role="switch" data-a="cfgTog" data-k="fundos" aria-checked="' + (CFG.fundos !== false) + '" aria-label="Mostrar fundo"></button></div>' +
+    '<div class="linha-c"><label>Intensidade</label><div class="seg" role="group" aria-label="Intensidade do fundo">' + seg('suave', 'Suave') + seg('media', 'Média') + seg('forte', 'Forte') + '</div></div>' + cred + '</section>';
+}
 let AC = null, ultSom = 0;
 function acx(){ if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume().catch(() => {}); return AC; }
 function bip(f0, f1, dur, onda, vol, atraso){
@@ -2086,6 +2119,7 @@ function cfgHtml(){
     '<section class="card"><h3>Exibição</h3><p class="sub">Pensado para computador.</p>' +
       '<div class="linha-c"><label>Largura</label>' + seg('larg', 'Largura do conteúdo', [['estreita', 'Estreita'], ['', 'Padrão'], ['ampla', 'Ampla']]) + '</div>' +
       '<div class="linha-c"><label>Espaçamento</label>' + seg('dens', 'Espaçamento', [['', 'Confortável'], ['compacta', 'Compacto']]) + '</div></section>' +
+    fundosHtml() +
     offHtml() +
     '<section class="card"><h3>Restaurar</h3><p class="sub">Volta tema, sons e exibição ao padrão. Suas músicas, pastas e cenas não mudam.</p><button type="button" data-a="cfgReset">' + ic('rotate-ccw') + 'Restaurar padrões</button></section></div>';
 }

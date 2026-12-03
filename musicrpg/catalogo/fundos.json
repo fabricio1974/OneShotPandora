@@ -1,0 +1,198 @@
+{
+ "versao": 1,
+ "licenca": "Domínio público (obras com autor falecido há mais de 100 anos). Fotografias dessas obras: Wikimedia Commons.",
+ "fundos": {
+  "frieren": {
+   "p": {
+    "arq": "Caspar David Friedrich - Wanderer above the sea of fog.jpg",
+    "titulo": "Wanderer above the Sea of Fog (c. 1818)",
+    "autor": "Caspar David Friedrich"
+   },
+   "c": {
+    "arq": "Gustave Doré - Dante Alighieri - Inferno - Plate 1 (I found myself within a forest dark...).jpg",
+    "titulo": "Inferno, prancha 1 (1857)",
+    "autor": "Gustave Doré"
+   }
+  },
+  "aot": {
+   "p": {
+    "arq": "Fan Kuan - Travelers Among Mountains and Streams - Google Art Project.jpg",
+    "titulo": "Viajantes entre montanhas e riachos (c. 1000)",
+    "autor": "Fan Kuan"
+   },
+   "c": {
+    "arq": "John Martin - The Great Day of His Wrath - Google Art Project.jpg",
+    "titulo": "The Great Day of His Wrath (1851)",
+    "autor": "John Martin"
+   }
+  },
+  "ousama": {
+   "p": {
+    "arq": "The Plum Gargens at Kamata, by Utagawa Hiroshige, 1857.jpg",
+    "titulo": "Jardim de ameixeiras em Kamata (1857)",
+    "autor": "Utagawa Hiroshige"
+   },
+   "c": {
+    "arq": "Gustave Doré - Dante Alighieri - Inferno - Plate 3 (The lion).jpg",
+    "titulo": "Inferno, prancha 3 (1857)",
+    "autor": "Gustave Doré"
+   }
+  },
+  "mia": {
+   "p": {
+    "arq": "Katsushika Hokusai - Fine Wind, Clear Morning (Gaifū kaisei) - Google Art Project.jpg",
+    "titulo": "Fuji Vermelho (c. 1831)",
+    "autor": "Katsushika Hokusai"
+   },
+   "c": {
+    "arq": "Ivan Aivazovsky - The Ninth Wave - WGA00095.jpg",
+    "titulo": "A Nona Onda (1850)",
+    "autor": "Ivan Aivazovsky"
+   }
+  },
+  "dororo": {
+   "p": {
+    "arq": "Plum garden at Kameido (Kameido umeyashiki) (CBL J 2693).jpg",
+    "titulo": "Jardim de ameixeiras em Kameido (1857)",
+    "autor": "Utagawa Hiroshige"
+   },
+   "c": {
+    "arq": "Mitsukuni defying the skeleton spectre invoked by princess Takiyasha.jpg",
+    "titulo": "Mitsukuni e o espectro esqueleto (c. 1844)",
+    "autor": "Utagawa Kuniyoshi"
+   }
+  },
+  "tpn": {
+   "p": {
+    "arq": "Caspar David Friedrich - Monk by the Sea.jpg",
+    "titulo": "Monge à beira-mar (c. 1809)",
+    "autor": "Caspar David Friedrich"
+   },
+   "c": {
+    "arq": "Gustave Doré - Dante Alighieri - Inferno - Plate 5 (End of Canto I).jpg",
+    "titulo": "Inferno, prancha 5 (1857)",
+    "autor": "Gustave Doré"
+   }
+  },
+  "madoka": {
+   "p": {
+    "arq": "Vincent van Gogh - Starry Night - Google Art Project.jpg",
+    "titulo": "Noite estrelada sobre o Ródano (1888)",
+    "autor": "Vincent van Gogh"
+   },
+   "c": {
+    "arq": "Gustave Doré - Dante Alighieri - Inferno - Plate 3 (The lion).jpg",
+    "titulo": "Inferno, prancha 3 (1857)",
+    "autor": "Gustave Doré"
+   }
+  },
+  "monster": {
+   "p": {
+    "arq": "Arnold Böcklin - Die Toteninsel III (Alte Nationalgalerie, Berlin).jpg",
+    "titulo": "A Ilha dos Mortos, 3ª versão (1883)",
+    "autor": "Arnold Böcklin"
+   },
+   "c": {
+    "arq": "Gustave Doré - Dante Alighieri - Inferno - Plate 4 (Dante meets Virgil).jpg",
+    "titulo": "Inferno, prancha 4 (1857)",
+    "autor": "Gustave Doré"
+   }
+  },
+  "atla": {
+   "p": {
+    "arq": "Fan Kuan - Travelers Among Mountains and Streams - Google Art Project.jpg",
+    "titulo": "Viajantes entre montanhas e riachos (c. 1000)",
+    "autor": "Fan Kuan"
+   },
+   "c": {
+    "arq": "Turner - The Fighting Temeraire.jpg",
+    "titulo": "The Fighting Temeraire (1839)",
+    "autor": "J. M. W. Turner"
+   }
+  },
+  "korra": {
+   "p": {
+    "arq": "Arnold Böcklin - The Isle of the Dead - WGA3029.jpg",
+    "titulo": "A Ilha dos Mortos (1880)",
+    "autor": "Arnold Böcklin"
+   },
+   "c": {
+    "arq": "Katsushika Hokusai The Great Wave off Kanagawa 1830.jpg",
+    "titulo": "A Grande Onda de Kanagawa (c. 1831)",
+    "autor": "Katsushika Hokusai"
+   }
+  },
+  "mononoke": {
+   "p": {
+    "arq": "100 views edo 057.jpg",
+    "titulo": "Dentro do santuário Kameido Tenjin (1857)",
+    "autor": "Utagawa Hiroshige"
+   },
+   "c": {
+    "arq": "Takiyasha the Witch and the Skeleton Spectre, by Utagawa Kuniyoshi.jpg",
+    "titulo": "Takiyasha e o espectro esqueleto (c. 1844)",
+    "autor": "Utagawa Kuniyoshi"
+   }
+  },
+  "chihiro": {
+   "p": {
+    "arq": "Katsushika Hokusai - Fine Wind, Clear Morning (Gaifū kaisei) - Google Art Project.jpg",
+    "titulo": "Fuji Vermelho (c. 1831)",
+    "autor": "Katsushika Hokusai"
+   },
+   "c": {
+    "arq": "Gustave Doré - Dante Alighieri - Inferno - Plate 5 (End of Canto I).jpg",
+    "titulo": "Inferno, prancha 5 (1857)",
+    "autor": "Gustave Doré"
+   }
+  },
+  "bebop": {
+   "p": {
+    "arq": "Vincent van Gogh - Starry Night - Google Art Project.jpg",
+    "titulo": "Noite estrelada sobre o Ródano (1888)",
+    "autor": "Vincent van Gogh"
+   },
+   "c": {
+    "arq": "Ivan Aivazovsky - The Ninth Wave - WGA00095.jpg",
+    "titulo": "A Nona Onda (1850)",
+    "autor": "Ivan Aivazovsky"
+   }
+  },
+  "vinland": {
+   "p": {
+    "arq": "Caspar David Friedrich - Monk by the Sea.jpg",
+    "titulo": "Monge à beira-mar (c. 1809)",
+    "autor": "Caspar David Friedrich"
+   },
+   "c": {
+    "arq": "John Martin - The Great Day of His Wrath - Google Art Project.jpg",
+    "titulo": "The Great Day of His Wrath (1851)",
+    "autor": "John Martin"
+   }
+  },
+  "fma": {
+   "p": {
+    "arq": "Vincent van Gogh - Wheatfield under thunderclouds - Google Art Project.jpg",
+    "titulo": "Campo de trigo sob nuvens de tempestade (1890)",
+    "autor": "Vincent van Gogh"
+   },
+   "c": {
+    "arq": "Ouroboros 1.jpg",
+    "titulo": "Ouroboros (1625)",
+    "autor": "Lucas Jennis"
+   }
+  },
+  "kimiuso": {
+   "p": {
+    "arq": "Gotenyama no yu-zakura-東都名所 御殿山之夕桜-Evening Cherry Blossoms at Gotenyama MET DP123249.jpg",
+    "titulo": "Cerejeiras ao entardecer em Gotenyama (1831)",
+    "autor": "Utagawa Hiroshige"
+   },
+   "c": {
+    "arq": "Hiroshige, Sudden shower over Shin-Ōhashi bridge and Atake, 1857.jpg",
+    "titulo": "Chuva repentina sobre a ponte Shin-Ōhashi (1857)",
+    "autor": "Utagawa Hiroshige"
+   }
+  }
+ }
+}
