@@ -1358,7 +1358,7 @@ function faixaHtml(ctx, k, simples){
   const nm = partesNome(t.nome), bg = balaoFaixa(t);
   return '<li class="faixa' + (on ? ' atual' : '') + (bg ? '' : '"') + (bg || '') + ' data-ctx="' + esc(ctx) + '" data-k="' + esc(k) + '">' +
     '<button type="button" class="tocar" data-a="tocar">' + icone + '<span class="t"><b>' + esc(nm.tit) + (t.aviso ? ' <span class="av" title="Não conferida de ouvido" aria-label="Não conferida de ouvido">⚠</span>' : '') + '</b>' + (nm.art ? '<span>' + esc(nm.art) + '</span>' : '') + '</span>' + bdHtml(t) + '</button>' +
-    '<button type="button" class="mini' + (guardada ? ' on' : '') + '" data-a="pst" aria-expanded="' + mPst + '" aria-label="Adicionar a uma pasta: ' + esc(t.nome) + '" title="Adicionar a uma pasta ou aos favoritos">' + ic(guardada ? 'check' : 'plus') + '</button>' +
+    '<button type="button" class="mini' + (guardada ? ' on' : '') + '" data-a="pst" aria-expanded="' + mPst + '" aria-label="Adicionar a uma pasta: ' + esc(t.nome) + '" title="Adicionar a uma pasta ou aos favoritos">' + ic('plus') + '</button>' +
     '<button type="button" class="mini" data-a="eng" aria-expanded="' + mEng + '" aria-label="Opções de ' + esc(t.nome) + '" title="Opções desta música">' + ic('settings-2') + '</button>' + menu + '</li>';
 }
 const icoUm = on => on ? ic('music', false, 'i-eq') : ic('play', true, 'i-play');
