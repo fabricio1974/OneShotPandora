@@ -63,6 +63,18 @@ button:active:not([disabled]){transform:scale(.97)}
 details{scroll-margin-top:64px;scroll-margin-bottom:calc(var(--barH,86px) + 12px)}
 button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--latao);outline-offset:2px}
 button[disabled]{opacity:.45;cursor:default}
+/* barras de rolagem: fundo transparente, só o traço e as setinhas */
+::-webkit-scrollbar{width:14px;height:14px;background:transparent}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--suave) 50%,transparent);border-radius:10px;border:4px solid transparent;background-clip:padding-box;min-height:40px;min-width:40px}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--latao) 75%,transparent);background-clip:padding-box}
+::-webkit-scrollbar-button:single-button{display:block;width:14px;height:14px;background:transparent center/8px no-repeat}
+::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 6l3-4 3 4z' fill='%238e8e99'/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 2l3 4 3-4z' fill='%238e8e99'/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:horizontal:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M6 1L2 4l4 3z' fill='%238e8e99'/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:horizontal:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1l4 3-4 3z' fill='%238e8e99'/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:hover{background-color:color-mix(in srgb,var(--latao) 18%,transparent)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--suave) 50%,transparent) transparent}}
 .ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic.cheio{fill:currentColor}
 .wrap{max-width:var(--larg,1240px);margin:0 auto}
@@ -183,8 +195,7 @@ input[type=range]{accent-color:var(--latao)}
 .fila .faixas{max-height:320px;overflow:auto}
 /* mini player */
 .mini-bar{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;background:var(--barra);border-top:1px solid var(--linha);padding:8px max(16px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:5}
-.mini-bar .gaveta{width:100%;max-width:var(--larg,1240px);margin:0 auto 8px;max-height:min(70vh,560px,max(160px,calc(100dvh - 330px)));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linha) transparent;padding:12px 4px 12px 0;border-bottom:1px solid var(--linha)}
-.gaveta::-webkit-scrollbar{width:8px}.gaveta::-webkit-scrollbar-thumb{background:var(--linha);border-radius:8px}.gaveta::-webkit-scrollbar-track{background:transparent}
+.mini-bar .gaveta{width:100%;max-width:var(--larg,1240px);margin:0 auto 8px;max-height:min(70vh,560px,max(160px,calc(100dvh - 330px)));overflow:auto;overscroll-behavior:contain;padding:12px 4px 12px 0;border-bottom:1px solid var(--linha)}
 input[type=range]{-webkit-appearance:none;appearance:none;height:24px;background:transparent;cursor:pointer;min-width:0}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--latao) var(--p,0%),var(--linha) var(--p,0%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:var(--latao);border:0}
@@ -435,7 +446,6 @@ html:is([data-tema=pergaminho],[data-tema=aurora],[data-tema=solarizadoclaro],[d
 .mini{min-width:44px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .lin a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 10px}
-.chips{scrollbar-width:thin;scrollbar-color:var(--linha) transparent}
 @media (max-width:640px){
   .pronta{flex-wrap:wrap}.pronta .t{flex:1 1 100%}.pronta .acoes{width:100%}.pronta .acoes button{flex:1}
   h1{font-size:1.8rem}h1 small{display:none}.so-d{display:none}
@@ -744,6 +754,8 @@ body.fila-arrasta,body.fila-arrasta *{cursor:grabbing!important;user-select:none
 
 /* ---- layout editável da aba Jogar ---- */
 .jogo-tudo{display:grid;gap:14px;max-width:1180px;margin:0 auto}
+.j-ed .seg{flex-wrap:wrap;max-width:100%}
+.jogo-tudo.larga{max-width:none;width:calc(var(--jw) * 1vw - 28px);margin:0 0 0 calc(50% - (var(--jw) * 1vw - 28px) / 2)}
 @media (min-width:900px){.jogo-tudo{gap:20px}}
 .jogo-tudo .jogo{max-width:none;margin:0}
 .jogo.jogo-1{grid-template-columns:minmax(0,1fr)!important}
@@ -793,7 +805,8 @@ body.fila-arrasta,body.fila-arrasta *{cursor:grabbing!important;user-select:none
 .jogo.jogo-grade{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-auto-rows:10px;gap:0 14px!important;max-width:none;margin:0;position:relative;align-items:stretch}
 .jogo-grade>[data-jl]{position:relative;margin:0 0 12px;min-width:0;overflow:auto;overscroll-behavior:contain}
 .jogo-grade>[data-jl].j-rap{align-content:stretch}
-.jogo-grade.edita>[data-jl]{overflow:hidden;outline:2px dashed color-mix(in srgb,var(--latao) 70%,transparent);outline-offset:-2px}
+.jogo-grade>[data-jl].cr{overflow:visible}
+.jogo-grade.edita>[data-jl]{overflow:hidden;outline:1.5px dashed color-mix(in srgb,var(--latao) 45%,transparent);outline-offset:-2px}
 .jogo-grade>.arrasta{z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:.94;cursor:grabbing}
 .jl-fantasma{margin:0 0 12px;border-radius:14px;background:color-mix(in srgb,var(--latao) 18%,transparent);border:2px dashed var(--latao);pointer-events:none;z-index:0;transition:none}
 .jl-ed{position:absolute;inset:0;z-index:6;pointer-events:none}
@@ -808,8 +821,11 @@ body.fila-arrasta,body.fila-arrasta *{cursor:grabbing!important;user-select:none
 .jl-btns .mini,.jl-btns .jl-esc{pointer-events:auto;background:var(--painel);min-width:36px;min-height:36px}
 .jl-esc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linha);border-radius:10px;padding:0 10px;color:var(--suave)}
 .jl-esc input{width:84px}
-.jl-rz{position:absolute;right:0;bottom:0;width:44px;height:44px;padding:0;border:0;border-radius:14px 0 14px 0;background:var(--latao);color:var(--sobre);cursor:nwse-resize;pointer-events:auto;touch-action:none;
-  background-image:linear-gradient(135deg,transparent 0 46%,var(--sobre) 46% 54%,transparent 54% 66%,var(--sobre) 66% 74%,transparent 74%);opacity:.92}
+.jl-rz{position:absolute;right:0;bottom:0;width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--latao);cursor:nwse-resize;pointer-events:auto;touch-action:none}
+.jl-rz::after{content:"";position:absolute;right:9px;bottom:9px;width:16px;height:16px;border-radius:0 0 8px 0;opacity:.55;transition:opacity .15s,transform .15s;
+  background:linear-gradient(135deg,transparent 0 42%,currentColor 42% 52%,transparent 52% 68%,currentColor 68% 78%,transparent 78%)}
+.jl-rz:hover::after,.jl-rz:focus-visible::after,.jogo-grade.movendo .arrasta .jl-rz::after{opacity:1;transform:scale(1.12)}
+.jl-rz:hover{border:0}
 .j-topo .mini.on{background:var(--latao);color:var(--sobre);border-color:var(--latao)}
 @media (max-width:759px){
   .jogo.jogo-grade{display:flex!important;flex-direction:column;gap:0!important}
@@ -2477,8 +2493,9 @@ function layOk(L){
   const o = obj0(L), ids = JOGO_SEC.map(x => x[0]), n = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : d;
   const ord = (Array.isArray(o.ord) ? o.ord : []).filter((x, i, a) => ids.includes(x) && a.indexOf(x) === i); ids.forEach(x => { if (!ord.includes(x)) ord.push(x); });
   const so = obj0(o.s), s = {}; ids.forEach(id => { const q = obj0(so[id]); const gg = obj0(q.g), ok = [gg.x, gg.y, gg.w, gg.h].every(Number.isInteger), w = ok ? n(gg.w, 6, 3, 12) : 0;
-    s[id] = {pos: ['1', '2', 'full'].includes(q.pos) ? q.pos : LAY_POS[id], alt: n(q.alt, 0, 0, 900), esc: n(q.esc, 45, 0, 85), g: ok ? {x: n(gg.x, 0, 0, 12 - w), y: n(gg.y, 0, 0, 3000), w, h: n(gg.h, 20, 5, 400)} : null}; });
-  return {ord, tab: {esc: n(obj0(o.tab).esc, 45, 0, 85)}, s};
+    s[id] = {cr: q.cr !== false, pos: ['1', '2', 'full'].includes(q.pos) ? q.pos : LAY_POS[id], alt: n(q.alt, 0, 0, 900), esc: n(q.esc, 45, 0, 85), g: ok ? {x: n(gg.x, 0, 0, 12 - w), y: n(gg.y, 0, 0, 3000), w, h: n(gg.h, 20, 5, 400)} : null}; });
+  const lv = n(obj0(o.tab).larg, 0, 0, 100);
+  return {ord, tab: {esc: n(obj0(o.tab).esc, 45, 0, 85), larg: lv && lv < 40 ? 40 : lv}, s};
 }
 /* aplica tamanho e imagem de fundo (as imagens ficam só neste aparelho, em MEUS) nas janelas da aba Jogar */
 function layPinta(raiz){
@@ -2512,7 +2529,7 @@ function jogoHtml(){
     '<div class="vols" style="margin-top:12px">' + vol('cvol', 'v-musica', 'Música', est.vol) + vol('cambvol', 'v-ambiente', 'Ambientes', est.ambVol) + vol('fxvolG', 'v-efeito', 'Efeitos', FXVOL) + '</div>' +
     '<div class="j-acoes"><button type="button" data-a="pausaTudo"' + (algo ? '' : ' disabled') + '>' + ic(tem ? 'pause' : 'play', true) + (tem ? 'Pausar tudo' : 'Continuar tudo') + '</button><button type="button" data-a="baixaTudo"' + (tem ? '' : ' disabled') + '>' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="paraTudo"' + (algo ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div></section>';
   const ed = '<div class="j-topo"><button type="button" class="mini' + (jogoEd ? ' on' : '') + '" data-a="jogoEd" aria-expanded="' + jogoEd + '" aria-label="' + (jogoEd ? 'Terminar de editar o layout' : 'Editar o layout da aba Jogar') + '" title="' + (jogoEd ? 'Terminar a edição' : 'Editar o layout') + '">' + ic(jogoEd ? 'check' : 's-gear') + '</button></div>' +
-    (jogoEd ? '<div class="card j-ed"><h3>Editando o layout</h3><p class="dica" style="margin:0 0 10px">Arraste uma janela para mudar de lugar e puxe o canto inferior direito para mudar o tamanho. As outras se ajustam sozinhas. No teclado, use as setas nos controles de cada janela.</p><div class="seg" role="group" aria-label="Janelas visíveis">' + JOGO_SEC.map(x => '<button type="button" data-a="jogoSec" data-s="' + x[0] + '" aria-pressed="' + jOn(x[0]) + '">' + x[1] + '</button>').join('') + '</div><div class="acoes" style="margin-top:12px"><button type="button" data-a="layArq" data-key="jogo:tab">' + ic('image') + (MEUS.has('jogo:tab') ? 'Trocar fundo da aba' : 'Fundo da aba') + '</button>' + (MEUS.has('jogo:tab') ? '<button type="button" data-a="fundoDel" data-key="jogo:tab">' + ic('trash') + 'Tirar fundo</button>' : '') + '<button type="button" data-a="layReset">' + ic('rotate-ccw') + 'Restaurar layout</button><button type="button" class="primario" data-a="jogoEd">' + ic('check') + 'Concluir</button></div><input type="file" id="layFile" accept="image/*" hidden aria-label="Escolher imagem de fundo"></div>' : '');
+    (jogoEd ? '<div class="card j-ed"><h3>Editando o layout</h3><p class="dica" style="margin:0 0 10px">Arraste uma janela para mudar de lugar e puxe o canto inferior direito para mudar o tamanho. As outras se ajustam sozinhas. A janela cresce sozinha quando o conteúdo aumenta (dá para desligar em cada uma). No teclado, use as setas nos controles de cada janela.</p><label class="lay-r" style="display:flex;align-items:center;gap:10px;margin:0 0 10px">Largura da área <output>' + (est.jogoLay.tab.larg ? est.jogoLay.tab.larg + '% da tela' : 'padrão') + '</output><input type="range" min="40" max="100" step="2" value="' + (est.jogoLay.tab.larg || 72) + '" data-lay="larg" data-s="tab" aria-label="Largura da área das janelas" style="flex:1;max-width:320px"></label><div class="seg" role="group" aria-label="Janelas visíveis">' + JOGO_SEC.map(x => '<button type="button" data-a="jogoSec" data-s="' + x[0] + '" aria-pressed="' + jOn(x[0]) + '">' + x[1] + '</button>').join('') + '</div><div class="acoes" style="margin-top:12px"><button type="button" data-a="layArq" data-key="jogo:tab">' + ic('image') + (MEUS.has('jogo:tab') ? 'Trocar fundo da aba' : 'Fundo da aba') + '</button>' + (MEUS.has('jogo:tab') ? '<button type="button" data-a="fundoDel" data-key="jogo:tab">' + ic('trash') + 'Tirar fundo</button>' : '') + '<button type="button" data-a="layReset">' + ic('rotate-ccw') + 'Restaurar layout</button><button type="button" class="primario" data-a="jogoEd">' + ic('check') + 'Concluir</button></div><input type="file" id="layFile" accept="image/*" hidden aria-label="Escolher imagem de fundo"></div>' : '');
   const blocos = {agora, rap, cenas, fx: efeitos, ativos}, L = est.jogoLay; let out = '';
   const nomeJ = id => JOGO_SEC.find(x => x[0] === id)[1];
   const ovl = id => { const tem = MEUS.has('jogo:' + id);
@@ -2520,22 +2537,39 @@ function jogoHtml(){
       (tem ? '<label class="jl-esc" title="Escurecer a imagem">' + ic('eye-off') + '<input type="range" min="0" max="85" step="5" value="' + L.s[id].esc + '" data-lay="esc" data-s="' + id + '" aria-label="Escurecer a imagem de ' + nomeJ(id) + '"></label>' : '') +
       '<button type="button" class="mini" data-a="layArq" data-key="jogo:' + id + '" aria-label="' + (tem ? 'Trocar' : 'Colocar') + ' imagem de fundo em ' + nomeJ(id) + '" title="Imagem de fundo">' + ic('image') + '</button>' +
       (tem ? '<button type="button" class="mini" data-a="fundoDel" data-key="jogo:' + id + '" aria-label="Tirar a imagem de ' + nomeJ(id) + '" title="Tirar a imagem">' + ic('trash') + '</button>' : '') +
+      '<button type="button" class="mini" data-a="layCr" data-s="' + id + '" aria-pressed="' + L.s[id].cr + '" aria-label="Crescer sozinha com o conteúdo: ' + (L.s[id].cr ? 'ligado' : 'desligado') + '" title="' + (L.s[id].cr ? 'Cresce sozinha (sem barra de rolagem). Clique para desligar' : 'Com barra de rolagem. Clique para crescer sozinha') + '">' + ic(L.s[id].cr ? 'chevrons-up-down' : 'chevrons-down-up') + '</button>' +
+      '<button type="button" class="mini" data-a="layMove" data-s="' + id + '" data-d="-1" aria-label="Levar ' + nomeJ(id) + ' para cima" title="Levar para cima">' + ic('arrow-up') + '</button><button type="button" class="mini" data-a="layMove" data-s="' + id + '" data-d="1" aria-label="Levar ' + nomeJ(id) + ' para baixo" title="Levar para baixo">' + ic('arrow-down') + '</button>' +
       '<button type="button" class="mini" data-a="layAjusta" data-s="' + id + '" aria-label="Ajustar a altura de ' + nomeJ(id) + ' ao conteúdo" title="Ajustar a altura ao conteúdo">' + ic('chevrons-down-up') + '</button>' +
       '<button type="button" class="mini" data-a="jogoSec" data-s="' + id + '" aria-label="Esconder ' + nomeJ(id) + '" title="Esconder esta janela">' + ic('eye-off') + '</button></span></div>' +
       '<button type="button" class="jl-rz" data-jlr="' + id + '" aria-label="Mudar o tamanho de ' + nomeJ(id) + ': arraste ou use as setas do teclado" title="Arraste para mudar o tamanho"></button></div>'; };
   L.ord.filter(jOn).forEach(id => { let h = blocos[id].replace('<section ', '<section data-jl="' + id + '" '); if (jogoEd) h = h.replace(/<\/section>$/, ovl(id) + '</section>'); out += h; });
-  return ed + '<div class="jogo-tudo" data-jl="tab"><div class="jogo jogo-grade' + (jogoEd ? ' edita' : '') + '">' + out + '</div></div>';
+  return ed + '<div class="jogo-tudo' + (est.jogoLay.tab.larg ? ' larga' : '') + '" data-jl="tab"' + (est.jogoLay.tab.larg ? ' style="--jw:' + est.jogoLay.tab.larg + '"' : '') + '><div class="jogo jogo-grade' + (jogoEd ? ' edita' : '') + '">' + out + '</div></div>';
 }
 /* ---- grade do layout: 12 colunas e linhas de 10 px; cada janela tem x, y, largura (w) e altura (h) em unidades da grade ---- */
 const LAY_COLS = 12, LAY_RU = 10, LAY_GAP = 14, LAY_MB = 12, LAY_MINW = 3, LAY_MINH = 5;
 const layEstreito = () => matchMedia('(max-width:759px)').matches;
-let LAYG = {}, layArr = null;
+let LAYG = {}, LAYB = {}, layArr = null, layMoT = 0;
 const layColide = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 /* empurra para baixo quem estiver no caminho e sobe tudo o que tiver espaço (a janela "fixa" fica onde está) */
 function layCompacta(it, fixoId){
+  /* arrastando para baixo de uma janela que está na mesma coluna: ela passa para cima de quem foi ultrapassado (troca de lugar) */
+  const F = fixoId && it.find(o => o.id === fixoId);
+  if (F) for (let k = 0; k < 4; k++) it.forEach(o => { if (o !== F && o.x < F.x + F.w && F.x < o.x + o.w && o.y + o.h / 2 < F.y + F.h / 2 && o.y + o.h > F.y) F.y = o.y + o.h; });
   const colo = [], ord = it.slice().sort((a, b) => (a.id === fixoId ? -1 : b.id === fixoId ? 1 : 0) || a.y - b.y || a.x - b.x);
   ord.forEach(o => { if (o.id !== fixoId) while (o.y > 0 && !colo.some(q => layColide({x: o.x, y: o.y - 1, w: o.w, h: o.h}, q))) o.y--; let n = 0; while (colo.some(q => layColide(o, q)) && n++ < 5000) o.y++; colo.push(o); });
   return it;
+}
+/* altura (em unidades da grade) que o conteúdo da janela precisa, sem rolagem interna */
+function layNec(el){ const a = el.style.alignSelf, h = el.style.height; el.style.alignSelf = 'start'; el.style.height = 'auto'; const v = el.offsetHeight; el.style.alignSelf = a; el.style.height = h; return Math.ceil(v / LAY_RU + LAY_MB / LAY_RU); }
+function layCresce(){
+  const grade = document.querySelector('.jogo-grade'); if (!grade || layArr || !est || aba !== 'jogo') return;
+  const L = est.jogoLay, els = [...grade.querySelectorAll(':scope > [data-jl]')];
+  if (!els.some(el => { const id = el.dataset.jl; return LAYG[id] && L.s[id] && L.s[id].cr && (el.scrollHeight > el.clientHeight + 1 || LAYG[id].h > (LAYB[id] || 0)); })) return;
+  const itens = Object.keys(LAYG).map(id => Object.assign({id}, LAYG[id])); let mudou = false;
+  itens.forEach(it => { const el = grade.querySelector(':scope > [data-jl="' + it.id + '"]'); if (!el || !L.s[it.id] || !L.s[it.id].cr) return; const h = Math.max(LAYB[it.id] || LAY_MINH, layNec(el)); if (h !== it.h) { it.h = h; mudou = true; } });
+  if (!mudou) return;
+  layCompacta(itens, null);
+  layFlip(els, () => itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); }));
 }
 function layAplicaEl(el, it){ el.style.gridColumn = (it.x + 1) + ' / span ' + it.w; el.style.gridRow = (it.y + 1) + ' / span ' + it.h; el.style.setProperty('--h', it.h); }
 function layAplica(raiz){
@@ -2555,11 +2589,15 @@ function layAplica(raiz){
     it.h = Math.max(LAY_MINH, Math.ceil(Math.max(el.offsetHeight, alt || 0) / LAY_RU + LAY_MB / LAY_RU));
     el.style.alignSelf = ''; el.style.height = ''; el.style.overflow = '';
   });
+  LAYB = {}; itens.forEach(it => { LAYB[it.id] = it.h; });
+  els.forEach(el => el.classList.toggle('cr', !!L.s[el.dataset.jl].cr));
+  itens.filter(it => !it.auto && L.s[it.id].cr).forEach(it => { it.h = Math.max(it.h, layNec(grade.querySelector(':scope > [data-jl="' + it.id + '"]'))); });
   layCompacta(itens, null);
+  if (!grade._mo) { grade._mo = new MutationObserver(r => { if (layArr || r.every(x => x.target === grade)) return; cancelAnimationFrame(layMoT); layMoT = requestAnimationFrame(layCresce); }); grade._mo.observe(grade, {childList: true, subtree: true, characterData: true}); }
   LAYG = {}; itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; const el = grade.querySelector(':scope > [data-jl="' + it.id + '"]'); layAplicaEl(el, it); });
   [...itens].sort((a, b) => a.y - b.y || a.x - b.x).forEach(it => grade.appendChild(grade.querySelector(':scope > [data-jl="' + it.id + '"]')));
 }
-const layGuarda = () => { Object.keys(LAYG).forEach(id => { if (est.jogoLay.s[id]) est.jogoLay.s[id].g = Object.assign({}, LAYG[id]); }); salva(); };
+const layGuarda = () => { Object.keys(LAYG).forEach(id => { const c = est.jogoLay.s[id]; if (c) c.g = Object.assign({}, LAYG[id], c.cr && LAYB[id] ? {h: LAYB[id]} : {}); }); salva(); };
 /* anima as janelas que mudaram de lugar (FLIP): mede, muda a grade, mede de novo e desliza do lugar antigo para o novo */
 function layFlip(els, muda){
   const ant = new Map(els.map(e => [e, e.getBoundingClientRect()]));
@@ -2613,7 +2651,8 @@ function laySolta(){
   const els = [...grade.querySelectorAll(':scope > [data-jl]')], el = A.el;
   layFlip(els, () => { el.style.transform = ''; el.style.width = ''; el.style.height = ''; el.style.alignSelf = ''; el.style.justifySelf = ''; itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); }); });
   if (A.f) A.f.remove(); grade.classList.remove('movendo'); el.classList.remove('arrasta'); setTimeout(() => { el.style.transition = ''; }, 280);
-  layGuarda();
+  if (A.modo === 'rz' && LAYG[A.id]) LAYB[A.id] = LAYG[A.id].h;
+  layGuarda(); setTimeout(layCresce, 40);
 }
 document.addEventListener('pointerup', laySolta); document.addEventListener('pointercancel', laySolta);
 /* teclado: setas movem a janela (no controle de mover) ou mudam o tamanho (no controle do canto); Shift = 4 passos */
@@ -2623,7 +2662,7 @@ document.addEventListener('keydown', ev => {
   const el = t.closest('[data-jl]'), id = el.dataset.jl, grade = el.parentNode, k = ev.shiftKey ? 4 : 1, rz = t.classList.contains('jl-rz'), g = LAYG[id]; if (!g) return;
   const alvo = rz ? {x: g.x, y: g.y, w: Math.max(LAY_MINW, Math.min(LAY_COLS - g.x, g.w + d[0] * k)), h: Math.max(LAY_MINH, g.h + d[1] * k * 2)} : {x: Math.max(0, Math.min(LAY_COLS - g.w, g.x + d[0] * k)), y: Math.max(0, g.y + d[1] * k * 2), w: g.w, h: g.h};
   const itens = Object.keys(LAYG).map(i => i === id ? Object.assign({id: i}, alvo) : Object.assign({id: i}, LAYG[i])); layCompacta(itens, id); layCompacta(itens, null);
-  layFlip([...grade.querySelectorAll(':scope > [data-jl]')], () => { itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); }); }); layGuarda();
+  layFlip([...grade.querySelectorAll(':scope > [data-jl]')], () => { itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); }); }); if (rz) LAYB[id] = LAYG[id].h; layGuarda(); setTimeout(layCresce, 40);
   const nv = el.querySelector(rz ? '.jl-rz' : '.jl-mov'); if (nv) nv.focus({preventScroll: true});
 });
 function desenha2(){
@@ -2813,7 +2852,9 @@ function clique(ev){
   else if (a === 'layArq') { const fi = $('layFile'); if (fi) { fi.dataset.key = b.dataset.key; fi.click(); } }
   else if (a === 'layPos') { est.jogoLay.s[b.dataset.s].pos = b.dataset.v; salva(); desenha(); }
   else if (a === 'layOrd') { const o = est.jogoLay.ord, i = o.indexOf(b.dataset.s), j = i + +b.dataset.d; if (i >= 0 && j >= 0 && j < o.length) { o.splice(j, 0, o.splice(i, 1)[0]); salva(); desenha(); } }
-  else if (a === 'layAjusta') { const el = document.querySelector('.jogo-grade > [data-jl="' + b.dataset.s + '"]'), g = LAYG[b.dataset.s]; if (el && g) { const bk = el.style.cssText; el.style.alignSelf = 'start'; el.style.height = 'auto'; el.style.overflow = 'visible'; const h = Math.max(LAY_MINH, Math.ceil((el.offsetHeight + LAY_MB) / LAY_RU)); el.style.cssText = bk; const itens = Object.keys(LAYG).map(i => i === b.dataset.s ? Object.assign({id: i}, g, {h}) : Object.assign({id: i}, LAYG[i])); layCompacta(itens, b.dataset.s); layCompacta(itens, null); const grade = el.parentNode; layFlip([...grade.querySelectorAll(':scope > [data-jl]')], () => itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); })); layGuarda(); } }
+  else if (a === 'layAjusta') { const el = document.querySelector('.jogo-grade > [data-jl="' + b.dataset.s + '"]'), g = LAYG[b.dataset.s]; if (el && g) { const bk = el.style.cssText; el.style.alignSelf = 'start'; el.style.height = 'auto'; el.style.overflow = 'visible'; const h = Math.max(LAY_MINH, Math.ceil((el.offsetHeight + LAY_MB) / LAY_RU)); el.style.cssText = bk; const itens = Object.keys(LAYG).map(i => i === b.dataset.s ? Object.assign({id: i}, g, {h}) : Object.assign({id: i}, LAYG[i])); layCompacta(itens, b.dataset.s); layCompacta(itens, null); const grade = el.parentNode; layFlip([...grade.querySelectorAll(':scope > [data-jl]')], () => itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); })); LAYB[b.dataset.s] = h; layGuarda(); } }
+  else if (a === 'layCr') { const c = est.jogoLay.s[b.dataset.s]; if (c) { c.cr = !c.cr; layGuarda(); desenha(); } }
+  else if (a === 'layMove') { const id = b.dataset.s, d = +b.dataset.d, g = LAYG[id]; if (g) { const itens = Object.keys(LAYG).map(i => Object.assign({id: i}, LAYG[i])), me = itens.find(i => i.id === id); me.y = d > 0 ? 100000 : 0; if (d < 0) { layCompacta(itens, id); } layCompacta(itens, null); const grade = document.querySelector('.jogo-grade'); layFlip([...grade.querySelectorAll(':scope > [data-jl]')], () => { itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); }); [...itens].sort((x, y) => x.y - y.y || x.x - y.x).forEach(it => grade.appendChild(grade.querySelector(':scope > [data-jl="' + it.id + '"]'))); }); layGuarda(); const el = grade.querySelector(':scope > [data-jl="' + id + '"]'); if (el) el.scrollIntoView({block: 'nearest', behavior: reduzido() ? 'auto' : 'smooth'}); } }
   else if (a === 'layReset') { const o = est.jogoLay; est.jogoLay = layOk(null); est.jogoLay.tab.esc = o.tab.esc; Object.keys(est.jogoLay.s).forEach(id => { est.jogoLay.s[id].esc = o.s[id].esc; }); salva(); desenha(); toast('Posições e tamanhos restaurados.'); }
   else if (a === 'filaTira') filaTira(k);
   else if (a === 'filaReset') { filaEd = null; filaMudou(); }
@@ -3149,6 +3190,7 @@ function cdSalva(){
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#imgsCfg [data-imgdel]'); if (b) { imgApaga(b.dataset.imgdel); desenha(); } });
 document.addEventListener('input', e => {
   const t = e.target; if (!est || !t.dataset || !t.dataset.lay) return; const L = est.jogoLay, id = t.dataset.s, v = +t.value;
+  if (t.dataset.lay === 'larg') { L.tab.larg = v; const jt = document.querySelector('.jogo-tudo'); if (jt) { jt.classList.add('larga'); jt.style.setProperty('--jw', v); } const o = t.parentNode.querySelector('output'); if (o) o.textContent = v + '% da tela'; salva(); clearTimeout(t._tm); t._tm = setTimeout(layCresce, 120); return; }
   if (t.dataset.lay === 'alt' && L.s[id]) L.s[id].alt = v; else if (t.dataset.lay === 'esc') { if (id === 'tab') L.tab.esc = v; else if (L.s[id]) L.s[id].esc = v; else return; } else return;
   const o = t.parentNode.querySelector('output'); if (o) o.textContent = t.dataset.lay === 'alt' ? (v ? v + ' px' : 'automática') : v + '%'; salva(); if (aba === 'jogo') layPinta($('painel'));
 });

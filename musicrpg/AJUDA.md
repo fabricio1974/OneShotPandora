@@ -130,3 +130,10 @@ Toque na engrenagem da aba Jogar. Cada janela ganha uma alça: **arraste** para 
 ## Variantes dos pads de efeito
 
 Cada pad de efeito mostra uma tag com o número de variantes (ex.: "15 var."). Toque nela para ouvir cada variante e excluir as que não servem. O pad deixa de sorteá-las; a última não pode ser excluída. "Restaurar" traz de volta as excluídas. A escolha fica no seu perfil.
+
+## Jogar: janelas que crescem, largura e ordem
+- No modo de edição, cada janela tem o botão de setas (⇅) que liga ou desliga "crescer sozinha": ligada, a janela aumenta para baixo quando o conteúdo aumenta (por exemplo, muitos Sons ativos) e não tem barra de rolagem. A altura que você puxou vale como mínimo.
+- As setas para cima e para baixo na barra de cada janela levam a janela para o topo ou para o fim. Arrastar uma janela para além de outra na mesma coluna troca as duas de lugar.
+- "Largura da área" (no painel de edição) deixa as janelas ocuparem até 100% da largura da tela.
+- A alça de redimensionar (canto inferior direito) ficou discreta e acende ao passar o mouse.
+- As barras de rolagem agora têm fundo transparente, só o traço e as setinhas.
