@@ -109,3 +109,13 @@ Em Configurações, ligue o **Modo Editor**. Aparece um botão de imagem em cada
 - O zoom só dá para mudar ao escolher o arquivo de novo (a imagem salva já vem recortada). A posição dá para ajustar depois sem o arquivo.
 - As imagens ficam salvas no seu perfil, no banco (até 80 por perfil, cada uma reduzida para caber). Quem entra em outro aparelho com o mesmo perfil vê as mesmas imagens.
 - Como os perfis não têm senha, qualquer pessoa que abrir o seu perfil pode trocar as suas imagens.
+
+## Pads: parar, pastas e loop com intervalo
+
+- **Parar a qualquer hora:** efeitos que estão tocando aparecem em "Tocando agora" (aba Pads), em "Sons ativos" (aba Jogar) e em "Ambientes e loops ativos" (gaveta do player), cada um com um X para parar e o botão "Parar todos os efeitos". Efeitos muito curtos (menos de ~1 s) não entram na lista: acabam antes de dar para parar.
+- **Pastas:** os pads de efeitos e de ambientes ficam em pastas, como na aba Ambientes. Toque na pasta para abrir; os pads são quadrados dentro dela. A busca abre as pastas que têm resultado.
+- **Loop com intervalo:** em cada pad de efeito há um botão de repetição (canto inferior esquerdo). Ligue "Repetir sozinho", escolha quantos segundos esperar depois que o som termina e, em "Avançado", a aleatoriedade: variação do tempo (±%), do volume e do tom/velocidade. Depois, tocar no pad liga e desliga a repetição. A configuração fica no seu perfil.
+
+## Aba Jogar: editar o layout sem sair dela
+
+Toque na engrenagem da aba Jogar. Cada janela ganha uma alça: **arraste** para mudar de lugar e **puxe o canto inferior direito** para mudar o tamanho. As outras janelas se ajustam e se encaixam sozinhas numa grade de 12 colunas. Também dá para pôr imagem de fundo, ajustar a altura ao conteúdo ou esconder cada janela pela barra dela. No teclado, use as setas nos controles de cada janela (Shift anda mais). No celular as janelas ficam em coluna: lá só se muda a altura; para mudar de lugar, use o computador.

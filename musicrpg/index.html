@@ -784,6 +784,41 @@ body.fila-arrasta,body.fila-arrasta *{cursor:grabbing!important;user-select:none
 .ie-prev.aberta b{top:14px;transform:none}
 .ie-rot{font-size:.82rem;color:var(--suave);margin:2px 0 -4px}
 .ie-vazio{display:grid;place-items:center;color:var(--suave);font-size:.85rem;height:100%}
+.fxcfg{position:absolute;left:6px;bottom:6px;min-width:36px;min-height:36px;width:36px;height:36px;padding:0;border-radius:10px;background:var(--painel);border:1px solid var(--linha);justify-content:center;z-index:1}
+.fxcfg.on{border-color:var(--latao);color:var(--latao)}
+.pads.fx.cmp .fxcfg{display:none}
+.pasta-pads>.corpo{padding-top:6px}
+.ativos-lista .acoes{margin-top:8px}
+.fx-prox{font-style:normal;font-variant-numeric:tabular-nums}
+.jogo.jogo-grade{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-auto-rows:10px;gap:0 14px!important;max-width:none;margin:0;position:relative;align-items:stretch}
+.jogo-grade>[data-jl]{position:relative;margin:0 0 12px;min-width:0;overflow:auto;overscroll-behavior:contain}
+.jogo-grade>[data-jl].j-rap{align-content:stretch}
+.jogo-grade.edita>[data-jl]{overflow:hidden;outline:2px dashed color-mix(in srgb,var(--latao) 70%,transparent);outline-offset:-2px}
+.jogo-grade>.arrasta{z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:.94;cursor:grabbing}
+.jl-fantasma{margin:0 0 12px;border-radius:14px;background:color-mix(in srgb,var(--latao) 18%,transparent);border:2px dashed var(--latao);pointer-events:none;z-index:0;transition:none}
+.jl-ed{position:absolute;inset:0;z-index:6;pointer-events:none}
+.jogo-grade.edita{-webkit-user-select:none;user-select:none}
+.jogo-grade.edita>[data-jl]>:not(.jl-ed){opacity:.3}
+.jl-mov{position:absolute;inset:0;pointer-events:auto;cursor:grab;touch-action:pan-y;background:color-mix(in srgb,var(--painel) 35%,transparent);border-radius:inherit}
+.jl-mov:focus-visible,.jl-rz:focus-visible{outline:3px solid var(--latao);outline-offset:-3px}
+.jogo-grade.movendo .jl-mov{cursor:grabbing}
+.jl-bar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:6px;pointer-events:none;flex-wrap:wrap}
+.jl-grip{pointer-events:auto;display:inline-flex;align-items:center;gap:4px;background:var(--latao);color:var(--sobre);border-radius:10px;padding:4px 10px 4px 6px;font:700 .9rem var(--sans);cursor:grab;touch-action:none;min-height:36px}
+.jl-btns{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;pointer-events:none}
+.jl-btns .mini,.jl-btns .jl-esc{pointer-events:auto;background:var(--painel);min-width:36px;min-height:36px}
+.jl-esc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linha);border-radius:10px;padding:0 10px;color:var(--suave)}
+.jl-esc input{width:84px}
+.jl-rz{position:absolute;right:0;bottom:0;width:44px;height:44px;padding:0;border:0;border-radius:14px 0 14px 0;background:var(--latao);color:var(--sobre);cursor:nwse-resize;pointer-events:auto;touch-action:none;
+  background-image:linear-gradient(135deg,transparent 0 46%,var(--sobre) 46% 54%,transparent 54% 66%,var(--sobre) 66% 74%,transparent 74%);opacity:.92}
+.j-topo .mini.on{background:var(--latao);color:var(--sobre);border-color:var(--latao)}
+@media (max-width:759px){
+  .jogo.jogo-grade{display:flex!important;flex-direction:column;gap:0!important}
+  .jogo-grade>[data-jl]{overflow:visible;min-height:calc(var(--h,0) * 10px - 12px)}
+  .jogo-grade.edita>[data-jl]{overflow:hidden}
+  .jl-fantasma{display:none}
+  .jl-mov{cursor:default}
+}
+@media (prefers-reduced-motion:reduce){.jogo-grade>[data-jl]{transition:none!important}}
 </style>
 </head>
 <body>
@@ -924,7 +959,7 @@ async function rpc(nome, corpo, ms){
   } finally { clearTimeout(t); }
 }
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '').slice(0, 24);
-const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[], imgs:{}, avatar:'', lix:[], fxLix:[], ambLix:[], ed:{}, jogoOff:[], jogoCmp:[]});
+const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[], imgs:{}, avatar:'', lix:[], fxLix:[], ambLix:[], ed:{}, jogoOff:[], jogoCmp:[], fxCfg:{}});
 const estadoLocal = n => { try { return JSON.parse(localStorage.getItem(LS_EST + n)); } catch (e) { return null; } };
 function status(t, off){ const e = $('estado'); e.textContent = t; e.className = 'estado' + (off ? ' off' : ''); }
 function salvaJa(){
@@ -1082,6 +1117,7 @@ function limpaEstado(){
   if (Array.isArray(E.pastas)) { const ids = new Set(); E.pastas = E.pastas.filter(p => p && ID_OK(p.id, 32) && !ids.has(p.id) && ids.add(p.id)).slice(0, 60).map(p => ({id: p.id, nome: TXT(p.nome, 40) || 'Pasta', keys: ks(p.keys).slice(0, 600)})); }
   { const im = {}; Object.keys(obj0(E.imgs)).forEach(id => { if ((id === 'fav' || ID_OK(id, 32)) && IMG_OK(E.imgs[id])) im[id] = E.imgs[id]; }); E.imgs = im; E.avatar = IMG_OK(E.avatar) ? E.avatar : ''; }
   E.cartao = cartaoOk(E.cartao); E.jogoLay = layOk(E.jogoLay);
+  { const fc = {}, num = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; Object.keys(obj0(E.fxCfg)).slice(0, 150).forEach(id => { if (!ID_OK(id, 40)) return; const q = obj0(E.fxCfg[id]); fc[id] = {loop: q.loop === true, iv: Math.round(num(q.iv, 8, 1, 600) * 10) / 10, al: Math.round(num(q.al, 30, 0, 100)), av: Math.round(num(q.av, 0, 0, 50)), ap: Math.round(num(q.ap, 0, 0, 30))}; }); E.fxCfg = fc; }
   E.abertas = (Array.isArray(E.abertas) ? E.abertas : []).filter(x => ID_OK(x, 40)).slice(0, 300);
   const m = {}; Object.keys(obj0(E.modo)).forEach(id => { if (ID_OK(id, 32) && (E.modo[id] === 'c' || E.modo[id] === 'p')) m[id] = E.modo[id]; }); E.modo = m;
   E.emoF = (Array.isArray(E.emoF) ? E.emoF : []).filter(x => typeof x === 'string' && Object.prototype.hasOwnProperty.call(EMO, x));
@@ -1331,8 +1367,12 @@ function camSeekTick(){
     });
   });
 }
-setInterval(() => { if (document.visibilityState === 'visible') camSeekTick(); }, 1000);
-function camadasAtivasHtml(){
+function fxProxTick(){ if (!FXTIM.size) return; FXTIM.forEach((st, g) => document.querySelectorAll('.fx-prox[data-g="' + CSS.escape(g) + '"]').forEach(el => { el.textContent = fxInst(g) > 0 || !st.prox ? 'tocando agora' : 'próximo em ' + Math.max(0, Math.ceil((st.prox - Date.now()) / 1000)) + ' s'; })); }
+setInterval(() => { if (document.visibilityState === 'visible') { camSeekTick(); fxProxTick(); } }, 1000);
+/* o que aparece em “tocando”: ambientes, loops, efeitos repetindo e efeitos longos; cada um com botão de parar */
+function fxListados(){ const o = []; FXTOC.forEach((r, id) => { if (!FXTIM.has(r.g) && r.a.duration >= 1.2) o.push([id, r]); }); return o; }
+const nAtivos = () => CAM.length + FXLOOP.size + FXTIM.size + fxListados().length;
+function camadasAtivasInner(){
   const L = [];
   CAM.forEach(c => {
     const f = ambFaixa(c.k), nome = f ? f.nome : c.k, st = c.mudo ? 'silenciado' : c.tocando ? 'tocando' : 'carregando…';
@@ -1347,11 +1387,32 @@ function camadasAtivasHtml(){
       '<input type="range" class="fxvol" data-g="' + esc(g) + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume: ' + esc(nome) + '">' +
       '<button type="button" class="mini" data-a="fxLoopPara" data-g="' + esc(g) + '" aria-label="Parar: ' + esc(nome) + '" title="Parar este loop">' + ic('x') + '</button></div></li>');
   });
-  return L.length ? '<ul class="camadas">' + L.join('') + '</ul>' : '<p class="dica" style="margin:0">Nenhum ambiente nem loop tocando agora.</p>';
+  FXTIM.forEach((st, g) => {
+    const c = fxCfg(g), nome = fxNome(g), tocando = fxInst(g) > 0;
+    L.push('<li class="camada" data-gt="' + esc(g) + '"><div class="cam-ic">' + ic(iconeSom(nome, g)) + '</div><div class="cam-nome"><b>' + esc(nome) + '</b><span>Repete a cada ~' + c.iv + ' s' + (c.al ? ' (±' + c.al + '%)' : '') + ' · <i class="fx-prox" data-g="' + esc(g) + '">' + (tocando ? 'tocando agora' : 'próximo em ' + Math.max(0, Math.ceil((st.prox - Date.now()) / 1000)) + ' s') + '</i></span></div><div class="cam-ctl"><span class="sp" aria-hidden="true"></span><button type="button" class="mini" data-a="fxCfgAbre" data-g="' + esc(g) + '" aria-label="Ajustar a repetição: ' + esc(nome) + '" title="Ajustar a repetição">' + ic('repeat') + '</button>' +
+      '<button type="button" class="mini" data-a="fxTimPara" data-g="' + esc(g) + '" aria-label="Parar: ' + esc(nome) + '" title="Parar este efeito">' + ic('x') + '</button></div></li>');
+  });
+  fxListados().forEach(([id, r]) => {
+    L.push('<li class="camada" data-gu="' + id + '"><div class="cam-ic">' + ic(iconeSom(r.nome, r.g)) + '</div><div class="cam-nome"><b>' + esc(r.nome) + '</b><span>Efeito · tocando agora</span></div><div class="cam-ctl"><span class="sp" aria-hidden="true"></span><span class="sp" aria-hidden="true"></span>' +
+      '<button type="button" class="mini" data-a="fxUmPara" data-id="' + id + '" aria-label="Parar: ' + esc(r.nome) + '" title="Parar este efeito">' + ic('x') + '</button></div></li>');
+  });
+  const nfx = FXLOOP.size + FXTIM.size + FXTOC.size;
+  return (L.length ? '<ul class="camadas">' + L.join('') + '</ul>' : '<p class="dica" style="margin:0">Nenhum ambiente nem loop tocando agora.</p>') +
+    (nfx ? '<div class="acoes" style="margin:8px 0 0"><button type="button" data-a="fxParaTodos">' + ic('square', true) + 'Parar todos os efeitos</button></div>' : '');
 }
+const camadasAtivasHtml = () => '<div class="ativos-lista">' + camadasAtivasInner() + '</div>';
+/* atualiza só as listas de “tocando” e os contadores (sem redesenhar a tela, para não atrapalhar o dedo na grade de pads) */
+function fxAtivosUi(){
+  if (!est) return; const n = nAtivos(), b = $('mAmb');
+  document.querySelectorAll('.ativos-lista').forEach(el => { const ae = document.activeElement; if (ae && el.contains(ae) && ae.tagName === 'INPUT') return; el.innerHTML = camadasAtivasInner(); });
+  document.querySelectorAll('.nat').forEach(el => { el.textContent = n + (el.dataset.suf || ''); });
+  document.querySelectorAll('#mixer [data-a="ambParar"]').forEach(e => { e.disabled = !(n || FXTOC.size); });
+  if (b) { b.hidden = !n; if (n) { const t = 'Controlar ' + (n > 1 ? 'os ' + n + ' sons ativos' : 'o som ativo'); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('v-ambiente') + (n > 1 ? '<small>' + n + '</small>' : ''); } }
+}
+
 function ambUi(){
-  const n = CAM.length + FXLOOP.size, b = $('mAmb'); b.hidden = !n;
-  if (n) { const t = 'Controlar ' + (n > 1 ? 'os ' + n + ' sons de ambiente: ' : 'o som de ambiente: ') + nomesAmb(CAM).concat([...FXLOOP.keys()].map(fxNome)).join(', '); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('v-ambiente') + (n > 1 ? '<small>' + n + '</small>' : ''); }
+  const n = nAtivos(), b = $('mAmb'); b.hidden = !n;
+  if (n) { const t = 'Controlar ' + (n > 1 ? 'os ' + n + ' sons de ambiente: ' : 'o som de ambiente: ') + nomesAmb(CAM).concat([...FXLOOP.keys(), ...FXTIM.keys()].map(fxNome)).join(', '); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('v-ambiente') + (n > 1 ? '<small>' + n + '</small>' : ''); }
   if (est && (aba === 'cen' || aba === 'pads')) { const ae = document.activeElement; if (ae && $('painel').contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) { if (aba === 'cen') mixAtualiza(); } else redesenha(); }
   else if (est && (aba === 'cenas' || aba === 'jogo')) redesenha();
   if (gavetaAberta && est && !gDrag) redesenhaGaveta();
@@ -1662,6 +1723,8 @@ function enche(d){
   const c = d.querySelector(':scope > .corpo[data-lazy]'); if (!c || !est) return;
   const id = d.dataset.g, tipo = c.dataset.lazy; c.removeAttribute('data-lazy');
   if (tipo === 'amf') { if (AMB) c.innerHTML = ambFamCorpo(d.dataset.fam || ''); return; }
+  if (tipo === 'fxf') { if (FX) c.innerHTML = fxPastaCorpo(d.dataset.cat || ''); return; }
+  if (tipo === 'amp') { if (AMB) c.innerHTML = ambPadsPasta(d.dataset.fam || ''); return; }
   if (tipo === 'cat') { const cat = DADOS.vistas[est.visao].find(x => x.id === id); if (cat) c.innerHTML = cat.grupos.map(grupoHtml).join(''); }
   else { const g = GRP.get(id); if (g) c.innerHTML = grupoCorpo(g); }
 }
@@ -1674,7 +1737,7 @@ document.addEventListener('click', ev => {
   requestAnimationFrame(() => { const r = sm.getBoundingClientRect(), barra = $('miniBar').offsetHeight; if (r.top < 60 || r.top > innerHeight - barra - 160) window.scrollBy({top: r.top - (document.querySelector('nav.abas').offsetHeight + 10), behavior: reduzido() ? 'auto' : 'smooth'}); });
 }, true);
 function desenhaGaveta(){
-  const t = atual && TR.get(atual.k), ativos = '<div class="fila ativos" style="margin-top:14px"><h3>' + ic('v-ambiente') + ' Ambientes e loops ativos <span class="chip">' + (CAM.length + FXLOOP.size) + '</span></h3>' + camadasAtivasHtml() +
+  const t = atual && TR.get(atual.k), ativos = '<div class="fila ativos" style="margin-top:14px"><h3>' + ic('v-ambiente') + ' Ambientes e loops ativos <span class="chip nat">' + nAtivos() + '</span></h3>' + camadasAtivasHtml() +
     (CAM.length + FXLOOP.size ? '<div class="acoes" style="margin:8px 0 0"><button type="button" data-a="ambPausa">' + ic('pause', true) + 'Pausar ou continuar</button><button type="button" data-a="ambParar">' + ic('x') + 'Tirar todos</button></div>' : '') + '</div>';
   if (!t) return '<div class="vazio">Nada tocando.</div>' + ativos;
   const l = filaCtx(atual.ctx), fav = emPasta(atual.k), h = ctxHue(atual.ctx), px = escolhaProx(), pxK = px && TR.has(px.k) ? px.k : '';
@@ -1896,6 +1959,12 @@ function fxMarca(gid){ document.querySelectorAll('.pad-cel[data-g="' + gid + '"]
 function fxSorteia(g){
   const n = g.v.length; if (n === 1) return g.v[0]; let i, u = FXULT.get(g.id); do { i = Math.floor(Math.random() * n); } while (i === u); FXULT.set(g.id, i); return g.v[i];
 }
+/* efeitos curtos que estão tocando (FXTOC, para dar para parar) e efeitos em repetição com intervalo (FXTIM) */
+let FXTOC = new Map(), FXTIM = new Map(), FXN = 0;
+const FXCFG0 = {loop: false, iv: 8, al: 30, av: 0, ap: 0};
+const fxCfg = gid => Object.assign({}, FXCFG0, est && est.fxCfg && est.fxCfg[gid] || {});
+function fxInst(gid){ let n = 0; FXTOC.forEach(x => { if (x.g === gid) n++; }); return n; }
+function fxVivo(gid){ return FXLOOP.has(gid) || FXTIM.has(gid) || fxInst(gid) > 0; }
 function fxToca(gid){
   const g = FXG.get(gid); if (!g) return;
   if (g.tipo === 'ambiente') {
@@ -1906,11 +1975,32 @@ function fxToca(gid){
     FXLOOP.set(gid, a); FXON.add(gid); fxMarca(gid); a.play().catch(() => { FXLOOP.delete(gid); FXON.delete(gid); fxMarca(gid); toast('O navegador bloqueou o som. Toque de novo.'); });
     ambUi(); if (aba === 'pads') redesenha(); return;
   }
-  const v = fxSorteia(g), a = new Audio(fxSrc(g, v)); a.volume = Math.min(1, FXVOL / 100);
-  const fim = () => { FXON.delete(gid); fxMarca(gid); };
-  a.onended = fim; a.onerror = () => { fim(); toast('Não consegui abrir este som: ' + g.nome); };
-  FXON.add(gid); fxMarca(gid); a.play().catch(() => { fim(); toast('O navegador bloqueou o som. Toque de novo.'); });
+  if (fxCfg(gid).loop) { if (FXTIM.has(gid)) fxParaTim(gid); else fxLigaTim(gid); return; }
+  fxTocaUm(g);
 }
+/* toca uma vez; opc.alea aplica a variação de volume e de velocidade do pad; opc.aoFim roda só se o som terminou sozinho */
+function fxTocaUm(g, opc){
+  opc = opc || {}; const cfg = fxCfg(g.id), v = fxSorteia(g), a = new Audio(fxSrc(g, v)), id = ++FXN, rnd = () => Math.random() * 2 - 1;
+  let vol = FXVOL / 100, taxa = 1; if (opc.alea) { vol *= 1 + rnd() * cfg.av / 100; taxa = 1 + rnd() * cfg.ap / 100; }
+  a.volume = Math.max(0, Math.min(1, vol)); if (taxa !== 1) { try { a.preservesPitch = false; a.playbackRate = taxa; } catch (e) {} }
+  const reg = {g: g.id, a, nome: g.nome, ini: Date.now()};
+  const fim = ok => { if (!FXTOC.delete(id)) return; if (!fxVivo(g.id)) FXON.delete(g.id); fxMarca(g.id); fxAtivosUi(); if (ok && opc.aoFim) opc.aoFim(); };
+  a.onended = () => fim(true);
+  a.onerror = () => { fim(false); if (opc.aoErro) opc.aoErro(); toast('Não consegui abrir este som: ' + g.nome); };
+  a.addEventListener('loadedmetadata', () => { if (a.duration >= 1.2 && FXTOC.has(id)) fxAtivosUi(); });
+  FXTOC.set(id, reg); FXON.add(g.id); fxMarca(g.id);
+  a.play().catch(() => { fim(false); if (opc.aoErro) opc.aoErro(); toast('O navegador bloqueou o som. Toque de novo.'); });
+  return id;
+}
+function fxUmPara(id){ const r = FXTOC.get(id); if (!r) return; FXTOC.delete(id); try { r.a.pause(); } catch (e) {} if (!fxVivo(r.g)) FXON.delete(r.g); fxMarca(r.g); fxAtivosUi(); }
+/* loop com intervalo: toca, espera iv segundos (com a aleatoriedade ±al%) depois que o som acaba, e toca de novo */
+function fxLigaTim(gid){
+  const g = FXG.get(gid); if (!g || FXTIM.has(gid)) return; const st = {t: 0, prox: 0, id: 0}; FXTIM.set(gid, st); FXON.add(gid); fxMarca(gid);
+  const roda = () => { if (FXTIM.get(gid) !== st) return; st.prox = 0; st.id = fxTocaUm(g, {alea: true, aoFim: agenda, aoErro: () => { if (FXTIM.get(gid) === st) fxParaTim(gid); }}); fxAtivosUi(); };
+  function agenda(){ if (FXTIM.get(gid) !== st) return; const c = fxCfg(gid), ms = Math.max(250, c.iv * 1000 * (1 + (Math.random() * 2 - 1) * c.al / 100)); st.prox = Date.now() + ms; st.t = setTimeout(roda, ms); fxAtivosUi(); }
+  roda();
+}
+function fxParaTim(gid){ const st = FXTIM.get(gid); if (!st) return; clearTimeout(st.t); FXTIM.delete(gid); if (st.id) fxUmPara(st.id); if (!fxVivo(gid)) FXON.delete(gid); fxMarca(gid); fxAtivosUi(); }
 function fxAplicaCena(L){
   fxCarrega().then(() => { if (!FX) return; const quer = new Set(L.map(x => x.g).filter(g => FXG.has(g)));
     [...FXLOOP.keys()].forEach(g => { if (!quer.has(g)) fxParaLoop(g); });
@@ -1919,22 +2009,61 @@ function fxAplicaCena(L){
 function fxParaLoop(gid, redesenhar){
   const a = FXLOOP.get(gid); if (a) { try { a.pause(); } catch (e) {} FXLOOP.delete(gid); } FXON.delete(gid); fxMarca(gid); if (redesenhar && aba === 'pads') redesenha(); ambUi();
 }
-function fxPara(){ [...FXLOOP.keys()].forEach(g => fxParaLoop(g)); }
+function fxPara(){ [...FXTIM.keys()].forEach(fxParaTim); [...FXTOC.keys()].forEach(fxUmPara); [...FXLOOP.keys()].forEach(g => fxParaLoop(g)); }
 function fxAplicaVol(){ FXLOOP.forEach(a => { a.volume = Math.min(1, FXVOL / 100 * (+a.dataset.v || 100) / 100); }); }
+function fxRotulo(g){ if (g.tipo === 'ambiente') return 'loop'; const c = fxCfg(g.id); return c.loop ? 'repete ~' + c.iv + ' s' : ''; }
 function padFxHtml(g){
-  const on = FXON.has(g.id), loop = g.tipo === 'ambiente', a = FXLOOP.get(g.id), v = a ? +a.dataset.v : 100;
-  return '<div class="pad-cel solo' + (on ? ' on' : '') + (loop ? ' loop' : '') + '" data-g="' + esc(g.id) + '"><button type="button" class="pad" data-a="fxToca" data-g="' + esc(g.id) + '" title="' + esc(g.nome) + '" aria-pressed="' + on + '" aria-label="' + esc(g.nome + (loop ? ' (loop: toque para ligar e desligar)' : ' (' + g.v.length + (g.v.length > 1 ? ' variações' : ' variação') + ')')) + '"><i class="led" aria-hidden="true"></i>' + ic(iconeSom(g.nome, g.id, g.cat), false, 'pad-ic') + '<b>' + esc(g.nome) + '</b><small>' + (loop ? 'loop' : '') + '</small></button>' +
+  const on = FXON.has(g.id), amb = g.tipo === 'ambiente', c = fxCfg(g.id), loop = amb || c.loop, fav = est.fxFav.includes(g.id);
+  return '<div class="pad-cel solo' + (on ? ' on' : '') + (loop ? ' loop' : '') + '" data-g="' + esc(g.id) + '"><button type="button" class="pad" data-a="fxToca" data-g="' + esc(g.id) + '" title="' + esc(g.nome) + '" aria-pressed="' + on + '" aria-label="' + esc(g.nome + (amb ? ' (loop: toque para ligar e desligar)' : c.loop ? ' (repete sozinho: toque para ligar e desligar)' : ' (' + g.v.length + (g.v.length > 1 ? ' variações' : ' variação') + ')')) + '"><i class="led" aria-hidden="true"></i>' + ic(iconeSom(g.nome, g.id, g.cat), false, 'pad-ic') + '<b>' + esc(g.nome) + '</b><small>' + esc(fxRotulo(g)) + '</small></button>' +
     '<button type="button" class="fxdel" data-a="padLixo" data-t="fx" data-g="' + esc(g.id) + '" aria-label="Excluir: ' + esc(g.nome) + '" title="Excluir este pad">' + ic('trash-2') + '</button>' +
-    '<button type="button" class="fxfav' + (est.fxFav.includes(g.id) ? ' on' : '') + '" data-a="fxFav" data-g="' + esc(g.id) + '" aria-pressed="' + est.fxFav.includes(g.id) + '" aria-label="' + (est.fxFav.includes(g.id) ? 'Tirar da aba Jogar: ' : 'Pôr na aba Jogar: ') + esc(g.nome) + '" title="' + (est.fxFav.includes(g.id) ? 'Tirar da aba Jogar' : 'Pôr na aba Jogar (acesso rápido)') + '">' + ic('plus') + '</button></div>';
+    (amb ? '' : '<button type="button" class="fxcfg' + (c.loop ? ' on' : '') + '" data-a="fxCfgAbre" data-g="' + esc(g.id) + '" aria-label="Repetir sozinho (loop) e aleatoriedade: ' + esc(g.nome) + '" title="Repetir sozinho (loop)">' + ic('repeat') + '</button>') +
+    '<button type="button" class="fxfav' + (fav ? ' on' : '') + '" data-a="fxFav" data-g="' + esc(g.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Tirar da aba Jogar: ' : 'Pôr na aba Jogar: ') + esc(g.nome) + '" title="' + (fav ? 'Tirar da aba Jogar' : 'Pôr na aba Jogar (acesso rápido)') + '">' + ic('plus') + '</button></div>';
 }
+/* pastas de pads: cada pasta é um <details class="cat"> (como nos ambientes) com os pads como quadrados dentro; o corpo só é montado ao abrir */
+const fxSlug = c => 'fxf-' + norm(c).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30);
+const fxVisivel = g => !est.fxLix.includes(g.id);
+function fxPastaCorpo(cat){
+  const L = cat === '★' ? est.fxFav.map(id => FXG.get(id)).filter(g => g && fxVisivel(g)) : FX.grupos.filter(g => g.cat === cat && fxVisivel(g));
+  return '<div class="pads fx">' + (L.length ? L.map(padFxHtml).join('') : '<div class="vazio" style="grid-column:1/-1">Nenhum pad aqui.</div>') + '</div>';
+}
+function pastaHtml(id, nome, hue, n, rotN, corpoHtml, lazyTipo, extra, aberta){
+  return '<details class="cat pasta-pads" ' + (lazyTipo ? 'data-g' : 'data-gb') + '="' + esc(id) + '"' + (extra || '') + ' style="--h:' + hue + '"' + (aberta ? ' open' : '') + '><summary><div class="tt"><h2>' + esc(nome) + '</h2></div><span class="n">' + n + ' ' + rotN + '</span>' + setaIc() + '</summary><div class="corpo"' + (lazyTipo && !aberta ? ' data-lazy="' + lazyTipo + '">' : '>' + corpoHtml) + '</div></details>';
+}
+const PASTA_HUE = {Combate: 8, Criaturas: 130, 'Portas e passagens': 35, Passos: 28, Objetos: 52, Impactos: 20, 'Magia e poções': 275, 'Ambientes e sons longos': 200};
 function padsFxGrade(){
   if (!FX) return FXERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os efeitos.</b><span>Verifique a conexão.</span><button type="button" data-a="fxRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando efeitos"><i></i><i></i><i></i></div>';
-  const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean);
+  const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean), busca = q.length > 0;
   const cats = []; FX.grupos.forEach(g => { if (!cats.includes(g.cat)) cats.push(g.cat); });
-  const L = FX.grupos.filter(g => !est.fxLix.includes(g.id) && (!fxCat || g.cat === fxCat) && (!q.length || q.every(w => norm(g.cat + ' ' + g.nome).includes(w))));
-  return '<div class="pads-cats" role="group" aria-label="Categoria de efeitos"><button type="button" data-a="fxCat" data-c="" aria-pressed="' + (!fxCat) + '">Todos</button>' + cats.map(c => '<button type="button" data-a="fxCat" data-c="' + esc(c) + '" aria-pressed="' + (fxCat === c) + '">' + esc(c) + '</button>').join('') + '</div>' +
-    '<div class="pads fx">' + (L.length ? L.map(padFxHtml).join('') : '<div class="vazio" style="grid-column:1/-1">Nenhum efeito encontrado.</div>') + '</div>';
+  let h = '';
+  const favs = est.fxFav.map(id => FXG.get(id)).filter(g => g && fxVisivel(g));
+  if (!busca && favs.length) h += pastaHtml('fxf-fav', 'Favoritos (aba Jogar)', 45, favs.length, favs.length > 1 ? 'pads' : 'pad', '', 'fxf', ' data-cat="★"', est.abertas.includes('fxf-fav'));
+  cats.forEach(c => {
+    const todos = FX.grupos.filter(g => g.cat === c && fxVisivel(g)); if (!todos.length) return;
+    if (busca) { const ach = todos.filter(g => q.every(w => norm(g.cat + ' ' + g.nome).includes(w))); if (ach.length) h += pastaHtml(fxSlug(c), c, PASTA_HUE[c] || 45, ach.length, ach.length > 1 ? 'pads' : 'pad', '<div class="pads fx">' + ach.map(padFxHtml).join('') + '</div>', '', '', true); }
+    else { const id = fxSlug(c), ab = est.abertas.includes(id); h += pastaHtml(id, c, PASTA_HUE[c] || 45, todos.length, 'pads', ab ? fxPastaCorpo(c) : '', 'fxf', ' data-cat="' + esc(c) + '"', ab); }
+  });
+  return h || '<div class="vazio">Nenhum efeito encontrado.</div>';
 }
+function fxCfgHtml(gid){
+  const g = FXG.get(gid), c = fxCfg(gid), tim = FXTIM.has(gid);
+  const r = (k, lab, min, max, step, v, suf) => '<label class="lay-r">' + lab + ' <output data-po="' + k + '">' + v + suf + '</output><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + v + '" data-pc="' + k + '" data-g="' + esc(gid) + '" data-suf="' + suf + '" aria-label="' + lab + '"></label>';
+  return '<h2>' + esc(g.nome) + '</h2><p class="dica" style="margin:0 0 10px">Repetir sozinho: o pad toca, espera o tempo escolhido depois que o som termina e toca de novo. Com o loop ligado, tocar no pad liga e desliga a repetição.</p>' +
+    '<div class="sw"><div><b>Repetir sozinho (loop)</b><span>' + (g.v.length > 1 ? 'A cada repetição sai uma das ' + g.v.length + ' variações.' : 'Este pad tem uma só variação.') + '</span></div><button type="button" class="tog" role="switch" data-a="fxCfgTog" data-g="' + esc(gid) + '" aria-checked="' + c.loop + '" aria-label="Repetir sozinho"></button></div>' +
+    r('iv', 'Esperar entre repetições', 1, 60, 1, c.iv, ' s') + '<label class="lay-r" style="grid-template-columns:1fr auto">Ou digite o tempo exato (1 a 600 s)<input type="number" min="1" max="600" step="0.5" value="' + c.iv + '" data-pc="iv" data-g="' + esc(gid) + '" data-suf=" s" aria-label="Tempo de espera em segundos" style="width:90px;grid-column:auto"></label>' +
+    '<details class="tiradas" style="margin-top:10px"' + (c.al || c.av || c.ap ? ' open' : '') + '><summary>Avançado: aleatoriedade</summary><div class="lay-corpo" style="margin-top:8px">' +
+      r('al', 'Variação do tempo (para mais ou para menos)', 0, 100, 5, c.al, '%') + r('av', 'Variação do volume', 0, 50, 5, c.av, '%') + r('ap', 'Variação do tom e da velocidade', 0, 30, 5, c.ap, '%') +
+      '<p class="dica" style="margin:0">Ex.: espera 10 s com variação de 30% → cada pausa dura entre 7 e 13 s, sorteada. Volume e tom variam a cada repetição, para o som não soar sempre igual.</p></div></details>' +
+    '<div class="mb"><button type="button" data-a="fxCfgTocar" data-g="' + esc(gid) + '" id="fxCfgTocar">' + ic(tim ? 'square' : 'play', true) + (tim ? 'Parar' : c.loop ? 'Ligar a repetição' : 'Tocar uma vez') + '</button><button type="button" data-a="modalNao" data-foco>Fechar</button></div>';
+}
+function fxCfgAbre(gid){ if (!FXG.has(gid)) return; modalAbre(fxCfgHtml(gid)); }
+function fxCfgPinta(gid){
+  const c = fxCfg(gid), g = FXG.get(gid); if (!g) return;
+  document.querySelectorAll('.pad-cel[data-g="' + CSS.escape(gid) + '"]').forEach(e => { e.classList.toggle('loop', c.loop); const sm = e.querySelector('.pad small'); if (sm) sm.textContent = fxRotulo(g); const b = e.querySelector('.fxcfg'); if (b) b.classList.toggle('on', c.loop); });
+  const t = document.querySelector('#modal .tog[data-a="fxCfgTog"]'); if (t) t.setAttribute('aria-checked', String(c.loop));
+  const bt = $('fxCfgTocar'); if (bt) bt.innerHTML = ic(FXTIM.has(gid) ? 'square' : 'play', true) + (FXTIM.has(gid) ? 'Parar' : c.loop ? 'Ligar a repetição' : 'Tocar uma vez');
+}
+function fxCfgSet(gid, k, v){ if (!est || !FXG.has(gid)) return; est.fxCfg = est.fxCfg || {}; est.fxCfg[gid] = Object.assign({}, fxCfg(gid), {[k]: v}); salva(); fxCfgPinta(gid); }
+$('modal').addEventListener('input', e => { const t = e.target; if (!est || !t.dataset || !t.dataset.pc) return; let v = +t.value; if (!isFinite(v)) return; if (t.dataset.pc === 'iv') v = Math.max(1, Math.min(600, v)); fxCfgSet(t.dataset.g, t.dataset.pc, v); const o = t.parentNode.querySelector('output'); if (o) o.textContent = v + (t.dataset.suf || ''); if (t.dataset.pc === 'iv') document.querySelectorAll('#modal [data-pc="iv"]').forEach(x => { if (x !== t && x.type === 'range') { x.value = v; const sib = x.parentNode.querySelector('output'); if (sib) sib.textContent = v + ' s'; } else if (x !== t && x.type === 'number') x.value = v; }); });
 function fxCreditos(){
   if (!FX) return ''; const f = FX.fontes || {}, pk = Object.keys(f).filter(k => !k.startsWith('fs-')), fs = Object.keys(f).filter(k => k.startsWith('fs-'));
   return '<details class="tiradas"><summary>Créditos dos sons (CC0)</summary><div class="dica" style="margin:8px 0 0">' + pk.map(k => '<div class="lin"><span>' + esc(f[k].autor) + (f[k].conferir ? ' · <b>licença a conferir</b>' : '') + '</span><a href="' + esc(f[k].url) + '" target="_blank" rel="noopener" style="color:var(--latao)">página</a></div>').join('') +
@@ -1947,23 +2076,36 @@ function padHtml(x, rot){
     '<button type="button" class="fxdel" data-a="padLixo" data-t="amb" data-g="' + esc(x.k) + '" aria-label="Excluir: ' + esc(x.nome) + '" title="Excluir este pad">' + ic('trash-2') + '</button>' +
     '<button type="button" class="fxfav' + (fav ? ' on' : '') + '" data-a="ambFav" data-k="' + esc(x.k) + '" aria-pressed="' + fav + '" aria-label="Adicionar aos favoritos: ' + esc(x.nome) + '" title="Adicionar aos favoritos">' + ic('plus') + '</button></div>';
 }
-function padsGrade(){
-  const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean), vistos = new Set(), todas = [];
+const ambRotPad = t => t.g.nome.replace(/\s*\/\s*/g, ' / ') + (t.g.faixas.length > 1 ? ' ' + t.n : '');
+function ambPadsTodas(){
+  const vistos = new Set(), todas = [];
   AMB.grupos.forEach(g => g.faixas.forEach(f => { if (!vistos.has(f.k) && !est.ambLix.includes(f.k)) { vistos.add(f.k); todas.push({f, g, n: g.faixas.indexOf(f) + 1}); } }));
-  const rot = t => t.g.nome.replace(/\s*\/\s*/g, ' / ') + (t.g.faixas.length > 1 ? ' ' + t.n : '');
-  let L = todas.filter(t => ambCasa(t.g, t.f, q));
-  if (ambSoFav) L = est.ambFav.map(k => L.find(t => t.f.k === k)).filter(Boolean);
-  return '<div class="pads">' + (L.length ? L.map(t => padHtml(t.f, rot(t))).join('') : '<div class="vazio" style="grid-column:1/-1">' + (ambSoFav && !q.length ? 'Nenhum ambiente favorito ainda. Toque na estrela de um pad.' : 'Nenhum pad encontrado.') + '</div>') + '</div>';
+  return todas;
+}
+const ambGradeHtml = L => '<div class="pads">' + L.map(t => padHtml(t.f, ambRotPad(t))).join('') + '</div>';
+function ambPadsPasta(famId){ return ambGradeHtml(ambPadsTodas().filter(t => (t.g.fam || '') === famId)); }
+function padsGrade(){
+  const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean), busca = q.length > 0, todas = ambPadsTodas();
+  if (ambSoFav) {
+    const L = est.ambFav.map(k => todas.find(t => t.f.k === k)).filter(Boolean).filter(t => ambCasa(t.g, t.f, q));
+    return L.length ? pastaHtml('amp-fav', 'Favoritos', 45, L.length, L.length > 1 ? 'pads' : 'pad', ambGradeHtml(L), '', '', true) : '<div class="vazio">' + (busca ? 'Nenhum pad encontrado.' : 'Nenhum ambiente favorito ainda. Toque no + de um pad.') + '</div>';
+  }
+  const fams = (AMB.familias || []).concat([{id: '', nome: 'Outros', hue: 200}]); let h = '';
+  fams.forEach(F => {
+    const meus = todas.filter(t => (t.g.fam || '') === F.id); if (!meus.length) return; const id = 'amp-' + (F.id || 'outros');
+    if (busca) { const ach = meus.filter(t => ambCasa(t.g, t.f, q)); if (ach.length) h += pastaHtml(id, F.nome, F.hue, ach.length, ach.length > 1 ? 'pads' : 'pad', ambGradeHtml(ach), '', '', true); }
+    else { const ab = est.abertas.includes(id); h += pastaHtml(id, F.nome, F.hue, meus.length, 'pads', ab ? ambGradeHtml(meus) : '', 'amp', ' data-fam="' + esc(F.id) + '"', ab); }
+  });
+  return h || '<div class="vazio">Nenhum pad encontrado.</div>';
 }
 function padsLado(){
   const n = CAM.length, um = est.ambModo === 'um';
   const modo = '<div class="seg modo" style="margin:0" role="group" aria-label="Ao tocar um pad de ambiente">' + [['add', 'Somar'], ['um', 'Só um']].map(m => '<button type="button" data-a="ambModo" data-m="' + m[0] + '" aria-pressed="' + ((m[0] === 'um') === um) + '">' + m[1] + '</button>').join('') + '</div>';
-  const nloop = FXLOOP.size;
   return '<h3>Mesa de som <span class="chip">' + n + ' de ' + MAXC + '</span></h3>' + (padsVis === 'amb' ? modo : '') +
     '<div class="vols">' + (padsVis === 'amb' ? '<label>' + ic('v-ambiente') + '<span style="min-width:72px">Ambientes</span><input type="range" id="ambvol" min="0" max="100" value="' + est.ambVol + '" style="--p:' + est.ambVol + '%" aria-label="Volume geral dos ambientes"></label>' : '') +
     '<label>' + ic('v-efeito') + '<span style="min-width:72px">Efeitos</span><input type="range" id="fxvolG" min="0" max="100" value="' + FXVOL + '" style="--p:' + FXVOL + '%" aria-label="Volume geral dos efeitos"></label></div>' +
-    '<div class="acoes" style="margin:0 0 10px"><button type="button" data-a="ambParar"' + (n || nloop ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div>' +
-    '<h4 class="gt tocando-ag">Tocando agora <span class="chip">' + (n + nloop) + '</span></h4>' + camadasAtivasHtml() + (padsVis === 'amb' ? presetsHtml() : '') + fxCreditos();
+    '<div class="acoes" style="margin:0 0 10px"><button type="button" data-a="ambParar"' + (nAtivos() || FXTOC.size ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div>' +
+    '<h4 class="gt tocando-ag">Tocando agora <span class="chip nat">' + nAtivos() + '</span></h4>' + camadasAtivasHtml() + (padsVis === 'amb' ? presetsHtml() : '') + fxCreditos();
 }
 function padsConteudo(){ return padsVis === 'fx' ? padsFxGrade() : (AMB ? padsGrade() : (AMBERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os ambientes.</b><span>Verifique a conexão.</span><button type="button" data-a="ambRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando pads"><i></i><i></i><i></i></div>')); }
 function padsHtml(){
@@ -2003,7 +2145,7 @@ function desenha(){
 }
 /* redesenho automático (por mudança de estado do player): não mexe se a pessoa está digitando ou arrastando algo */
 function redesenha(){
-  if (arrastando) return;
+  if (arrastando || layArr) return;
   const ae = document.activeElement;
   if (ae && $('painel').contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) return;
   desenha();
@@ -2300,7 +2442,8 @@ const LAY_POS = {agora: '1', rap: '1', cenas: '1', fx: '2', ativos: '2'};
 function layOk(L){
   const o = obj0(L), ids = JOGO_SEC.map(x => x[0]), n = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : d;
   const ord = (Array.isArray(o.ord) ? o.ord : []).filter((x, i, a) => ids.includes(x) && a.indexOf(x) === i); ids.forEach(x => { if (!ord.includes(x)) ord.push(x); });
-  const so = obj0(o.s), s = {}; ids.forEach(id => { const q = obj0(so[id]); s[id] = {pos: ['1', '2', 'full'].includes(q.pos) ? q.pos : LAY_POS[id], alt: n(q.alt, 0, 0, 900), esc: n(q.esc, 45, 0, 85)}; });
+  const so = obj0(o.s), s = {}; ids.forEach(id => { const q = obj0(so[id]); const gg = obj0(q.g), ok = [gg.x, gg.y, gg.w, gg.h].every(Number.isInteger), w = ok ? n(gg.w, 6, 3, 12) : 0;
+    s[id] = {pos: ['1', '2', 'full'].includes(q.pos) ? q.pos : LAY_POS[id], alt: n(q.alt, 0, 0, 900), esc: n(q.esc, 45, 0, 85), g: ok ? {x: n(gg.x, 0, 0, 12 - w), y: n(gg.y, 0, 0, 3000), w, h: n(gg.h, 20, 5, 400)} : null}; });
   return {ord, tab: {esc: n(obj0(o.tab).esc, 45, 0, 85)}, s};
 }
 /* aplica tamanho e imagem de fundo (as imagens ficam só neste aparelho, em MEUS) nas janelas da aba Jogar */
@@ -2308,13 +2451,12 @@ function layPinta(raiz){
   const L = est.jogoLay;
   raiz.querySelectorAll('[data-jl]').forEach(el => {
     const id = el.dataset.jl, tab = id === 'tab', c = tab ? L.tab : L.s[id], m = MEUS.get('jogo:' + id); if (!c) return;
-    if (!tab && c.alt) el.style.minHeight = c.alt + 'px';
     if (m) { const e = c.esc / 100; el.style.backgroundImage = 'linear-gradient(rgba(8,8,12,' + e + '),rgba(8,8,12,' + e + ')),url(' + m.url + ')'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; el.classList.add(tab ? 'jl-tab' : 'jl-img'); }
   });
 }
 function jogoHtml(){
   fxCarrega();
-  const t = atual && TR.get(atual.k), tem = tocando || ambTocando(), algo = !!(t || CAM.length || FXLOOP.size);
+  const t = atual && TR.get(atual.k), tem = tocando || ambTocando(), algo = !!(t || CAM.length || FXLOOP.size || FXTIM.size || FXTOC.size);
   const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
   const fd = t ? fundoDe(t) : null, fb = fd ? bgSep(balaoDe(fd)) : {cls: '', sty: ''}, nmJ = t ? partesNome(t.nome) : null;
   const temaId = t ? ((fd && GRP.has('t-' + fd.id) ? 't-' + fd.id : '') || idsCom('t-', t.k || atual.k)[0] || '') : '', temaNome = temaId && GRP.get(temaId) ? GRP.get(temaId).nome : '';
@@ -2332,17 +2474,124 @@ function jogoHtml(){
   const efeitos = '<section class="card" aria-label="Efeitos rápidos">' + jCab('Efeitos rápidos', 'fx') + (!FX ? (FXERRO ? '<p class="dica" style="margin:0">Não consegui carregar os efeitos. Verifique a conexão.</p>' : '<div class="esq" role="status" aria-label="Carregando efeitos"><i></i><i></i><i></i></div>') :
     fxF.length ? '<div class="pads fx' + (jCmp('fx') ? ' cmp' : '') + '" style="--pad-min:' + (jCmp('fx') ? 84 : 150) + 'px">' + fxF.map(padFxHtml).join('') + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhum efeito aqui. Use o + de um pad na aba Pads.</p>') +
     '<div class="j-acoes"><button type="button" data-a="irPads">' + ic('s-grid') + 'Abrir Pads</button></div></section>';
-  const ativos = '<section class="card ativos" aria-label="Sons ativos"><h3>Sons ativos <span class="chip">' + (CAM.length + FXLOOP.size) + ' em loop</span></h3>' + camadasAtivasHtml() +
+  const ativos = '<section class="card ativos" aria-label="Sons ativos"><h3>Sons ativos <span class="chip nat" data-suf=" tocando">' + nAtivos() + ' tocando</span></h3>' + camadasAtivasHtml() +
     '<div class="vols" style="margin-top:12px">' + vol('cvol', 'v-musica', 'Música', est.vol) + vol('cambvol', 'v-ambiente', 'Ambientes', est.ambVol) + vol('fxvolG', 'v-efeito', 'Efeitos', FXVOL) + '</div>' +
     '<div class="j-acoes"><button type="button" data-a="pausaTudo"' + (algo ? '' : ' disabled') + '>' + ic(tem ? 'pause' : 'play', true) + (tem ? 'Pausar tudo' : 'Continuar tudo') + '</button><button type="button" data-a="baixaTudo"' + (tem ? '' : ' disabled') + '>' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="paraTudo"' + (algo ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div></section>';
-  const ed = '<div class="j-topo"><button type="button" class="mini" data-a="jogoEd" aria-expanded="' + jogoEd + '" aria-label="Escolher o que aparece na aba Jogar" title="Escolher o que aparece">' + ic('s-gear') + '</button></div>' +
-    (jogoEd ? '<div class="card j-ed"><h3>Mostrar na aba Jogar</h3><div class="seg" role="group" aria-label="Seções da aba Jogar">' + JOGO_SEC.map(x => '<button type="button" data-a="jogoSec" data-s="' + x[0] + '" aria-pressed="' + jOn(x[0]) + '">' + x[1] + '</button>').join('') + '</div><div class="acoes" style="margin-top:12px"><button type="button" data-a="irLayout">' + ic('s-grid') + 'Editar layout: tamanho, posição e fundo</button></div></div>' : '');
-  const blocos = {agora, rap, cenas, fx: efeitos, ativos}, L = est.jogoLay; let out = '', c1 = '', c2 = '';
-  const fecha = () => { if (c1 || c2) out += '<div class="jogo' + (c1 && c2 ? '' : ' jogo-1') + '">' + (c1 ? '<div class="j-col">' + c1 + '</div>' : '') + (c2 ? '<div class="j-col">' + c2 + '</div>' : '') + '</div>'; c1 = c2 = ''; };
-  L.ord.filter(jOn).forEach(id => { const h = blocos[id].replace('<section ', '<section data-jl="' + id + '" '), pos = L.s[id].pos; if (pos === 'full') { fecha(); out += '<div class="jogo jogo-1"><div class="j-col">' + h + '</div></div>'; } else if (pos === '2') c2 += h; else c1 += h; });
-  fecha();
-  return ed + '<div class="jogo-tudo" data-jl="tab">' + out + '</div>';
+  const ed = '<div class="j-topo"><button type="button" class="mini' + (jogoEd ? ' on' : '') + '" data-a="jogoEd" aria-expanded="' + jogoEd + '" aria-label="' + (jogoEd ? 'Terminar de editar o layout' : 'Editar o layout da aba Jogar') + '" title="' + (jogoEd ? 'Terminar a edição' : 'Editar o layout') + '">' + ic(jogoEd ? 'check' : 's-gear') + '</button></div>' +
+    (jogoEd ? '<div class="card j-ed"><h3>Editando o layout</h3><p class="dica" style="margin:0 0 10px">Arraste uma janela para mudar de lugar e puxe o canto inferior direito para mudar o tamanho. As outras se ajustam sozinhas. No teclado, use as setas nos controles de cada janela.</p><div class="seg" role="group" aria-label="Janelas visíveis">' + JOGO_SEC.map(x => '<button type="button" data-a="jogoSec" data-s="' + x[0] + '" aria-pressed="' + jOn(x[0]) + '">' + x[1] + '</button>').join('') + '</div><div class="acoes" style="margin-top:12px"><button type="button" data-a="layArq" data-key="jogo:tab">' + ic('image') + (MEUS.has('jogo:tab') ? 'Trocar fundo da aba' : 'Fundo da aba') + '</button>' + (MEUS.has('jogo:tab') ? '<button type="button" data-a="fundoDel" data-key="jogo:tab">' + ic('trash') + 'Tirar fundo</button>' : '') + '<button type="button" data-a="layReset">' + ic('rotate-ccw') + 'Restaurar layout</button><button type="button" class="primario" data-a="jogoEd">' + ic('check') + 'Concluir</button></div><input type="file" id="layFile" accept="image/*" hidden aria-label="Escolher imagem de fundo"></div>' : '');
+  const blocos = {agora, rap, cenas, fx: efeitos, ativos}, L = est.jogoLay; let out = '';
+  const nomeJ = id => JOGO_SEC.find(x => x[0] === id)[1];
+  const ovl = id => { const tem = MEUS.has('jogo:' + id);
+    return '<div class="jl-ed"><div class="jl-mov" tabindex="0" role="group" data-jlm="' + id + '" aria-label="Mover a janela ' + nomeJ(id) + ': arraste ou use as setas do teclado"></div><div class="jl-bar"><span class="jl-grip">' + ic('grip-vertical') + '<b>' + nomeJ(id) + '</b></span><span class="jl-btns">' +
+      (tem ? '<label class="jl-esc" title="Escurecer a imagem">' + ic('eye-off') + '<input type="range" min="0" max="85" step="5" value="' + L.s[id].esc + '" data-lay="esc" data-s="' + id + '" aria-label="Escurecer a imagem de ' + nomeJ(id) + '"></label>' : '') +
+      '<button type="button" class="mini" data-a="layArq" data-key="jogo:' + id + '" aria-label="' + (tem ? 'Trocar' : 'Colocar') + ' imagem de fundo em ' + nomeJ(id) + '" title="Imagem de fundo">' + ic('image') + '</button>' +
+      (tem ? '<button type="button" class="mini" data-a="fundoDel" data-key="jogo:' + id + '" aria-label="Tirar a imagem de ' + nomeJ(id) + '" title="Tirar a imagem">' + ic('trash') + '</button>' : '') +
+      '<button type="button" class="mini" data-a="layAjusta" data-s="' + id + '" aria-label="Ajustar a altura de ' + nomeJ(id) + ' ao conteúdo" title="Ajustar a altura ao conteúdo">' + ic('chevrons-down-up') + '</button>' +
+      '<button type="button" class="mini" data-a="jogoSec" data-s="' + id + '" aria-label="Esconder ' + nomeJ(id) + '" title="Esconder esta janela">' + ic('eye-off') + '</button></span></div>' +
+      '<button type="button" class="jl-rz" data-jlr="' + id + '" aria-label="Mudar o tamanho de ' + nomeJ(id) + ': arraste ou use as setas do teclado" title="Arraste para mudar o tamanho"></button></div>'; };
+  L.ord.filter(jOn).forEach(id => { let h = blocos[id].replace('<section ', '<section data-jl="' + id + '" '); if (jogoEd) h = h.replace(/<\/section>$/, ovl(id) + '</section>'); out += h; });
+  return ed + '<div class="jogo-tudo" data-jl="tab"><div class="jogo jogo-grade' + (jogoEd ? ' edita' : '') + '">' + out + '</div></div>';
 }
+/* ---- grade do layout: 12 colunas e linhas de 10 px; cada janela tem x, y, largura (w) e altura (h) em unidades da grade ---- */
+const LAY_COLS = 12, LAY_RU = 10, LAY_GAP = 14, LAY_MB = 12, LAY_MINW = 3, LAY_MINH = 5;
+const layEstreito = () => matchMedia('(max-width:759px)').matches;
+let LAYG = {}, layArr = null;
+const layColide = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+/* empurra para baixo quem estiver no caminho e sobe tudo o que tiver espaço (a janela "fixa" fica onde está) */
+function layCompacta(it, fixoId){
+  const colo = [], ord = it.slice().sort((a, b) => (a.id === fixoId ? -1 : b.id === fixoId ? 1 : 0) || a.y - b.y || a.x - b.x);
+  ord.forEach(o => { if (o.id !== fixoId) while (o.y > 0 && !colo.some(q => layColide({x: o.x, y: o.y - 1, w: o.w, h: o.h}, q))) o.y--; let n = 0; while (colo.some(q => layColide(o, q)) && n++ < 5000) o.y++; colo.push(o); });
+  return it;
+}
+function layAplicaEl(el, it){ el.style.gridColumn = (it.x + 1) + ' / span ' + it.w; el.style.gridRow = (it.y + 1) + ' / span ' + it.h; el.style.setProperty('--h', it.h); }
+function layAplica(raiz){
+  const grade = raiz.querySelector('.jogo-grade'); if (!grade) { LAYG = {}; return; }
+  const L = est.jogoLay, els = [...grade.querySelectorAll(':scope > [data-jl]')], ids = els.map(e => e.dataset.jl), so1 = ids.every(id => L.s[id].pos !== '2'), colY = [0, 0], itens = [];
+  els.forEach((el, k) => {
+    const id = el.dataset.jl, c = L.s[id];
+    if (c.g) { itens.push({id, x: c.g.x, y: c.g.y, w: c.g.w, h: c.g.h, auto: false}); return; }
+    const w = c.pos === 'full' || so1 ? 12 : 6, x = c.pos === '2' && !so1 ? 6 : 0;
+    itens.push({id, x, y: 1000 + k, w, h: 0, auto: true});
+  });
+  itens.forEach(it => { const el = grade.querySelector(':scope > [data-jl="' + it.id + '"]'); el.style.gridColumn = (it.x + 1) + ' / span ' + it.w; });
+  /* janelas sem tamanho guardado ficam com a altura do próprio conteúdo */
+  itens.filter(it => it.auto).forEach(it => {
+    const el = grade.querySelector(':scope > [data-jl="' + it.id + '"]'), alt = L.s[it.id].alt;
+    el.style.gridRow = '1 / span 1'; el.style.alignSelf = 'start'; el.style.height = 'auto'; el.style.overflow = 'visible';
+    it.h = Math.max(LAY_MINH, Math.ceil(Math.max(el.offsetHeight, alt || 0) / LAY_RU + LAY_MB / LAY_RU));
+    el.style.alignSelf = ''; el.style.height = ''; el.style.overflow = '';
+  });
+  layCompacta(itens, null);
+  LAYG = {}; itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; const el = grade.querySelector(':scope > [data-jl="' + it.id + '"]'); layAplicaEl(el, it); });
+  [...itens].sort((a, b) => a.y - b.y || a.x - b.x).forEach(it => grade.appendChild(grade.querySelector(':scope > [data-jl="' + it.id + '"]')));
+}
+const layGuarda = () => { Object.keys(LAYG).forEach(id => { if (est.jogoLay.s[id]) est.jogoLay.s[id].g = Object.assign({}, LAYG[id]); }); salva(); };
+/* anima as janelas que mudaram de lugar (FLIP): mede, muda a grade, mede de novo e desliza do lugar antigo para o novo */
+function layFlip(els, muda){
+  const ant = new Map(els.map(e => [e, e.getBoundingClientRect()]));
+  muda();
+  if (reduzido()) { els.forEach(e => { e.style.transform = ''; e.style.transition = ''; }); return; }
+  els.forEach(e => { e.style.transition = 'none'; e.style.transform = 'none'; });
+  const nov = new Map(els.map(e => [e, e.getBoundingClientRect()]));
+  els.forEach(e => { const a = ant.get(e), n = nov.get(e), dx = a.left - n.left, dy = a.top - n.top; if (Math.abs(dx) > 1 || Math.abs(dy) > 1) e.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; });
+  void document.body.offsetWidth;
+  els.forEach(e => { e.style.transition = 'transform .2s ease'; e.style.transform = ''; });
+  setTimeout(() => els.forEach(e => { if (!e.classList.contains('arrasta')) e.style.transition = ''; }), 260);
+}
+function layReflui(A, alvo){
+  const grade = A.grade, itens = Object.keys(A.G0).map(id => id === A.id ? Object.assign({id}, alvo) : Object.assign({id}, A.G0[id]));
+  layCompacta(itens, A.id); const out = {}; itens.forEach(it => { out[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; });
+  if (JSON.stringify(out) === A.ult) return; A.ult = JSON.stringify(out); A.cur = out;
+  const outros = itens.filter(it => it.id !== A.id).map(it => grade.querySelector(':scope > [data-jl="' + it.id + '"]'));
+  layFlip(outros, () => { itens.forEach(it => { if (it.id === A.id) { if (A.f) layAplicaEl(A.f, it); } else layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); }); });
+}
+function layPasso(){
+  const A = layArr; if (!A) return;
+  const vh = innerHeight; if (A.cy > vh - 64) scrollBy(0, Math.min(22, (A.cy - (vh - 64)) / 2 + 4)); else if (A.cy < 64 && scrollY > 0) scrollBy(0, -Math.min(22, (64 - A.cy) / 2 + 4));
+  const dx = A.cx + scrollX - A.px, dy = A.cy + scrollY - A.py, I = A.ini; let alvo;
+  if (A.modo === 'mov') {
+    A.el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    alvo = {x: A.estr ? I.x : Math.max(0, Math.min(LAY_COLS - I.w, Math.round(I.x + dx / A.passoX))), y: A.estr ? I.y : Math.max(0, Math.round(I.y + dy / LAY_RU)), w: I.w, h: I.h};
+  } else {
+    const wpx = Math.max(90, A.r.width + dx), hpx = Math.max(50, A.r.height + dy);
+    if (!A.estr) A.el.style.width = wpx + 'px'; A.el.style.height = hpx + 'px';
+    alvo = {x: I.x, y: I.y, w: A.estr ? I.w : Math.max(LAY_MINW, Math.min(LAY_COLS - I.x, Math.round((wpx + LAY_GAP) / A.passoX))), h: Math.max(LAY_MINH, Math.round((hpx + LAY_MB) / LAY_RU))};
+  }
+  layReflui(A, alvo); A.raf = requestAnimationFrame(layPasso);
+}
+document.addEventListener('pointerdown', ev => {
+  if (!est || aba !== 'jogo' || !jogoEd || layArr) return; const t = ev.target.closest && ev.target.closest('.jl-mov,.jl-rz'); if (!t || (ev.button !== undefined && ev.button > 0)) return;
+  const el = t.closest('[data-jl]'), grade = el && el.parentNode, id = el && el.dataset.jl; if (!el || !LAYG[id] || !grade.classList.contains('jogo-grade')) return;
+  const rz = t.classList.contains('jl-rz'), estr = layEstreito();
+  if (!rz && (estr || (ev.pointerType === 'touch' && !ev.target.closest('.jl-grip')))) return;
+  ev.preventDefault(); const gr = grade.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const f = document.createElement('div'); f.className = 'jl-fantasma'; grade.appendChild(f); layAplicaEl(f, LAYG[id]);
+  layArr = {id, el, grade, f, modo: rz ? 'rz' : 'mov', estr, px: ev.clientX + scrollX, py: ev.clientY + scrollY, cx: ev.clientX, cy: ev.clientY, ini: Object.assign({}, LAYG[id]), r, passoX: (gr.width + LAY_GAP) / LAY_COLS, G0: JSON.parse(JSON.stringify(LAYG)), ult: '', cur: JSON.parse(JSON.stringify(LAYG)), t};
+  try { t.setPointerCapture(ev.pointerId); } catch (e) {}
+  el.classList.add('arrasta'); grade.classList.add('movendo'); el.style.transition = 'none';
+  if (rz) { el.style.alignSelf = 'start'; el.style.justifySelf = 'start'; el.style.width = r.width + 'px'; el.style.height = r.height + 'px'; }
+  layArr.raf = requestAnimationFrame(layPasso);
+});
+document.addEventListener('pointermove', ev => { if (layArr) { layArr.cx = ev.clientX; layArr.cy = ev.clientY; } });
+function laySolta(){
+  const A = layArr; if (!A) return; layArr = null; cancelAnimationFrame(A.raf);
+  const grade = A.grade, itens = Object.keys(A.cur).map(id => Object.assign({id}, A.cur[id])); layCompacta(itens, null);
+  const els = [...grade.querySelectorAll(':scope > [data-jl]')], el = A.el;
+  layFlip(els, () => { el.style.transform = ''; el.style.width = ''; el.style.height = ''; el.style.alignSelf = ''; el.style.justifySelf = ''; itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); }); });
+  if (A.f) A.f.remove(); grade.classList.remove('movendo'); el.classList.remove('arrasta'); setTimeout(() => { el.style.transition = ''; }, 280);
+  layGuarda();
+}
+document.addEventListener('pointerup', laySolta); document.addEventListener('pointercancel', laySolta);
+/* teclado: setas movem a janela (no controle de mover) ou mudam o tamanho (no controle do canto); Shift = 4 passos */
+document.addEventListener('keydown', ev => {
+  if (!est || aba !== 'jogo' || !jogoEd || layArr) return; const t = ev.target; if (!t.classList || !(t.classList.contains('jl-mov') || t.classList.contains('jl-rz'))) return;
+  const d = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[ev.key]; if (!d) return; ev.preventDefault();
+  const el = t.closest('[data-jl]'), id = el.dataset.jl, grade = el.parentNode, k = ev.shiftKey ? 4 : 1, rz = t.classList.contains('jl-rz'), g = LAYG[id]; if (!g) return;
+  const alvo = rz ? {x: g.x, y: g.y, w: Math.max(LAY_MINW, Math.min(LAY_COLS - g.x, g.w + d[0] * k)), h: Math.max(LAY_MINH, g.h + d[1] * k * 2)} : {x: Math.max(0, Math.min(LAY_COLS - g.w, g.x + d[0] * k)), y: Math.max(0, g.y + d[1] * k * 2), w: g.w, h: g.h};
+  const itens = Object.keys(LAYG).map(i => i === id ? Object.assign({id: i}, alvo) : Object.assign({id: i}, LAYG[i])); layCompacta(itens, id); layCompacta(itens, null);
+  layFlip([...grade.querySelectorAll(':scope > [data-jl]')], () => { itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); }); }); layGuarda();
+  const nv = el.querySelector(rz ? '.jl-rz' : '.jl-mov'); if (nv) nv.focus({preventScroll: true});
+});
 function desenha2(){
   const p = $('painel');
   if (aba === 'mus') {
@@ -2365,7 +2614,7 @@ function desenha2(){
     p.querySelectorAll('[data-emo]').forEach(b => b.setAttribute('aria-pressed', String(est.emoF.includes(b.dataset.emo))));
     $('res').innerHTML = resultadoMus();
   } else if (aba === 'jogo') {
-    p.dataset.aba = 'jogo'; p.innerHTML = jogoHtml(); layPinta(p);
+    p.dataset.aba = 'jogo'; p.innerHTML = jogoHtml(); layPinta(p); layAplica(p);
   } else if (aba === 'mesa') {
     p.dataset.aba = 'mesa'; p.innerHTML = mesaHtml();
   } else if (aba === 'cenas') {
@@ -2471,6 +2720,12 @@ function clique(ev){
   else if (a === 'irCenas') vaiPara('cenas'); else if (a === 'irPads') vaiPara('pads');
   else if (a === 'rapC') rapido('c'); else if (a === 'rapP') rapido('p');
   else if (a === 'fxLoopPara') fxParaLoop(b.dataset.g, true);
+  else if (a === 'fxTimPara') fxParaTim(b.dataset.g);
+  else if (a === 'fxUmPara') fxUmPara(+b.dataset.id);
+  else if (a === 'fxParaTodos') { fxPara(); ambUi(); }
+  else if (a === 'fxCfgAbre') fxCfgAbre(b.dataset.g);
+  else if (a === 'fxCfgTog') { const g = b.dataset.g, novo = !fxCfg(g).loop; if (!novo && FXTIM.has(g)) fxParaTim(g); fxCfgSet(g, 'loop', novo); }
+  else if (a === 'fxCfgTocar') { const g = b.dataset.g; if (FXTIM.has(g)) fxParaTim(g); else if (fxCfg(g).loop) fxLigaTim(g); else fxTocaUm(FXG.get(g)); fxCfgPinta(g); }
   else if (a === 'fxFav') { const g = b.dataset.g, i = est.fxFav.indexOf(g); if (i < 0) { if (est.fxFav.length >= 24) { toast('Limite de 24 efeitos na aba Jogar.'); return; } est.fxFav.push(g); toast('Efeito na aba Jogar: ' + fxNome(g)); } else est.fxFav.splice(i, 1); salva(); desenha(); }
   else if (a === 'onbOk') { est.dicaOk = true; salva(); desenha(); }
   else if (a === 'ambRetry') { ambCarrega(); redesenha(); }
@@ -2516,10 +2771,11 @@ function clique(ev){
   else if (a === 'cdFundo') { if (cdR) recortaImg('Imagem de fundo do cartão', 'faixa', !!cdR.fundo, url => { cdR.fundo = url; cdPinta(); }, () => { cdR.fundo = ''; cdPinta(); }, b); }
   else if (a === 'cdFoto') { if (cdR) recortaImg('Foto do perfil', 'redondo', !!(cdR.av !== undefined ? cdR.av : cdR.avAtual), url => { cdR.av = url; cdPinta(); }, () => { cdR.av = ''; cdPinta(); }, b); }
   else if (a === 'cdSalva') cdSalva();
-  else if (a === 'irLayout') { vaiPara('cfg'); setTimeout(() => { const e = $('layCfg'); if (e) e.scrollIntoView({behavior: reduzido() ? 'auto' : 'smooth', block: 'start'}); }, 80); }
+  else if (a === 'irLayout') { jogoEd = true; vaiPara('jogo'); }
   else if (a === 'layArq') { const fi = $('layFile'); if (fi) { fi.dataset.key = b.dataset.key; fi.click(); } }
   else if (a === 'layPos') { est.jogoLay.s[b.dataset.s].pos = b.dataset.v; salva(); desenha(); }
   else if (a === 'layOrd') { const o = est.jogoLay.ord, i = o.indexOf(b.dataset.s), j = i + +b.dataset.d; if (i >= 0 && j >= 0 && j < o.length) { o.splice(j, 0, o.splice(i, 1)[0]); salva(); desenha(); } }
+  else if (a === 'layAjusta') { const el = document.querySelector('.jogo-grade > [data-jl="' + b.dataset.s + '"]'), g = LAYG[b.dataset.s]; if (el && g) { const bk = el.style.cssText; el.style.alignSelf = 'start'; el.style.height = 'auto'; el.style.overflow = 'visible'; const h = Math.max(LAY_MINH, Math.ceil((el.offsetHeight + LAY_MB) / LAY_RU)); el.style.cssText = bk; const itens = Object.keys(LAYG).map(i => i === b.dataset.s ? Object.assign({id: i}, g, {h}) : Object.assign({id: i}, LAYG[i])); layCompacta(itens, b.dataset.s); layCompacta(itens, null); const grade = el.parentNode; layFlip([...grade.querySelectorAll(':scope > [data-jl]')], () => itens.forEach(it => { LAYG[it.id] = {x: it.x, y: it.y, w: it.w, h: it.h}; layAplicaEl(grade.querySelector(':scope > [data-jl="' + it.id + '"]'), it); })); layGuarda(); } }
   else if (a === 'layReset') { const o = est.jogoLay; est.jogoLay = layOk(null); est.jogoLay.tab.esc = o.tab.esc; Object.keys(est.jogoLay.s).forEach(id => { est.jogoLay.s[id].esc = o.s[id].esc; }); salva(); desenha(); toast('Posições e tamanhos restaurados.'); }
   else if (a === 'filaTira') filaTira(k);
   else if (a === 'filaReset') { filaEd = null; filaMudou(); }
@@ -2822,7 +3078,7 @@ function cdSalva(){
 document.addEventListener('input', e => {
   const t = e.target; if (!est || !t.dataset || !t.dataset.lay) return; const L = est.jogoLay, id = t.dataset.s, v = +t.value;
   if (t.dataset.lay === 'alt' && L.s[id]) L.s[id].alt = v; else if (t.dataset.lay === 'esc') { if (id === 'tab') L.tab.esc = v; else if (L.s[id]) L.s[id].esc = v; else return; } else return;
-  const o = t.parentNode.querySelector('output'); if (o) o.textContent = t.dataset.lay === 'alt' ? (v ? v + ' px' : 'automática') : v + '%'; salva();
+  const o = t.parentNode.querySelector('output'); if (o) o.textContent = t.dataset.lay === 'alt' ? (v ? v + ' px' : 'automática') : v + '%'; salva(); if (aba === 'jogo') layPinta($('painel'));
 });
 $('modal').addEventListener('input', e => {
   if (!cdR) return; const t = e.target;
@@ -2978,17 +3234,12 @@ function layCfgHtml(){
   const L = est.jogoLay, nome = id => JOGO_SEC.find(x => x[0] === id)[1];
   const img = id => { const k = 'jogo:' + id, tem = MEUS.has(k); return '<div class="cd-linha"><button type="button" data-a="layArq" data-key="' + k + '">' + ic('image') + (tem ? 'Trocar imagem' : 'Escolher imagem') + '</button>' + (tem ? '<button type="button" data-a="fundoDel" data-key="' + k + '">' + ic('trash') + 'Tirar imagem</button>' : '') + '</div>'; };
   const esc = (id, v) => '<label class="lay-r">Escurecer a imagem <output>' + v + '%</output><input type="range" min="0" max="85" step="5" value="' + v + '" data-lay="esc" data-s="' + id + '" aria-label="Escurecer a imagem"></label>';
-  return '<section class="card larga" id="layCfg"><h3>Layout da aba Jogar</h3><p class="sub">Escolha o que aparece, a ordem, a posição e a altura de cada janela, e coloque imagens de fundo nelas ou na aba toda. As imagens ficam só neste aparelho.</p>' +
+  return '<section class="card larga" id="layCfg"><h3>Layout da aba Jogar</h3><p class="sub">A posição e o tamanho das janelas se editam direto na aba Jogar: arraste uma janela para mudar de lugar e puxe o canto inferior direito para mudar o tamanho. Aqui ficam as imagens de fundo, que ficam só neste aparelho.</p>' +
+    '<div class="rc-ac"><button type="button" data-a="irLayout">' + ic('s-grid') + 'Editar na aba Jogar</button><button type="button" data-a="layReset">' + ic('rotate-ccw') + 'Restaurar posições e tamanhos</button></div>' +
     '<div class="lay-it"><div class="lay-cab"><b>Fundo da aba inteira</b></div><div class="lay-corpo">' + img('tab') + (MEUS.has('jogo:tab') ? esc('tab', L.tab.esc) : '') + '</div></div>' +
-    '<div class="lay-lista">' + L.ord.map((id, i) => { const c = L.s[id], on = jOn(id);
-      return '<div class="lay-it' + (on ? '' : ' off') + '"><div class="lay-cab"><b>' + nome(id) + '</b>' +
-        '<button type="button" class="mini" data-a="layOrd" data-s="' + id + '" data-d="-1"' + (i === 0 ? ' disabled' : '') + ' aria-label="Subir ' + nome(id) + '">' + ic('arrow-up') + '</button>' +
-        '<button type="button" class="mini" data-a="layOrd" data-s="' + id + '" data-d="1"' + (i === L.ord.length - 1 ? ' disabled' : '') + ' aria-label="Descer ' + nome(id) + '">' + ic('arrow-down') + '</button>' +
-        '<button type="button" class="tog" role="switch" data-a="jogoSec" data-s="' + id + '" aria-checked="' + on + '" aria-label="Mostrar ' + nome(id) + '"></button></div>' +
-      '<div class="lay-corpo"><div class="seg" role="group" aria-label="Posição de ' + nome(id) + '">' + [['1', 'Esquerda'], ['2', 'Direita'], ['full', 'Linha inteira']].map(o => '<button type="button" data-a="layPos" data-s="' + id + '" data-v="' + o[0] + '" aria-pressed="' + (c.pos === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' +
-      '<label class="lay-r">Altura mínima <output>' + (c.alt ? c.alt + ' px' : 'automática') + '</output><input type="range" min="0" max="900" step="10" value="' + c.alt + '" data-lay="alt" data-s="' + id + '" aria-label="Altura mínima de ' + nome(id) + '"></label>' +
-      img(id) + (MEUS.has('jogo:' + id) ? esc(id, c.esc) : '') + '</div></div>'; }).join('') + '</div>' +
-    '<div class="rc-ac"><button type="button" data-a="layReset">' + ic('rotate-ccw') + 'Restaurar posições e tamanhos</button></div><input type="file" id="layFile" accept="image/*" hidden aria-label="Escolher imagem de fundo"></section>';
+    '<div class="lay-lista">' + L.ord.map(id => { const c = L.s[id], on = jOn(id);
+      return '<div class="lay-it' + (on ? '' : ' off') + '"><div class="lay-cab"><b>' + nome(id) + '</b><button type="button" class="tog" role="switch" data-a="jogoSec" data-s="' + id + '" aria-checked="' + on + '" aria-label="Mostrar ' + nome(id) + '"></button></div>' +
+      '<div class="lay-corpo">' + img(id) + (MEUS.has('jogo:' + id) ? esc(id, c.esc) : '') + '</div></div>'; }).join('') + '</div><input type="file" id="layFile" accept="image/*" hidden aria-label="Escolher imagem de fundo"></section>';
 }
 function cfgHtml(){
   const tog = (k, tit, desc) => '<div class="sw"><div><b>' + tit + '</b><span>' + desc + '</span></div><button type="button" class="tog" role="switch" data-a="cfgTog" data-k="' + k + '" aria-checked="' + !!CFG[k] + '" aria-label="' + tit + '"></button></div>';
