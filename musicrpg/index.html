@@ -1059,7 +1059,7 @@ function cenCatHtml(){
     const rows = L.map(c => '<div class="pronta"><div class="t"><b>' + esc(c.nome) + (tem.has(c.id) ? ' <small>(nas suas pastas)</small>' : '') + '</b><span>' + esc(c.desc || '') + '</span></div><div class="acoes" style="margin:0;flex:none"><button type="button" data-a="cenTocar" data-m="p" data-id="' + esc(c.id) + '">' + ic('leaf', true) + 'Calma</button><button type="button" data-a="cenTocar" data-m="c" data-id="' + esc(c.id) + '">' + ic('swords', true) + 'Combate</button>' + (tem.has(c.id) ? '' : '<button type="button" data-a="cenImp" data-id="' + esc(c.id) + '">' + ic('plus') + 'Importar</button>') + '</div></div>').join('');
     return '<details class="tiradas" data-g="cen-' + esc(ct.id) + '"' + (est.abertas.includes('cen-' + ct.id) ? ' open' : '') + '><summary><b>' + esc(ct.nome) + '</b> (' + L.length + ')</summary>' + rows + '</details>';
   }).join('');
-  return '<details class="tiradas card" data-g="cen-cat"' + (est.abertas.includes('cen-cat') ? ' open' : '') + '><summary><b>Catálogo de cenários</b> (' + n + ')</summary><p class="dica" style="margin:8px 0">Cada cenário é uma pasta pronta com modo Calma e modo Combate: música, ambientes e efeitos. Tocar um cenário já configura a aba Jogar, onde você alterna entre Calma e Combate. Importar copia a pasta para as suas.</p>' + cats + '</details>';
+  return '<details class="grupo" style="--h:200" data-g="cen-cat"' + (est.abertas.includes('cen-cat') ? ' open' : '') + '><summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">Catálogo de cenários</h3></div><span class="n">' + n + '</span>' + setaIc() + '</summary><div class="corpo"><p class="dica" style="margin:8px 0">Cada cenário é uma pasta pronta com modo Calma e modo Combate: música, ambientes e efeitos. Tocar um cenário já configura a aba Jogar, onde você alterna entre Calma e Combate. Importar copia a pasta para as suas.</p>' + cats + '</div></details>';
 }
 
 function ctxNome(ctx){
@@ -2115,7 +2115,7 @@ function fxPastaCorpo(cat){
   const L = cat === '★' ? est.fxFav.map(id => FXG.get(id)).filter(g => g && fxVisivel(g)) : FX.grupos.filter(g => g.cat === cat && fxVisivel(g));
   return '<div class="pads fx">' + (L.length ? L.map(padFxHtml).join('') : '<div class="vazio" style="grid-column:1/-1">Nenhum pad aqui.</div>') + '</div>';
 }
-function pastaHtml(id, nome, hue, n, rotN, corpoHtml, lazyTipo, extra, aberta){
+function grupoPadHtml(id, nome, hue, n, rotN, corpoHtml, lazyTipo, extra, aberta){
   return '<details class="cat pasta-pads" ' + (lazyTipo ? 'data-g' : 'data-gb') + '="' + esc(id) + '"' + (extra || '') + ' style="--h:' + hue + '"' + (aberta ? ' open' : '') + '><summary><div class="tt"><h2>' + esc(nome) + '</h2></div><span class="n">' + n + ' ' + rotN + '</span>' + setaIc() + '</summary><div class="corpo"' + (lazyTipo && !aberta ? ' data-lazy="' + lazyTipo + '">' : '>' + corpoHtml) + '</div></details>';
 }
 const PASTA_HUE = {Combate: 8, Criaturas: 130, 'Portas e passagens': 35, Passos: 28, Objetos: 52, Impactos: 20, 'Clima e natureza': 195, 'Magia e poções': 275, 'Ambientes e sons longos': 200};
@@ -2125,11 +2125,11 @@ function padsFxGrade(){
   const cats = []; FX.grupos.forEach(g => { if (!cats.includes(g.cat)) cats.push(g.cat); });
   let h = '';
   const favs = est.fxFav.map(id => FXG.get(id)).filter(g => g && fxVisivel(g));
-  if (!busca && favs.length) h += pastaHtml('fxf-fav', 'Favoritos (aba Jogar)', 45, favs.length, favs.length > 1 ? 'pads' : 'pad', '', 'fxf', ' data-cat="★"', est.abertas.includes('fxf-fav'));
+  if (!busca && favs.length) h += grupoPadHtml('fxf-fav', 'Favoritos (aba Jogar)', 45, favs.length, favs.length > 1 ? 'pads' : 'pad', '', 'fxf', ' data-cat="★"', est.abertas.includes('fxf-fav'));
   cats.forEach(c => {
     const todos = FX.grupos.filter(g => g.cat === c && fxVisivel(g)); if (!todos.length) return;
-    if (busca) { const ach = todos.filter(g => q.every(w => norm(g.cat + ' ' + g.nome).includes(w))); if (ach.length) h += pastaHtml(fxSlug(c), c, PASTA_HUE[c] || 45, ach.length, ach.length > 1 ? 'pads' : 'pad', '<div class="pads fx">' + ach.map(padFxHtml).join('') + '</div>', '', '', true); }
-    else { const id = fxSlug(c), ab = est.abertas.includes(id); h += pastaHtml(id, c, PASTA_HUE[c] || 45, todos.length, 'pads', ab ? fxPastaCorpo(c) : '', 'fxf', ' data-cat="' + esc(c) + '"', ab); }
+    if (busca) { const ach = todos.filter(g => q.every(w => norm(g.cat + ' ' + g.nome).includes(w))); if (ach.length) h += grupoPadHtml(fxSlug(c), c, PASTA_HUE[c] || 45, ach.length, ach.length > 1 ? 'pads' : 'pad', '<div class="pads fx">' + ach.map(padFxHtml).join('') + '</div>', '', '', true); }
+    else { const id = fxSlug(c), ab = est.abertas.includes(id); h += grupoPadHtml(id, c, PASTA_HUE[c] || 45, todos.length, 'pads', ab ? fxPastaCorpo(c) : '', 'fxf', ' data-cat="' + esc(c) + '"', ab); }
   });
   return h || '<div class="vazio">Nenhum efeito encontrado.</div>';
 }
@@ -2188,13 +2188,13 @@ function padsGrade(){
   const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean), busca = q.length > 0, todas = ambPadsTodas();
   if (ambSoFav) {
     const L = est.ambFav.map(k => todas.find(t => t.f.k === k)).filter(Boolean).filter(t => ambCasa(t.g, t.f, q));
-    return L.length ? pastaHtml('amp-fav', 'Favoritos', 45, L.length, L.length > 1 ? 'pads' : 'pad', ambGradeHtml(L), '', '', true) : '<div class="vazio">' + (busca ? 'Nenhum pad encontrado.' : 'Nenhum ambiente favorito ainda. Toque no + de um pad.') + '</div>';
+    return L.length ? grupoPadHtml('amp-fav', 'Favoritos', 45, L.length, L.length > 1 ? 'pads' : 'pad', ambGradeHtml(L), '', '', true) : '<div class="vazio">' + (busca ? 'Nenhum pad encontrado.' : 'Nenhum ambiente favorito ainda. Toque no + de um pad.') + '</div>';
   }
   const fams = (AMB.familias || []).concat([{id: '', nome: 'Outros', hue: 200}]); let h = '';
   fams.forEach(F => {
     const meus = todas.filter(t => (t.g.fam || '') === F.id); if (!meus.length) return; const id = 'amp-' + (F.id || 'outros');
-    if (busca) { const ach = meus.filter(t => ambCasa(t.g, t.f, q)); if (ach.length) h += pastaHtml(id, F.nome, F.hue, ach.length, ach.length > 1 ? 'pads' : 'pad', ambGradeHtml(ach), '', '', true); }
-    else { const ab = est.abertas.includes(id); h += pastaHtml(id, F.nome, F.hue, meus.length, 'pads', ab ? ambGradeHtml(meus) : '', 'amp', ' data-fam="' + esc(F.id) + '"', ab); }
+    if (busca) { const ach = meus.filter(t => ambCasa(t.g, t.f, q)); if (ach.length) h += grupoPadHtml(id, F.nome, F.hue, ach.length, ach.length > 1 ? 'pads' : 'pad', ambGradeHtml(ach), '', '', true); }
+    else { const ab = est.abertas.includes(id); h += grupoPadHtml(id, F.nome, F.hue, meus.length, 'pads', ab ? ambGradeHtml(meus) : '', 'amp', ' data-fam="' + esc(F.id) + '"', ab); }
   });
   return h || '<div class="vazio">Nenhum pad encontrado.</div>';
 }
