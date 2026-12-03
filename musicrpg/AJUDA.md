@@ -119,3 +119,10 @@ Em Configurações, ligue o **Modo Editor**. Aparece um botão de imagem em cada
 ## Aba Jogar: editar o layout sem sair dela
 
 Toque na engrenagem da aba Jogar. Cada janela ganha uma alça: **arraste** para mudar de lugar e **puxe o canto inferior direito** para mudar o tamanho. As outras janelas se ajustam e se encaixam sozinhas numa grade de 12 colunas. Também dá para pôr imagem de fundo, ajustar a altura ao conteúdo ou esconder cada janela pela barra dela. No teclado, use as setas nos controles de cada janela (Shift anda mais). No celular as janelas ficam em coluna: lá só se muda a altura; para mudar de lugar, use o computador.
+
+## Modo Editor: girar, espelhar, ângulo e sorteio por classificação
+
+- Na janela da imagem há **girar 90°** (para os dois lados), **espelhar ↔ e ↕** e um **ângulo** de −45° a +45° (a imagem é ampliada o bastante para não sobrar canto vazio). Também funciona numa imagem já salva (ela é refeita a partir da versão reduzida).
+- **Classificação** = obra + modo (ex.: Madoka · Combate). A imagem que você coloca numa música entra no sorteio das outras músicas da mesma classificação que ainda não têm imagem própria. Com várias imagens, cada música recebe uma delas (sempre a mesma, até você tocar em "Sortear de novo"). Imagem própria da música sempre vence.
+- "Imagens desta classificação", na janela da imagem, mostra as imagens que já existem ali, cada uma com botão de apagar. Em Configurações, "Imagens do Modo Editor" lista todas, por classificação, com apagar uma a uma ou todas.
+- Músicas sem obra/modo conhecidos não entram em sorteio; a imagem vale só para elas. Imagens de tema continuam só do tema.

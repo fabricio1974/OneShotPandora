@@ -819,6 +819,18 @@ body.fila-arrasta,body.fila-arrasta *{cursor:grabbing!important;user-select:none
   .jl-mov{cursor:default}
 }
 @media (prefers-reduced-motion:reduce){.jogo-grade>[data-jl]{transition:none!important}}
+.ie-tr{display:flex;gap:8px;flex-wrap:wrap}
+.ie-tr button{min-height:40px}.ie-tr button[aria-pressed=true]{background:var(--latao);color:var(--sobre);border-color:var(--latao)}
+.ie-esp{display:inline-flex;transform:scaleX(-1)}
+.ie-ang{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:-6px 0 0;color:var(--suave);font-size:.85rem}
+.ie-caixa{max-height:calc(100dvh - 24px);overflow:auto;grid-auto-rows:max-content;align-content:start}
+.ie-caixa>*{min-width:0}
+.ie-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
+.ie-th{position:relative;margin:0;border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:var(--painel2)}
+.ie-th.eh{border-color:var(--latao)}
+.ie-th img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.ie-th figcaption{padding:4px 6px;font-size:.72rem;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ie-th .mini{position:absolute;top:4px;right:4px;width:32px;height:32px;min-width:32px;min-height:32px;background:var(--painel)}
 </style>
 </head>
 <body>
@@ -2458,10 +2470,10 @@ function jogoHtml(){
   fxCarrega();
   const t = atual && TR.get(atual.k), tem = tocando || ambTocando(), algo = !!(t || CAM.length || FXLOOP.size || FXTIM.size || FXTOC.size);
   const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
-  const fd = t ? fundoDe(t) : null, fb = fd ? bgSep(balaoDe(fd)) : {cls: '', sty: ''}, nmJ = t ? partesNome(t.nome) : null;
+  const fd = t ? fundoDe(t) : null, fb = t ? bgSep(balaoFaixa(t)) : {cls: '', sty: ''}, nmJ = t ? partesNome(t.nome) : null;
   const temaId = t ? ((fd && GRP.has('t-' + fd.id) ? 't-' + fd.id : '') || idsCom('t-', t.k || atual.k)[0] || '') : '', temaNome = temaId && GRP.get(temaId) ? GRP.get(temaId).nome : '';
   const tags = t ? '<div class="j-tags">' + (temaNome ? '<span class="j-tag">' + ic('music') + esc(temaNome) + '</span>' : '') + (t.md ? '<span class="j-tag ' + (t.md === 'c' ? 'c' : 'p') + '">' + ic(MODO[t.md][1]) + MODO[t.md][0] + '</span>' : '') + (t.em ? '<span class="j-tag" style="--he:' + EMO[t.em][1] + '"><i class="pt" aria-hidden="true"></i>' + esc(EMO[t.em][0]) + '</span>' : '') + '</div>' : '';
-  const agora = '<section class="card j-agora' + (fd ? ' com-fundo' : '') + '" aria-label="Tocando agora"' + (fb.sty ? ' style="' + fb.sty.slice(1) + '"' : '') + '><div class="j-np"><b>' + (t ? esc(nmJ.tit) : 'Nada tocando') + '</b><span>' + (t ? esc((nmJ.art ? nmJ.art + ' · ' : '') + ctxNome(atual.ctx)) : 'Toque em Combate, Calma ou numa cena.') + '</span>' + tags + '</div>' +
+  const agora = '<section class="card j-agora' + (fb.cls ? ' com-fundo' : '') + '" aria-label="Tocando agora"' + (fb.sty ? ' style="' + fb.sty.slice(1) + '"' : '') + '><div class="j-np"><b>' + (t ? esc(nmJ.tit) : 'Nada tocando') + '</b><span>' + (t ? esc((nmJ.art ? nmJ.art + ' · ' : '') + ctxNome(atual.ctx)) : 'Toque em Combate, Calma ou numa cena.') + '</span>' + tags + '</div>' +
     '<div class="j-ctl"><button type="button" data-a="ant" aria-label="Anterior">' + ic('skip-back', true) + '</button><button type="button" class="grande" data-a="play" aria-label="' + (tocando ? 'Pausar' : 'Tocar') + '">' + ic(tocando ? 'pause' : 'play', true) + '</button><button type="button" data-a="prox" aria-label="Próxima">' + ic('skip-forward', true) + '</button></div></section>';
   const rap = '<section class="j-rap" aria-label="Música na hora"><button type="button" class="j-grande' + (atual && atual.ctx === 'q-c' ? ' on' : '') + '" data-a="rapC">' + ic('swords') + 'Combate</button><button type="button" class="j-grande' + (atual && atual.ctx === 'q-p' ? ' on' : '') + '" data-a="rapP">' + ic('leaf') + 'Calma</button></section>';
   const cs = est.cenas.slice().sort((a, b) => (b.fv ? 1 : 0) - (a.fv ? 1 : 0)).map(c => {
@@ -2797,6 +2809,8 @@ function clique(ev){
   else if (a === 'ambFav') { const i = est.ambFav.indexOf(k); if (i < 0) { if (est.ambFav.length >= 100) { toast('Limite de 100 ambientes favoritos.'); return; } est.ambFav.push(k); } else est.ambFav.splice(i, 1); salva(); desenha(); }
   else if (a === 'ambSoFav') { ambSoFav = !ambSoFav; desenha(); }
   else if (a === 'ambModo') { est.ambModo = b.dataset.m === 'um' ? 'um' : 'add'; salva(); desenha(); }
+  else if (a === 'imgSorteia') { CFG.imgSeed = (CFG.imgSeed || 0) + 1; cfgSalva(); POOL = null; desenha(); toast('Imagens sorteadas de novo.'); }
+  else if (a === 'imgDelTodas') { if (confirma !== 'imgs-todas') { confirma = 'imgs-todas'; desenha(); } else { confirma = ''; [...IMGS.keys()].forEach(imgApaga); desenha(); toast('Imagens apagadas.'); } }
   else if (a === 'imgEd') { imgEditor(b.dataset.t, b.dataset.id, b); }
   else if (a === 'camPula') { const c = camDe(+b.dataset.i); if (c) camVaiPara(c, camPos(c).t + (+b.dataset.d)); }
   else if (a === 'camSorteia') { const c = camDe(+b.dataset.i); if (c) { const {d} = camPos(c); if (d) camVaiPara(c, d * (0.05 + Math.random() * 0.9)); else toast('Ainda não dá para saber a duração desse vídeo.'); } }
@@ -2891,14 +2905,45 @@ function balaoDe(d){
 let IMGS = new Map();
 const imgBalao = ch => { const o = IMGS.get(ch); return o && CFG.fundos !== false ? ' bg" style="' + esc('--bgimg:url("' + o.d + '");--bgpos:' + o.x + '% ' + o.y + '%') + '"' : ''; };
 function imgsCarrega(nome){
-  IMGS = new Map();
+  IMGS = new Map(); POOL = null;
   rpc('rpg_img_listar', {p_nome: nome}, 15000).then(l => {
     if (!perfil || perfil.nome !== nome || !Array.isArray(l)) return;
     l.forEach(r => { if (r && typeof r.chave === 'string' && /^[mg]:/.test(r.chave) && typeof r.dados === 'string' && r.dados.startsWith('data:image/jpeg;base64,')) IMGS.set(r.chave, {d: r.dados, x: Math.max(0, Math.min(100, +r.x || 50)), y: Math.max(0, Math.min(100, +r.y || 50))}); });
-    if (IMGS.size) fundoRefresh();
+    POOL = null; if (IMGS.size) fundoRefresh();
   }).catch(() => {});
 }
-function balaoFaixa(t){ return imgBalao('m:' + t.k) || balaoDe(fundoDe(t)); }
+/* classificação de uma música = obra + modo (combate/calma). As imagens colocadas em músicas da mesma classificação formam um “sorteio”:
+   quem não tem imagem própria recebe uma delas (sempre a mesma para a mesma música, até a pessoa pedir para sortear de novo) */
+let POOL = null;
+const imgClasse = t => { const d = fundoDe(t); return d ? {key: d.key, rot: ((GRP.get('t-' + d.id) || {}).nome || d.id) + ' · ' + (d.m === 'c' ? 'Combate' : 'Calma')} : null; };
+function imgPool(){
+  const f = !!FUNDOS && CFG.fundos !== false; if (POOL && POOL.f === f) return POOL.m; const m = new Map();
+  if (f) IMGS.forEach((o, ch) => { if (ch[0] !== 'm') return; const t = TR.get(ch.slice(2)), c = t && imgClasse(t); if (c) { if (!m.has(c.key)) m.set(c.key, []); m.get(c.key).push(ch); } });
+  m.forEach(a => a.sort()); POOL = {f, m}; return m;
+}
+function imgPoolBalao(t){ const c = imgClasse(t); if (!c) return ''; const P = imgPool().get(c.key); if (!P || !P.length) return ''; return imgBalao(P[hashK(t.k + c.key + (CFG.imgSeed || 0)) % P.length]); }
+function balaoFaixa(t){ return imgBalao('m:' + t.k) || imgPoolBalao(t) || balaoDe(fundoDe(t)); }
+function imgApaga(ch){
+  if (!IMGS.has(ch)) return; IMGS.delete(ch); POOL = null;
+  rpc('rpg_img_apagar', {p_nome: perfil.nome, p_chave: ch}, 15000).catch(() => {}); redesenha();
+}
+/* lista das imagens ligadas a um tema ou a uma classificação, para mostrar e apagar */
+function imgRotulo(ch){ const id = ch.slice(2); if (ch[0] === 'g') return (GRP.get(id) || {}).nome || id; const t = TR.get(id); return t ? partesNome(t.nome).tit : id; }
+function imgItensDe(tipo, id){
+  const o = [];
+  if (tipo === 'g') { if (IMGS.has('g:' + id)) o.push('g:' + id); const obra = id.startsWith('t-') ? id.slice(2) : ''; if (obra) IMGS.forEach((v, ch) => { const t = ch[0] === 'm' && TR.get(ch.slice(2)), c = t && imgClasse(t); if (c && c.key.split(':')[0] === obra) o.push(ch); }); return o; }
+  const t = TR.get(id), c = t && imgClasse(t); if (!c) return IMGS.has('m:' + id) ? ['m:' + id] : [];
+  return imgPool().get(c.key) || [];
+}
+const imgThumbs = (itens, atual) => itens.length ? '<div class="ie-gal">' + itens.map(ch => { const o = IMGS.get(ch); return o ? '<figure class="ie-th' + (ch === atual ? ' eh' : '') + '"><img alt="" src="' + o.d + '" loading="lazy"><figcaption>' + esc(imgRotulo(ch)) + (ch === atual ? ' (esta)' : '') + '</figcaption><button type="button" class="mini" data-imgdel="' + esc(ch) + '" aria-label="Apagar a imagem de ' + esc(imgRotulo(ch)) + '" title="Apagar esta imagem">' + ic('trash-2') + '</button></figure>' : ''; }).join('') + '</div>' : '';
+function imgsCfgHtml(){
+  const g = [], porClasse = new Map(); IMGS.forEach((o, ch) => { if (ch[0] === 'g') g.push(ch); else { const t = TR.get(ch.slice(2)), c = t && imgClasse(t), r = c ? c.rot : 'Sem classificação'; if (!porClasse.has(r)) porClasse.set(r, []); porClasse.get(r).push(ch); } });
+  const sec = (tit, l) => '<h4 class="gt">' + esc(tit) + ' <span class="chip">' + l.length + '</span></h4>' + imgThumbs(l.sort(), '');
+  const conf = confirma === 'imgs-todas';
+  return '<section class="card larga" id="imgsCfg"><h3>Imagens do Modo Editor</h3>' + (IMGS.size ? '<p class="sub">São as ' + IMGS.size + ' imagens que você colocou (limite de 80). Músicas da mesma classificação, obra e modo (combate ou calma), sorteiam entre as imagens dela.</p>' +
+    (g.length ? sec('Temas', g) : '') + [...porClasse.keys()].sort().map(r => sec(r, porClasse.get(r))).join('') +
+    '<div class="rc-ac"><button type="button" data-a="imgSorteia">' + ic('shuffle') + 'Sortear de novo</button><button type="button" class="perigo" data-a="imgDelTodas">' + ic('trash-2') + (conf ? 'Toque de novo para apagar todas' : 'Apagar todas as imagens') + '</button></div>' : '<p class="sub">Você ainda não colocou nenhuma imagem. Ligue o Modo Editor e use o botão de imagem em uma música ou tema.</p>') + '</section>';
+}
 function balaoGrupo(id){
   const meu = imgBalao('g:' + id); if (meu) return meu;
   if (!FUNDOS || CFG.fundos === false || !id.startsWith('t-') || !FUNDOS.fundos[id.slice(2)]) return '';
@@ -3075,6 +3120,7 @@ function cdSalva(){
   cdR = null; modalFecha(); toast('Cartão de perfil salvo.');
   if (!$('telaPerfis').hidden) { const o = document.querySelector('#listaPerfis .pc-ent[data-p="' + CSS.escape(r.nome) + '"]'), card = o && o.closest('.pcard'); if (card) { const d = o.querySelector('.pc-dt'); card.outerHTML = cartaoHtml(r.nome, r.exib, d ? d.textContent : ''); } }
 }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#imgsCfg [data-imgdel]'); if (b) { imgApaga(b.dataset.imgdel); desenha(); } });
 document.addEventListener('input', e => {
   const t = e.target; if (!est || !t.dataset || !t.dataset.lay) return; const L = est.jogoLay, id = t.dataset.s, v = +t.value;
   if (t.dataset.lay === 'alt' && L.s[id]) L.s[id].alt = v; else if (t.dataset.lay === 'esc') { if (id === 'tab') L.tab.esc = v; else if (L.s[id]) L.s[id].esc = v; else return; } else return;
@@ -3087,31 +3133,49 @@ $('modal').addEventListener('input', e => {
 });
 const thumbPasta = id => est.imgs && est.imgs[id] ? '<img class="thumb" alt="" src="' + est.imgs[id] + '">' : '';
 /* ---------- modo Editor: imagem de música ou de tema, com enquadramento (recolhida x aberta) ---------- */
+/* desenha a imagem com girar 90°, espelhar e ângulo livre; o ângulo amplia a imagem o bastante para não sobrar canto vazio */
+function ieTrabalho(bmp, T, maxW){
+  const rot = T.r % 2 !== 0; let W = rot ? bmp.height : bmp.width, H = rot ? bmp.width : bmp.height; const k = Math.min(1, maxW / W); W = Math.max(1, Math.round(W * k)); H = Math.max(1, Math.round(H * k));
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+  const th = T.a * Math.PI / 180, esc = Math.abs(Math.cos(th)) + Math.abs(Math.sin(th)) * Math.max(W / H, H / W);
+  g.translate(W / 2, H / 2); g.rotate(th); g.scale(esc, esc); g.scale(T.fh ? -1 : 1, T.fv ? -1 : 1); g.rotate(T.r * Math.PI / 2);
+  const sw = bmp.width * k, sh = bmp.height * k; g.drawImage(bmp, -sw / 2, -sh / 2, sw, sh); return c;
+}
 function imgEditor(tipo, id, origem){
   const chave = tipo + ':' + id, ant = IMGS.get(chave), t = tipo === 'm' ? TR.get(id) : null;
   const nome = tipo === 'm' ? (t ? partesNome(t.nome).tit : 'música') : ((GRP.get(id) || {}).nome || 'tema');
   const R = tipo === 'm' ? {rec: 6.5, abe: 2.6, cls: 'fx'} : {rec: 7, abe: 1.3, cls: 'gr'};
+  const cl = t ? imgClasse(t) : (id.startsWith('t-') ? {rot: nome} : null);
   const ov = document.createElement('div'); ov.className = 'recorte'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Imagem: ' + nome);
   const prev = (rot, ar, extra) => '<p class="ie-rot">' + rot + '</p><div class="ie-prev ' + R.cls + ' ' + extra + '" style="aspect-ratio:' + ar + '" data-ie="1" tabindex="0" aria-label="Prévia ' + rot.toLowerCase() + '. Arraste para mover a imagem"><i></i><span class="ie-ov"></span><b>' + esc(nome) + '</b></div>';
-  ov.innerHTML = '<div class="rc-caixa ie-caixa"><h3>' + (tipo === 'm' ? 'Imagem da música' : 'Imagem do tema') + '</h3><p class="sub">' + esc(nome) + '. Escolha a imagem e arraste nas prévias para enquadrar; elas mostram como a faixa aparece recolhida e aberta (aproximado, muda um pouco com a largura da tela).</p>' +
+  const sl = (rot, id2, mn, mx, v, extra) => '<div class="fa-l"><span>' + rot + '</span><input type="range" id="' + id2 + '" min="' + mn + '" max="' + mx + '" value="' + v + '" aria-label="' + rot + '"' + (extra || '') + '></div>';
+  ov.innerHTML = '<div class="rc-caixa ie-caixa"><h3>' + (tipo === 'm' ? 'Imagem da música' : 'Imagem do tema') + '</h3><p class="sub">' + esc(nome) + '. Escolha a imagem e arraste nas prévias para enquadrar; elas mostram como a faixa aparece recolhida e aberta (aproximado, muda um pouco com a largura da tela).' +
+    (tipo === 'm' && cl ? ' Esta imagem também entra no sorteio das outras músicas de <b>' + esc(cl.rot) + '</b> que ainda não têm imagem própria.' : '') + '</p>' +
     '<label class="rc-arq"><input type="file" accept="image/*" id="ieArq">' + ic('image') + '<span>' + (ant ? 'Trocar imagem' : 'Escolher imagem') + '</span></label>' +
     prev('Recolhida', R.rec, 'recolhida') + prev('Aberta', R.abe, 'aberta') +
-    '<div class="fa-l"><span>Horizontal</span><input type="range" id="ieX" min="0" max="100" value="' + (ant ? ant.x : 50) + '" aria-label="Posição horizontal"></div>' +
-    '<div class="fa-l"><span>Vertical</span><input type="range" id="ieY" min="0" max="100" value="' + (ant ? ant.y : 50) + '" aria-label="Posição vertical"></div>' +
-    '<div class="fa-l"><span>Zoom</span><input type="range" id="ieZ" min="100" max="300" value="100" disabled aria-label="Zoom"></div>' +
-    '<p class="sub" id="ieDica">' + (ant ? 'Para mudar o zoom, escolha o arquivo de novo. A posição você ajusta sem o arquivo.' : '') + '</p>' +
+    '<div class="ie-tr" role="group" aria-label="Girar e espelhar"><button type="button" id="ieRE" disabled>' + ic('rotate-ccw') + '90°</button><button type="button" id="ieRD" disabled><span class="ie-esp">' + ic('rotate-ccw') + '</span>90°</button><button type="button" id="ieFH" aria-pressed="false" disabled>Espelhar ↔</button><button type="button" id="ieFV" aria-pressed="false" disabled>Espelhar ↕</button></div>' +
+    sl('Ângulo', 'ieA', -45, 45, 0, ' disabled') + '<div class="ie-ang"><output id="ieAv">0°</output><button type="button" class="mini" id="ieA0" disabled aria-label="Zerar o ângulo" title="Zerar o ângulo">' + ic('rotate-ccw') + '</button></div>' +
+    sl('Horizontal', 'ieX', 0, 100, ant ? ant.x : 50) + sl('Vertical', 'ieY', 0, 100, ant ? ant.y : 50) + sl('Zoom', 'ieZ', 100, 300, 100, ' disabled') +
+    '<p class="sub" id="ieDica">' + (ant ? 'Carregando a imagem salva para girar e dar zoom…' : '') + '</p>' +
+    '<details class="tiradas" id="ieGalD"><summary>Imagens ' + (tipo === 'm' ? 'desta classificação' : 'deste tema') + (cl ? ' (' + esc(cl.rot) + ')' : '') + '</summary><div id="ieGal"></div></details>' +
     '<div class="rc-ac"><button type="button" id="ieOk"' + (ant ? '' : ' disabled') + '>' + ic('check') + 'Salvar</button><button type="button" id="ieCan">Cancelar</button>' + (ant ? '<button type="button" class="perigo" id="ieRem">' + ic('trash') + 'Remover imagem</button>' : '') + '</div><div class="estado" id="ieMsg" role="status"></div></div>';
   document.body.appendChild(ov); document.body.classList.add('modal-aberto');
-  const X = ov.querySelector('#ieX'), Y = ov.querySelector('#ieY'), Z = ov.querySelector('#ieZ'), ok = ov.querySelector('#ieOk'), msg = ov.querySelector('#ieMsg');
-  let bmp = null, url = ant ? ant.d : '';
-  const fecha = () => { ov.remove(); document.body.classList.remove('modal-aberto'); document.removeEventListener('keydown', tecla, true); if (origem && origem.isConnected) origem.focus({preventScroll: true}); };
+  const $o = q => ov.querySelector(q), X = $o('#ieX'), Y = $o('#ieY'), Z = $o('#ieZ'), A = $o('#ieA'), ok = $o('#ieOk'), msg = $o('#ieMsg');
+  let bmp = null, url = ant ? ant.d : '', mexeu = false, T = {r: 0, fh: false, fv: false, a: 0}, raf = 0;
+  const fecha = () => { cancelAnimationFrame(raf); ov.remove(); document.body.classList.remove('modal-aberto'); document.removeEventListener('keydown', tecla, true); if (origem && origem.isConnected) origem.focus({preventScroll: true}); };
   const tecla = e => { if (e.key === 'Escape') { e.stopPropagation(); fecha(); } };
   document.addEventListener('keydown', tecla, true);
   const pinta = () => {
     const x = +X.value, y = +Y.value, z = +Z.value / 100;
     ov.querySelectorAll('.ie-prev').forEach(p => { const i = p.querySelector('i'); if (url) { i.style.backgroundImage = 'url("' + url + '")'; i.style.backgroundPosition = x + '% ' + y + '%'; i.style.transformOrigin = x + '% ' + y + '%'; i.style.transform = 'scale(' + z + ')'; } });
   };
+  const libera = on => { ['#ieRE', '#ieRD', '#ieFH', '#ieFV', '#ieA', '#ieA0', '#ieZ'].forEach(q => { $o(q).disabled = !on; }); };
+  const refaz = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (!bmp) return; url = ieTrabalho(bmp, T, 900).toDataURL('image/jpeg', .85); mexeu = true; $o('#ieFH').setAttribute('aria-pressed', String(T.fh)); $o('#ieFV').setAttribute('aria-pressed', String(T.fv)); $o('#ieAv').textContent = T.a + '°'; ok.disabled = false; pinta(); }); };
   [X, Y, Z].forEach(r => r.addEventListener('input', pinta));
+  A.addEventListener('input', () => { T.a = +A.value; refaz(); });
+  $o('#ieA0').onclick = () => { A.value = 0; T.a = 0; refaz(); };
+  $o('#ieRE').onclick = () => { T.r = (T.r + 3) % 4; refaz(); }; $o('#ieRD').onclick = () => { T.r = (T.r + 1) % 4; refaz(); };
+  $o('#ieFH').onclick = () => { T.fh = !T.fh; refaz(); }; $o('#ieFV').onclick = () => { T.fv = !T.fv; refaz(); };
   let arr = null;
   ov.querySelectorAll('.ie-prev').forEach(p => {
     p.addEventListener('pointerdown', e => { if (!url) return; arr = {px: e.clientX, py: e.clientY, x: +X.value, y: +Y.value, w: p.clientWidth, h: p.clientHeight}; p.setPointerCapture(e.pointerId); p.style.cursor = 'grabbing'; e.preventDefault(); });
@@ -3119,33 +3183,36 @@ function imgEditor(tipo, id, origem){
     const solta = () => { arr = null; p.style.cursor = ''; }; p.addEventListener('pointerup', solta); p.addEventListener('pointercancel', solta);
     p.addEventListener('keydown', e => { const d = {ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5]}[e.key]; if (d) { e.preventDefault(); X.value = Math.max(0, Math.min(100, +X.value + d[0])); Y.value = Math.max(0, Math.min(100, +Y.value + d[1])); pinta(); } });
   });
-  ov.querySelector('#ieArq').addEventListener('change', async e => {
+  if (ant) fetch(ant.d).then(r => r.blob()).then(b => createImageBitmap(b)).then(b => { if (!ov.isConnected || bmp) return; bmp = b; libera(true); $o('#ieDica').textContent = 'Dá para girar, espelhar, inclinar e dar zoom também na imagem já salva (ela é refeita a partir da versão reduzida).'; }).catch(() => { $o('#ieDica').textContent = 'A posição você ajusta sem o arquivo. Para girar ou dar zoom, escolha o arquivo de novo.'; });
+  $o('#ieArq').addEventListener('change', async e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     if (!/^image\//.test(f.type)) { msg.textContent = 'Escolha um arquivo de imagem (JPG, PNG ou WebP).'; return; }
     if (f.size > 25e6) { msg.textContent = 'Imagem grande demais (máximo 25 MB).'; return; }
     msg.textContent = 'Lendo a imagem…';
     try { bmp = await createImageBitmap(f); } catch (er) { msg.textContent = 'Não consegui abrir esse arquivo.'; return; }
-    const c = document.createElement('canvas'), k = Math.min(1, 1000 / bmp.width); c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k)); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    url = c.toDataURL('image/jpeg', .9); X.value = 50; Y.value = 50; Z.value = 100; Z.disabled = false; ok.disabled = false; msg.textContent = ''; ov.querySelector('#ieDica').textContent = ''; pinta();
+    T = {r: 0, fh: false, fv: false, a: 0}; A.value = 0; X.value = 50; Y.value = 50; Z.value = 100; libera(true); msg.textContent = ''; $o('#ieDica').textContent = ''; mexeu = true; url = ieTrabalho(bmp, T, 900).toDataURL('image/jpeg', .85); ok.disabled = false; $o('#ieFH').setAttribute('aria-pressed', 'false'); $o('#ieFV').setAttribute('aria-pressed', 'false'); $o('#ieAv').textContent = '0°'; pinta();
   });
   ok.onclick = async () => {
     if (!url) return; let dados = ant ? ant.d : '', x = +X.value, y = +Y.value;
-    if (bmp) {   // recorta a área do zoom (mesma geometria da prévia) e reduz para caber no banco
-      const z = +Z.value / 100, fw = bmp.width / z, fh = bmp.height / z, sx = (bmp.width - fw) * x / 100, sy = (bmp.height - fh) * y / 100;
+    if (bmp && (mexeu || +Z.value !== 100)) {   // refaz a imagem com girar/espelhar/ângulo e recorta a área do zoom (mesma geometria da prévia); reduz para caber no banco
+      const base = ieTrabalho(bmp, T, 2000), z = +Z.value / 100, fw = base.width / z, fh = base.height / z, sx = (base.width - fw) * x / 100, sy = (base.height - fh) * y / 100;
       let w = Math.min(960, Math.round(fw)), q = .82, out = '';
-      for (let i = 0; i < 8; i++) { const o = document.createElement('canvas'); o.width = w; o.height = Math.max(1, Math.round(w * fh / fw)); const cx = o.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(bmp, sx, sy, fw, fh, 0, 0, o.width, o.height); out = o.toDataURL('image/jpeg', q); if (out.length <= 80000) break; if (q > .5) q -= .1; else w = Math.round(w * .8); }
+      for (let i = 0; i < 8; i++) { const o = document.createElement('canvas'); o.width = w; o.height = Math.max(1, Math.round(w * fh / fw)); const cx = o.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(base, sx, sy, fw, fh, 0, 0, o.width, o.height); out = o.toDataURL('image/jpeg', q); if (out.length <= 80000) break; if (q > .5) q -= .1; else w = Math.round(w * .8); }
       if (out.length > 88000) { msg.textContent = 'Não consegui reduzir essa imagem o bastante. Tente outra.'; return; }
       dados = out;
     }
     ok.disabled = true; msg.textContent = 'Salvando…';
-    IMGS.set(chave, {d: dados, x, y});
+    IMGS.set(chave, {d: dados, x, y}); POOL = null;
     let falhou = false; try { await rpc('rpg_img_salvar', {p_nome: perfil.nome, p_chave: chave, p_dados: dados, p_x: Math.round(x), p_y: Math.round(y)}, 20000); } catch (er) { falhou = true; }
-    fecha(); redesenha(); toast(falhou ? 'A imagem aparece agora, mas não foi salva no perfil (sem conexão ou limite de 80). Tente de novo.' : 'Imagem salva no seu perfil.');
+    fecha(); redesenha(); toast(falhou ? 'A imagem aparece agora, mas não foi salva no perfil (sem conexão ou limite de 80). Tente de novo.' : 'Imagem salva no seu perfil.' + (tipo === 'm' && cl ? ' As outras músicas de ' + cl.rot + ' podem usá-la.' : ''));
   };
-  ov.querySelector('#ieCan').onclick = fecha;
-  const rem = ov.querySelector('#ieRem'); if (rem) rem.onclick = () => { IMGS.delete(chave); rpc('rpg_img_apagar', {p_nome: perfil.nome, p_chave: chave}, 15000).catch(() => {}); fecha(); redesenha(); toast('Imagem removida.'); };
+  $o('#ieCan').onclick = fecha;
+  const rem = $o('#ieRem'); if (rem) rem.onclick = () => { imgApaga(chave); fecha(); toast('Imagem removida.'); };
+  const gal = () => { $o('#ieGal').innerHTML = (() => { const l = imgItensDe(tipo, id); return l.length ? imgThumbs(l, chave) + '<div class="rc-ac" style="margin-top:8px"><button type="button" id="ieSort">' + ic('shuffle') + 'Sortear de novo</button></div>' : '<p class="sub" style="margin:8px 0 0">Ainda não há imagens ' + (cl ? 'em ' + esc(cl.rot) : 'aqui') + '.</p>'; })(); const b = $o('#ieSort'); if (b) b.onclick = () => { CFG.imgSeed = (CFG.imgSeed || 0) + 1; cfgSalva(); POOL = null; redesenha(); toast('Imagens sorteadas de novo.'); }; };
+  $o('#ieGalD').addEventListener('toggle', e => { if (e.target.open) gal(); });
+  ov.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-imgdel]'); if (!b) return; const ch = b.dataset.imgdel; imgApaga(ch); if (ch === chave) { fecha(); toast('Imagem removida.'); } else gal(); });
   ov.addEventListener('pointerdown', e => { if (e.target === ov) fecha(); });
-  pinta(); setTimeout(() => ov.querySelector('#ieArq').focus(), 30);
+  pinta(); setTimeout(() => $o('#ieArq').focus(), 30);
 }
 function recortaImg(titulo, forma, temAtual, aoSalvar, aoRemover, origem){
   const FAIXA = forma === 'faixa', SW = FAIXA ? 360 : 280, SH = FAIXA ? 90 : 280, SAIDA = FAIXA ? 880 : 192, SAIDAH = FAIXA ? 220 : 192, LIM = FAIXA ? 72000 : 60000, OKF = FAIXA ? FUNDO_OK : IMG_OK, ov = document.createElement('div');
@@ -3247,6 +3314,7 @@ function cfgHtml(){
   return '<div class="cfg">' +
     '<section class="card larga"><h3>Cartão de perfil</h3><p class="sub">Cor, imagem de fundo, lema e foto do seu cartão na tela inicial.</p><div class="rc-ac"><button type="button" data-a="cartaoEd">' + ic('pencil') + 'Personalizar cartão</button></div></section>' +
     '<section class="card larga"><h3>Modo Editor</h3>' + tog('editor', 'Modo Editor', 'Mostra um botão de imagem em cada música e em cada tema da lista, para você colocar as suas imagens e enquadrar a faixa. As imagens ficam salvas no seu perfil (até 80).') + '</section>' +
+    imgsCfgHtml() +
     layCfgHtml() +
     '<section class="card larga"><h3>Aparência</h3><h4 class="gt">Temas do Music RPG</h4><div class="temas">' +
       TEMAS.slice(0, 8).map(t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>').join('') + '</div><h4 class="gt">Paletas conhecidas</h4><p class="sub">Esquemas de cores populares entre quem programa e escreve, adaptados ao site.</p><div class="temas">' +
