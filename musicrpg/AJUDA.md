@@ -126,3 +126,7 @@ Toque na engrenagem da aba Jogar. Cada janela ganha uma alça: **arraste** para 
 - **Classificação** = obra + modo (ex.: Madoka · Combate). A imagem que você coloca numa música entra no sorteio das outras músicas da mesma classificação que ainda não têm imagem própria. Com várias imagens, cada música recebe uma delas (sempre a mesma, até você tocar em "Sortear de novo"). Imagem própria da música sempre vence.
 - "Imagens desta classificação", na janela da imagem, mostra as imagens que já existem ali, cada uma com botão de apagar. Em Configurações, "Imagens do Modo Editor" lista todas, por classificação, com apagar uma a uma ou todas.
 - Músicas sem obra/modo conhecidos não entram em sorteio; a imagem vale só para elas. Imagens de tema continuam só do tema.
+
+## Variantes dos pads de efeito
+
+Cada pad de efeito mostra uma tag com o número de variantes (ex.: "15 var."). Toque nela para ouvir cada variante e excluir as que não servem. O pad deixa de sorteá-las; a última não pode ser excluída. "Restaurar" traz de volta as excluídas. A escolha fica no seu perfil.

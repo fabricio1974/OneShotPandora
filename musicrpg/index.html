@@ -831,6 +831,13 @@ body.fila-arrasta,body.fila-arrasta *{cursor:grabbing!important;user-select:none
 .ie-th img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 .ie-th figcaption{padding:4px 6px;font-size:.72rem;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ie-th .mini{position:absolute;top:4px;right:4px;width:32px;height:32px;min-width:32px;min-height:32px;background:var(--painel)}
+.fxvar{position:absolute;right:6px;bottom:6px;min-width:36px;min-height:36px;height:36px;padding:0 8px;border-radius:10px;background:var(--painel);border:1px solid var(--linha);font:600 .75rem var(--sans);z-index:1;justify-content:center;white-space:nowrap}
+.fxvar:hover,.fxvar:focus-visible{border-color:var(--latao);color:var(--latao)}
+.pads.fx.cmp .fxvar{display:none}
+.pads-wrap .pad-cel.loop .pad::after{display:none}
+.fx-vars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fx-vars .faixa{display:flex;align-items:center;gap:8px;padding:6px 8px;min-height:48px}
+.fx-vn{flex:1;min-width:0;display:grid}.fx-vn b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fx-vn small{color:var(--suave)}
 </style>
 </head>
 <body>
@@ -971,7 +978,7 @@ async function rpc(nome, corpo, ms){
   } finally { clearTimeout(t); }
 }
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '').slice(0, 24);
-const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[], imgs:{}, avatar:'', lix:[], fxLix:[], ambLix:[], ed:{}, jogoOff:[], jogoCmp:[], fxCfg:{}});
+const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[], imgs:{}, avatar:'', lix:[], fxLix:[], ambLix:[], ed:{}, jogoOff:[], jogoCmp:[], fxCfg:{}, fxVarLix:{}});
 const estadoLocal = n => { try { return JSON.parse(localStorage.getItem(LS_EST + n)); } catch (e) { return null; } };
 function status(t, off){ const e = $('estado'); e.textContent = t; e.className = 'estado' + (off ? ' off' : ''); }
 function salvaJa(){
@@ -1130,6 +1137,7 @@ function limpaEstado(){
   { const im = {}; Object.keys(obj0(E.imgs)).forEach(id => { if ((id === 'fav' || ID_OK(id, 32)) && IMG_OK(E.imgs[id])) im[id] = E.imgs[id]; }); E.imgs = im; E.avatar = IMG_OK(E.avatar) ? E.avatar : ''; }
   E.cartao = cartaoOk(E.cartao); E.jogoLay = layOk(E.jogoLay);
   { const fc = {}, num = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; Object.keys(obj0(E.fxCfg)).slice(0, 150).forEach(id => { if (!ID_OK(id, 40)) return; const q = obj0(E.fxCfg[id]); fc[id] = {loop: q.loop === true, iv: Math.round(num(q.iv, 8, 1, 600) * 10) / 10, al: Math.round(num(q.al, 30, 0, 100)), av: Math.round(num(q.av, 0, 0, 50)), ap: Math.round(num(q.ap, 0, 0, 30))}; }); E.fxCfg = fc; }
+  { const vl = {}; let n = 0; Object.keys(obj0(E.fxVarLix)).slice(0, 200).forEach(id => { if (!ID_OK(id, 40) || !Array.isArray(E.fxVarLix[id])) return; const a = [...new Set(E.fxVarLix[id].filter(x => typeof x === 'string' && x.length < 80))].slice(0, 80); if (a.length && n + a.length <= 1500) { vl[id] = a; n += a.length; } }); E.fxVarLix = vl; }
   E.abertas = (Array.isArray(E.abertas) ? E.abertas : []).filter(x => ID_OK(x, 40)).slice(0, 300);
   const m = {}; Object.keys(obj0(E.modo)).forEach(id => { if (ID_OK(id, 32) && (E.modo[id] === 'c' || E.modo[id] === 'p')) m[id] = E.modo[id]; }); E.modo = m;
   E.emoF = (Array.isArray(E.emoF) ? E.emoF : []).filter(x => typeof x === 'string' && Object.prototype.hasOwnProperty.call(EMO, x));
@@ -1968,8 +1976,10 @@ function fxCarrega(){
 }
 const fxSrc = (g, v) => 'sons/fx/' + v.a;
 function fxMarca(gid){ document.querySelectorAll('.pad-cel[data-g="' + gid + '"]').forEach(e => { e.classList.toggle('on', FXON.has(gid)); const b = e.querySelector('.pad'); if (b) b.setAttribute('aria-pressed', String(FXON.has(gid))); }); }
+/* variantes de um pad, menos as que a pessoa excluiu (sempre sobra pelo menos uma) */
+function fxVars(g){ const ex = est && est.fxVarLix && est.fxVarLix[g.id]; const l = ex && ex.length ? g.v.filter(v => !ex.includes(v.a)) : g.v; return l.length ? l : g.v.slice(0, 1); }
 function fxSorteia(g){
-  const n = g.v.length; if (n === 1) return g.v[0]; let i, u = FXULT.get(g.id); do { i = Math.floor(Math.random() * n); } while (i === u); FXULT.set(g.id, i); return g.v[i];
+  const L = fxVars(g), n = L.length; if (n === 1) return L[0]; let i, u = FXULT.get(g.id); do { i = Math.floor(Math.random() * n); } while (i === u); FXULT.set(g.id, i); return L[i];
 }
 /* efeitos curtos que estão tocando (FXTOC, para dar para parar) e efeitos em repetição com intervalo (FXTIM) */
 let FXTOC = new Map(), FXTIM = new Map(), FXN = 0;
@@ -2026,8 +2036,9 @@ function fxAplicaVol(){ FXLOOP.forEach(a => { a.volume = Math.min(1, FXVOL / 100
 function fxRotulo(g){ if (g.tipo === 'ambiente') return 'loop'; const c = fxCfg(g.id); return c.loop ? 'repete ~' + c.iv + ' s' : ''; }
 function padFxHtml(g){
   const on = FXON.has(g.id), amb = g.tipo === 'ambiente', c = fxCfg(g.id), loop = amb || c.loop, fav = est.fxFav.includes(g.id);
-  return '<div class="pad-cel solo' + (on ? ' on' : '') + (loop ? ' loop' : '') + '" data-g="' + esc(g.id) + '"><button type="button" class="pad" data-a="fxToca" data-g="' + esc(g.id) + '" title="' + esc(g.nome) + '" aria-pressed="' + on + '" aria-label="' + esc(g.nome + (amb ? ' (loop: toque para ligar e desligar)' : c.loop ? ' (repete sozinho: toque para ligar e desligar)' : ' (' + g.v.length + (g.v.length > 1 ? ' variações' : ' variação') + ')')) + '"><i class="led" aria-hidden="true"></i>' + ic(iconeSom(g.nome, g.id, g.cat), false, 'pad-ic') + '<b>' + esc(g.nome) + '</b><small>' + esc(fxRotulo(g)) + '</small></button>' +
+  return '<div class="pad-cel solo' + (on ? ' on' : '') + (loop ? ' loop' : '') + '" data-g="' + esc(g.id) + '"><button type="button" class="pad" data-a="fxToca" data-g="' + esc(g.id) + '" title="' + esc(g.nome) + '" aria-pressed="' + on + '" aria-label="' + esc(g.nome + (amb ? ' (loop: toque para ligar e desligar)' : c.loop ? ' (repete sozinho: toque para ligar e desligar)' : ' (' + fxVars(g).length + (fxVars(g).length > 1 ? ' variações' : ' variação') + ')')) + '"><i class="led" aria-hidden="true"></i>' + ic(iconeSom(g.nome, g.id, g.cat), false, 'pad-ic') + '<b>' + esc(g.nome) + '</b><small>' + esc(fxRotulo(g)) + '</small></button>' +
     '<button type="button" class="fxdel" data-a="padLixo" data-t="fx" data-g="' + esc(g.id) + '" aria-label="Excluir: ' + esc(g.nome) + '" title="Excluir este pad">' + ic('trash-2') + '</button>' +
+    '<button type="button" class="fxvar" data-a="fxVars" data-g="' + esc(g.id) + '" aria-label="' + fxVars(g).length + (fxVars(g).length > 1 ? ' variantes' : ' variante') + ' de ' + esc(g.nome) + ': ver e excluir" title="Ver e excluir variantes">' + fxVars(g).length + (fxVars(g).length > 1 ? ' var.' : ' var.') + '</button>' +
     (amb ? '' : '<button type="button" class="fxcfg' + (c.loop ? ' on' : '') + '" data-a="fxCfgAbre" data-g="' + esc(g.id) + '" aria-label="Repetir sozinho (loop) e aleatoriedade: ' + esc(g.nome) + '" title="Repetir sozinho (loop)">' + ic('repeat') + '</button>') +
     '<button type="button" class="fxfav' + (fav ? ' on' : '') + '" data-a="fxFav" data-g="' + esc(g.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Tirar da aba Jogar: ' : 'Pôr na aba Jogar: ') + esc(g.nome) + '" title="' + (fav ? 'Tirar da aba Jogar' : 'Pôr na aba Jogar (acesso rápido)') + '">' + ic('plus') + '</button></div>';
 }
@@ -2056,11 +2067,22 @@ function padsFxGrade(){
   });
   return h || '<div class="vazio">Nenhum efeito encontrado.</div>';
 }
+/* variantes: lista com ouvir e excluir */
+let fxPrev = null;
+function fxVarsHtml(gid){
+  const g = FXG.get(gid), vs = fxVars(g), ex = (est.fxVarLix[gid] || []).length, so1 = vs.length <= 1;
+  const nomeV = v => v.a.replace(/^.*\//, '').replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ');
+  return '<h2>' + esc(g.nome) + '</h2><p class="dica" style="margin:0 0 8px">' + vs.length + (vs.length > 1 ? ' variantes' : ' variante') + '. A cada toque o pad sorteia uma delas. Ouça e exclua as que não servem' + (so1 ? ' (a última não pode ser excluída; para tirar o pad, use a lixeira dele)' : '') + '.</p>' +
+    '<ul class="faixas fx-vars">' + vs.map(v => '<li class="faixa"><div class="fx-vn"><b>' + esc(nomeV(v)) + '</b><small>' + (v.d ? v.d.toFixed(1).replace('.', ',') + ' s' : '') + '</small></div><button type="button" class="mini" data-a="fxVarOuve" data-g="' + esc(gid) + '" data-f="' + esc(v.a) + '" aria-label="Ouvir ' + esc(nomeV(v)) + '" title="Ouvir">' + ic('play', true) + '</button><button type="button" class="mini perigo" data-a="fxVarDel" data-g="' + esc(gid) + '" data-f="' + esc(v.a) + '" aria-label="Excluir a variante ' + esc(nomeV(v)) + '" title="Excluir esta variante"' + (so1 ? ' disabled' : '') + '>' + ic('trash-2') + '</button></li>').join('') + '</ul>' +
+    '<div class="mb">' + (ex ? '<button type="button" data-a="fxVarRest" data-g="' + esc(gid) + '">' + ic('rotate-ccw') + 'Restaurar ' + ex + (ex > 1 ? ' excluídas' : ' excluída') + '</button>' : '') + '<button type="button" data-a="modalNao" data-foco>Fechar</button></div>';
+}
+function fxVarsAbre(gid){ if (FXG.has(gid)) modalAbre(fxVarsHtml(gid)); }
+function fxVarsRefaz(gid){ const m = document.querySelector('#modal .cx'); if (m && m.querySelector('.fx-vars')) { const top = m.scrollTop; m.innerHTML = fxVarsHtml(gid); m.scrollTop = top; } document.querySelectorAll('.pad-cel[data-g="' + CSS.escape(gid) + '"] .fxvar').forEach(b => { const n = fxVars(FXG.get(gid)).length; b.textContent = n + ' var.'; }); }
 function fxCfgHtml(gid){
   const g = FXG.get(gid), c = fxCfg(gid), tim = FXTIM.has(gid);
   const r = (k, lab, min, max, step, v, suf) => '<label class="lay-r">' + lab + ' <output data-po="' + k + '">' + v + suf + '</output><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + v + '" data-pc="' + k + '" data-g="' + esc(gid) + '" data-suf="' + suf + '" aria-label="' + lab + '"></label>';
   return '<h2>' + esc(g.nome) + '</h2><p class="dica" style="margin:0 0 10px">Repetir sozinho: o pad toca, espera o tempo escolhido depois que o som termina e toca de novo. Com o loop ligado, tocar no pad liga e desliga a repetição.</p>' +
-    '<div class="sw"><div><b>Repetir sozinho (loop)</b><span>' + (g.v.length > 1 ? 'A cada repetição sai uma das ' + g.v.length + ' variações.' : 'Este pad tem uma só variação.') + '</span></div><button type="button" class="tog" role="switch" data-a="fxCfgTog" data-g="' + esc(gid) + '" aria-checked="' + c.loop + '" aria-label="Repetir sozinho"></button></div>' +
+    '<div class="sw"><div><b>Repetir sozinho (loop)</b><span>' + (fxVars(g).length > 1 ? 'A cada repetição sai uma das ' + fxVars(g).length + ' variações.' : 'Este pad tem uma só variação.') + '</span></div><button type="button" class="tog" role="switch" data-a="fxCfgTog" data-g="' + esc(gid) + '" aria-checked="' + c.loop + '" aria-label="Repetir sozinho"></button></div>' +
     r('iv', 'Esperar entre repetições', 1, 60, 1, c.iv, ' s') + '<label class="lay-r" style="grid-template-columns:1fr auto">Ou digite o tempo exato (1 a 600 s)<input type="number" min="1" max="600" step="0.5" value="' + c.iv + '" data-pc="iv" data-g="' + esc(gid) + '" data-suf=" s" aria-label="Tempo de espera em segundos" style="width:90px;grid-column:auto"></label>' +
     '<details class="tiradas" style="margin-top:10px"' + (c.al || c.av || c.ap ? ' open' : '') + '><summary>Avançado: aleatoriedade</summary><div class="lay-corpo" style="margin-top:8px">' +
       r('al', 'Variação do tempo (para mais ou para menos)', 0, 100, 5, c.al, '%') + r('av', 'Variação do volume', 0, 50, 5, c.av, '%') + r('ap', 'Variação do tom e da velocidade', 0, 30, 5, c.ap, '%') +
@@ -2736,6 +2758,10 @@ function clique(ev){
   else if (a === 'fxUmPara') fxUmPara(+b.dataset.id);
   else if (a === 'fxParaTodos') { fxPara(); ambUi(); }
   else if (a === 'fxCfgAbre') fxCfgAbre(b.dataset.g);
+  else if (a === 'fxVars') fxVarsAbre(b.dataset.g);
+  else if (a === 'fxVarOuve') { const g = FXG.get(b.dataset.g), v = g && g.v.find(x => x.a === b.dataset.f); if (v) { try { if (fxPrev) fxPrev.pause(); } catch (e) {} fxPrev = new Audio(fxSrc(g, v)); fxPrev.volume = Math.min(1, FXVOL / 100); fxPrev.play().catch(() => {}); } }
+  else if (a === 'fxVarDel') { const gid = b.dataset.g, g = FXG.get(gid); if (!g || fxVars(g).length <= 1) return; const l = est.fxVarLix[gid] = est.fxVarLix[gid] || []; if (!l.includes(b.dataset.f)) l.push(b.dataset.f); salva(); fxVarsRefaz(gid); }
+  else if (a === 'fxVarRest') { delete est.fxVarLix[b.dataset.g]; salva(); fxVarsRefaz(b.dataset.g); }
   else if (a === 'fxCfgTog') { const g = b.dataset.g, novo = !fxCfg(g).loop; if (!novo && FXTIM.has(g)) fxParaTim(g); fxCfgSet(g, 'loop', novo); }
   else if (a === 'fxCfgTocar') { const g = b.dataset.g; if (FXTIM.has(g)) fxParaTim(g); else if (fxCfg(g).loop) fxLigaTim(g); else fxTocaUm(FXG.get(g)); fxCfgPinta(g); }
   else if (a === 'fxFav') { const g = b.dataset.g, i = est.fxFav.indexOf(g); if (i < 0) { if (est.fxFav.length >= 24) { toast('Limite de 24 efeitos na aba Jogar.'); return; } est.fxFav.push(g); toast('Efeito na aba Jogar: ' + fxNome(g)); } else est.fxFav.splice(i, 1); salva(); desenha(); }
