@@ -1019,7 +1019,7 @@ const pastaDe = id => est.pastas.find(p => p.id === id);
 const MAXPASTAS = 120;
 let CEN = null, CENM = new Map();
 function cenCarrega(){
-  return fetch('catalogo/cenarios.json?v=1', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (!d || !Array.isArray(d.cenarios)) return; CEN = d; CENM = new Map(d.cenarios.map(c => [c.id, c])); if (est) redesenha(); }).catch(() => {});
+  return fetch('catalogo/cenarios.json?v=2', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (!d || !Array.isArray(d.cenarios)) return; CEN = d; CENM = new Map(d.cenarios.map(c => [c.id, c])); if (est) redesenha(); }).catch(() => {});
 }
 const pastaCen = id => { const p = typeof id === 'string' && id.startsWith('p-') && est ? pastaDe(id) : null; return p && p.cen && CENM.has(p.cen) ? p : null; };
 const cenModoDe = p => est.cenModo && est.cenModo[p.id] === 'c' ? 'c' : 'p';

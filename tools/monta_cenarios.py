@@ -3,6 +3,9 @@
 import json, pathlib, re, sys
 RAIZ = pathlib.Path(__file__).resolve().parent; R = RAIZ.parent/'musicrpg'
 raw = json.load(open(RAIZ/'curadoria'/'cenarios_raw.json', encoding='utf-8'))
+import os
+if os.path.exists(RAIZ/'curadoria'/'cenarios_raw2.json'):
+    raw['cenarios'] += json.load(open(RAIZ/'curadoria'/'cenarios_raw2.json', encoding='utf-8'))['cenarios']
 M = json.load(open(R/'catalogo'/'musicas.json', encoding='utf-8')); A = json.load(open(R/'catalogo'/'ambientes.json', encoding='utf-8')); E = json.load(open(R/'catalogo'/'efeitos.json', encoding='utf-8'))
 mk = {f['k']: f for f in M['faixas']}; ak = {x['k'] for g in A['grupos'] for x in g['faixas']}; ek = {g['id'] for g in E['grupos']}
 grp = {g['id']: g for c in M['vistas']['tema'] for g in c['grupos']}

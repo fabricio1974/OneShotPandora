@@ -1,0 +1,3896 @@
+{
+ "cenarios": [
+  {
+   "id": "terror-gotico-vampiros",
+   "nome": "Terror Gótico e Vampiros",
+   "cat": "tematicas",
+   "desc": "Castelos sombrios, órgãos fúnebres e a sede de criaturas da noite.",
+   "calmo": {
+    "keys": [
+     "0YhYfgmRNoA",
+     "G-kJVmEWWV8",
+     "AM6EDcKfJAY",
+     "k9mjdRiMInM",
+     "SWkEKhK2CXs",
+     "0_xYNXAdDV0",
+     "VD6izVzuIkU",
+     "09u0rZJ0WEs",
+     "bxeRy8ae5-Q",
+     "UH2avsQEvgE"
+    ],
+    "ambs": [
+     [
+      "ysZIa40XcbY",
+      50
+     ],
+     [
+      "jIjYBrMrKLE",
+      35
+     ],
+     [
+      "yxY9jDXvhaI",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-pedra",
+      45
+     ],
+     [
+      "porta",
+      35
+     ],
+     [
+      "rangido",
+      30
+     ],
+     [
+      "fs-cripta-cemiterio",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "ikWGbtXIBr4",
+     "D0Kkxk2k0Rk",
+     "fTVZ9ZMPm0Q",
+     "8zquJnjH67A",
+     "1N-iZpbN63I",
+     "c5-f4-eoFmI",
+     "7OymuFUFHaA",
+     "m-rB7d3aPAs",
+     "bpVkn3Lv0v0",
+     "Ahfb7M7jYvA"
+    ],
+    "ambs": [
+     [
+      "ysZIa40XcbY",
+      40
+     ],
+     [
+      "ie5fZ0AvjA4",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "morto-vivo",
+      50
+     ],
+     [
+      "rugido",
+      45
+     ],
+     [
+      "espada-choque",
+      35
+     ],
+     [
+      "fs-lobo-uivando",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "horror-cosmico",
+   "nome": "Horror Cósmico",
+   "cat": "tematicas",
+   "desc": "Loucura sussurrante, geometrias impossíveis e o vazio entre as estrelas.",
+   "calmo": {
+    "keys": [
+     "KlN0EAILYwA",
+     "KI9XJieoy3I",
+     "LbV5quco9w8",
+     "jUaPwTL5vL8",
+     "Wtq5iCxCIdU",
+     "j2cRjiC4ODI",
+     "YvmyEY9N4j4",
+     "G7bdwarV6SQ",
+     "Pu371CDZ0ws",
+     "luhtXiF7C7M"
+    ],
+    "ambs": [
+     [
+      "f4v7qZ3jc0o",
+      50
+     ],
+     [
+      "NkzTpwZqthw",
+      35
+     ],
+     [
+      "7dybi4aaAJc",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "cr-sombra",
+      45
+     ],
+     [
+      "feitico",
+      35
+     ],
+     [
+      "fs-caverna-masmorra-gotejando",
+      30
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "jhmoLaiWOPU",
+     "XXPjL2q24xk",
+     "3q5kfr2petE",
+     "2tZgMPnr7ks",
+     "OxFIsc5xCgI",
+     "ns8sjLttxCc",
+     "Z2dzD5O6EL0",
+     "DJEd_7KRwqo",
+     "GbpvfeExkdI",
+     "ERoiU7RzklE"
+    ],
+    "ambs": [
+     [
+      "f4v7qZ3jc0o",
+      40
+     ],
+     [
+      "IgJTp34rXUA",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "cr-gosma",
+      50
+     ],
+     [
+      "cr-sombra",
+      45
+     ],
+     [
+      "rugido",
+      35
+     ],
+     [
+      "feitico",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "festival-feira",
+   "nome": "Festival e Feira",
+   "cat": "tematicas",
+   "desc": "Música alegre, barracas, danças e multidão em dia de festa.",
+   "calmo": {
+    "keys": [
+     "CYNASCU8N-k",
+     "Lx1yBhLFvmE",
+     "s_nBSSXiG9w",
+     "_3L55-Zlw2U",
+     "ybaC0zosuvc",
+     "XAsHYHgXVh0",
+     "p3lHf_EZ0-w",
+     "EQlPq4z2gBc",
+     "mZaQmBOGafg",
+     "yH8HhmyFx7w"
+    ],
+    "ambs": [
+     [
+      "GEanlntdFLQ",
+      50
+     ],
+     [
+      "PrJ8DUb9Pa8",
+      35
+     ],
+     [
+      "ak4_iq1TuP4",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "fogos",
+      45
+     ],
+     [
+      "sino-gongo",
+      35
+     ],
+     [
+      "moedas",
+      30
+     ],
+     [
+      "passos-botas",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "g2za4irzHic",
+     "8fP4ZgaqSy8",
+     "aUmqRZ7gO1U",
+     "O1HVmXZBCBk",
+     "G8t0KTOeMPw",
+     "McfIjFrzd6w",
+     "Cdj9-chr29A",
+     "_y0FXF0dnxQ",
+     "lFRDT2dvBbc",
+     "Z50Ooqv1GFg"
+    ],
+    "ambs": [
+     [
+      "V6ytoxRdkFc",
+      40
+     ],
+     [
+      "OLrRN5Ycmbo",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "fogos",
+      50
+     ],
+     [
+      "quebra",
+      45
+     ],
+     [
+      "prato-vidro",
+      35
+     ],
+     [
+      "soco",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "plano-astral",
+   "nome": "Plano Astral",
+   "cat": "tematicas",
+   "desc": "Mares prateados de pensamento, githyanki e viagem entre planos.",
+   "calmo": {
+    "keys": [
+     "EalsNsiNU1g",
+     "t_ttI_6rQdc",
+     "EwH8Zg1PWgA",
+     "yAOk_5rSERg",
+     "tQ-3njRHlz0",
+     "wtMNcOYjwCA",
+     "_KNvaKNSHvw",
+     "TA7pFI4pEv0",
+     "bAMTZkpW_Fs",
+     "Eem2MdKrFiA"
+    ],
+    "ambs": [
+     [
+      "ATNNRwIbpOs",
+      50
+     ],
+     [
+      "UGr8N__ONQs",
+      35
+     ],
+     [
+      "-KLIpA0bwoo",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "magia",
+      45
+     ],
+     [
+      "feitico",
+      35
+     ],
+     [
+      "feitico-raio",
+      30
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "Y1N-Wfd8KaE",
+     "rZvLDJ1qdyE",
+     "512pcIZOjm0",
+     "xi0M9SIaLb4",
+     "nf3Q9wfzvZE",
+     "0gGNwiBLOsY",
+     "1Noz18wJqlY",
+     "dfFqx0XVSno",
+     "nbhKZGY4hB0",
+     "A8qJ-5AzgWU"
+    ],
+    "ambs": [
+     [
+      "6NnICF9HKMw",
+      40
+     ],
+     [
+      "VzUVQMWyrWE",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "feitico-raio",
+      50
+     ],
+     [
+      "espada-choque",
+      45
+     ],
+     [
+      "feitico-fogo",
+      35
+     ],
+     [
+      "rugido",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "prisao-carcere",
+   "nome": "Prisão e Cárcere",
+   "cat": "lugares",
+   "desc": "Celas úmidas, correntes e guardas impacientes numa fortaleza-prisão.",
+   "calmo": {
+    "keys": [
+     "iOGT2drN-lc",
+     "09u0rZJ0WEs",
+     "SAZRM3my10A",
+     "71Ti_TdpJHE",
+     "wFlMGyOdFEw",
+     "EL9dArwG5cE",
+     "I5bJs0v0MxA",
+     "ParIMYd-QV0",
+     "vguZmqHJ6OA",
+     "4uMbtfOWcaE"
+    ],
+    "ambs": [
+     [
+      "YFlZtAFkVG0",
+      50
+     ],
+     [
+      "eU92TnOP5xc",
+      35
+     ],
+     [
+      "v32PsgGMrtw",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "trinco",
+      45
+     ],
+     [
+      "passos-pedra",
+      35
+     ],
+     [
+      "metal-pequeno",
+      30
+     ],
+     [
+      "fs-caverna-masmorra-gotejando",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "Uqc60mDzens",
+     "auLopgsgJ_s",
+     "8i6y0qcxLwg",
+     "OBBgk3LQ95Y",
+     "XiW-ZgyOFGA",
+     "BuAsWvYpL6w",
+     "aXGVMaBY3UA",
+     "ideFIANY3so",
+     "OeU8UYJgxZg",
+     "uLodSsXdHmA"
+    ],
+    "ambs": [
+     [
+      "eU92TnOP5xc",
+      40
+     ],
+     [
+      "4ltGOgEXVIo",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "armadura",
+      45
+     ],
+     [
+      "soco",
+      35
+     ],
+     [
+      "trinco",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "circo-itinerante",
+   "nome": "Circo Itinerante",
+   "cat": "lugares",
+   "desc": "Carroças coloridas, malabaristas e segredos sob a lona.",
+   "calmo": {
+    "keys": [
+     "EFxo7_sBUO4",
+     "pH5-1BnNK8U",
+     "TXDXs_A7wEU",
+     "j-sQuh4pguQ",
+     "7r0iR1QwhiU",
+     "ZuSXM7tABw4",
+     "mZaQmBOGafg",
+     "EQlPq4z2gBc",
+     "s_nBSSXiG9w",
+     "XAsHYHgXVh0"
+    ],
+    "ambs": [
+     [
+      "1NdgbR53_cc",
+      50
+     ],
+     [
+      "MrZ0bSVfe9k",
+      35
+     ]
+    ],
+    "fx": [
+     [
+      "tecido",
+      45
+     ],
+     [
+      "moedas",
+      35
+     ],
+     [
+      "fs-cavalo",
+      30
+     ],
+     [
+      "fogos",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "D7tY-ztPuU0",
+     "C2kiEykvxWA",
+     "MLCSKZsE52A",
+     "Upaatp05Vew",
+     "8hLwZ_-fzsw",
+     "NGWNeAgvRo4",
+     "dKiqvcSJKFY",
+     "asPOlXDfyyk",
+     "NedmKajAj68",
+     "WeqEHhyKX9g"
+    ],
+    "ambs": [
+     [
+      "plUgICpVAoc",
+      40
+     ],
+     [
+      "GEanlntdFLQ",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "fs-cavalo",
+      50
+     ],
+     [
+      "soco",
+      45
+     ],
+     [
+      "faca",
+      35
+     ],
+     [
+      "quebra",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "cidade-elfica",
+   "nome": "Cidade Élfica",
+   "cat": "lugares",
+   "desc": "Torres de luz suave, harpas e jardins entre árvores milenares.",
+   "calmo": {
+    "keys": [
+     "O4aFUZt6Vgw",
+     "ZfvhVf4JMZc",
+     "0L-M-tFZmIA",
+     "tauf1Mpp1-U",
+     "snk5qLsdQnw",
+     "rr1JcQSwdDo",
+     "vblbilRoJlQ",
+     "3VAOmKHOlW8",
+     "x2Y5EzvaybY",
+     "kxnmtHQy0-Y"
+    ],
+    "ambs": [
+     [
+      "k_FZHccg3Fc",
+      50
+     ],
+     [
+      "X5B5vYS8atg",
+      35
+     ],
+     [
+      "3SpjL9HKE9c",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-grama",
+      45
+     ],
+     [
+      "agua-fluindo",
+      35
+     ],
+     [
+      "fs-magia-cura",
+      30
+     ],
+     [
+      "fs-floresta-de-dia",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "GdGYZXgrPBo",
+     "Z4fBQK7Gy2w",
+     "nwbauMQcXus",
+     "r7WHWATp9_c",
+     "OL6GPJ48PKY",
+     "Ticzx-HGHvs",
+     "fhAI-cI9pX4",
+     "YAbDWpttMr0",
+     "gbBjjC-KMgE",
+     "hwUseHQJ6mU"
+    ],
+    "ambs": [
+     [
+      "k_FZHccg3Fc",
+      40
+     ],
+     [
+      "X5B5vYS8atg",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "fs-flecha",
+      50
+     ],
+     [
+      "espada-ar",
+      45
+     ],
+     [
+      "feitico",
+      35
+     ],
+     [
+      "passos-grama",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "reino-anao-minas",
+   "nome": "Reino Anão e Minas",
+   "cat": "lugares",
+   "desc": "Forjas ressoantes, picaretas e salões esculpidos na rocha profunda.",
+   "calmo": {
+    "keys": [
+     "m1uTpLqUrBU",
+     "pkI3UhUtLSw",
+     "zsWaE0v8-04",
+     "IpYEJ2RIScI",
+     "9VSpoKIfuS8",
+     "3mwk2Kf6Ayw",
+     "5SUCBUKDuWA",
+     "QjyaQGaUGsI",
+     "_1WPElcpBas",
+     "iUWz0ikpDwA"
+    ],
+    "ambs": [
+     [
+      "pRuT1o4sLgU",
+      50
+     ],
+     [
+      "4098xm5Mog8",
+      35
+     ],
+     [
+      "6ffFmmgya6U",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "picareta",
+      45
+     ],
+     [
+      "martelo",
+      35
+     ],
+     [
+      "passos-pedra",
+      30
+     ],
+     [
+      "fs-vulcao-forja",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "pDT5omJ6Mrc",
+     "BXzrJ8HwRpc",
+     "y6amsUJK5O4",
+     "jFGq3nwApvA",
+     "fxky3Aodjqc",
+     "vbKy6FuACKg",
+     "6EYG1v8A6A4",
+     "kg_FIf9sIYo",
+     "wySbdm7-vXY",
+     "1jTaE_Rrj6U"
+    ],
+    "ambs": [
+     [
+      "CXHDzj4s9zA",
+      40
+     ],
+     [
+      "s3jbphBewBg",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "martelo",
+      45
+     ],
+     [
+      "placa",
+      35
+     ],
+     [
+      "fs-desmoronamento",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "cidade-flutuante",
+   "nome": "Cidade Flutuante",
+   "cat": "lugares",
+   "desc": "Ilhas de pedra entre as nuvens, aeronaves mágicas e ventos altos.",
+   "calmo": {
+    "keys": [
+     "4qtwKvFxHRY",
+     "DUop_Xo1IRo",
+     "kS7XuPMpcws",
+     "rnKej__g6oE",
+     "yB27RrWJYso",
+     "7fMoQIqMQuQ",
+     "7vHyLJD7Zks",
+     "8jUaHfo_gds",
+     "MLHmZ7FI1yA",
+     "WatqoJBlNsg"
+    ],
+    "ambs": [
+     [
+      "pTYe5pJfMU8",
+      50
+     ],
+     [
+      "78J8aMt6QjM",
+      35
+     ],
+     [
+      "-9XW_7Ink4w",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "vento",
+      45
+     ],
+     [
+      "fs-vento-em-montanha",
+      35
+     ],
+     [
+      "sino-gongo",
+      30
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "GQ_BQ9x-GhE",
+     "XG-6NOloGeA",
+     "O8iS96dRU-A",
+     "1RBj-Yc4okY",
+     "IoybO37EztY",
+     "P7ghOYenKmg",
+     "CySL3UuB-eg",
+     "-Y-jqPtV3kw",
+     "VhBHlymMK4k",
+     "wC8x_qVR-pg"
+    ],
+    "ambs": [
+     [
+      "78J8aMt6QjM",
+      40
+     ],
+     [
+      "AfjCbt35Tsk",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "feitico-raio",
+      45
+     ],
+     [
+      "trovao",
+      35
+     ],
+     [
+      "vento",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "ilha-misteriosa",
+   "nome": "Ilha Misteriosa",
+   "cat": "biomas",
+   "desc": "Costas desconhecidas, neblina e ruínas esquecidas além do mapa.",
+   "calmo": {
+    "keys": [
+     "HrSCYcan4ig",
+     "QMGsUcQqgS4",
+     "8jUaHfo_gds",
+     "DUop_Xo1IRo",
+     "7Y63EInRxGo",
+     "RbUNuCFYsjM",
+     "OYULuwnUoFc",
+     "zWt8VId43dI",
+     "6_KqXclxvSA",
+     "cEvx2rl-i4k"
+    ],
+    "ambs": [
+     [
+      "Hsbq2pAD1KU",
+      50
+     ],
+     [
+      "jIjYBrMrKLE",
+      35
+     ],
+     [
+      "bbHDVZ1G_rQ",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-grama",
+      45
+     ],
+     [
+      "agua-respingo",
+      35
+     ],
+     [
+      "fs-mar-porto-com-ondas",
+      30
+     ],
+     [
+      "vento",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "jtGUQFky0KI",
+     "9L3HS75svsE",
+     "ELR49K7Wzko",
+     "Z4q298NAKM8",
+     "qFUTyuoANUo",
+     "O0mi6n6xRZQ",
+     "uMHJWq13Dt0",
+     "M8pTalGpfto",
+     "jaU8rP7syJs",
+     "ParUJ9Ll7dk"
+    ],
+    "ambs": [
+     [
+      "F8sWZ_fRBOo",
+      40
+     ],
+     [
+      "9VWclG_sy6A",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "cr-fera",
+      50
+     ],
+     [
+      "rugido",
+      45
+     ],
+     [
+      "espada-choque",
+      35
+     ],
+     [
+      "agua-respingo",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "geleira-glacial",
+   "nome": "Geleira e Mundo Glacial",
+   "cat": "biomas",
+   "desc": "Fendas azuis, nevascas cortantes e o silêncio de eras congeladas.",
+   "calmo": {
+    "keys": [
+     "tuhxuyzZ7Js",
+     "zceveZaj3YU",
+     "ynp1PqodfXY",
+     "ZT5VtvbHmC8",
+     "pK4oAcaHIcQ",
+     "n-GsTs7bFMQ",
+     "nsN5ytVfZYc",
+     "8j0zpNaqtFc",
+     "mXr7pHspWSg",
+     "skGqd6JTJxE"
+    ],
+    "ambs": [
+     [
+      "y7iQdvH1WlQ",
+      50
+     ],
+     [
+      "dFcog-1cxq4",
+      35
+     ],
+     [
+      "hrIYtEPPUUA",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-neve",
+      45
+     ],
+     [
+      "vento",
+      35
+     ],
+     [
+      "fs-vento-em-montanha",
+      30
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "6S1vqSDaNFo",
+     "Cw4eE32qHVQ",
+     "SCXF2UaKPXI",
+     "S3roEYTLPWI",
+     "cUAeh0jw1aw",
+     "8_A_xrxRM88",
+     "c7gzbS2BRCc",
+     "-Y-jqPtV3kw",
+     "CySL3UuB-eg",
+     "kg_FIf9sIYo"
+    ],
+    "ambs": [
+     [
+      "OD5worsS-Mg",
+      40
+     ],
+     [
+      "zB0_HlRARYo",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "passos-neve",
+      50
+     ],
+     [
+      "espada-choque",
+      45
+     ],
+     [
+      "cr-fera",
+      35
+     ],
+     [
+      "rugido",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "pantano-de-bruxas",
+   "nome": "Pântano de Bruxas",
+   "cat": "biomas",
+   "desc": "Caldeirões borbulhantes, névoa e cantos baixos na lama escura.",
+   "calmo": {
+    "keys": [
+     "dXyyKVcH-I4",
+     "JfaR8fiBzh0",
+     "NknjE2SBPxw",
+     "Mho7Xablumc",
+     "3wkZu2kDeVg",
+     "c4UKxMr8RRA",
+     "HNt1JZbHHME",
+     "DWvpVtwxvpQ",
+     "R8e0_rdtyoA",
+     "JH3ntsbs714"
+    ],
+    "ambs": [
+     [
+      "kLVD1hTPqe8",
+      50
+     ],
+     [
+      "GEj3rx4LPZU",
+      35
+     ],
+     [
+      "Ee9VO5DWRhs",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "fs-pantano",
+      45
+     ],
+     [
+      "pocao",
+      35
+     ],
+     [
+      "agua-bolhas",
+      30
+     ],
+     [
+      "passos-cascalho",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "wyjZEmSQu2M",
+     "C3fF_TGqqyM",
+     "AlbvXDFv8Fw",
+     "tOxCoJpm8vY",
+     "pHUHdprKIwo",
+     "NHBUVLpjAmA",
+     "WO86giU_TiY",
+     "9L3HS75svsE",
+     "O0mi6n6xRZQ",
+     "jhmoLaiWOPU"
+    ],
+    "ambs": [
+     [
+      "CFB5xO0mWzI",
+      40
+     ],
+     [
+      "gwmUlqKF3ZI",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "cr-gosma",
+      50
+     ],
+     [
+      "feitico",
+      45
+     ],
+     [
+      "faca",
+      35
+     ],
+     [
+      "rugido",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "covil-de-dragao",
+   "nome": "Covil de Dragão",
+   "cat": "lugares",
+   "desc": "Tesouros incalculáveis, calor sufocante e um predador adormecido.",
+   "calmo": {
+    "keys": [
+     "mi5DVPBkQSk",
+     "u3D_6o8txuc",
+     "2oUal4fiEAM",
+     "rxVg3MvNlnE",
+     "5OWdMHIRld8",
+     "4Y1FLhp5C2Y",
+     "PAhZIQvJdlY",
+     "F36eIVNE4Kk",
+     "0R_s8vamzq8",
+     "YtQVIInfkCo"
+    ],
+    "ambs": [
+     [
+      "PVlt7fQyShg",
+      50
+     ],
+     [
+      "MmbYAtvR_TE",
+      35
+     ],
+     [
+      "f_lo2vX4YP0",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "moedas",
+      45
+     ],
+     [
+      "passos-pedra",
+      35
+     ],
+     [
+      "fs-caverna-masmorra-gotejando",
+      30
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "7RVpBzRNYOM",
+     "gMuRH-5IYhM",
+     "_WwWtZi0YwU",
+     "PnSALSK9BZo",
+     "8ZtbwQN6ado",
+     "Cw4eE32qHVQ",
+     "O8iS96dRU-A",
+     "8_A_xrxRM88",
+     "cUAeh0jw1aw",
+     "1RBj-Yc4okY"
+    ],
+    "ambs": [
+     [
+      "FngQK5Ka3Rg",
+      40
+     ],
+     [
+      "miZ7O9O7C_k",
+      30
+     ],
+     [
+      "tjvXhJGOnQo",
+      25
+     ]
+    ],
+    "fx": [
+     [
+      "fs-rugido-de-dragao-monstro",
+      50
+     ],
+     [
+      "feitico-fogo",
+      45
+     ],
+     [
+      "espada-choque",
+      35
+     ],
+     [
+      "fs-desmoronamento",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "floresta-das-fadas",
+   "nome": "Floresta das Fadas",
+   "cat": "biomas",
+   "desc": "Luzes dançantes, cogumelos gigantes e promessas perigosas.",
+   "calmo": {
+    "keys": [
+     "tNllAdr_4U0",
+     "pixsWs8MFvM",
+     "jg88D9IAMVA",
+     "kLWsp3AEqzw",
+     "Byz6960tWxQ",
+     "ow3uC4iyAF0",
+     "5kavHe1YGB4",
+     "cEvx2rl-i4k",
+     "snk5qLsdQnw",
+     "tauf1Mpp1-U"
+    ],
+    "ambs": [
+     [
+      "SwoprEeed7Q",
+      50
+     ],
+     [
+      "baA6mTCn54A",
+      35
+     ],
+     [
+      "AwfdbTvJDaQ",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-grama",
+      45
+     ],
+     [
+      "feitico",
+      35
+     ],
+     [
+      "fs-magia-cura",
+      30
+     ],
+     [
+      "fs-floresta-a-noite",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "67vNhgvHcLk",
+     "hK1FaXcqUgc",
+     "y1MyXypbVho",
+     "68Vu-jiPWrc",
+     "8jSJCMiWpkI",
+     "e_x67l4tc2s",
+     "jz2wb1rzWoU",
+     "lkqNcKv4-Uc",
+     "TwiX3Qdtyx0",
+     "4Ojye-H3VGE"
+    ],
+    "ambs": [
+     [
+      "nbkPqk5ZFUs",
+      40
+     ],
+     [
+      "X5B5vYS8atg",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "feitico",
+      50
+     ],
+     [
+      "fs-flecha",
+      45
+     ],
+     [
+      "espada-ar",
+      35
+     ],
+     [
+      "cr-grunhido",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "cacada-real",
+   "nome": "Caçada Real",
+   "cat": "tematicas",
+   "desc": "Cornetas, cavalos a galope e a presa escondida entre as árvores.",
+   "calmo": {
+    "keys": [
+     "iEmwBZLTL7I",
+     "86Tjpk9xxGQ",
+     "SRpA2_WwDAo",
+     "aW3ySqd55g0",
+     "-hKe4XzS3xY",
+     "g5Y765MahQw",
+     "KR2P_g_MXzk",
+     "sNRx4CwL014",
+     "sZHVGxa82wE",
+     "Gbp98MZ9m70"
+    ],
+    "ambs": [
+     [
+      "KunuaFdQYuE",
+      50
+     ],
+     [
+      "2uAukwQtU7g",
+      35
+     ],
+     [
+      "Smebl8rp16U",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "fs-cavalo",
+      45
+     ],
+     [
+      "passos-grama",
+      35
+     ],
+     [
+      "fs-floresta-de-dia",
+      30
+     ],
+     [
+      "couro",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "KxC48TuGEjU",
+     "lbX-hcgYtUw",
+     "NCA0xE0JkRg",
+     "Q4utWdR1X_A",
+     "SlupGp_GeTc",
+     "qFUTyuoANUo",
+     "6S5_swBmK5Q",
+     "YTtJhniVaYA",
+     "InuYXuQ9984",
+     "DtL4cW7g0Pg"
+    ],
+    "ambs": [
+     [
+      "6NQyYXVqmpA",
+      40
+     ],
+     [
+      "RE92uQkzLtE",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "fs-flecha",
+      50
+     ],
+     [
+      "fs-cavalo",
+      45
+     ],
+     [
+      "cr-fera",
+      35
+     ],
+     [
+      "fs-lobo-uivando",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "funeral-luto",
+   "nome": "Funeral e Luto",
+   "cat": "tematicas",
+   "desc": "Cantos graves, velas e despedidas silenciosas.",
+   "calmo": {
+    "keys": [
+     "7iM5dymBBI4",
+     "4SRAlF_JYS4",
+     "kG8MojbMyWw",
+     "vwDWXltH7KU",
+     "A588x5mDL8w",
+     "Dh9bUD-hC0A",
+     "TzIZPZN5K60",
+     "81ZMz3I5CNU",
+     "HyO9Qt4QNQM",
+     "5xzloPQ6UoY"
+    ],
+    "ambs": [
+     [
+      "wPacls_T6hQ",
+      50
+     ],
+     [
+      "uahFA3aXkjg",
+      35
+     ],
+     [
+      "h_GrHQ76EGw",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "sino",
+      45
+     ],
+     [
+      "fs-chuva",
+      35
+     ],
+     [
+      "passos-pedra",
+      30
+     ],
+     [
+      "tecido",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "60mRj_9Rybc",
+     "j9R7k3M-wM4",
+     "SjdnkB6OKMs",
+     "azC92oXPxpQ",
+     "a9dD7VpqFZg",
+     "M2kaWpdG3-Q",
+     "fEgH1USnJa0",
+     "abz_9xx0SVc",
+     "bJDTHoCL3wg",
+     "wb4GPrLrU70"
+    ],
+    "ambs": [
+     [
+      "h_GrHQ76EGw",
+      40
+     ],
+     [
+      "vLAx6IiEdNs",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "sino",
+      50
+     ],
+     [
+      "morto-vivo",
+      45
+     ],
+     [
+      "espada-choque",
+      35
+     ],
+     [
+      "fs-chuva",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "coroacao",
+   "nome": "Coroação",
+   "cat": "tematicas",
+   "desc": "Fanfarras, salões dourados e o peso de uma coroa nova.",
+   "calmo": {
+    "keys": [
+     "973mIR8Tr7Y",
+     "C9bA5XPVye4",
+     "jY8wGuaCwgA",
+     "Y_KGfEHsyJg",
+     "qCwfJs1ZFCI",
+     "C81Vo3HxJts",
+     "8S5eas7HPt8",
+     "3TnPV2R4_pY",
+     "JltsSY_fuNM",
+     "nhfiO8j7buA"
+    ],
+    "ambs": [
+     [
+      "OLrRN5Ycmbo",
+      50
+     ],
+     [
+      "9T45DRPC8Ew",
+      35
+     ]
+    ],
+    "fx": [
+     [
+      "sino",
+      45
+     ],
+     [
+      "passos-tapete",
+      35
+     ],
+     [
+      "tecido",
+      30
+     ],
+     [
+      "armadura",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "NW_s7K_Czyk",
+     "zHrlNm1vVtU",
+     "LMftCIdnOtg",
+     "mLbothGQxH0",
+     "sziQ37NrU7A",
+     "94f4B9C0UeA",
+     "g3tVUOkykQw",
+     "UlR-7dKWrX0",
+     "-PilKaixmCE",
+     "uV4Sfg-fYwU"
+    ],
+    "ambs": [
+     [
+      "nJTyTFi9Tho",
+      40
+     ],
+     [
+      "7XOOv2ePKeg",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "placa",
+      45
+     ],
+     [
+      "armadura",
+      35
+     ],
+     [
+      "fs-campo-de-batalha-distante",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "casamento",
+   "nome": "Casamento",
+   "cat": "tematicas",
+   "desc": "Cantos de alegria, flores e votos sob céu aberto.",
+   "calmo": {
+    "keys": [
+     "ybaC0zosuvc",
+     "6lRqY7eu0BU",
+     "p3lHf_EZ0-w",
+     "b9lMREucSGg",
+     "Ep0_KTp8ofU",
+     "T1ygjowGaPo",
+     "gnKr9DoL3rA",
+     "Ryqvdr0UxcI",
+     "ZVL2_jYMDzo",
+     "_sJ37zMilEk"
+    ],
+    "ambs": [
+     [
+      "1NdgbR53_cc",
+      50
+     ],
+     [
+      "WarL4vURLYw",
+      35
+     ],
+     [
+      "wPacls_T6hQ",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "sino",
+      45
+     ],
+     [
+      "passos-grama",
+      35
+     ],
+     [
+      "prato-vidro",
+      30
+     ],
+     [
+      "tecido",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "tQPuT8q4jfs",
+     "8fP4ZgaqSy8",
+     "aUmqRZ7gO1U",
+     "g2za4irzHic",
+     "XGmUgg1kem4",
+     "vn96QnzxrHw",
+     "J3av7FR5Lcg",
+     "uzsGpuCf5EM",
+     "iElFfzRqFl8",
+     "qYrmp1SyKuw"
+    ],
+    "ambs": [
+     [
+      "1NdgbR53_cc",
+      40
+     ],
+     [
+      "WM4VWIngesE",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "quebra",
+      50
+     ],
+     [
+      "prato-vidro",
+      45
+     ],
+     [
+      "soco",
+      35
+     ],
+     [
+      "madeira-impacto",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "noite-de-tempestade",
+   "nome": "Noite de Tempestade",
+   "cat": "tematicas",
+   "desc": "Raios, chuva torrencial e abrigos precários na escuridão.",
+   "calmo": {
+    "keys": [
+     "AM6EDcKfJAY",
+     "XKE_pOkXcFw",
+     "gb133m_AEnY",
+     "4wKRE_LM9DY",
+     "I5bJs0v0MxA",
+     "iOGT2drN-lc",
+     "ZT5VtvbHmC8",
+     "Mho7Xablumc",
+     "5SUCBUKDuWA",
+     "v15cfwcjPuk"
+    ],
+    "ambs": [
+     [
+      "EcGMGO7ckcc",
+      50
+     ],
+     [
+      "26wk8M8HdEo",
+      35
+     ],
+     [
+      "Y50vTlQuN6c",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "fs-chuva",
+      45
+     ],
+     [
+      "trovao",
+      35
+     ],
+     [
+      "fs-tempestade-com-trovoes",
+      30
+     ],
+     [
+      "vento",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "4_BmRekeJ8A",
+     "iwIvS4yIThU",
+     "SSypujlLlNI",
+     "GGU1P6lBW6Q",
+     "zucBfXpCA6s",
+     "_Rw_Fq7I31I",
+     "HHtzxGu_738",
+     "76EYcQ5NfP0",
+     "U_b0MqI7OIE",
+     "FCdk4Hg31LA"
+    ],
+    "ambs": [
+     [
+      "wAgW5FLuPPo",
+      40
+     ],
+     [
+      "9VWclG_sy6A",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "trovao",
+      50
+     ],
+     [
+      "feitico-raio",
+      45
+     ],
+     [
+      "espada-choque",
+      35
+     ],
+     [
+      "fs-chuva",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "navio-fantasma",
+   "nome": "Navio Fantasma",
+   "cat": "tematicas",
+   "desc": "Cascos apodrecidos, velas rasgadas e tripulantes que não respiram.",
+   "calmo": {
+    "keys": [
+     "cmz-IYHB9tk",
+     "zAb7KcLUECU",
+     "GNE0HJo6qLk",
+     "H-AxTOP0uEM",
+     "CnwVgLWq0_M",
+     "haIMEF6m9a4",
+     "GYs2U6XHPHI",
+     "2D5kBL1o8JY",
+     "4FM4oGLNxiA",
+     "HMEzz2j4nFE"
+    ],
+    "ambs": [
+     [
+      "NXW6f3obLZs",
+      50
+     ],
+     [
+      "jIjYBrMrKLE",
+      35
+     ],
+     [
+      "C4pq7H-AvJQ",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "fs-navio-rangendo",
+      45
+     ],
+     [
+      "rangido",
+      35
+     ],
+     [
+      "agua-respingo",
+      30
+     ],
+     [
+      "vento",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "0CcYvpxROak",
+     "zbXf1E8tJl4",
+     "RG4_r16eUoI",
+     "jtGUQFky0KI",
+     "9UfT0jVzNkw",
+     "BuYf0taXoNw",
+     "ZfokvIWgG5U",
+     "eWzaAd1yILw",
+     "uqE8deCknKY",
+     "BsxjBVr_sl0"
+    ],
+    "ambs": [
+     [
+      "NXW6f3obLZs",
+      40
+     ],
+     [
+      "yh7YvFJyums",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "morto-vivo",
+      50
+     ],
+     [
+      "espada-choque",
+      45
+     ],
+     [
+      "trovao",
+      35
+     ],
+     [
+      "agua-respingo",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "cidade-submersa",
+   "nome": "Cidade Submersa",
+   "cat": "lugares",
+   "desc": "Torres cobertas de coral, correntes lentas e ecos de um reino afogado.",
+   "calmo": {
+    "keys": [
+     "FKkQwtde3Ss",
+     "rZ7wG91Fn74",
+     "B1MEkHtlUFk",
+     "ouVXykPJqvI",
+     "AlPZLRtQsig",
+     "pRskpDvjrIM",
+     "z7fp3A_6Pq0",
+     "YncNm0WQY2I",
+     "ri31gNRlnTM",
+     "gcA2HRRvxxE"
+    ],
+    "ambs": [
+     [
+      "sCc3UtzZDEo",
+      50
+     ],
+     [
+      "9FEt4cKptDA",
+      35
+     ],
+     [
+      "Zv_cwnWto-I",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "agua-bolhas",
+      45
+     ],
+     [
+      "agua-fluindo",
+      35
+     ],
+     [
+      "sino-gongo",
+      30
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "aGYAfCUlpV8",
+     "U-lG0HpkcYk",
+     "f46R72VJVmY",
+     "L83nI8Py4qw",
+     "DJEd_7KRwqo",
+     "HlYKH9c5-F0",
+     "7yIWJ-c64bM",
+     "tSIA33snxkk",
+     "xXyKJRkjt_o",
+     "JmFV7Wp92ow"
+    ],
+    "ambs": [
+     [
+      "_35nKw_kVjY",
+      40
+     ],
+     [
+      "_dJDFGvkc1Y",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "agua-bolhas",
+      50
+     ],
+     [
+      "cr-fera",
+      45
+     ],
+     [
+      "rugido",
+      35
+     ],
+     [
+      "feitico",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "oasis",
+   "nome": "Oásis",
+   "cat": "biomas",
+   "desc": "Palmeiras, água fresca e caravanas descansando no coração do deserto.",
+   "calmo": {
+    "keys": [
+     "BZRXqIr8-Mw",
+     "t3yY6g-9e-0",
+     "AQCziIfyUrQ",
+     "djLD9ATpALI",
+     "pC_8-Rfx6lI",
+     "_b1176PGFR4",
+     "XAPmHRTL8SY",
+     "DZ9lwxl37-I",
+     "v5sLlI9J_80",
+     "b9veIuOZ-is"
+    ],
+    "ambs": [
+     [
+      "Ok7PJzlpCgE",
+      50
+     ],
+     [
+      "Bx3XzAdUWjk",
+      35
+     ],
+     [
+      "1I0eHoei4AU",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "agua-fluindo",
+      45
+     ],
+     [
+      "fs-deserto-vento",
+      35
+     ],
+     [
+      "passos-grama",
+      30
+     ],
+     [
+      "moedas",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "-H1GPz2Zg08",
+     "RGFeRJIsEhE",
+     "XoBDggKJb9o",
+     "VHvPxTw-v_0",
+     "Uy00ScuoRu4",
+     "lkqNcKv4-Uc",
+     "jySFndr66dI",
+     "r5RZBTis4sw",
+     "CAkhe7YkQBA",
+     "LiXfoX385eE"
+    ],
+    "ambs": [
+     [
+      "J8LR9s89o9w",
+      40
+     ],
+     [
+      "Ok7PJzlpCgE",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "faca",
+      45
+     ],
+     [
+      "fs-deserto-vento",
+      35
+     ],
+     [
+      "fs-cavalo",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "piramides-egito",
+   "nome": "Pirâmides e Egito Antigo",
+   "cat": "inspiracoes",
+   "desc": "Faraós, tumbas seladas e areias que guardam maldições.",
+   "calmo": {
+    "keys": [
+     "wMAIp99pbEc",
+     "MANzlIlSDlg",
+     "XSGoAh-9PRU",
+     "bQRuqZfQtvU",
+     "AQCziIfyUrQ",
+     "b9veIuOZ-is",
+     "BjkoUZjTToY",
+     "3qLkXLjDxiY",
+     "EVIlRzMmhjk",
+     "sLjJVr4MKBI"
+    ],
+    "ambs": [
+     [
+      "FJtTmuh_vh4",
+      50
+     ],
+     [
+      "XLxapj8Ht4w",
+      35
+     ],
+     [
+      "u5kx7y-lbG0",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-pedra",
+      45
+     ],
+     [
+      "fs-deserto-vento",
+      35
+     ],
+     [
+      "fs-desmoronamento",
+      30
+     ],
+     [
+      "mola-batida",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "5Gq8Mg-vlGg",
+     "QGTNbQ9LUAA",
+     "ScCfdlJ1a3A",
+     "imdbOmdT8XM",
+     "BKH1plsPwTs",
+     "R8Oyipd3cP8",
+     "-lo5R8uGjP4",
+     "miMleLr9aJY",
+     "Eczzu6zWnfM",
+     "74nfuTTwPBc"
+    ],
+    "ambs": [
+     [
+      "Q_eDRaIX4j0",
+      40
+     ],
+     [
+      "MGV4frS6CWg",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "morto-vivo",
+      50
+     ],
+     [
+      "espada-choque",
+      45
+     ],
+     [
+      "mola-batida",
+      35
+     ],
+     [
+      "fs-desmoronamento",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "bosque-druida",
+   "nome": "Bosque Druida",
+   "cat": "lugares",
+   "desc": "Círculos de pedra, carvalhos sagrados e a voz da natureza.",
+   "calmo": {
+    "keys": [
+     "8a43Sx-xcBo",
+     "m88747hR4q8",
+     "0yZqd4_kTmc",
+     "gQrpq0zHFr4",
+     "-JeAW2Y_AeY",
+     "gvdEASbD1wo",
+     "wHoABxvRhTw",
+     "5kavHe1YGB4",
+     "w4F9hC6LnVo",
+     "xhYGqp2tDhc"
+    ],
+    "ambs": [
+     [
+      "X5B5vYS8atg",
+      50
+     ],
+     [
+      "7qJFyxZkTuU",
+      35
+     ],
+     [
+      "03t7aaKoSLg",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-grama",
+      45
+     ],
+     [
+      "fs-floresta-de-dia",
+      35
+     ],
+     [
+      "agua-fluindo",
+      30
+     ],
+     [
+      "fs-lobo-uivando",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "VoTHIsSybZc",
+     "qG0Ut_CNETU",
+     "jrZq5vPKDEw",
+     "y1MyXypbVho",
+     "FaPJkqs3T0A",
+     "wC8x_qVR-pg",
+     "VZZjSb393L4",
+     "3cJggwiW4UU",
+     "zcMpSwvrgsg",
+     "lgB-U8yDh_c"
+    ],
+    "ambs": [
+     [
+      "MJmW4gsvaVE",
+      40
+     ],
+     [
+      "4ca_xk0gBcI",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "fs-lobo-uivando",
+      50
+     ],
+     [
+      "cr-fera",
+      45
+     ],
+     [
+      "espada-ar",
+      35
+     ],
+     [
+      "fs-flecha",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "monasterio-montanha",
+   "nome": "Monastério de Montanha",
+   "cat": "lugares",
+   "desc": "Gongos distantes, cantos serenos e névoa entre picos sagrados.",
+   "calmo": {
+    "keys": [
+     "72owQ2hN-HA",
+     "GMWTr58GNg8",
+     "8lqWj980RMs",
+     "th9BWGZGQVI",
+     "eDoojiVNY4o",
+     "GzM7H6Am3UI",
+     "_4zTzaT1XbM",
+     "x6UITRjhijI",
+     "0rcFFy-NjHg",
+     "PiTy4jxMyF8"
+    ],
+    "ambs": [
+     [
+      "RJ7fBP3d9C4",
+      50
+     ],
+     [
+      "4uFUpCnBpzg",
+      35
+     ],
+     [
+      "4IPS0pMiLDw",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "sino-gongo",
+      45
+     ],
+     [
+      "fs-vento-em-montanha",
+      35
+     ],
+     [
+      "passos-pedra",
+      30
+     ],
+     [
+      "madeira-pequena",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "CvhYHxKjSC0",
+     "TnObL3jLjG8",
+     "hLeBGJNj5OA",
+     "59Nre2Ial1o",
+     "sNjtroPFQ1s",
+     "VZHA3puWux4",
+     "QeKDVu2V5xw",
+     "zzCTk_boskE",
+     "Co4LikBcKdg",
+     "eph81dcoa5g"
+    ],
+    "ambs": [
+     [
+      "9nZyCgtC8Cg",
+      40
+     ],
+     [
+      "zB0_HlRARYo",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "soco",
+      50
+     ],
+     [
+      "espada-ar",
+      45
+     ],
+     [
+      "espada-choque",
+      35
+     ],
+     [
+      "madeira-impacto",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "dojo-sensei",
+   "nome": "Dojo e Sensei",
+   "cat": "lugares",
+   "desc": "Tatames, treinos ritmados e a disciplina silenciosa da lâmina.",
+   "calmo": {
+    "keys": [
+     "4aDrzGJhdwo",
+     "2KJ1z-yCj-o",
+     "pATOnSZO2w0",
+     "3-mynTjHZdw",
+     "0CXBsFKNaBI",
+     "FNZY-3OVrNM",
+     "ETQfaGg3q4Y",
+     "cDra3O0VWRY",
+     "Xvx46_P0jzc",
+     "A7uhW-gVFQ4"
+    ],
+    "ambs": [
+     [
+      "9T45DRPC8Ew",
+      50
+     ],
+     [
+      "IGsFVa96dYg",
+      35
+     ],
+     [
+      "c1XOgrBz6sU",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "madeira-pequena",
+      45
+     ],
+     [
+      "passos-madeira",
+      35
+     ],
+     [
+      "espada-sacar",
+      30
+     ],
+     [
+      "sino-gongo",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "zKYmW19Sk8s",
+     "OZqTx4EZeyo",
+     "1tcqhfFoXI0",
+     "G5Q9vN3QPfA",
+     "YbW_5HMvVwU",
+     "LFEyqmqWhhg",
+     "Ue5NgTySvsU",
+     "pwqdBFAzIEQ",
+     "s33ADyEQn-0",
+     "WkNSy50N5j8"
+    ],
+    "ambs": [
+     [
+      "v5c0zLmVZR4",
+      40
+     ],
+     [
+      "zB0_HlRARYo",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-ar",
+      50
+     ],
+     [
+      "espada-golpe",
+      45
+     ],
+     [
+      "espada-choque",
+      35
+     ],
+     [
+      "soco",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "faroeste-fantastico",
+   "nome": "Faroeste Fantástico",
+   "cat": "inspiracoes",
+   "desc": "Poeira, esporas e duelos ao pôr do sol em terras sem lei.",
+   "calmo": {
+    "keys": [
+     "_HU_e0Em6O4",
+     "LmgEZSq0Exo",
+     "NgpP-yASuAk",
+     "q15C-X4j3Y4",
+     "OhkRA2IpEJo",
+     "Amsp6S2lUwo",
+     "DybCZvW1mBo",
+     "c4DwWyZ-cpc",
+     "iBiqHjCVsTI",
+     "ParIMYd-QV0"
+    ],
+    "ambs": [
+     [
+      "OfcmpTGBi8U",
+      50
+     ],
+     [
+      "PNTelsGgI0o",
+      35
+     ],
+     [
+      "3aiYedm1J98",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-botas",
+      45
+     ],
+     [
+      "fs-cavalo",
+      35
+     ],
+     [
+      "vento",
+      30
+     ],
+     [
+      "moedas",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "xOAC5WBOdr8",
+     "zs3pYBQhtkM",
+     "84nl25p0los",
+     "rOj3Y9bFThs",
+     "2v9BYsoRz3c",
+     "XtxsYF4e3uM",
+     "NY9dt_dPfbI",
+     "heIggPMSHRQ",
+     "UFFa0QoHWvE",
+     "xtQeG0Xajnw"
+    ],
+    "ambs": [
+     [
+      "MFRP-rXNlZ8",
+      40
+     ],
+     [
+      "9j-cmRCpQuI",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "fs-cavalo",
+      50
+     ],
+     [
+      "soco",
+      45
+     ],
+     [
+      "metal-pequeno",
+      35
+     ],
+     [
+      "quebra",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "rota-da-seda",
+   "nome": "Rota da Seda",
+   "cat": "inspiracoes",
+   "desc": "Caravanas, especiarias e cidades-oásis entre impérios.",
+   "calmo": {
+    "keys": [
+     "5LiWljxB8zg",
+     "3H4CNDE7ll8",
+     "o3byiPI44M4",
+     "Zx3BcSQJfD4",
+     "s6wsK_qt8rE",
+     "WDIVvX5q_SI",
+     "fZpEjrdf56k",
+     "jvDr4vNAC6M",
+     "yLZrOGInJGo",
+     "YtkIDLd0hNk"
+    ],
+    "ambs": [
+     [
+      "R2upVAB3sK0",
+      50
+     ],
+     [
+      "65TV8jhp9Ns",
+      35
+     ],
+     [
+      "rhMZPFdxydg",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "moedas",
+      45
+     ],
+     [
+      "fs-cavalo",
+      35
+     ],
+     [
+      "passos-cascalho",
+      30
+     ],
+     [
+      "tecido",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "aaRjEaWyxUo",
+     "wGfGs2DKFnA",
+     "Uy00ScuoRu4",
+     "ti2fis-Fp_c",
+     "jM8dCGIm6yc",
+     "kTUWpTrPCpQ",
+     "wm39pqaDDTw",
+     "ROxmJGhH0Vk",
+     "MSAdnLcritk",
+     "VCKjPio9maw"
+    ],
+    "ambs": [
+     [
+      "J8LR9s89o9w",
+      40
+     ],
+     [
+      "MrZ0bSVfe9k",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "fs-cavalo",
+      45
+     ],
+     [
+      "fs-flecha",
+      35
+     ],
+     [
+      "faca",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "estepe-tribos",
+   "nome": "Estepe e Tribos",
+   "cat": "biomas",
+   "desc": "Planícies infinitas, cavaleiros nômades e cantos de garganta.",
+   "calmo": {
+    "keys": [
+     "1_Brq7v1xAk",
+     "7AQplIz76JY",
+     "4Jqzn_xkEs4",
+     "Hme86q1k4xM",
+     "N5eT3URoB3s",
+     "jHRiO4wHC6A",
+     "ehvRAQeDdnQ",
+     "ffCKlqWOewo",
+     "AIN-igA2jMI",
+     "cDG9g62nOlw"
+    ],
+    "ambs": [
+     [
+      "vpzdhPJ_vWo",
+      50
+     ],
+     [
+      "4IPS0pMiLDw",
+      35
+     ],
+     [
+      "Q9cjG5NxVZk",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "fs-cavalo",
+      45
+     ],
+     [
+      "vento",
+      35
+     ],
+     [
+      "passos-grama",
+      30
+     ],
+     [
+      "fs-fogueira-de-acampamento",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "v4xZUr0BEfE",
+     "wGfGs2DKFnA",
+     "aaRjEaWyxUo",
+     "GYLBj-2bJpg",
+     "2FyMiLGBKT0",
+     "H0KuUe9Ffc0",
+     "oN-O698Mlos",
+     "rzAg3c0ULpU",
+     "CoUzvXR29LE",
+     "EBc5kJc15uQ"
+    ],
+    "ambs": [
+     [
+      "ZMJDaEzMz5Q",
+      40
+     ],
+     [
+      "ajH4c5xuh3E",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "fs-cavalo",
+      50
+     ],
+     [
+      "fs-flecha",
+      45
+     ],
+     [
+      "espada-choque",
+      35
+     ],
+     [
+      "fs-lobo-uivando",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "mesoamerica-maia",
+   "nome": "Mesoamérica e Selva Maia",
+   "cat": "inspiracoes",
+   "desc": "Pirâmides escalonadas, tambores rituais e templos engolidos pela selva.",
+   "calmo": {
+    "keys": [
+     "i6J4W93dKU4",
+     "Wwdt8YPp1wY",
+     "juVIFq80tw4",
+     "4Pd2hOS84Fc",
+     "WHPln5PfqyQ",
+     "1dClXJ0jWkQ",
+     "axXJbg8LiSM",
+     "9Tx4xteGcXU",
+     "NX9eLoLXoSg",
+     "5yXEjVF6Zgw"
+    ],
+    "ambs": [
+     [
+      "hMJ32qJZ6I0",
+      50
+     ],
+     [
+      "smkqpBFwqjY",
+      35
+     ],
+     [
+      "rhMZPFdxydg",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-pedra",
+      45
+     ],
+     [
+      "fs-floresta-de-dia",
+      35
+     ],
+     [
+      "agua-fluindo",
+      30
+     ],
+     [
+      "contas",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "eBM-pf7awrc",
+     "RGflOZJeBic",
+     "_2rPf6QN4pY",
+     "DnTGWHeldyo",
+     "tgkRtjqmRW0",
+     "QsfWoibAtcY",
+     "U4bvpM1VgZ4",
+     "4fc2YkwTKCo",
+     "J6Kfil-1sxQ",
+     "dJ-QLl5qjLg"
+    ],
+    "ambs": [
+     [
+      "hMJ32qJZ6I0",
+      40
+     ],
+     [
+      "HUxS21-cf80",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "fs-flecha",
+      50
+     ],
+     [
+      "cr-fera",
+      45
+     ],
+     [
+      "espada-choque",
+      35
+     ],
+     [
+      "rugido",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "grecia-mitica",
+   "nome": "Grécia Mítica",
+   "cat": "inspiracoes",
+   "desc": "Templos de mármore, oráculos e deuses que ouvem seus mortais.",
+   "calmo": {
+    "keys": [
+     "iy5YwFZb1Sc",
+     "Xsen9Jh-TPo",
+     "GOiIkFAP9VA",
+     "hLI6gYoap8c",
+     "GsikDYoIdHY",
+     "g4gV84CwM7c",
+     "6CvVgTPygt0",
+     "BZ2paPljFOo",
+     "DcH3NMvXFI8",
+     "nq0jE512XUk"
+    ],
+    "ambs": [
+     [
+      "9T45DRPC8Ew",
+      50
+     ],
+     [
+      "IT1b2EGpYXA",
+      35
+     ],
+     [
+      "3dIZh3CT3kU",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "sino-gongo",
+      45
+     ],
+     [
+      "passos-pedra",
+      35
+     ],
+     [
+      "vento",
+      30
+     ],
+     [
+      "agua-respingo",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "Q-enrSYYJRw",
+     "nVL26DApj00",
+     "I-YYZiJvwpc",
+     "wJQ7R5JT3Bs",
+     "x16CqxwcGYc",
+     "ZM1zutlv1pg",
+     "3KmpV6N09kc",
+     "GGt6HeNfRbE",
+     "HGSYNERQzuk",
+     "SjdnkB6OKMs"
+    ],
+    "ambs": [
+     [
+      "-pSCxok55zw",
+      40
+     ],
+     [
+      "v5c0zLmVZR4",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "placa",
+      45
+     ],
+     [
+      "fs-flecha",
+      35
+     ],
+     [
+      "trovao",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "roma-legiao",
+   "nome": "Roma e Legião",
+   "cat": "inspiracoes",
+   "desc": "Marchas de legionários, fóruns lotados e intrigas senatoriais.",
+   "calmo": {
+    "keys": [
+     "jHilu8M4pV8",
+     "VVFIbgAuJO0",
+     "GhRhMxGmeYs",
+     "dgzjTur6C-8",
+     "-0f951MBDF8",
+     "-MyCsp7G5lw",
+     "6bEiIgXwU5o",
+     "KFxZRbE3aqc",
+     "VG_PaEzGXWY",
+     "q147dV0D9vI"
+    ],
+    "ambs": [
+     [
+      "GEanlntdFLQ",
+      50
+     ],
+     [
+      "plUgICpVAoc",
+      35
+     ],
+     [
+      "7XOOv2ePKeg",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-botas",
+      45
+     ],
+     [
+      "armadura",
+      35
+     ],
+     [
+      "moedas",
+      30
+     ],
+     [
+      "sino",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "tpY7e_v0NOg",
+     "X1tG47e-dxc",
+     "90_Yf5Dn3H8",
+     "tfs1i8BHWpI",
+     "d-V_gStiOr4",
+     "lkg7rn3HHeQ",
+     "NW_s7K_Czyk",
+     "I-YYZiJvwpc",
+     "uV4Sfg-fYwU",
+     "LMftCIdnOtg"
+    ],
+    "ambs": [
+     [
+      "nJTyTFi9Tho",
+      40
+     ],
+     [
+      "Gp9qhn8oHjU",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "placa",
+      45
+     ],
+     [
+      "armadura",
+      35
+     ],
+     [
+      "fs-campo-de-batalha-distante",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "celta-irlanda",
+   "nome": "Celta e Irlanda",
+   "cat": "inspiracoes",
+   "desc": "Gaitas, colinas verdes e névoa sobre fortes de pedra.",
+   "calmo": {
+    "keys": [
+     "wUNSZEDfwu0",
+     "hhrQRvxbBag",
+     "5TcV6UJRfB0",
+     "nAnp6eM10PQ",
+     "QJYubr44Unc",
+     "zvtmk2SudEg",
+     "nu58IxVJc4Q",
+     "KmQDkiKfWAU",
+     "ZyTr7BHz4eg",
+     "BtSvP51NUVo"
+    ],
+    "ambs": [
+     [
+      "3dIZh3CT3kU",
+      50
+     ],
+     [
+      "E5xS4GTdllM",
+      35
+     ],
+     [
+      "GEj3rx4LPZU",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-grama",
+      45
+     ],
+     [
+      "vento",
+      35
+     ],
+     [
+      "fs-chuva",
+      30
+     ],
+     [
+      "fs-fogueira-de-acampamento",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "Fphm2aaX2dQ",
+     "_2wIxMWaers",
+     "CZnVt3M46Ho",
+     "5wyxTJEhDjI",
+     "XzrmTnMY-Rw",
+     "mP2IJ-ue9kM",
+     "DECsb1-rg2M",
+     "oLVUQ4JICMg",
+     "Sio8MC1zwpg",
+     "5V0UQ-MZNeE"
+    ],
+    "ambs": [
+     [
+      "nJTyTFi9Tho",
+      40
+     ],
+     [
+      "am2SL1uO_8o",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "fs-cavalo",
+      45
+     ],
+     [
+      "fs-flecha",
+      35
+     ],
+     [
+      "fs-campo-de-batalha-distante",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "yokai-japao-sobrenatural",
+   "nome": "Yokai e Japão Sobrenatural",
+   "cat": "inspiracoes",
+   "desc": "Espíritos de lanternas, raposas kitsune e templos na penumbra.",
+   "calmo": {
+    "keys": [
+     "5SyW5s-1CAc",
+     "Gu4MDPuAqFY",
+     "Z_FCIf6i3IA",
+     "cU0rG_vQ9Tc",
+     "ZbVK7dCrAkI",
+     "gV3GPuZjigY",
+     "NIc0Z04JdqM",
+     "z53gt8yihYc",
+     "hI9roNFCK08",
+     "ZzxsrSbu4Bg"
+    ],
+    "ambs": [
+     [
+      "HKdT3LOk9zQ",
+      50
+     ],
+     [
+      "GEj3rx4LPZU",
+      35
+     ],
+     [
+      "9T45DRPC8Ew",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "sino-gongo",
+      45
+     ],
+     [
+      "passos-madeira",
+      35
+     ],
+     [
+      "feitico",
+      30
+     ],
+     [
+      "fs-vila-a-noite",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "khzSK8ZZDVA",
+     "w2ciiNXY-S0",
+     "8shlMsNPqP4",
+     "B7HLYEnp-3E",
+     "3h8yzc4v3SY",
+     "3zyp0mNW394",
+     "HxTjaU7ylAs",
+     "75ui-ePx2LU",
+     "C_ywF3fp564",
+     "QjdmFDTMp8U"
+    ],
+    "ambs": [
+     [
+      "MJmW4gsvaVE",
+      40
+     ],
+     [
+      "P9XUdUEtalk",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-ar",
+      50
+     ],
+     [
+      "feitico",
+      45
+     ],
+     [
+      "cr-sombra",
+      35
+     ],
+     [
+      "espada-choque",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "china-wuxia",
+   "nome": "China e Wuxia",
+   "cat": "inspiracoes",
+   "desc": "Bambuzais, mestres de kung fu e duelos sobre telhados.",
+   "calmo": {
+    "keys": [
+     "cgHk7ddXJWU",
+     "MNDiRd_-Y4Q",
+     "1_Brq7v1xAk",
+     "4Jqzn_xkEs4",
+     "0gJGV56NVIg",
+     "TPFL3oezhdY",
+     "K3lkScuUSFM",
+     "dGejtGv0oVQ",
+     "1_iNeB6ucYg",
+     "cEXlDKWcZNQ"
+    ],
+    "ambs": [
+     [
+      "7qJFyxZkTuU",
+      50
+     ],
+     [
+      "qUbC8ldJTPY",
+      35
+     ],
+     [
+      "Smebl8rp16U",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-madeira",
+      45
+     ],
+     [
+      "madeira-pequena",
+      35
+     ],
+     [
+      "sino-gongo",
+      30
+     ],
+     [
+      "fs-floresta-de-dia",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "2dY9fF7NU1Y",
+     "3fTR_w7ITO8",
+     "VcDv655EbCo",
+     "6XfQRsYA9Ps",
+     "tTIwbusbN1g",
+     "DFZgdg8epEg",
+     "a9aPykeKM-k",
+     "_hW1X-zfkAo",
+     "QhitO5_e7co",
+     "sPvJ8pUy1ZE"
+    ],
+    "ambs": [
+     [
+      "v5c0zLmVZR4",
+      40
+     ],
+     [
+      "9j-cmRCpQuI",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-ar",
+      50
+     ],
+     [
+      "espada-choque",
+      45
+     ],
+     [
+      "soco",
+      35
+     ],
+     [
+      "madeira-impacto",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "arabia-mil-e-uma-noites",
+   "nome": "Arábia dos Mil e Uma Noites",
+   "cat": "inspiracoes",
+   "desc": "Palácios de cúpulas, bazares e gênios presos em lâmpadas.",
+   "calmo": {
+    "keys": [
+     "rJy1T5Mf0c0",
+     "6dhvmYQhQGQ",
+     "248NZ73BE2c",
+     "nBs9LEAzHOA",
+     "fKSbhaScNWE",
+     "H3IQM6O3fjE",
+     "V0ygwTSSUFo",
+     "UIPJrFvBW6E",
+     "pQ5brswRTz8",
+     "NyazbvS2tqE"
+    ],
+    "ambs": [
+     [
+      "1I0eHoei4AU",
+      50
+     ],
+     [
+      "vWCs_v9axiI",
+      35
+     ],
+     [
+      "7XOOv2ePKeg",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "moedas",
+      45
+     ],
+     [
+      "tecido",
+      35
+     ],
+     [
+      "passos-pedra",
+      30
+     ],
+     [
+      "sino-gongo",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "-H1GPz2Zg08",
+     "VHvPxTw-v_0",
+     "XoBDggKJb9o",
+     "A1-afVBgBoA",
+     "QjG8_Pkx8Ec",
+     "gA28BTqaZ4g",
+     "-tdocELWJ-o",
+     "ECqzEi7Ghcs",
+     "ouz7Du3JqgA",
+     "JUuXZnYoYto"
+    ],
+    "ambs": [
+     [
+      "u5kx7y-lbG0",
+      40
+     ],
+     [
+      "v5c0zLmVZR4",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "faca",
+      45
+     ],
+     [
+      "feitico-fogo",
+      35
+     ],
+     [
+      "fs-cavalo",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "camelot-rei-arthur",
+   "nome": "Camelot e Rei Arthur",
+   "cat": "inspiracoes",
+   "desc": "A Távola Redonda, a espada na pedra e a névoa de Avalon.",
+   "calmo": {
+    "keys": [
+     "CHF2WcUXNL8",
+     "mO1Lcf84wfk",
+     "wGVLAshf4Cg",
+     "HiwdiurpPXY",
+     "KNc7aSkanjY",
+     "Wmm5qeQNWIk",
+     "vp7vArQycnM",
+     "7CXGG3_prGA",
+     "EOdegkWbkTo",
+     "tF7ZwJ37M1g"
+    ],
+    "ambs": [
+     [
+      "OLrRN5Ycmbo",
+      50
+     ],
+     [
+      "RE92uQkzLtE",
+      35
+     ],
+     [
+      "GEj3rx4LPZU",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-botas",
+      45
+     ],
+     [
+      "armadura",
+      35
+     ],
+     [
+      "fs-cavalo",
+      30
+     ],
+     [
+      "sino",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "S0IbnmcTXk4",
+     "HLWjS0Ul6Fs",
+     "SN-q5QHd6_A",
+     "J9a9k2bgd4Y",
+     "Pj17kWAATo4",
+     "PkzFEheauKI",
+     "HZLngA-m1_E",
+     "PO_W8FUHN9c",
+     "JHNUKQNkZpw",
+     "R-WGRJOyTmg"
+    ],
+    "ambs": [
+     [
+      "nJTyTFi9Tho",
+      40
+     ],
+     [
+      "v5c0zLmVZR4",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "espada-choque",
+      50
+     ],
+     [
+      "placa",
+      45
+     ],
+     [
+      "fs-cavalo",
+      35
+     ],
+     [
+      "armadura",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "submundo-hades",
+   "nome": "Submundo e Hades",
+   "cat": "tematicas",
+   "desc": "Rios de esquecimento, sombras errantes e o trono dos mortos.",
+   "calmo": {
+    "keys": [
+     "NYgLlzkxOPk",
+     "CKhzMxQE40I",
+     "N0Ttd6XnlPk",
+     "79n7D0ZXA2U",
+     "OAtqF3M7qZw",
+     "BZ2paPljFOo",
+     "-xhSaN9Csrw",
+     "HiJts8ptEjk",
+     "F-bi-_7V-dw",
+     "Y3xShaeor4E"
+    ],
+    "ambs": [
+     [
+      "qst4N2h42HI",
+      50
+     ],
+     [
+      "oX1K7q_yu1M",
+      35
+     ],
+     [
+      "i1oHWSyKoo4",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "cr-sombra",
+      45
+     ],
+     [
+      "fs-cripta-cemiterio",
+      35
+     ],
+     [
+      "agua-fluindo",
+      30
+     ],
+     [
+      "passos-pedra",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "X4dZavZojYk",
+     "aRu6p6j2E4c",
+     "JtLvZv6d8ns",
+     "JJxbAUa210k",
+     "e1W0DH3dzRQ",
+     "DVq3uwiP-Lk",
+     "JcBNeyx7Yc0",
+     "CQvmIJz-BaE",
+     "xcuz5IofwKo",
+     "fu6uadhuS4Y"
+    ],
+    "ambs": [
+     [
+      "i1oHWSyKoo4",
+      40
+     ],
+     [
+      "tjvXhJGOnQo",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "morto-vivo",
+      50
+     ],
+     [
+      "rugido",
+      45
+     ],
+     [
+      "feitico-fogo",
+      35
+     ],
+     [
+      "espada-choque",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "academia-de-magia",
+   "nome": "Academia de Magia",
+   "cat": "lugares",
+   "desc": "Salas de aula, grimórios e experimentos que saem do controle.",
+   "calmo": {
+    "keys": [
+     "FH2ZNeJqC1s",
+     "DA_NiPHcl0M",
+     "2E_qlyy5N-I",
+     "onw7TWc5F_E",
+     "JTu-5lDPhRg",
+     "xf3AgldJ57o",
+     "pl8bd5yIpF4",
+     "AFRzYxmz29A",
+     "Gokp9pXJes4",
+     "TPFL3oezhdY"
+    ],
+    "ambs": [
+     [
+      "x83ItuoG-mI",
+      50
+     ],
+     [
+      "L0FOViN03Mc",
+      35
+     ],
+     [
+      "k9tm3WwSpM4",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "livro",
+      45
+     ],
+     [
+      "fs-pergaminho",
+      35
+     ],
+     [
+      "pocao",
+      30
+     ],
+     [
+      "feitico",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "TElmWIl6nx0",
+     "RPonpSoxQRI",
+     "sjCkewCgk0M",
+     "F1vS8zsIxNY",
+     "c2VrI-ht6i8",
+     "xY4kF7bR6FE",
+     "pM_kNnVsFnM",
+     "lfdSCJkUDUo",
+     "haaomNTtm5c",
+     "gSJx7STd6j4"
+    ],
+    "ambs": [
+     [
+      "VzUVQMWyrWE",
+      40
+     ],
+     [
+      "l7DFgVBbJSw",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "feitico-fogo",
+      50
+     ],
+     [
+      "feitico-raio",
+      45
+     ],
+     [
+      "feitico",
+      35
+     ],
+     [
+      "quebra",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  },
+  {
+   "id": "orfanato-infancia",
+   "nome": "Orfanato e Infância",
+   "cat": "tematicas",
+   "desc": "Corredores simples, brincadeiras, saudade e histórias antes de dormir.",
+   "calmo": {
+    "keys": [
+     "pd0Lx5gcRic",
+     "SjoWYfG0U_c",
+     "0JtPXB6lM6Y",
+     "kPzqjmgi2-I",
+     "Kb4eimY-VpA",
+     "pFNz3W6-ZYA",
+     "DU4V_HJuhaQ",
+     "2WfaotSK3mI",
+     "cHmIJ8ZiMa4",
+     "lqZehFAwoTM"
+    ],
+    "ambs": [
+     [
+      "Pnol76XDprs",
+      50
+     ],
+     [
+      "c1XOgrBz6sU",
+      35
+     ],
+     [
+      "Smebl8rp16U",
+      28
+     ]
+    ],
+    "fx": [
+     [
+      "passos-madeira",
+      45
+     ],
+     [
+      "rangido",
+      35
+     ],
+     [
+      "porta",
+      30
+     ],
+     [
+      "madeira-pequena",
+      25
+     ]
+    ],
+    "vol": 55,
+    "ambVol": 45
+   },
+   "combate": {
+    "keys": [
+     "mvCDx-G6zJw",
+     "Lnisee4NQrM",
+     "DTgYbT2cGm4",
+     "4xSquFBJRGM",
+     "QuduuRduao4",
+     "s8uYwWz6JJ8",
+     "Qwf-HArH6ko",
+     "PPa6ouVRTtc",
+     "UP4PzIYsnFk",
+     "QPFYnrDssSQ"
+    ],
+    "ambs": [
+     [
+      "gtbYQ2qN4zo",
+      40
+     ],
+     [
+      "P9XUdUEtalk",
+      30
+     ]
+    ],
+    "fx": [
+     [
+      "passos-botas",
+      50
+     ],
+     [
+      "quebra",
+      45
+     ],
+     [
+      "madeira-impacto",
+      35
+     ],
+     [
+      "porta",
+      30
+     ]
+    ],
+    "vol": 75,
+    "ambVol": 25
+   }
+  }
+ ]
+}
