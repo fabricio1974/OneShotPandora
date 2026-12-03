@@ -2052,7 +2052,7 @@ function fxPastaCorpo(cat){
 function pastaHtml(id, nome, hue, n, rotN, corpoHtml, lazyTipo, extra, aberta){
   return '<details class="cat pasta-pads" ' + (lazyTipo ? 'data-g' : 'data-gb') + '="' + esc(id) + '"' + (extra || '') + ' style="--h:' + hue + '"' + (aberta ? ' open' : '') + '><summary><div class="tt"><h2>' + esc(nome) + '</h2></div><span class="n">' + n + ' ' + rotN + '</span>' + setaIc() + '</summary><div class="corpo"' + (lazyTipo && !aberta ? ' data-lazy="' + lazyTipo + '">' : '>' + corpoHtml) + '</div></details>';
 }
-const PASTA_HUE = {Combate: 8, Criaturas: 130, 'Portas e passagens': 35, Passos: 28, Objetos: 52, Impactos: 20, 'Magia e poções': 275, 'Ambientes e sons longos': 200};
+const PASTA_HUE = {Combate: 8, Criaturas: 130, 'Portas e passagens': 35, Passos: 28, Objetos: 52, Impactos: 20, 'Clima e natureza': 195, 'Magia e poções': 275, 'Ambientes e sons longos': 200};
 function padsFxGrade(){
   if (!FX) return FXERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os efeitos.</b><span>Verifique a conexão.</span><button type="button" data-a="fxRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando efeitos"><i></i><i></i><i></i></div>';
   const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean), busca = q.length > 0;

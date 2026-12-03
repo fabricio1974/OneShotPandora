@@ -28,7 +28,26 @@ PACOTES = [
     ('steps-wood-stone-leaves-gravel-mud', 'https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud', False, 'Passos - página costuma bloquear robôs (baixe à mão se falhar)', True),
     ('kenney_rpg-audio',   'https://kenney.nl/assets/rpg-audio',                      False, 'Foley RPG - Kenney', False),
     ('kenney_impact-sounds', 'https://kenney.nl/assets/impact-sounds',                False, 'Impactos - Kenney', False),
+    # --- lote 2: clima, água, fogo, arco/besta, mortos-vivos (endereços vistos em buscas; o script confere a licença de cada um) ---
+    ('rain-long-thunder',  'https://opengameart.org/content/rain-long-thunder',       False, 'Chuva e trovão longo - WuxiaScrub', False),
+    ('rain-loopable',      'https://opengameart.org/content/rain-loopable',           False, 'Chuva em loop', False),
+    ('rain-on-window-loop', 'https://opengameart.org/content/rain-on-window-loop',    False, 'Chuva na janela (a página tem várias licenças; só baixa se constar CC0)', False),
+    ('40-cc0-water-splash-slime', 'https://opengameart.org/content/40-cc0-water-splash-slime-sfx', False, 'Água, respingos, bolhas, gosma - rubberduck', False),
+    ('75-cc0-breaking-falling-hit', 'https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx', False, 'Quebrar, cair, desabar - rubberduck', False),
+    ('30-cc0-sfx-loops',   'https://opengameart.org/content/30-cc0-sfx-loops',        False, 'Loops (água, chuva, alarme) - rubberduck', False),
+    ('100-cc0-metal-and-wood', 'https://opengameart.org/content/100-cc0-metal-and-wood-sfx', False, 'Metal e madeira (martelo, chaves, portas) - rubberduck', False),
+    ('fireplace-sound-loop', 'https://opengameart.org/content/fireplace-sound-loop',  False, 'Lareira em loop - PagDev (arquivo de 10 MB)', False),
+    ('fire-crackling',     'https://opengameart.org/content/fire-crackling',          False, 'Fogo crepitando - AntumDeluge', False),
+    ('fire-staff-sound-effects', 'https://opengameart.org/content/fire-staff-sound-effects', False, 'Cajado de fogo - LEGIT Audio (zip de 29 MB)', False),
+    ('wind',               'https://opengameart.org/content/wind',                    False, 'Vento - IgnasD', False),
+    ('wind1',              'https://opengameart.org/content/wind1',                   False, 'Vento (5 loops de 1 min) - Luke.RUSTLTD', False),
+    ('wind-whoosh-loop',   'https://opengameart.org/content/wind-whoosh-loop',        False, 'Vento assobiando - SketchMan3', False),
+    ('short-wind-sound',   'https://opengameart.org/content/short-wind-sound',        False, 'Rajada curta - remaxim', False),
+    ('medieval-weapon-textures', 'https://opengameart.org/content/medieval-sound-effects-weapon-textures', False, 'Arco, besta, flecha, sacar arma - StillNorthMedia', True),
+    ('zombies-sound-pack', 'https://opengameart.org/content/zombies-sound-pack',      False, 'Zumbis (24 sons) - artisticdude', False),
 ]
+# NÃO incluídos de propósito (licença não é CC0): "Thunder, rain and wind" (GPL), "Thunder" (CC-BY 3.0), "Thunder / Lightning Ambience" (CC-BY 4.0),
+# "Undead Sound effects" (CC-BY 4.0), "Crossbow sounds" (CC-BY/GPL). Se quiser algum, confira a licença e passe --forcar <slug>.
 # pacotes que já estão no site (nome da pasta/zip que o processa_efeitos.py usa): não baixa de novo
 JA_NO_SITE = {'kenney_rpg-audio', 'kenney_impact-sounds'}
 AUDIO = re.compile(r'\.(ogg|wav|mp3|flac)$', re.I)

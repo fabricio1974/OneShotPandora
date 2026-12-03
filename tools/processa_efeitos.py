@@ -34,8 +34,14 @@ G = {
  'explosao':('Explosão','Impactos'), 'fogos':('Estouro e fogos de artifício','Impactos'),
  'rugido':('Rugidos e urros','Criaturas'), 'cr-grunhido':('Grunhidos e chiados','Criaturas'), 'cr-asas':('Asas e voo','Criaturas'), 'cr-mordida':('Mordida e ataque de criatura','Criaturas'),
  'golpe-escudo':('Golpe de escudo','Combate'), 'passos-cascalho':('Passos no cascalho e lama','Passos'),
+ 'trovao':('Trovão','Clima e natureza'), 'agua-respingo':('Água espirrando','Clima e natureza'), 'agua-bolhas':('Bolhas','Clima e natureza'),
+ 'quebra':('Coisas quebrando e caindo','Impactos'), 'pedra-quebra':('Pedra rachando e caindo','Impactos'), 'martelo':('Martelo e ferramentas','Objetos'), 'alarme':('Alarme e sirene','Objetos'),
+ 'besta':('Besta','Combate'), 'arco-flecha':('Arco e flecha','Combate'), 'morto-vivo':('Mortos-vivos','Criaturas'),
+ 'fs-chuva':('Chuva','Ambientes e sons longos'), 'fs-fogueira-de-acampamento':('Fogueira de acampamento','Ambientes e sons longos'),
+ 'vento':('Vento','Ambientes e sons longos'), 'agua-fluindo':('Água corrente e fervendo','Ambientes e sons longos'),
  'prato-vidro':('Vidro e pratos','Objetos'), 'sino-gongo':('Sinos e gongos','Objetos'), 'mola-batida':('Mola e batida (armadilha)','Objetos'),
 }
+AMB = {'fs-chuva', 'fs-fogueira-de-acampamento', 'vento', 'agua-fluindo'}   # grupos de sons longos (loop): entram como 'ambiente', sem cortar as pontas
 # pacote -> lista de (regex no caminho relativo, grupo)
 PACOTES = {
  'sword_-_starninjas': dict(autor='StarNinjas', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes', r=[(r'.', 'espada-golpe')]),
@@ -72,6 +78,27 @@ PACOTES = {
    (r'shield', 'golpe-escudo'), (r'clash|parry|block|sword|blade', 'espada-choque'), (r'.', 'espada-golpe')]),
  'steps-wood-stone-leaves-gravel-mud': dict(autor='OpenGameArt (conferir autor na página)', lic='CC0 segundo a coleção CC0 Sounds Library; CONFERIR', url='https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud', aviso=True, r=[
    (r'wood', 'passos-madeira'), (r'stone|rock', 'passos-pedra'), (r'leaf|leaves|grass', 'passos-grama'), (r'gravel|mud', 'passos-cascalho'), (r'.', 'passos-botas')]),
+ 'rain-long-thunder': dict(autor='WuxiaScrub (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/rain-long-thunder', r=[(r'thunder|trov', 'trovao'), (r'rain|chuva', 'fs-chuva'), (r'.', 'trovao')]),
+ 'rain-loopable': dict(autor='OpenGameArt (ver página)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/rain-loopable', r=[(r'.', 'fs-chuva')]),
+ 'rain-on-window-loop': dict(autor='OpenGameArt (ver página)', lic='CC0 (uma das licenças da página)', url='https://opengameart.org/content/rain-on-window-loop', r=[(r'.', 'fs-chuva')]),
+ '40-cc0-water-splash-slime': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/40-cc0-water-splash-slime-sfx', r=[
+   (r'slime', 'cr-gosma'), (r'bubble', 'agua-bolhas'), (r'splash', 'agua-respingo'), (r'rain', 'fs-chuva'), (r'loop|water', 'agua-fluindo'), (r'.', 'agua-respingo')]),
+ '75-cc0-breaking-falling-hit': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx', r=[
+   (r'glass', 'vidro'), (r'rock|stone', 'pedra-quebra'), (r'.', 'quebra')]),
+ '30-cc0-sfx-loops': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/30-cc0-sfx-loops', r=[
+   (r'rain', 'fs-chuva'), (r'water|flow|boil', 'agua-fluindo'), (r'alarm', 'alarme')]),
+ '100-cc0-metal-and-wood': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/100-cc0-metal-and-wood-sfx', r=[
+   (r'door', 'porta'), (r'key|lock', 'trinco'), (r'hammer|tool', 'martelo'), (r'break|crack|fall', 'quebra'), (r'squeak', 'rangido'), (r'metal', 'metal-medio'), (r'wood', 'madeira-impacto')]),
+ 'fireplace-sound-loop': dict(autor='PagDev (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/fireplace-sound-loop', r=[(r'.', 'fs-fogueira-de-acampamento')]),
+ 'fire-crackling': dict(autor='AntumDeluge (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/fire-crackling', r=[(r'.', 'fs-fogueira-de-acampamento')]),
+ 'fire-staff-sound-effects': dict(autor='LEGIT Audio (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/fire-staff-sound-effects', r=[(r'.', 'feitico-fogo')]),
+ 'wind': dict(autor='IgnasD (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/wind', r=[(r'.', 'vento')]),
+ 'wind1': dict(autor='Luke.RUSTLTD (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/wind1', r=[(r'.', 'vento')]),
+ 'wind-whoosh-loop': dict(autor='SketchMan3 (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/wind-whoosh-loop', r=[(r'.', 'vento')]),
+ 'short-wind-sound': dict(autor='remaxim (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/short-wind-sound', r=[(r'.', 'vento')]),
+ 'medieval-weapon-textures': dict(autor='StillNorthMedia (OpenGameArt)', lic='CC0 declarado no texto da página; CONFERIR', url='https://opengameart.org/content/medieval-sound-effects-weapon-textures', aviso=True, r=[
+   (r'crossbow', 'besta'), (r'arrow|bow|nock|fletch|recurve|scythian', 'arco-flecha'), (r'draw|sheath', 'espada-sacar'), (r'swing|woosh|swoosh', 'espada-ar')]),
+ 'zombies-sound-pack': dict(autor='artisticdude (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/zombies-sound-pack', r=[(r'.', 'morto-vivo')]),
 }
 # categorias da lista CC0 do Freesound -> (id do grupo, nome, categoria)  [as que não estão aqui viram grupo próprio]
 FS_MAP = {
@@ -117,6 +144,17 @@ def converte(src, dst):
     d = sh(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst]).stdout.strip()
     return round(float(d), 2) if d else None
 
+def converte_amb(src, dst):
+    """som longo/loop: nivela pelo volume médio, mono, sem cortar as pontas (não quebra o loop)."""
+    r0 = sh(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-ac', '1', '-af', 'volumedetect', '-f', 'null', '-'])
+    mm = re.search(r'mean_volume:\s*(-?[\d.]+) dB', r0.stderr)
+    ganho = max(-10.0, min(16.0, -24.0 - float(mm.group(1)))) if mm else 0.0
+    mk = lambda g: ['ffmpeg', '-y', '-v', 'error', '-i', src, '-ac', '1', '-ar', '44100', '-af', f'volume={g:.2f}dB,alimiter=limit=0.7:level=disabled', '-c:a', 'libmp3lame', '-q:a', '5', dst]
+    if sh(mk(ganho)).returncode or not os.path.exists(dst) or os.path.getsize(dst) < 500: return None
+    garante_pico(lambda ex: mk(ganho + ex), dst)
+    d = sh(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst]).stdout.strip()
+    return round(float(d), 2) if d else None
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--pacotes', required=True); ap.add_argument('--freesound'); ap.add_argument('--saida', required=True); ap.add_argument('--acrescentar', action='store_true', help='mantém o que já está no site e só adiciona pacotes novos (não apaga nada)')
     a = ap.parse_args()
@@ -147,9 +185,10 @@ def main():
             gid = next((g for rx, g in cfg['r'] if re.search(rx, rel)), None)
             if not gid: sem_regra.append(pk + '/' + rel); continue
             cont[gid] = cont.get(gid, 0) + 1
-            nome_arq = f'{gid}-{cont[gid]:02d}.mp3'; dur = converte(p, os.path.join(fx, nome_arq))
+            amb = gid in AMB; nome_arq = f'{gid}-{cont[gid]:02d}.mp3'; dst_ = os.path.join(fx, nome_arq)
+            dur = converte_amb(p, dst_) if amb else converte(p, dst_)
             if dur is None: falhas.append(pk + '/' + rel); continue
-            add(gid, G[gid][0], G[gid][1], 'efeito', nome_arq, dur, pk)
+            add(gid, G[gid][0], G[gid][1], 'ambiente' if amb else 'efeito', nome_arq, dur, pk)
     if a.freesound and not a.acrescentar and os.path.exists(os.path.join(a.freesound, 'sons.json')):
         man = json.load(open(os.path.join(a.freesound, 'sons.json'), encoding='utf-8'))
         for sid, m in man.items():
@@ -173,7 +212,7 @@ def main():
             if dur is None: falhas.append('fs-' + sid); continue
             fontes['fs-' + sid] = {'autor': m['autor'], 'lic': m['licenca'], 'url': m['url'], 'nome': m['nome']}
             add(gid, nome, cat, 'ambiente' if amb else 'efeito', nome_arq, dur, 'fs-' + sid)
-    ordem = ['Combate', 'Criaturas', 'Portas e passagens', 'Passos', 'Objetos', 'Impactos', 'Magia e poções', 'Outros efeitos', 'Ambientes e sons longos']
+    ordem = ['Combate', 'Criaturas', 'Portas e passagens', 'Passos', 'Objetos', 'Impactos', 'Clima e natureza', 'Magia e poções', 'Outros efeitos', 'Ambientes e sons longos']
     L = sorted(grupos.values(), key=lambda g: (ordem.index(g['cat']) if g['cat'] in ordem else 99, g['nome']))
     cat = {'versao': 1, 'grupos': L, 'fontes': fontes}
     os.makedirs(os.path.join(a.saida, 'musicrpg', 'catalogo'), exist_ok=True)
