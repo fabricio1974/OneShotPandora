@@ -677,7 +677,7 @@ details.grupo.com-img>.bgx{position:absolute;inset:0;z-index:-1;border-radius:in
 .perfis h2{font-size:2.4rem}
 .lista-perfis{gap:14px}
 .pcard{position:relative;border-radius:22px;--cor:#d1a85a;--esc:.45;box-shadow:0 10px 30px rgba(0,0,0,.28)}
-.pcard .pc-ent{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:24px;width:100%;min-height:152px;padding:22px 68px 26px;border-radius:22px;border:1px solid color-mix(in srgb,var(--cor) 60%,#000);background:linear-gradient(115deg,color-mix(in srgb,var(--cor) 34%,#0d0d12),#121217 78%);color:#f6f0e3;text-align:left;overflow:hidden;cursor:pointer}
+.pcard .pc-ent{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:24px;width:100%;min-height:152px;padding:22px 68px 26px 26px;border-radius:22px;border:1px solid color-mix(in srgb,var(--cor) 60%,#000);background:linear-gradient(115deg,color-mix(in srgb,var(--cor) 34%,#0d0d12),#121217 78%);color:#f6f0e3;text-align:left;overflow:hidden;cursor:pointer}
 .pc-bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
 .pc-vel{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .pcard.com-img .pc-vel{background:linear-gradient(90deg,rgba(8,8,12,calc(var(--esc) + .25)) 0%,rgba(8,8,12,var(--esc)) 55%,rgba(8,8,12,calc(var(--esc) * .55)) 100%)}
@@ -688,7 +688,8 @@ details.grupo.com-img>.bgx{position:absolute;inset:0;z-index:-1;border-radius:in
 .pc-nome{font:700 2.05rem/1.1 var(--serif);overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.65)}
 .pc-lema{font-style:italic;color:rgba(246,240,227,.84);font-size:1rem;overflow-wrap:anywhere;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .pc-dt{position:absolute;right:20px;bottom:12px;color:rgba(246,240,227,.72);font-size:.78rem}
-.pcard .pc-ed{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,14,.55);color:#f6f0e3;border:1px solid rgba(255,255,255,.2)}
+.pcard .pc-ed{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.55);color:#f6f0e3;border:1px solid rgba(255,255,255,.2)}
+.pcard .pc-ed .ic{width:18px;height:18px;margin:0}
 .pcard .pc-ed:hover{background:var(--cor);color:#0d0d12}
 .pcard .pc-ent:hover{border-color:var(--cor);filter:brightness(1.08)}
 .pcard .pc-ent:focus-visible,.pcard .pc-ed:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -698,7 +699,7 @@ details.grupo.com-img>.bgx{position:absolute;inset:0;z-index:-1;border-radius:in
 .pcard.prev .pc-ent:hover{filter:none}
 @media (max-width:640px){
   .perfis{margin-top:3vh}.perfis h2{font-size:2rem}
-  .pcard .pc-ent{min-height:120px;gap:16px;padding:16px 56px 24px}
+  .pcard .pc-ent{min-height:120px;gap:16px;padding:16px 56px 24px 18px}
   .pc-av{width:66px;height:66px;box-shadow:0 0 0 2px var(--cor),0 0 0 6px color-mix(in srgb,var(--cor) 30%,transparent),0 6px 16px rgba(0,0,0,.45)}
   .pc-av .avi.ini{font-size:1.7rem}.pc-nome{font-size:1.5rem}.pc-lema{font-size:.92rem}.pc-dt{right:16px;bottom:9px}
   .pcard .pc-ed{width:44px;height:44px;min-width:44px;top:8px;right:8px}
