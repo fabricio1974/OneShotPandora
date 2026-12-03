@@ -59,3 +59,6 @@ Ao rolar para baixo, as abas do topo se escondem; elas voltam quando você chega
 
 ## Pads
 Os pads são quadrados e maiores, com a lixeira no canto de cima à esquerda e o + no canto de cima à direita. O volume, o silenciar e o parar de cada som ficam na Mesa de som, na lista "Tocando agora" (ambientes do YouTube e loops de efeitos).
+
+## Aba Jogar: música tocando
+A janela "Tocando agora" mostra a imagem da obra (combate ou calma), o título com o artista e etiquetas: a obra/tema, Combate ou Tranquila e a emoção.

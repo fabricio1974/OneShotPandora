@@ -659,6 +659,16 @@ html.bar-min .mini-bar{transform:translateY(105%);visibility:hidden;transition:t
 .pads-lado .camada .cam-ctl{grid-column:1/-1;display:flex;gap:6px;align-items:center}
 .pads-lado .camada .cam-ctl .camvol,.pads-lado .camada .cam-ctl .fxvol{flex:1 1 auto;min-width:0}
 @media (min-width:900px){.pads-lado{max-height:calc(100vh - 90px);overflow:auto}}
+/* janela "tocando agora" da aba Jogar: imagem do tema e etiquetas */
+.j-agora.com-fundo{position:relative;overflow:hidden;min-height:132px;background-image:linear-gradient(90deg,var(--painel) 0%,color-mix(in srgb,var(--painel) 62%,transparent) 50%,color-mix(in srgb,var(--painel) 20%,transparent) 100%),linear-gradient(color-mix(in srgb,var(--painel) 28%,transparent),color-mix(in srgb,var(--painel) 28%,transparent)),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos,50% 50%);background-repeat:no-repeat}
+.j-agora.com-fundo .j-np b,.j-agora.com-fundo .j-np span{text-shadow:0 1px 3px var(--painel2)}
+.j-agora.com-fundo .j-ctl button{background:color-mix(in srgb,var(--painel) 72%,transparent);backdrop-filter:blur(3px)}
+.j-agora.com-fundo .j-ctl button.grande{background:var(--latao);color:var(--sobre)}
+.j-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.j-tag{display:inline-flex;align-items:center;gap:5px;font:600 .76rem var(--sans);padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--painel2) 78%,transparent);border:1px solid var(--linha);color:var(--texto);backdrop-filter:blur(3px)}
+.j-tag .ic{width:.95em;height:.95em}
+.j-tag.c{border-color:#d85a52;color:#ffb3ad}.j-tag.p{border-color:#5ab87a;color:#a5e6bb}
+.j-tag .pt{width:8px;height:8px;border-radius:50%;background:hsl(var(--he) 65% 55%)}
 </style>
 </head>
 <body>
@@ -2019,7 +2029,10 @@ function jogoHtml(){
   fxCarrega();
   const t = atual && TR.get(atual.k), tem = tocando || ambTocando(), algo = !!(t || CAM.length || FXLOOP.size);
   const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
-  const agora = '<section class="card j-agora" aria-label="Tocando agora"><div class="j-np"><b>' + (t ? esc(t.nome) : 'Nada tocando') + '</b><span>' + (t ? esc(ctxNome(atual.ctx)) : 'Toque em Combate, Calma ou numa cena.') + '</span></div>' +
+  const fd = t ? fundoDe(t) : null, fb = fd ? bgSep(balaoDe(fd)) : {cls: '', sty: ''}, nmJ = t ? partesNome(t.nome) : null;
+  const temaId = t ? ((fd && GRP.has('t-' + fd.id) ? 't-' + fd.id : '') || idsCom('t-', t.k || atual.k)[0] || '') : '', temaNome = temaId && GRP.get(temaId) ? GRP.get(temaId).nome : '';
+  const tags = t ? '<div class="j-tags">' + (temaNome ? '<span class="j-tag">' + ic('music') + esc(temaNome) + '</span>' : '') + (t.md ? '<span class="j-tag ' + (t.md === 'c' ? 'c' : 'p') + '">' + ic(MODO[t.md][1]) + MODO[t.md][0] + '</span>' : '') + (t.em ? '<span class="j-tag" style="--he:' + EMO[t.em][1] + '"><i class="pt" aria-hidden="true"></i>' + esc(EMO[t.em][0]) + '</span>' : '') + '</div>' : '';
+  const agora = '<section class="card j-agora' + (fd ? ' com-fundo' : '') + '" aria-label="Tocando agora"' + (fb.sty ? ' style="' + fb.sty.slice(1) + '"' : '') + '><div class="j-np"><b>' + (t ? esc(nmJ.tit) : 'Nada tocando') + '</b><span>' + (t ? esc((nmJ.art ? nmJ.art + ' · ' : '') + ctxNome(atual.ctx)) : 'Toque em Combate, Calma ou numa cena.') + '</span>' + tags + '</div>' +
     '<div class="j-ctl"><button type="button" data-a="ant" aria-label="Anterior">' + ic('skip-back', true) + '</button><button type="button" class="grande" data-a="play" aria-label="' + (tocando ? 'Pausar' : 'Tocar') + '">' + ic(tocando ? 'pause' : 'play', true) + '</button><button type="button" data-a="prox" aria-label="Próxima">' + ic('skip-forward', true) + '</button></div></section>';
   const rap = '<section class="j-rap" aria-label="Música na hora"><button type="button" class="j-grande' + (atual && atual.ctx === 'q-c' ? ' on' : '') + '" data-a="rapC">' + ic('swords') + 'Combate</button><button type="button" class="j-grande' + (atual && atual.ctx === 'q-p' ? ' on' : '') + '" data-a="rapP">' + ic('leaf') + 'Calma</button></section>';
   const cs = est.cenas.slice().sort((a, b) => (b.fv ? 1 : 0) - (a.fv ? 1 : 0)).map(c => {
