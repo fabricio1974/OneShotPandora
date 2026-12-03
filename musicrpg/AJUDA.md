@@ -95,3 +95,17 @@ A aba Ambientes agora tem 148 grupos e cerca de 460 faixas, reunidos em 8 famíl
 ## Mais efeitos sonoros (dezembro)
 
 Entraram cerca de 227 sons CC0 novos nos pads: criaturas e rugidos, portas e chaves, passos (cascalho e lama), explosões e fogos, vidro e pratos, sinos, armadilhas (mola e batida), feitiços de fogo e raio, entre outros. Os créditos de cada pacote (autor, licença e link) estão na lista de fontes dos efeitos. O pacote "Spell sounds" é OGA-BY 3.0 e exige crédito ao autor (Augmentality), que já consta lá.
+
+## Ambientes: mixer à direita e posição no vídeo
+
+- Na aba Ambientes, o mixer agora fica na coluna da direita (no celular, em cima da lista), como nos Pads.
+- Cada ambiente que está tocando tem uma barra de posição (no mixer e na gaveta do player) com o tempo atual e o total. Arraste a barra para ir a qualquer ponto, use os botões de −10 min e +10 min, ou o botão de dados para cair num ponto aleatório do meio do vídeo (bom para pular trechos vazios de vídeos de horas).
+- Se o tempo mostrar "posição indisponível", o YouTube ainda não informou a duração; espere alguns segundos.
+
+## Modo Editor: imagens nas músicas e nos temas
+
+Em Configurações, ligue o **Modo Editor**. Aparece um botão de imagem em cada música e um "Adicionar imagem ao tema" em cada grupo.
+- Escolha o arquivo e arraste nas prévias para enquadrar. A prévia **Recolhida** mostra a faixa fechada e a **Aberta** mostra a faixa aberta (aproximado: muda um pouco com a largura da tela).
+- O zoom só dá para mudar ao escolher o arquivo de novo (a imagem salva já vem recortada). A posição dá para ajustar depois sem o arquivo.
+- As imagens ficam salvas no seu perfil, no banco (até 80 por perfil, cada uma reduzida para caber). Quem entra em outro aparelho com o mesmo perfil vê as mesmas imagens.
+- Como os perfis não têm senha, qualquer pessoa que abrir o seu perfil pode trocar as suas imagens.

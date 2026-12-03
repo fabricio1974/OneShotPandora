@@ -762,6 +762,28 @@ body.fila-arrasta,body.fila-arrasta *{cursor:grabbing!important;user-select:none
 .lay-r{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;color:var(--suave);font-size:.86rem}
 .lay-r input{grid-column:1/-1;width:100%}
 .lay-r output{color:var(--texto);font-variant-numeric:tabular-nums}
+
+.cam-seek{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;margin-top:2px}
+.cam-seek .camseek{grid-column:1/-1;width:100%}
+.cam-seek .cs-t{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+.cam-seek .cs-bt{display:flex;gap:4px}
+.cam-seek .cs-bt .mini{width:34px;height:34px}
+.pads-lado .camada .rt{display:none}
+.pads-lado .camada .cam-seek{grid-column:1/-1}
+
+.faixa.ed{grid-template-columns:1fr auto auto auto}
+.faixa .mini.ed-img.on .ic{fill:none}
+.faixa .mini.ed-img.on{background:color-mix(in srgb,var(--painel) 70%,transparent);color:var(--latao);border-color:var(--latao)}
+.ie-caixa{width:min(560px,100%)}
+.ie-prev{position:relative;overflow:hidden;border-radius:12px;background:var(--painel2);border:1px solid var(--linha);touch-action:none;cursor:grab;isolation:isolate}
+.ie-prev>i{position:absolute;inset:0;z-index:-1;background-repeat:no-repeat;background-size:cover}
+.ie-prev .ie-ov{position:absolute;inset:0;pointer-events:none}
+.ie-prev.fx .ie-ov{background:linear-gradient(90deg,var(--painel) 0%,transparent 55%),color-mix(in srgb,var(--painel) 62%,transparent)}
+.ie-prev.gr .ie-ov{background:linear-gradient(90deg,var(--painel2) 0%,transparent 30%,transparent 70%,var(--painel2) 100%),color-mix(in srgb,var(--painel2) 45%,transparent)}
+.ie-prev b{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.95rem;text-shadow:0 1px 3px var(--painel2);pointer-events:none;max-width:70%}
+.ie-prev.aberta b{top:14px;transform:none}
+.ie-rot{font-size:.82rem;color:var(--suave);margin:2px 0 -4px}
+.ie-vazio{display:grid;place-items:center;color:var(--suave);font-size:.85rem;height:100%}
 </style>
 </head>
 <body>
@@ -1084,7 +1106,7 @@ async function entrar(nome, exibicao){
   est = Object.assign(estadoPadrao(), (offline && Object.keys(loc).length) ? loc : srv);
   const mig = a => [...new Set((Array.isArray(a) ? a : []).map(x => DADOS.legado[x] || x))];
   est.fav = mig(est.fav); est.rem = mig(est.rem);
-  limpaEstado(); cartaoSync(est, perfil.nome);
+  limpaEstado(); cartaoSync(est, perfil.nome); if (!offline) imgsCarrega(perfil.nome); else IMGS = new Map();
   est.abertas = Array.isArray(est.abertas) ? est.abertas : [];
   if (!['cena', 'emocao', 'tema'].includes(est.visao)) est.visao = 'cena';
   est.custom = Array.isArray(est.custom) ? est.custom : [];
@@ -1282,6 +1304,34 @@ function rampa(q, de, para, ms, fim){
 }
 const fxNome = g => { const x = FXG.get(g); return x ? x.nome : g; };
 /* lista única de tudo que está em loop agora: camadas de ambiente (YouTube) e loops locais (offline) */
+/* ---- posição dentro do vídeo (ambientes de horas): barra, saltos e ponto aleatório ---- */
+const fmtT = t => { t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+function camPos(c){ const s = SL[c.i]; if (!s || !s.pronto) return {t: 0, d: 0}; try { const d = s.p.getDuration() || 0; return {t: s.p.getCurrentTime() || 0, d: d > 1 && d < 1e6 ? d : 0}; } catch (e) { return {t: 0, d: 0}; } }
+function camSeekHtml(c, nome){
+  const {t, d} = camPos(c), v = d ? Math.round(t / d * 1000) : 0;
+  return '<div class="cam-seek" data-i="' + c.i + '"><input type="range" class="camseek" data-i="' + c.i + '" min="0" max="1000" value="' + v + '" style="--p:' + v / 10 + '%"' + (d ? '' : ' disabled') + ' aria-label="Posição no vídeo: ' + esc(nome) + '"><span class="cs-t">' + (d ? fmtT(t) + ' / ' + fmtT(d) : 'posição indisponível') + '</span>' +
+    '<span class="cs-bt"><button type="button" class="mini" data-a="camPula" data-d="-600" data-i="' + c.i + '" title="Voltar 10 minutos" aria-label="Voltar 10 minutos: ' + esc(nome) + '">' + ic('rewind', true) + '</button>' +
+    '<button type="button" class="mini" data-a="camPula" data-d="600" data-i="' + c.i + '" title="Avançar 10 minutos" aria-label="Avançar 10 minutos: ' + esc(nome) + '">' + ic('fast-forward', true) + '</button>' +
+    '<button type="button" class="mini" data-a="camSorteia" data-i="' + c.i + '" title="Pular para um ponto aleatório do meio" aria-label="Pular para um ponto aleatório: ' + esc(nome) + '">' + ic('shuffle') + '</button></span></div>';
+}
+function camVaiPara(c, seg){
+  const s = SL[c.i], {d} = camPos(c); if (!s || !s.pronto || !d) { toast('Ainda não dá para saber a duração desse vídeo.'); return; }
+  const alvo = Math.max(0, Math.min(d - 5, seg)); try { s.p.seekTo(alvo, true); if (!c.tocando) s.p.playVideo(); } catch (e) {}
+  camSeekTick(true);
+}
+let camArr = -1;   // camada cuja barra está sendo arrastada
+function camSeekTick(){
+  if (!CAM.length) return;
+  CAM.forEach(c => {
+    const {t, d} = camPos(c); if (!d) return;
+    document.querySelectorAll('.cam-seek[data-i="' + c.i + '"]').forEach(el => {
+      const r = el.querySelector('.camseek'), l = el.querySelector('.cs-t'); if (!r) return;
+      if (r.disabled) r.disabled = false;
+      if (camArr !== c.i) { const v = Math.round(t / d * 1000); r.value = v; r.style.setProperty('--p', v / 10 + '%'); if (l) l.textContent = fmtT(t) + ' / ' + fmtT(d); }
+    });
+  });
+}
+setInterval(() => { if (document.visibilityState === 'visible') camSeekTick(); }, 1000);
 function camadasAtivasHtml(){
   const L = [];
   CAM.forEach(c => {
@@ -1289,7 +1339,7 @@ function camadasAtivasHtml(){
     L.push('<li class="camada" data-i="' + c.i + '"><div class="cam-ic">' + ic(iconeSom(nome)) + '</div><div class="cam-nome"><b>' + esc(nome) + '</b><span>Ambiente em loop · ' + st + '</span></div><div class="cam-ctl">' +
       '<button type="button" class="mini' + (c.mudo ? ' on' : '') + '" data-a="camMudo" data-i="' + c.i + '" aria-pressed="' + c.mudo + '" aria-label="Silenciar: ' + esc(nome) + '" title="Silenciar">' + ic(c.mudo ? 'volume-x' : 'volume-2') + '</button>' +
       '<input type="range" class="camvol" data-i="' + c.i + '" min="0" max="100" value="' + c.vol + '" style="--p:' + c.vol + '%" aria-label="Volume: ' + esc(nome) + '">' +
-      '<button type="button" class="mini" data-a="camTira" data-i="' + c.i + '" aria-label="Parar: ' + esc(nome) + '" title="Parar este ambiente">' + ic('x') + '</button></div></li>');
+      '<button type="button" class="mini" data-a="camTira" data-i="' + c.i + '" aria-label="Parar: ' + esc(nome) + '" title="Parar este ambiente">' + ic('x') + '</button></div>' + camSeekHtml(c, nome) + '</li>');
   });
   FXLOOP.forEach((a, g) => {
     const v = +a.dataset.v || 100, nome = fxNome(g);
@@ -1579,9 +1629,10 @@ function faixaHtml(ctx, k, simples){
     menu = '<div class="menu">' + (ehPasta(ctx) && ctx !== 'busca' ? '<button type="button" data-a="sobe"' + (ix <= 0 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-up') + 'Subir</button><button type="button" data-a="desce"' + (ix < 0 || ix >= lv.length - 1 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-down') + 'Descer</button><button type="button" class="perigo" data-a="tirarPasta">' + ic('trash-2') + 'Tirar desta pasta</button>' : '<button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button>') + '<button type="button" data-a="edita">' + ic('pencil') + 'Editar emoção e tema</button><button type="button" class="perigo" data-a="lixo">' + ic('trash-2') + 'Excluir do catálogo</button><button type="button" data-a="fechar">Fechar</button></div>'; }
   if (mPst) menu = '<div class="menu"><button type="button" data-a="inpasta" data-p="fav" class="' + (est.fav.includes(k) ? 'on' : '') + '" aria-pressed="' + est.fav.includes(k) + '">' + ic(est.fav.includes(k) ? 'check' : 'plus') + 'Favoritas</button>' + est.pastas.map(p => '<button type="button" data-a="inpasta" data-p="' + esc(p.id) + '" class="' + (p.keys.includes(k) ? 'on' : '') + '" aria-pressed="' + p.keys.includes(k) + '">' + esc(p.nome) + '</button>').join('') + '<button type="button" data-a="fechar">Fechar</button></div>';
   const nm = partesNome(t.nome), bg = balaoFaixa(t);
-  return '<li class="faixa' + (on ? ' atual' : '') + (bg ? '' : '"') + (bg || '') + ' data-ctx="' + esc(ctx) + '" data-k="' + esc(k) + '">' +
+  return '<li class="faixa' + (on ? ' atual' : '') + (CFG.editor ? ' ed' : '') + (bg ? '' : '"') + (bg || '') + ' data-ctx="' + esc(ctx) + '" data-k="' + esc(k) + '">' +
     '<button type="button" class="tocar" data-a="tocar">' + icone + '<span class="t"><b>' + esc(nm.tit) + (t.aviso ? ' <span class="av" title="Não conferida de ouvido" aria-label="Não conferida de ouvido">⚠</span>' : '') + '</b>' + (nm.art ? '<span>' + esc(nm.art) + '</span>' : '') + '</span>' + bdHtml(t) + '</button>' +
     '<button type="button" class="mini' + (guardada ? ' on' : '') + '" data-a="pst" aria-expanded="' + mPst + '" aria-label="Adicionar a uma pasta: ' + esc(t.nome) + '" title="Adicionar a uma pasta ou aos favoritos">' + ic('plus') + '</button>' +
+    (CFG.editor ? '<button type="button" class="mini ed-img' + (IMGS.has('m:' + k) ? ' on' : '') + '" data-a="imgEd" data-t="m" data-id="' + esc(k) + '" aria-label="Imagem da música: ' + esc(t.nome) + '" title="Imagem desta música">' + ic('image') + '</button>' : '') +
     '<button type="button" class="mini" data-a="eng" aria-expanded="' + mEng + '" aria-label="Opções de ' + esc(t.nome) + '" title="Opções desta música">' + ic('settings-2') + '</button>' + menu + '</li>';
 }
 const icoUm = on => on ? ic('music', false, 'i-eq') : ic('play', true, 'i-play');
@@ -1590,7 +1641,7 @@ const rotLista = (ctx, on) => ctx === 'busca' ? (on ? 'Tocar outra dos resultado
 /* Listas grandes: o corpo de categorias e grupos fechados só é montado quando a pessoa abre (data-lazy). Isso mantém cada redesenho abaixo de ~100 ms mesmo com 300 músicas. */
 function grupoCorpo(g){
   const l = lista(g.id), tira = g.keys.filter(k => viva(k) && est.rem.includes(k)), tocandoG = atual && atual.ctx === g.id;
-  return '<div class="centro"><button type="button" class="play-grande" data-a="lista" data-ctx="' + g.id + '"' + (l.length ? '' : ' disabled') + '>' + ic('play', true) + rotLista(g.id, tocandoG) + '</button></div>' +
+  return (CFG.editor ? '<div class="pasta-ed"><button type="button" data-a="imgEd" data-t="g" data-id="' + esc(g.id) + '">' + ic('image') + (IMGS.has('g:' + g.id) ? 'Trocar imagem do tema' : 'Adicionar imagem ao tema') + '</button></div>' : '') + '<div class="centro"><button type="button" class="play-grande" data-a="lista" data-ctx="' + g.id + '"' + (l.length ? '' : ' disabled') + '>' + ic('play', true) + rotLista(g.id, tocandoG) + '</button></div>' +
     (l.length ? '<ul class="faixas">' + l.map(k => faixaHtml(g.id, k)).join('') + '</ul>' : '<div class="vazio" style="padding:14px">Nenhuma música visível aqui' + '' + (est.modoG || est.emoF.length ? ' (filtros de combate/emoção ligados)' : '') + '.</div>') +
     (tira.length ? '<details class="tiradas"><summary>Tiradas (' + tira.length + ')</summary>' + tira.map(k => '<div class="lin"><span>' + esc(TR.get(k).nome) + '</span><button type="button" data-a="volta" data-k="' + k + '">' + ic('rotate-ccw') + 'Restaurar</button></div>').join('') + '</details>' : '');
 }
@@ -1807,7 +1858,7 @@ function mixerInner(){
       '<button type="button" class="mini' + (c.mudo ? ' on' : '') + '" data-a="camMudo" data-i="' + c.i + '" aria-pressed="' + c.mudo + '" aria-label="Silenciar camada: ' + esc(nome) + '" title="Silenciar">' + ic(c.mudo ? 'volume-x' : 'volume-2') + '</button>' +
       '<input type="range" class="camvol" data-i="' + c.i + '" min="0" max="100" value="' + c.vol + '" style="--p:' + c.vol + '%" aria-label="Volume da camada: ' + esc(nome) + '">' +
       '<button type="button" class="' + (alvo ? 'on' : '') + '" data-a="camTroca" data-i="' + c.i + '" aria-pressed="' + alvo + '" aria-label="Trocar o ambiente da camada: ' + esc(nome) + '">' + ic('rotate-ccw') + '<span class="rt">' + (alvo ? 'Cancelar' : 'Trocar') + '</span>' + '</button>' +
-      '<button type="button" class="mini" data-a="camTira" data-i="' + c.i + '" aria-label="Tirar camada: ' + esc(nome) + '" title="Tirar do mixer">' + ic('x') + '</button></div></li>';
+      '<button type="button" class="mini" data-a="camTira" data-i="' + c.i + '" aria-label="Tirar camada: ' + esc(nome) + '" title="Tirar do mixer">' + ic('x') + '</button></div>' + camSeekHtml(c, nome) + '</li>';
   }).join('');
   return '<h3>Mixer de ambientes <span class="chip">' + n + ' de ' + MAXC + '</span></h3><div class="mix-topo">' + modo + '</div>' +
     (n ? '<ul class="camadas">' + linhas + '</ul><div class="camada geral"><div class="cam-ic">' + ic('leaf') + '</div><div class="cam-nome"><b>Volume geral</b><span>todas as camadas juntas</span></div><div class="cam-ctl"><span class="sp" aria-hidden="true"></span><input type="range" id="ambvol" min="0" max="100" value="' + est.ambVol + '" style="--p:' + est.ambVol + '%" aria-label="Volume geral dos ambientes"><span class="sp fim" aria-hidden="true"></span></div></div><div class="acoes"><button type="button" data-a="ambParar">' + ic('square', true) + 'Parar todas as camadas</button></div>' :
@@ -1922,9 +1973,9 @@ function padsHtml(){
 }
 function cenHtml(){
   if (!AMB) return AMBERRO ? '<div class="erro-box" role="alert"><b>Não consegui carregar os ambientes.</b><span>Verifique a conexão. Suas músicas e cenas continuam funcionando.</span><button type="button" data-a="ambRetry">Tentar de novo</button></div>' : '<div class="esq" role="status" aria-label="Carregando ambientes"><i></i><i></i><i></i></div>';
-  return '<div class="card" id="mixer">' + mixerInner() + '</div>' +
-    '<div class="barra" style="margin-top:14px"><input type="search" id="ambBusca" placeholder="Buscar ambiente (chuva, fogo…)" aria-label="Buscar ambientes e efeitos" value="' + esc(ambBuscaTxt) + '"><button type="button" class="tg" data-a="ambSoFav" aria-pressed="' + ambSoFav + '">' + ic('plus') + 'Só favoritos</button></div>' +
-    '<div id="ambRes">' + ambListaHtml() + '</div>';
+  return '<div class="pads-wrap"><div>' +
+    '<div class="barra"><input type="search" id="ambBusca" placeholder="Buscar ambiente (chuva, fogo…)" aria-label="Buscar ambientes e efeitos" value="' + esc(ambBuscaTxt) + '"><button type="button" class="tg" data-a="ambSoFav" aria-pressed="' + ambSoFav + '">' + ic('plus') + 'Só favoritos</button></div>' +
+    '<div id="ambRes">' + ambListaHtml() + '</div></div><aside class="card pads-lado" id="mixer">' + mixerInner() + '</aside></div>';
 }
 function seletorFoco(ae){
   const q = v => '"' + String(v).replace(/(["\\])/g, '\\$1') + '"';
@@ -2356,6 +2407,7 @@ document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.id === 'vol' || t.id === 'cvol') { setVol(+t.value); t.style.setProperty('--p', t.value + '%'); }
   else if (t.id === 'ambvol' || t.id === 'cambvol') { est.ambVol = +t.value; t.style.setProperty('--p', t.value + '%'); CAM.forEach(aplicaVolCam); salva(); const o = $(t.id === 'ambvol' ? 'cambvol' : 'ambvol'); if (o) { o.value = est.ambVol; o.style.setProperty('--p', est.ambVol + '%'); } }
+  else if (t.classList && t.classList.contains('camseek')) { const c = camDe(+t.dataset.i), {d} = c ? camPos(c) : {d: 0}; camArr = c ? c.i : -1; t.style.setProperty('--p', t.value / 10 + '%'); const l = t.parentNode.querySelector('.cs-t'); if (l && d) l.textContent = fmtT(d * t.value / 1000) + ' / ' + fmtT(d); }
   else if (t.classList && t.classList.contains('camvol')) { const c = camDe(+t.dataset.i); if (c) { c.vol = +t.value; t.style.setProperty('--p', t.value + '%'); aplicaVolCam(c); } }
   else if (t.id === 'cfgVolSom') { CFG.volSom = +t.value; t.style.setProperty('--p', t.value + '%'); cfgSalva(); clearTimeout(cfgVolT); cfgVolT = setTimeout(() => { if (CFG.som) somUi('clique', true); }, 120); }
   else if (t.dataset && t.dataset.fa) { const key = t.dataset.key, a = ajDe(key), v = +t.value; a[t.dataset.fa] = v; CFG.fundoAj[key] = a; t.style.setProperty('--p', ((v - t.min) / (t.max - t.min) * 100) + '%'); cfgSalva();
@@ -2367,6 +2419,7 @@ document.addEventListener('input', ev => {
   else if (t.id === 'busca') { busca = t.value; buscaTudo = false; clearTimeout(tBusca); tBusca = setTimeout(() => { const r = $('res'); if (r && aba === 'mus') r.innerHTML = resultadoMus(); }, 90); }
 });
 document.addEventListener('change', async ev => {
+  if (ev.target.classList && ev.target.classList.contains('camseek')) { const c = camDe(+ev.target.dataset.i); camArr = -1; if (c) { const {d} = camPos(c); if (d) camVaiPara(c, d * ev.target.value / 1000); } return; }
   if (ev.target.id === 'bkFile') {
     const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f || !est) return;
     try { if (f.size > 600000) throw new Error('arquivo grande demais'); const r = backupImporta(await f.text()); toast(r.cenas || r.pastas || r.faixas || r.custom || r.mixers ? 'Importado: ' + r.cenas + ' cena(s), ' + r.pastas + ' pasta(s), ' + r.faixas + ' faixa(s) em pastas, ' + r.custom + ' música(s) por link' + (r.mixers ? ', ' + r.mixers + ' preset(s) de mixer' : '') + (r.ign ? ' (' + r.ign + ' item(ns) ignorado(s))' : '') + '.' : 'Nada novo para importar' + (r.ign ? ' (' + r.ign + ' item(ns) ignorado(s))' : '') + '.'); }
@@ -2488,6 +2541,9 @@ function clique(ev){
   else if (a === 'ambFav') { const i = est.ambFav.indexOf(k); if (i < 0) { if (est.ambFav.length >= 100) { toast('Limite de 100 ambientes favoritos.'); return; } est.ambFav.push(k); } else est.ambFav.splice(i, 1); salva(); desenha(); }
   else if (a === 'ambSoFav') { ambSoFav = !ambSoFav; desenha(); }
   else if (a === 'ambModo') { est.ambModo = b.dataset.m === 'um' ? 'um' : 'add'; salva(); desenha(); }
+  else if (a === 'imgEd') { imgEditor(b.dataset.t, b.dataset.id, b); }
+  else if (a === 'camPula') { const c = camDe(+b.dataset.i); if (c) camVaiPara(c, camPos(c).t + (+b.dataset.d)); }
+  else if (a === 'camSorteia') { const c = camDe(+b.dataset.i); if (c) { const {d} = camPos(c); if (d) camVaiPara(c, d * (0.05 + Math.random() * 0.9)); else toast('Ainda não dá para saber a duração desse vídeo.'); } }
   else if (a === 'camMudo') { const c = camDe(+b.dataset.i); if (c) { c.mudo = !c.mudo; aplicaVolCam(c); desenha(); } }
   else if (a === 'camTira') { const c = camDe(+b.dataset.i); if (c) camTira(c, true); }
   else if (a === 'camTroca') { const i = +b.dataset.i; camAlvo = camAlvo === i ? -1 : i; desenha(); }
@@ -2530,7 +2586,7 @@ document.addEventListener('click', ev => { if (ev.target.id === 'modal') { modal
 /* ---------- configurações: temas, sons da interface (sintetizados, sem arquivos) e resposta ao clique ---------- */
 const TEMAS = [['floresta', 'Floresta', 'Verde escuro e latão'], ['pergaminho', 'Pergaminho', 'Claro, tom de papel'], ['aurora', 'Aurora', 'Claro, verde suave'], ['masmorra', 'Masmorra', 'Pedra e vermelho'], ['arcana', 'Arcana', 'Roxo e violeta'], ['gelo', 'Gelo', 'Azul nórdico'], ['brasa', 'Brasa', 'Forja e laranja'], ['contraste', 'Alto contraste', 'Preto e amarelo'], ['dracula', 'Dracula', 'Roxo e rosa, clássico'], ['nord', 'Nord', 'Azul gelo e cinza'], ['solarizado', 'Solarized escuro', 'Petróleo e amarelo'], ['solarizadoclaro', 'Solarized claro', 'Creme e azul'], ['gruvbox', 'Gruvbox escuro', 'Retrô, marrom e âmbar'], ['gruvboxclaro', 'Gruvbox claro', 'Retrô, papel e laranja'], ['mocha', 'Catppuccin Mocha', 'Pastel escuro, malva'], ['latte', 'Catppuccin Latte', 'Pastel claro, malva'], ['tokyo', 'Tokyo Night', 'Noite urbana, azul'], ['rosepine', 'Rosé Pine', 'Ameixa, rosa e ouro'], ['monokai', 'Monokai', 'Editor clássico, neon'], ['onedark', 'One Dark', 'Editor Atom, azul'], ['everforest', 'Everforest', 'Floresta suave, verde']];
 const ESTILOS_SOM = {suave: ['Suave', 'sine', 520], madeira: ['Madeira', 'triangle', 260], cristal: ['Cristal', 'sine', 1040], retro: ['Retrô', 'square', 440]};
-const CFG0 = {tema: 'floresta', som: true, volSom: 40, estilo: 'suave', ondas: true, larg: '', dens: '', filtroRec: false, fundos: true, fundoInt: 'media', fundoAj: {}};
+const CFG0 = {tema: 'floresta', som: true, volSom: 40, estilo: 'suave', ondas: true, larg: '', dens: '', filtroRec: false, fundos: true, fundoInt: 'media', fundoAj: {}, editor: false};
 let CFG = Object.assign({}, CFG0); let filtrosAb = false;
 try { Object.assign(CFG, JSON.parse(localStorage.getItem('musicrpg-cfg') || '{}')); } catch (e) {}
 if (!CFG.fundoAj || typeof CFG.fundoAj !== 'object' || Array.isArray(CFG.fundoAj)) CFG.fundoAj = {};
@@ -2575,8 +2631,20 @@ function balaoDe(d){
   if (!d) return ''; const o = MEUS.get(d.key), a = ajDe(d.key, d.f), url = o ? o.url : fundoUrl(d.f, 640);
   return ' bg" style="' + esc('--bgimg:url("' + url + '");--bgpos:' + a.x + '% ' + a.y + '%') + '"';
 }
-function balaoFaixa(t){ return balaoDe(fundoDe(t)); }
+/* imagens que a pessoa colocou (modo Editor): ficam no banco, por perfil. chave "m:<vídeo>" = música, "g:<grupo>" = tema */
+let IMGS = new Map();
+const imgBalao = ch => { const o = IMGS.get(ch); return o && CFG.fundos !== false ? ' bg" style="' + esc('--bgimg:url("' + o.d + '");--bgpos:' + o.x + '% ' + o.y + '%') + '"' : ''; };
+function imgsCarrega(nome){
+  IMGS = new Map();
+  rpc('rpg_img_listar', {p_nome: nome}, 15000).then(l => {
+    if (!perfil || perfil.nome !== nome || !Array.isArray(l)) return;
+    l.forEach(r => { if (r && typeof r.chave === 'string' && /^[mg]:/.test(r.chave) && typeof r.dados === 'string' && r.dados.startsWith('data:image/jpeg;base64,')) IMGS.set(r.chave, {d: r.dados, x: Math.max(0, Math.min(100, +r.x || 50)), y: Math.max(0, Math.min(100, +r.y || 50))}); });
+    if (IMGS.size) fundoRefresh();
+  }).catch(() => {});
+}
+function balaoFaixa(t){ return imgBalao('m:' + t.k) || balaoDe(fundoDe(t)); }
 function balaoGrupo(id){
+  const meu = imgBalao('g:' + id); if (meu) return meu;
   if (!FUNDOS || CFG.fundos === false || !id.startsWith('t-') || !FUNDOS.fundos[id.slice(2)]) return '';
   const k = id.slice(2), Lg = fundoLista(k, 'g'); return Lg.length ? balaoDe({key: k + ':g', f: Lg[gIdx(k, Lg.length)]}) : balaoDe({key: k + ':p', f: fundoF(k, 'p', k)});
 }
@@ -2762,6 +2830,67 @@ $('modal').addEventListener('input', e => {
   cdPinta();
 });
 const thumbPasta = id => est.imgs && est.imgs[id] ? '<img class="thumb" alt="" src="' + est.imgs[id] + '">' : '';
+/* ---------- modo Editor: imagem de música ou de tema, com enquadramento (recolhida x aberta) ---------- */
+function imgEditor(tipo, id, origem){
+  const chave = tipo + ':' + id, ant = IMGS.get(chave), t = tipo === 'm' ? TR.get(id) : null;
+  const nome = tipo === 'm' ? (t ? partesNome(t.nome).tit : 'música') : ((GRP.get(id) || {}).nome || 'tema');
+  const R = tipo === 'm' ? {rec: 6.5, abe: 2.6, cls: 'fx'} : {rec: 7, abe: 1.3, cls: 'gr'};
+  const ov = document.createElement('div'); ov.className = 'recorte'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Imagem: ' + nome);
+  const prev = (rot, ar, extra) => '<p class="ie-rot">' + rot + '</p><div class="ie-prev ' + R.cls + ' ' + extra + '" style="aspect-ratio:' + ar + '" data-ie="1" tabindex="0" aria-label="Prévia ' + rot.toLowerCase() + '. Arraste para mover a imagem"><i></i><span class="ie-ov"></span><b>' + esc(nome) + '</b></div>';
+  ov.innerHTML = '<div class="rc-caixa ie-caixa"><h3>' + (tipo === 'm' ? 'Imagem da música' : 'Imagem do tema') + '</h3><p class="sub">' + esc(nome) + '. Escolha a imagem e arraste nas prévias para enquadrar; elas mostram como a faixa aparece recolhida e aberta (aproximado, muda um pouco com a largura da tela).</p>' +
+    '<label class="rc-arq"><input type="file" accept="image/*" id="ieArq">' + ic('image') + '<span>' + (ant ? 'Trocar imagem' : 'Escolher imagem') + '</span></label>' +
+    prev('Recolhida', R.rec, 'recolhida') + prev('Aberta', R.abe, 'aberta') +
+    '<div class="fa-l"><span>Horizontal</span><input type="range" id="ieX" min="0" max="100" value="' + (ant ? ant.x : 50) + '" aria-label="Posição horizontal"></div>' +
+    '<div class="fa-l"><span>Vertical</span><input type="range" id="ieY" min="0" max="100" value="' + (ant ? ant.y : 50) + '" aria-label="Posição vertical"></div>' +
+    '<div class="fa-l"><span>Zoom</span><input type="range" id="ieZ" min="100" max="300" value="100" disabled aria-label="Zoom"></div>' +
+    '<p class="sub" id="ieDica">' + (ant ? 'Para mudar o zoom, escolha o arquivo de novo. A posição você ajusta sem o arquivo.' : '') + '</p>' +
+    '<div class="rc-ac"><button type="button" id="ieOk"' + (ant ? '' : ' disabled') + '>' + ic('check') + 'Salvar</button><button type="button" id="ieCan">Cancelar</button>' + (ant ? '<button type="button" class="perigo" id="ieRem">' + ic('trash') + 'Remover imagem</button>' : '') + '</div><div class="estado" id="ieMsg" role="status"></div></div>';
+  document.body.appendChild(ov); document.body.classList.add('modal-aberto');
+  const X = ov.querySelector('#ieX'), Y = ov.querySelector('#ieY'), Z = ov.querySelector('#ieZ'), ok = ov.querySelector('#ieOk'), msg = ov.querySelector('#ieMsg');
+  let bmp = null, url = ant ? ant.d : '';
+  const fecha = () => { ov.remove(); document.body.classList.remove('modal-aberto'); document.removeEventListener('keydown', tecla, true); if (origem && origem.isConnected) origem.focus({preventScroll: true}); };
+  const tecla = e => { if (e.key === 'Escape') { e.stopPropagation(); fecha(); } };
+  document.addEventListener('keydown', tecla, true);
+  const pinta = () => {
+    const x = +X.value, y = +Y.value, z = +Z.value / 100;
+    ov.querySelectorAll('.ie-prev').forEach(p => { const i = p.querySelector('i'); if (url) { i.style.backgroundImage = 'url("' + url + '")'; i.style.backgroundPosition = x + '% ' + y + '%'; i.style.transformOrigin = x + '% ' + y + '%'; i.style.transform = 'scale(' + z + ')'; } });
+  };
+  [X, Y, Z].forEach(r => r.addEventListener('input', pinta));
+  let arr = null;
+  ov.querySelectorAll('.ie-prev').forEach(p => {
+    p.addEventListener('pointerdown', e => { if (!url) return; arr = {px: e.clientX, py: e.clientY, x: +X.value, y: +Y.value, w: p.clientWidth, h: p.clientHeight}; p.setPointerCapture(e.pointerId); p.style.cursor = 'grabbing'; e.preventDefault(); });
+    p.addEventListener('pointermove', e => { if (!arr) return; X.value = Math.max(0, Math.min(100, arr.x - (e.clientX - arr.px) / arr.w * 100)); Y.value = Math.max(0, Math.min(100, arr.y - (e.clientY - arr.py) / arr.h * 100)); pinta(); });
+    const solta = () => { arr = null; p.style.cursor = ''; }; p.addEventListener('pointerup', solta); p.addEventListener('pointercancel', solta);
+    p.addEventListener('keydown', e => { const d = {ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5]}[e.key]; if (d) { e.preventDefault(); X.value = Math.max(0, Math.min(100, +X.value + d[0])); Y.value = Math.max(0, Math.min(100, +Y.value + d[1])); pinta(); } });
+  });
+  ov.querySelector('#ieArq').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (!/^image\//.test(f.type)) { msg.textContent = 'Escolha um arquivo de imagem (JPG, PNG ou WebP).'; return; }
+    if (f.size > 25e6) { msg.textContent = 'Imagem grande demais (máximo 25 MB).'; return; }
+    msg.textContent = 'Lendo a imagem…';
+    try { bmp = await createImageBitmap(f); } catch (er) { msg.textContent = 'Não consegui abrir esse arquivo.'; return; }
+    const c = document.createElement('canvas'), k = Math.min(1, 1000 / bmp.width); c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k)); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    url = c.toDataURL('image/jpeg', .9); X.value = 50; Y.value = 50; Z.value = 100; Z.disabled = false; ok.disabled = false; msg.textContent = ''; ov.querySelector('#ieDica').textContent = ''; pinta();
+  });
+  ok.onclick = async () => {
+    if (!url) return; let dados = ant ? ant.d : '', x = +X.value, y = +Y.value;
+    if (bmp) {   // recorta a área do zoom (mesma geometria da prévia) e reduz para caber no banco
+      const z = +Z.value / 100, fw = bmp.width / z, fh = bmp.height / z, sx = (bmp.width - fw) * x / 100, sy = (bmp.height - fh) * y / 100;
+      let w = Math.min(960, Math.round(fw)), q = .82, out = '';
+      for (let i = 0; i < 8; i++) { const o = document.createElement('canvas'); o.width = w; o.height = Math.max(1, Math.round(w * fh / fw)); const cx = o.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(bmp, sx, sy, fw, fh, 0, 0, o.width, o.height); out = o.toDataURL('image/jpeg', q); if (out.length <= 80000) break; if (q > .5) q -= .1; else w = Math.round(w * .8); }
+      if (out.length > 88000) { msg.textContent = 'Não consegui reduzir essa imagem o bastante. Tente outra.'; return; }
+      dados = out;
+    }
+    ok.disabled = true; msg.textContent = 'Salvando…';
+    IMGS.set(chave, {d: dados, x, y});
+    let falhou = false; try { await rpc('rpg_img_salvar', {p_nome: perfil.nome, p_chave: chave, p_dados: dados, p_x: Math.round(x), p_y: Math.round(y)}, 20000); } catch (er) { falhou = true; }
+    fecha(); redesenha(); toast(falhou ? 'A imagem aparece agora, mas não foi salva no perfil (sem conexão ou limite de 80). Tente de novo.' : 'Imagem salva no seu perfil.');
+  };
+  ov.querySelector('#ieCan').onclick = fecha;
+  const rem = ov.querySelector('#ieRem'); if (rem) rem.onclick = () => { IMGS.delete(chave); rpc('rpg_img_apagar', {p_nome: perfil.nome, p_chave: chave}, 15000).catch(() => {}); fecha(); redesenha(); toast('Imagem removida.'); };
+  ov.addEventListener('pointerdown', e => { if (e.target === ov) fecha(); });
+  pinta(); setTimeout(() => ov.querySelector('#ieArq').focus(), 30);
+}
 function recortaImg(titulo, forma, temAtual, aoSalvar, aoRemover, origem){
   const FAIXA = forma === 'faixa', SW = FAIXA ? 360 : 280, SH = FAIXA ? 90 : 280, SAIDA = FAIXA ? 880 : 192, SAIDAH = FAIXA ? 220 : 192, LIM = FAIXA ? 72000 : 60000, OKF = FAIXA ? FUNDO_OK : IMG_OK, ov = document.createElement('div');
   ov.className = 'recorte'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', titulo);
@@ -2866,6 +2995,7 @@ function cfgHtml(){
   const seg = (c, rot, ops) => '<div class="seg" role="group" aria-label="' + rot + '">' + ops.map(o => '<button type="button" data-a="cfgOpc" data-c="' + c + '" data-v="' + o[0] + '" aria-pressed="' + (CFG[c] === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
   return '<div class="cfg">' +
     '<section class="card larga"><h3>Cartão de perfil</h3><p class="sub">Cor, imagem de fundo, lema e foto do seu cartão na tela inicial.</p><div class="rc-ac"><button type="button" data-a="cartaoEd">' + ic('pencil') + 'Personalizar cartão</button></div></section>' +
+    '<section class="card larga"><h3>Modo Editor</h3>' + tog('editor', 'Modo Editor', 'Mostra um botão de imagem em cada música e em cada tema da lista, para você colocar as suas imagens e enquadrar a faixa. As imagens ficam salvas no seu perfil (até 80).') + '</section>' +
     layCfgHtml() +
     '<section class="card larga"><h3>Aparência</h3><h4 class="gt">Temas do Music RPG</h4><div class="temas">' +
       TEMAS.slice(0, 8).map(t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>').join('') + '</div><h4 class="gt">Paletas conhecidas</h4><p class="sub">Esquemas de cores populares entre quem programa e escreve, adaptados ao site.</p><div class="temas">' +
