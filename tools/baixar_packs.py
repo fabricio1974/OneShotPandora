@@ -3,7 +3,7 @@
 
 Só usa a biblioteca padrão do Python. Rode no seu PC (o ambiente do Claude não alcança esses sites):
 
-    python baixar_packs.py                 # baixa tudo da lista abaixo para ./packs/
+    python baixar_packs.py                 # baixa tudo da lista abaixo para ./packs/ (e gera packs/sfx_packs.zip)
     python baixar_packs.py --so spell      # só os pacotes cujo nome contém "spell"
     python baixar_packs.py --saida D:\\packs
 
@@ -16,15 +16,21 @@ O que ele faz para cada página:
 import argparse, html, json, os, re, sys, time, urllib.parse, urllib.request, zipfile
 
 PACOTES = [
-    # slug, página, aceita OGA-BY, observação
-    ('spell-sounds',       'https://opengameart.org/content/spell-sounds',            True,  'Magia (várias) - Augmentality'),
-    ('80-cc0-rpg-sfx',     'https://opengameart.org/content/80-cc0-rpg-sfx',          False, 'Magia (várias) - rubberduck'),
-    ('25-cc0-bang-firework', 'https://opengameart.org/content/25-cc0-bang-firework-sfx', False, 'Explosões'),
-    ('80-cc0-creature-sfx', 'https://opengameart.org/content/80-cc0-creature-sfx',    False, 'Rugidos e criaturas - rubberduck'),
-    ('100-cc0-sfx',        'https://opengameart.org/content/100-cc0-sfx',             False, 'Vidro, pratos, sinos, mola/batida - rubberduck'),
-    ('kenney_rpg-audio',   'https://kenney.nl/assets/rpg-audio',                      False, 'Foley RPG - Kenney'),
-    ('kenney_impact-sounds', 'https://kenney.nl/assets/impact-sounds',                False, 'Impactos - Kenney'),
+    # slug, página, aceita OGA-BY, observação, aceita licença em branco se o texto da página disser CC0 (fica marcado "conferir")
+    ('spell-sounds',       'https://opengameart.org/content/spell-sounds',            True,  'Magia (várias) - Augmentality', False),
+    ('80-cc0-rpg-sfx',     'https://opengameart.org/content/80-cc0-rpg-sfx',          False, 'Magia (várias) - rubberduck', False),
+    ('25-cc0-bang-firework', 'https://opengameart.org/content/25-cc0-bang-firework-sfx', False, 'Explosões', True),
+    ('80-cc0-creature-sfx', 'https://opengameart.org/content/80-cc0-creature-sfx',    False, 'Rugidos e criaturas - rubberduck', False),
+    ('100-cc0-sfx',        'https://opengameart.org/content/100-cc0-sfx',             False, 'Vidro, pratos, sinos, mola/batida, portas - rubberduck', False),
+    ('door-open-door-close-set', 'https://opengameart.org/content/door-open-door-close-set', False, 'Portas - qubodup', False),
+    ('door-lock-sounds',   'https://opengameart.org/content/door-lock-sounds',        False, 'Chave na fechadura - Cough-E', False),
+    ('medieval-weapon-impacts', 'https://opengameart.org/content/medieval-sound-effects-weapon-impacts', False, 'Impactos de armas medievais - StillNorthMedia', True),
+    ('steps-wood-stone-leaves-gravel-mud', 'https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud', False, 'Passos - página costuma bloquear robôs (baixe à mão se falhar)', True),
+    ('kenney_rpg-audio',   'https://kenney.nl/assets/rpg-audio',                      False, 'Foley RPG - Kenney', False),
+    ('kenney_impact-sounds', 'https://kenney.nl/assets/impact-sounds',                False, 'Impactos - Kenney', False),
 ]
+# pacotes que já estão no site (nome da pasta/zip que o processa_efeitos.py usa): não baixa de novo
+JA_NO_SITE = {'kenney_rpg-audio', 'kenney_impact-sounds'}
 AUDIO = re.compile(r'\.(ogg|wav|mp3|flac)$', re.I)
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) MusicRPG-baixador/1.0 (uso pessoal; confere licenca)'}
 
@@ -81,12 +87,16 @@ def extrai(zbytes, destino):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--saida', default='packs'); ap.add_argument('--so', default=''); ap.add_argument('--forcar', default='', help='slug de um pacote cuja licença você mesmo conferiu na página (baixa mesmo assim)')
+    ap = argparse.ArgumentParser(); ap.add_argument('--saida', default='packs'); ap.add_argument('--so', default=''); ap.add_argument('--refazer', action='store_true', help='baixa de novo mesmo os já baixados'); ap.add_argument('--forcar', default='', help='slug de um pacote cuja licença você mesmo conferiu na página (baixa mesmo assim)')
     a = ap.parse_args()
     os.makedirs(a.saida, exist_ok=True)
     rel = {}
-    for slug, url, oga_by, obs in PACOTES:
+    for slug, url, oga_by, obs, texto_ok in PACOTES:
         if a.so and a.so not in slug: continue
+        if slug in JA_NO_SITE and not a.refazer:
+            print(f'\n== {slug}: já está no site (use --refazer para baixar de novo)'); continue
+        if os.path.isdir(os.path.join(a.saida, slug)) and any(AUDIO.search(f) for _, _, fs in os.walk(os.path.join(a.saida, slug)) for f in fs) and not a.refazer:
+            print(f'\n== {slug}: já baixado em {a.saida}'); continue
         print(f'\n== {slug}  ({obs})')
         r = {'pagina': url, 'status': '', 'arquivos': 0}
         rel[slug] = r
@@ -97,6 +107,8 @@ def main():
         rot, bruto = licenca(pagina); r['licenca'] = rot; r['licenca_texto'] = bruto[:300]
         print('   licença lida:', rot, '|', bruto[:120])
         if a.forcar and a.forcar == slug: print('   --forcar: licença conferida por você')
+        elif rot == 'branco' and texto_ok and re.search(r'CC0|public domain|no rights reserved', pagina, re.I):
+            r['conferir'] = True; print('   licença em branco, mas o texto da página cita CC0: baixando e marcando para você conferir')
         elif not (rot == 'CC0' or (oga_by and rot == 'OGA-BY')):
             r['status'] = 'NÃO BAIXADO: licença não é CC0 (ou está em branco). Confira na página.'; print('  ', r['status']); continue
         links = links_arquivos(pagina, url)
@@ -118,6 +130,15 @@ def main():
         print('  ', r['status'], r['arquivos'], 'áudios')
     json.dump(rel, open(os.path.join(a.saida, '_relatorio.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('\nRelatório em', os.path.join(a.saida, '_relatorio.json'))
+    # um único zip com tudo, para entregar ao Claude (ele processa e põe no site)
+    zp = os.path.join(os.path.abspath(a.saida), 'sfx_packs.zip'); n = 0
+    with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
+        for raiz, _, fs in os.walk(a.saida):
+            for f in fs:
+                if f == 'sfx_packs.zip': continue
+                p = os.path.join(raiz, f)
+                if AUDIO.search(f) or f in ('LICENCA.txt', '_relatorio.json'): z.write(p, os.path.relpath(p, a.saida)); n += 1
+    print(f'Zip para entregar: {zp} ({n} arquivos)')
 
 
 if __name__ == '__main__':

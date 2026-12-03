@@ -33,6 +33,7 @@ G = {
  'feitico-cura':('Cura e benção','Magia e poções'), 'feitico-sombrio':('Feitiço sombrio','Magia e poções'), 'feitico-vento':('Vento e água (magia)','Magia e poções'), 'feitico':('Feitiços diversos','Magia e poções'),
  'explosao':('Explosão','Impactos'), 'fogos':('Estouro e fogos de artifício','Impactos'),
  'rugido':('Rugidos e urros','Criaturas'), 'cr-grunhido':('Grunhidos e chiados','Criaturas'), 'cr-asas':('Asas e voo','Criaturas'), 'cr-mordida':('Mordida e ataque de criatura','Criaturas'),
+ 'golpe-escudo':('Golpe de escudo','Combate'), 'passos-cascalho':('Passos no cascalho e lama','Passos'),
  'prato-vidro':('Vidro e pratos','Objetos'), 'sino-gongo':('Sinos e gongos','Objetos'), 'mola-batida':('Mola e batida (armadilha)','Objetos'),
 }
 # pacote -> lista de (regex no caminho relativo, grupo)
@@ -63,7 +64,13 @@ PACOTES = {
  '80-cc0-creature-sfx': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/80-cc0-creature-sfx', r=[
    (r'roar|howl|scream|shout|yell', 'rugido'), (r'wing|flap|fly', 'cr-asas'), (r'bite|attack|claw|slash', 'cr-mordida'), (r'.', 'cr-grunhido')]),
  '100-cc0-sfx': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/100-cc0-sfx', r=[
-   (r'glass|plate|dish|cup|bottle|clink', 'prato-vidro'), (r'bell|gong|chime', 'sino-gongo'), (r'spring|slam|trap|snap', 'mola-batida')]),
+   (r'glass|plate|dish|cup|bottle|clink', 'prato-vidro'), (r'bell|gong|chime', 'sino-gongo'), (r'spring|slam|trap|snap', 'mola-batida'), (r'door|gate', 'porta')]),
+ 'door-open-door-close-set': dict(autor='qubodup (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/door-open-door-close-set', r=[(r'.', 'porta')]),
+ 'door-lock-sounds': dict(autor='Cough-E (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/door-lock-sounds', r=[(r'.', 'trinco')]),
+ 'medieval-weapon-impacts': dict(autor='StillNorthMedia / FreeFirearmsSFX (OpenGameArt)', lic='CC0 declarado no texto da página (campo de licença em branco); CONFERIR', url='https://opengameart.org/content/medieval-sound-effects-weapon-impacts', aviso=True, r=[
+   (r'shield', 'golpe-escudo'), (r'clash|parry|block|sword|blade', 'espada-choque'), (r'.', 'espada-golpe')]),
+ 'steps-wood-stone-leaves-gravel-mud': dict(autor='OpenGameArt (conferir autor na página)', lic='CC0 segundo a coleção CC0 Sounds Library; CONFERIR', url='https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud', aviso=True, r=[
+   (r'wood', 'passos-madeira'), (r'stone|rock', 'passos-pedra'), (r'leaf|leaves|grass', 'passos-grama'), (r'gravel|mud', 'passos-cascalho'), (r'.', 'passos-botas')]),
 }
 # categorias da lista CC0 do Freesound -> (id do grupo, nome, categoria)  [as que não estão aqui viram grupo próprio]
 FS_MAP = {
@@ -110,19 +117,27 @@ def converte(src, dst):
     return round(float(d), 2) if d else None
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--pacotes', required=True); ap.add_argument('--freesound'); ap.add_argument('--saida', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('--pacotes', required=True); ap.add_argument('--freesound'); ap.add_argument('--saida', required=True); ap.add_argument('--acrescentar', action='store_true', help='mantém o que já está no site e só adiciona pacotes novos (não apaga nada)')
     a = ap.parse_args()
-    fx = os.path.join(a.saida, 'musicrpg', 'sons', 'fx'); shutil.rmtree(fx, ignore_errors=True); os.makedirs(fx)
+    fx = os.path.join(a.saida, 'musicrpg', 'sons', 'fx'); arq_cat = os.path.join(a.saida, 'musicrpg', 'catalogo', 'efeitos.json')
     grupos, fontes, falhas, sem_regra, ignorados_fs = {}, {}, [], [], []
+    if a.acrescentar and os.path.exists(arq_cat):
+        antigo = json.load(open(arq_cat, encoding='utf-8')); grupos = {g['id']: g for g in antigo['grupos']}; fontes = dict(antigo['fontes']); os.makedirs(fx, exist_ok=True)
+    else:
+        a.acrescentar = False; shutil.rmtree(fx, ignore_errors=True); os.makedirs(fx)
     def add(gid, nome, cat, tipo, arq, dur, fonte, extra=None):
         g = grupos.setdefault(gid, {'id': gid, 'nome': nome, 'cat': cat, 'tipo': tipo, 'v': []})
         v = {'a': arq, 'd': dur, 'f': fonte}; v.update(extra or {}); g['v'].append(v)
     cont = {}   # contador por grupo, global (dois pacotes podem alimentar o mesmo grupo)
+    for gid_, g_ in grupos.items():
+        nums = [int(m_.group(1)) for v_ in g_['v'] for m_ in [re.search(r'-(\d+)\.mp3$', v_['a'])] if m_ and not v_['a'].startswith('fs-')]
+        cont[gid_] = max(nums) if nums else 0
     for pk, cfg in PACOTES.items():
+        if a.acrescentar and pk in fontes: continue   # já está no site
         base = os.path.join(a.pacotes, pk); fontes[pk] = {k: cfg[k] for k in ('autor', 'lic', 'url') if k in cfg}
         if cfg.get('aviso'): fontes[pk]['conferir'] = True
         arqs = sorted(p for p in glob.glob(base + '/**/*', recursive=True) if re.search(r'\.(ogg|wav|mp3)$', p, re.I) and '__MACOSX' not in p)
-        if not arqs: print('AVISO: pacote vazio ou ausente:', pk); continue
+        if not arqs: print('AVISO: pacote vazio ou ausente:', pk); fontes.pop(pk, None); continue
         for p in arqs:
             rel = os.path.relpath(p, base).replace('\\', '/')
             gid = next((g for rx, g in cfg['r'] if re.search(rx, rel)), None)
@@ -131,7 +146,7 @@ def main():
             nome_arq = f'{gid}-{cont[gid]:02d}.mp3'; dur = converte(p, os.path.join(fx, nome_arq))
             if dur is None: falhas.append(pk + '/' + rel); continue
             add(gid, G[gid][0], G[gid][1], 'efeito', nome_arq, dur, pk)
-    if a.freesound and os.path.exists(os.path.join(a.freesound, 'sons.json')):
+    if a.freesound and not a.acrescentar and os.path.exists(os.path.join(a.freesound, 'sons.json')):
         man = json.load(open(os.path.join(a.freesound, 'sons.json'), encoding='utf-8'))
         for sid, m in man.items():
             p = os.path.join(a.freesound, m['arquivo'])
