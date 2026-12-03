@@ -65,3 +65,9 @@ A janela "Tocando agora" mostra a imagem da obra (combate ou calma), o título c
 
 ## Várias imagens por obra
 Cada obra pode ter várias imagens de geral, calma e combate. Cada música recebe uma delas por sorteio, que não muda de uma visita para outra. O fundo da obra aberta troca devagar, com um fade, entre as imagens gerais. Quem prefere movimento reduzido no aparelho não vê a troca.
+
+## Cartão de perfil (tela inicial)
+- Cada perfil aparece como um cartão largo: foto redonda à esquerda, nome, lema e imagem de fundo.
+- Toque no lápis do cartão (ou em Configurações, "Cartão de perfil") para personalizar: cor, imagem de fundo (corte em faixa), quanto escurecer o fundo, lema de até 40 letras e a foto do perfil. A prévia muda na hora.
+- O cartão fica salvo no perfil. Na tela inicial, ele só aparece com a aparência personalizada nos aparelhos em que você já entrou nesse perfil (ou onde você o editou).
+- Dá para editar o cartão antes de entrar; a alteração vale assim que você entra no perfil.

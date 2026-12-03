@@ -671,6 +671,54 @@ html.bar-min .mini-bar{transform:translateY(105%);visibility:hidden;transition:t
 .j-tag .pt{width:8px;height:8px;border-radius:50%;background:hsl(var(--he) 65% 55%)}
 details.grupo.com-img{position:relative;isolation:isolate}
 details.grupo.com-img>.bgx{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 12%,transparent 88%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 48%,transparent),color-mix(in srgb,var(--painel2) 48%,transparent)),var(--bgimg2);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos2,50% 50%);background-repeat:no-repeat}
+
+/* ---- cartões de perfil (tela inicial) ---- */
+.perfis{max-width:860px}
+.perfis h2{font-size:2.4rem}
+.lista-perfis{gap:14px}
+.pcard{position:relative;border-radius:22px;--cor:#d1a85a;--esc:.45;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.pcard .pc-ent{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:24px;width:100%;min-height:152px;padding:22px 68px 26px 26px;border-radius:22px;border:1px solid color-mix(in srgb,var(--cor) 60%,#000);background:linear-gradient(115deg,color-mix(in srgb,var(--cor) 34%,#0d0d12),#121217 78%);color:#f6f0e3;text-align:left;overflow:hidden;cursor:pointer}
+.pc-bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.pc-vel{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pcard.com-img .pc-vel{background:linear-gradient(90deg,rgba(8,8,12,calc(var(--esc) + .25)) 0%,rgba(8,8,12,var(--esc)) 55%,rgba(8,8,12,calc(var(--esc) * .55)) 100%)}
+.pc-av{flex:none;display:block;width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 3px var(--cor),0 0 0 8px color-mix(in srgb,var(--cor) 30%,transparent),0 8px 22px rgba(0,0,0,.45)}
+.pc-av .avi{width:100%;height:100%;border-radius:50%}
+.pc-av .avi.ini{font-size:2.3rem;background:color-mix(in srgb,var(--cor) 32%,#101015);color:#f6f0e3}
+.pc-txt{display:grid;gap:5px;min-width:0}
+.pc-nome{font:700 2.05rem/1.1 var(--serif);overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.pc-lema{font-style:italic;color:rgba(246,240,227,.84);font-size:1rem;overflow-wrap:anywhere;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.pc-dt{position:absolute;right:20px;bottom:12px;color:rgba(246,240,227,.72);font-size:.78rem}
+.pcard .pc-ed{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,14,.55);color:#f6f0e3;border:1px solid rgba(255,255,255,.2)}
+.pcard .pc-ed:hover{background:var(--cor);color:#0d0d12}
+.pcard .pc-ent:hover{border-color:var(--cor);filter:brightness(1.08)}
+.pcard .pc-ent:focus-visible,.pcard .pc-ed:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pcard .pc-ent:disabled{opacity:.75;cursor:progress}
+@media (prefers-reduced-motion:no-preference){.pcard .pc-ent{transition:filter .2s,border-color .2s}}
+.pcard.prev .pc-ent{cursor:default;min-height:132px}
+.pcard.prev .pc-ent:hover{filter:none}
+@media (max-width:640px){
+  .perfis{margin-top:3vh}.perfis h2{font-size:2rem}
+  .pcard .pc-ent{min-height:120px;gap:16px;padding:16px 58px 24px 18px}
+  .pc-av{width:66px;height:66px;box-shadow:0 0 0 2px var(--cor),0 0 0 6px color-mix(in srgb,var(--cor) 30%,transparent),0 6px 16px rgba(0,0,0,.45)}
+  .pc-av .avi.ini{font-size:1.7rem}.pc-nome{font-size:1.5rem}.pc-lema{font-size:.92rem}.pc-dt{right:16px;bottom:9px}
+  .pcard .pc-ed{width:44px;height:44px;min-width:44px;top:8px;right:8px}
+}
+/* editor do cartão */
+#modal .cx:has(.cd){width:min(520px,100%)}
+.cd .pcard.prev{margin:10px 0 2px}
+.cd-cores{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cd-sw{width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent;box-shadow:0 0 0 1px var(--linha)}
+.cd-sw[aria-pressed=true]{border-color:var(--fundo);box-shadow:0 0 0 3px var(--texto)}
+#modal .cd-outra{display:inline-grid;margin:0;width:34px;height:34px}
+.cd-outra input{width:34px;height:34px;min-height:34px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.cd-outra input::-webkit-color-swatch-wrapper{padding:0}
+.cd-outra input::-webkit-color-swatch{border:2px dashed var(--suave);border-radius:50%}
+.cd-outra input::-moz-color-swatch{border:2px dashed var(--suave);border-radius:50%}
+.cd input#cdLema{background:var(--painel2);color:var(--texto);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font:inherit;min-height:44px}
+.cd input#cdLema:focus-visible{outline:2px solid var(--latao);outline-offset:1px}
+.cd-linha{display:flex;gap:8px;flex-wrap:wrap}
+.cd input[type=range],.cd input#cdLema{width:100%}
+.rc-area.faixa{aspect-ratio:4/1;width:min(360px,100%);border-radius:10px}
 </style>
 </head>
 <body>
@@ -947,11 +995,11 @@ async function mostraPerfis(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando perfis…</span>'; $('btNovo').disabled = false; $('btNovo').textContent = 'Criar e entrar';
   try {
     const l = await rpc('rpg_perfis_listar', {}, 7000); if (!Array.isArray(l)) throw new Error('resposta inválida');
-    lp.innerHTML = l.length ? l.filter(p => p && typeof p.nome === 'string' && typeof p.exibicao === 'string').map(p => '<button type="button" data-p="' + esc(p.nome) + '" data-x="' + esc(p.exibicao) + '"><span class="pn">' + avHtml(p.nome, p.exibicao) + '<span>' + esc(p.exibicao) + '</span></span><small>' + new Date(p.atualizado).toLocaleDateString('pt-BR') + '</small></button>').join('') : '<span class="estado">Ainda não há perfis. Escreva um nome abaixo e toque em “Criar e entrar”.</span>';
+    lp.innerHTML = l.length ? l.filter(p => p && typeof p.nome === 'string' && typeof p.exibicao === 'string').map(p => cartaoHtml(p.nome, p.exibicao, new Date(p.atualizado).toLocaleDateString('pt-BR'))).join('') : '<span class="estado">Ainda não há perfis. Escreva um nome abaixo e toque em “Criar e entrar”.</span>';
     if (!l.length && matchMedia('(pointer:fine)').matches) $('novoNome').focus();
   } catch (e) {
     let ult = null; try { ult = JSON.parse(localStorage.getItem(LS_ULT)); } catch (x) {} if (!ult || typeof ult.nome !== 'string' || typeof ult.exibicao !== 'string') ult = null;
-    lp.innerHTML = '<span class="estado off">Sem conexão com o banco. Você pode criar um perfil só neste aparelho' + (ult ? ' ou abrir o último usado' : '') + '.</span>' + (ult ? '<button type="button" data-p="' + esc(ult.nome) + '" data-x="' + esc(ult.exibicao) + '"><span class="pn">' + avHtml(ult.nome, ult.exibicao) + '<span>' + esc(ult.exibicao) + '</span></span><small>último usado</small></button>' : '') + '<button type="button" data-retry="perfis">Tentar de novo</button>';
+    lp.innerHTML = '<span class="estado off">Sem conexão com o banco. Você pode criar um perfil só neste aparelho' + (ult ? ' ou abrir o último usado' : '') + '.</span>' + (ult ? cartaoHtml(ult.nome, ult.exibicao, 'último usado') : '') + '<button type="button" data-retry="perfis">Tentar de novo</button>';
   }
   lp.setAttribute('aria-busy', 'false');
 }
@@ -968,6 +1016,7 @@ function limpaEstado(){
   E.custom = (Array.isArray(E.custom) ? E.custom : []).filter(c => c && CH11(c.k) && !vistos.has(c.k) && vistos.add(c.k)).slice(0, 200).map(c => ({k: c.k, nome: TXT(c.nome, 120) || 'Música do YouTube (' + c.k + ')'}));
   if (Array.isArray(E.pastas)) { const ids = new Set(); E.pastas = E.pastas.filter(p => p && ID_OK(p.id, 32) && !ids.has(p.id) && ids.add(p.id)).slice(0, 60).map(p => ({id: p.id, nome: TXT(p.nome, 40) || 'Pasta', keys: ks(p.keys).slice(0, 600)})); }
   { const im = {}; Object.keys(obj0(E.imgs)).forEach(id => { if ((id === 'fav' || ID_OK(id, 32)) && IMG_OK(E.imgs[id])) im[id] = E.imgs[id]; }); E.imgs = im; E.avatar = IMG_OK(E.avatar) ? E.avatar : ''; }
+  E.cartao = cartaoOk(E.cartao);
   E.abertas = (Array.isArray(E.abertas) ? E.abertas : []).filter(x => ID_OK(x, 40)).slice(0, 300);
   const m = {}; Object.keys(obj0(E.modo)).forEach(id => { if (ID_OK(id, 32) && (E.modo[id] === 'c' || E.modo[id] === 'p')) m[id] = E.modo[id]; }); E.modo = m;
   E.emoF = (Array.isArray(E.emoF) ? E.emoF : []).filter(x => typeof x === 'string' && Object.prototype.hasOwnProperty.call(EMO, x));
@@ -992,7 +1041,7 @@ async function entrar(nome, exibicao){
   est = Object.assign(estadoPadrao(), (offline && Object.keys(loc).length) ? loc : srv);
   const mig = a => [...new Set((Array.isArray(a) ? a : []).map(x => DADOS.legado[x] || x))];
   est.fav = mig(est.fav); est.rem = mig(est.rem);
-  limpaEstado();
+  limpaEstado(); cartaoSync(est, perfil.nome);
   est.abertas = Array.isArray(est.abertas) ? est.abertas : [];
   if (!['cena', 'emocao', 'tema'].includes(est.visao)) est.visao = 'cena';
   est.custom = Array.isArray(est.custom) ? est.custom : [];
@@ -1030,6 +1079,7 @@ async function entrar(nome, exibicao){
 function entrando(b){ document.querySelectorAll('#listaPerfis button, #btNovo').forEach(x => { x.disabled = true; }); if (b) { const sm = b.querySelector('small'); if (sm) sm.textContent = 'entrando…'; } else $('btNovo').textContent = 'Entrando…'; }
 $('listaPerfis').addEventListener('click', e => {
   const r = e.target.closest('button[data-retry]'); if (r) { if (r.dataset.retry === 'catalogo') carregaCatalogo(); else mostraPerfis(); return; }
+  const ed = e.target.closest('button[data-ed]'); if (ed && !ed.disabled) { cartaoEditor(ed.dataset.ed, ed.dataset.x, ed); return; }
   const b = e.target.closest('button[data-p]'); if (b && !b.disabled) { entrando(b); entrar(b.dataset.p, b.dataset.x); }
 });
 $('formNovo').addEventListener('submit', e => {
@@ -2218,6 +2268,12 @@ function clique(ev){
   else if (a === 'cfgOpc') { CFG[b.dataset.c] = b.dataset.v; cfgSalva(); cfgAplica(); desenha(); fundoUi(); if (b.dataset.c === 'estilo' && CFG.som) somUi('clique', true); }
   else if (a === 'cfgTestar') { if (!CFG.som) return; ['clique', 'liga', 'desliga', 'pad', 'ok'].forEach((t, i) => setTimeout(() => somUi(t, true), i * 280)); }
   else if (a === 'imgPasta') { const id = b.dataset.p; recortaImg('Imagem da pasta', 'quadrado', !!est.imgs[id], url => { est.imgs[id] = url; salva(); desenha(); toast('Imagem da pasta salva.'); }, () => { delete est.imgs[id]; salva(); desenha(); }, b); }
+  else if (a === 'cartaoEd') cartaoEditor(perfil.nome, perfil.exibicao, b);
+  else if (a === 'cdCor') { if (cdR) { cdR.cor = b.dataset.v; cdPinta(); } }
+  else if (a === 'cdFundoRm') { if (cdR) { cdR.fundo = ''; cdPinta(); } }
+  else if (a === 'cdFundo') { if (cdR) recortaImg('Imagem de fundo do cartão', 'faixa', !!cdR.fundo, url => { cdR.fundo = url; cdPinta(); }, () => { cdR.fundo = ''; cdPinta(); }, b); }
+  else if (a === 'cdFoto') { if (cdR) recortaImg('Foto do perfil', 'redondo', !!(cdR.av !== undefined ? cdR.av : cdR.avAtual), url => { cdR.av = url; cdPinta(); }, () => { cdR.av = ''; cdPinta(); }, b); }
+  else if (a === 'cdSalva') cdSalva();
   else if (a === 'imgEu') { recortaImg('Foto do perfil', 'redondo', !!est.avatar, url => { est.avatar = url; avLocal(perfil.nome, url); desenhaAv(); salva(); toast('Foto do perfil salva.'); }, () => { est.avatar = ''; avLocal(perfil.nome, ''); desenhaAv(); salva(); }, b); }
   else if (a === 'offTodos') offBaixa(null);
   else if (a === 'offCenas') offBaixa([...new Set(est.cenas.flatMap(c => (c.fx || []).map(x => x.g)))]);
@@ -2427,21 +2483,85 @@ function avLocal(nome, url){ try { if (url) localStorage.setItem(LS_AV + nome, u
 function avGet(nome){ try { const u = localStorage.getItem(LS_AV + nome); return IMG_OK(u) ? u : ''; } catch (e) { return ''; } }
 const avHtml = (nome, exib) => { const u = avGet(nome); return u ? '<img class="avi" alt="" src="' + u + '">' : '<span class="avi ini" aria-hidden="true">' + esc((exib || nome || '?').trim().charAt(0).toUpperCase()) + '</span>'; };
 function desenhaAv(){ const b = $('euAv'); if (!b || !perfil) return; b.innerHTML = est && est.avatar ? '<img class="avi" alt="" src="' + est.avatar + '">' : '<span class="avi ini" aria-hidden="true">' + esc((perfil.exibicao || '?').trim().charAt(0).toUpperCase()) + '</span>'; }
+
+/* ---------- cartão de perfil (tela inicial) ---------- */
+const LS_CARD = 'musicrpg-cartao-', FUNDO_OK = s => typeof s === 'string' && s.length <= 80000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s);
+const CARD_CORES = [['#c9553d', 'Brasa'], ['#d98a3d', 'Âmbar'], ['#d1a85a', 'Latão'], ['#6fa86b', 'Musgo'], ['#4f9bb8', 'Lago'], ['#8a6fc4', 'Ametista'], ['#c96a9b', 'Rosa'], ['#7d8a99', 'Ferro']];
+const corPadrao = nome => { let h = 0; for (const ch of String(nome)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return CARD_CORES[h % CARD_CORES.length][0]; };
+function cartaoOk(c){
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return null; const e = Number(c.esc), t = Number(c.ts);
+  return {cor: typeof c.cor === 'string' && /^#[0-9a-f]{6}$/i.test(c.cor) ? c.cor.toLowerCase() : '', fundo: FUNDO_OK(c.fundo) ? c.fundo : '', esc: Number.isFinite(e) ? Math.min(80, Math.max(0, Math.round(e))) : 45, lema: TXT(c.lema, 40), ts: Number.isFinite(t) && t > 0 ? t : 0};
+}
+function cartaoLer(nome){ try { const o = JSON.parse(localStorage.getItem(LS_CARD + nome)), c = o && cartaoOk(o.c); return c ? {c, av: typeof o.av === 'string' ? o.av : undefined} : null; } catch (e) { return null; } }
+function cartaoGrava(nome, c, av){ try { if (!c) localStorage.removeItem(LS_CARD + nome); else localStorage.setItem(LS_CARD + nome, JSON.stringify(av === undefined ? {c} : {c, av})); } catch (e) {} }
+/* ao entrar: vale o cartão mais recente entre o do perfil (banco) e o editado neste aparelho antes de entrar */
+function cartaoSync(E, nome){
+  const srv = E.cartao, loc = cartaoLer(nome);
+  if (loc && (!srv || loc.c.ts > srv.ts)) { E.cartao = loc.c; if (typeof loc.av === 'string' && (loc.av === '' || IMG_OK(loc.av))) E.avatar = loc.av; salva(); }
+  cartaoGrava(nome, E.cartao || null);
+}
+const cartaoEstilo = (c, nome) => '--cor:' + ((c && c.cor) || corPadrao(nome)) + ';--esc:' + ((c ? c.esc : 45) / 100);
+function cartaoMiolo(c, nome, exib, avUrl, dt){
+  return (c && c.fundo ? '<i class="pc-bg" style="background-image:url(' + c.fundo + ')"></i>' : '') + '<i class="pc-vel"></i>' +
+    '<span class="pc-av">' + (avUrl ? '<img class="avi" alt="" src="' + avUrl + '">' : '<span class="avi ini" aria-hidden="true">' + esc((exib || nome || '?').trim().charAt(0).toUpperCase()) + '</span>') + '</span>' +
+    '<span class="pc-txt"><span class="pc-nome">' + esc(exib) + '</span>' + (c && c.lema ? '<span class="pc-lema">' + esc(c.lema) + '</span>' : '') + '</span>' + (dt ? '<small class="pc-dt">' + esc(dt) + '</small>' : '');
+}
+function cartaoHtml(nome, exib, dt){
+  const c = (cartaoLer(nome) || {}).c || null;
+  return '<div class="pcard' + (c && c.fundo ? ' com-img' : '') + '" style="' + cartaoEstilo(c, nome) + '"><button type="button" class="pc-ent" data-p="' + esc(nome) + '" data-x="' + esc(exib) + '">' + cartaoMiolo(c, nome, exib, avGet(nome), dt) + '</button>' +
+    '<button type="button" class="pc-ed" data-ed="' + esc(nome) + '" data-x="' + esc(exib) + '" aria-label="Personalizar o cartão de ' + esc(exib) + '" title="Personalizar o cartão">' + ic('pencil') + '</button></div>';
+}
+let cdR = null;
+function cartaoEditor(nome, exib, origem){
+  const dentro = perfil && perfil.nome === nome && est, c = dentro ? est.cartao : (cartaoLer(nome) || {}).c;
+  cdR = {nome, exib, cor: (c && c.cor) || '', fundo: (c && c.fundo) || '', esc: c ? c.esc : 45, lema: (c && c.lema) || '', av: undefined, avAtual: dentro ? est.avatar : avGet(nome)};
+  modalAbre('<div class="cd"><h2>Cartão de perfil</h2><p>Como o perfil <b>' + esc(exib) + '</b> aparece na tela inicial.</p><div class="pcard prev" id="cdPrev"></div>' +
+    '<label id="cdCorL">Cor do perfil</label><div class="cd-cores" id="cdCores" role="group" aria-labelledby="cdCorL">' +
+      CARD_CORES.map(x => '<button type="button" class="cd-sw" data-a="cdCor" data-v="' + x[0] + '" style="--c:' + x[0] + '" aria-label="' + x[1] + '" title="' + x[1] + '" aria-pressed="false"></button>').join('') +
+      '<label class="cd-outra" title="Outra cor"><input type="color" id="cdCorIn" aria-label="Escolher outra cor"></label></div>' +
+    '<label>Imagem de fundo</label><div class="cd-linha"><button type="button" data-a="cdFundo">' + ic('image') + 'Escolher imagem</button><button type="button" data-a="cdFundoRm" id="cdFundoRm">' + ic('trash') + 'Tirar imagem</button></div>' +
+    '<label for="cdEsc">Escurecer o fundo: <output id="cdEscV"></output></label><input type="range" id="cdEsc" min="0" max="80" aria-describedby="cdEscV">' +
+    '<label for="cdLema">Lema (opcional)</label><input id="cdLema" maxlength="40" placeholder="Ex.: Bardo das tavernas" autocomplete="off">' +
+    '<label>Foto do perfil</label><div class="cd-linha"><button type="button" data-a="cdFoto">' + ic('image') + 'Trocar foto</button></div>' +
+    '<div class="mb"><button type="button" data-a="modalNao">Cancelar</button><button type="button" data-a="cdSalva">' + ic('check') + 'Salvar cartão</button></div></div>');
+  $('cdEsc').value = cdR.esc; $('cdLema').value = cdR.lema; cdPinta();
+}
+function cdPinta(){
+  const r = cdR, p = $('cdPrev'); if (!r || !p) return;
+  const c = {cor: r.cor, fundo: r.fundo, esc: r.esc, lema: r.lema}, cor = r.cor || corPadrao(r.nome);
+  p.className = 'pcard prev' + (c.fundo ? ' com-img' : ''); p.setAttribute('style', cartaoEstilo(c, r.nome));
+  p.innerHTML = '<div class="pc-ent">' + cartaoMiolo(c, r.nome, r.exib, r.av !== undefined ? r.av : r.avAtual, new Date().toLocaleDateString('pt-BR')) + '</div>';
+  document.querySelectorAll('#cdCores .cd-sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === cor)));
+  $('cdCorIn').value = cor; $('cdEscV').textContent = r.esc + '%'; $('cdFundoRm').hidden = !r.fundo;
+}
+function cdSalva(){
+  const r = cdR; if (!r) return;
+  const c = cartaoOk({cor: r.cor, fundo: r.fundo, esc: r.esc, lema: r.lema, ts: Date.now()}), dentro = perfil && perfil.nome === r.nome && est;
+  if (r.av !== undefined) avLocal(r.nome, r.av);
+  if (dentro) { est.cartao = c; if (r.av !== undefined) { est.avatar = r.av; desenhaAv(); } cartaoGrava(r.nome, c); salva(); } else cartaoGrava(r.nome, c, r.av);
+  cdR = null; modalFecha(); toast('Cartão de perfil salvo.');
+  if (!$('telaPerfis').hidden) { const o = document.querySelector('#listaPerfis .pc-ent[data-p="' + CSS.escape(r.nome) + '"]'), card = o && o.closest('.pcard'); if (card) { const d = o.querySelector('.pc-dt'); card.outerHTML = cartaoHtml(r.nome, r.exib, d ? d.textContent : ''); } }
+}
+$('modal').addEventListener('input', e => {
+  if (!cdR) return; const t = e.target;
+  if (t.id === 'cdCorIn') cdR.cor = t.value; else if (t.id === 'cdEsc') cdR.esc = +t.value; else if (t.id === 'cdLema') cdR.lema = TXT(t.value, 40); else return;
+  cdPinta();
+});
 const thumbPasta = id => est.imgs && est.imgs[id] ? '<img class="thumb" alt="" src="' + est.imgs[id] + '">' : '';
 function recortaImg(titulo, forma, temAtual, aoSalvar, aoRemover, origem){
-  const S = 280, SAIDA = 192, ov = document.createElement('div');
+  const FAIXA = forma === 'faixa', SW = FAIXA ? 360 : 280, SH = FAIXA ? 90 : 280, SAIDA = FAIXA ? 880 : 192, SAIDAH = FAIXA ? 220 : 192, LIM = FAIXA ? 72000 : 60000, OKF = FAIXA ? FUNDO_OK : IMG_OK, ov = document.createElement('div');
   ov.className = 'recorte'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', titulo);
-  ov.innerHTML = '<div class="rc-caixa"><h3>' + esc(titulo) + '</h3><p class="sub">Escolha uma imagem do aparelho. Arraste para enquadrar e use o zoom. O corte é sempre quadrado, sem esticar a imagem.</p>' +
+  ov.innerHTML = '<div class="rc-caixa"><h3>' + esc(titulo) + '</h3><p class="sub">Escolha uma imagem do aparelho. Arraste para enquadrar e use o zoom. O corte é ' + (FAIXA ? 'uma faixa larga, como o cartão' : 'sempre quadrado') + ', sem esticar a imagem.</p>' +
     '<label class="rc-arq"><input type="file" accept="image/*" id="rcArq">' + ic('image') + '<span>Escolher imagem</span></label>' +
-    '<div class="rc-area ' + forma + '"><canvas id="rcCv" width="' + S + '" height="' + S + '" tabindex="0" aria-label="Área de recorte. Arraste, ou use as setas do teclado, para mover a imagem"></canvas><div class="rc-vazio" id="rcVazio">Nenhuma imagem escolhida</div></div>' +
+    '<div class="rc-area ' + forma + '"><canvas id="rcCv" width="' + SW + '" height="' + SH + '" tabindex="0" aria-label="Área de recorte. Arraste, ou use as setas do teclado, para mover a imagem"></canvas><div class="rc-vazio" id="rcVazio">Nenhuma imagem escolhida</div></div>' +
     '<div class="rc-zoom"><label for="rcZ">Zoom</label><input type="range" id="rcZ" min="100" max="400" value="100" disabled aria-label="Zoom da imagem"></div>' +
     '<div class="rc-ac"><button type="button" id="rcOk" disabled>' + ic('check') + 'Usar este corte</button><button type="button" id="rcCan">Cancelar</button>' + (temAtual ? '<button type="button" class="perigo" id="rcRem">' + ic('trash') + 'Remover imagem</button>' : '') + '</div><div class="estado" id="rcMsg" role="status"></div></div>';
   document.body.appendChild(ov); document.body.classList.add('modal-aberto');
   const cv = ov.querySelector('#rcCv'), cx = cv.getContext('2d'), z = ov.querySelector('#rcZ'), ok = ov.querySelector('#rcOk'), msg = ov.querySelector('#rcMsg');
   let bmp = null, esc0 = 1, k = 1, ox = 0, oy = 0, arrasta = null;
   const fecha = () => { ov.remove(); document.body.classList.remove('modal-aberto'); document.removeEventListener('keydown', tecla, true); if (origem && origem.isConnected) origem.focus({preventScroll: true}); };
-  const limita = () => { const w = bmp.width * esc0 * k, h = bmp.height * esc0 * k; ox = Math.min(0, Math.max(S - w, ox)); oy = Math.min(0, Math.max(S - h, oy)); };
-  const pinta = () => { cx.fillStyle = '#000'; cx.fillRect(0, 0, S, S); if (bmp) cx.drawImage(bmp, ox, oy, bmp.width * esc0 * k, bmp.height * esc0 * k); };
+  const limita = () => { const w = bmp.width * esc0 * k, h = bmp.height * esc0 * k; ox = Math.min(0, Math.max(SW - w, ox)); oy = Math.min(0, Math.max(SH - h, oy)); };
+  const pinta = () => { cx.fillStyle = '#000'; cx.fillRect(0, 0, SW, SH); if (bmp) cx.drawImage(bmp, ox, oy, bmp.width * esc0 * k, bmp.height * esc0 * k); };
   const tecla = e => { if (e.key === 'Escape') { e.stopPropagation(); fecha(); }
     else if (e.key === 'Tab') { const f = [...ov.querySelectorAll('button:not(:disabled),input:not(:disabled),canvas')]; if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } };
   document.addEventListener('keydown', tecla, true);
@@ -2450,22 +2570,22 @@ function recortaImg(titulo, forma, temAtual, aoSalvar, aoRemover, origem){
     try {
       let b; try { b = await createImageBitmap(file); } catch (e) { b = await new Promise((res, rej) => { const im = new Image(), u = URL.createObjectURL(file); im.onload = () => { URL.revokeObjectURL(u); res(im); }; im.onerror = () => rej(new Error('x')); im.src = u; }); }
       if (!b.width || !b.height) throw new Error('vazia');
-      bmp = b; esc0 = S / Math.min(b.width, b.height); k = 1; z.value = 100; ox = (S - b.width * esc0) / 2; oy = (S - b.height * esc0) / 2; limita();
+      bmp = b; esc0 = Math.max(SW / b.width, SH / b.height); k = 1; z.value = 100; ox = (SW - b.width * esc0) / 2; oy = (SH - b.height * esc0) / 2; limita();
       z.disabled = false; ok.disabled = false; ov.querySelector('#rcVazio').hidden = true; msg.textContent = ''; pinta(); cv.focus({preventScroll: true});
     } catch (e) { msg.textContent = 'Não consegui abrir esse arquivo. Tente uma imagem JPG, PNG ou WebP.'; }
   }
   ov.querySelector('#rcArq').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) carrega(f); });
-  z.addEventListener('input', () => { if (!bmp) return; const k2 = z.value / 100, cxm = S / 2, a = (cxm - ox) / k, b = (cxm - oy) / k; k = k2; ox = cxm - a * k; oy = cxm - b * k; limita(); pinta(); });
+  z.addEventListener('input', () => { if (!bmp) return; const k2 = z.value / 100, cxm = SW / 2, cym = SH / 2, a = (cxm - ox) / k, b = (cym - oy) / k; k = k2; ox = cxm - a * k; oy = cym - b * k; limita(); pinta(); });
   cv.addEventListener('pointerdown', e => { if (!bmp) return; arrasta = {x: e.clientX, y: e.clientY, ox, oy}; cv.setPointerCapture(e.pointerId); e.preventDefault(); });
-  cv.addEventListener('pointermove', e => { if (!arrasta) return; const r = cv.getBoundingClientRect(), q = S / r.width; ox = arrasta.ox + (e.clientX - arrasta.x) * q; oy = arrasta.oy + (e.clientY - arrasta.y) * q; limita(); pinta(); });
+  cv.addEventListener('pointermove', e => { if (!arrasta) return; const r = cv.getBoundingClientRect(), q = SW / r.width; ox = arrasta.ox + (e.clientX - arrasta.x) * q; oy = arrasta.oy + (e.clientY - arrasta.y) * q; limita(); pinta(); });
   const solta = () => { arrasta = null; }; cv.addEventListener('pointerup', solta); cv.addEventListener('pointercancel', solta);
   cv.addEventListener('wheel', e => { if (!bmp) return; e.preventDefault(); z.value = Math.min(400, Math.max(100, +z.value + (e.deltaY < 0 ? 15 : -15))); z.dispatchEvent(new Event('input')); }, {passive: false});
   cv.addEventListener('keydown', e => { if (!bmp) return; const d = {ArrowLeft: [20, 0], ArrowRight: [-20, 0], ArrowUp: [0, 20], ArrowDown: [0, -20]}[e.key]; if (d) { e.preventDefault(); ox += d[0]; oy += d[1]; limita(); pinta(); } });
   ok.onclick = () => {
-    if (!bmp) return; const o = document.createElement('canvas'); o.width = o.height = SAIDA; const c2 = o.getContext('2d'), q = SAIDA / S;
-    c2.fillStyle = '#000'; c2.fillRect(0, 0, SAIDA, SAIDA); c2.imageSmoothingQuality = 'high'; c2.drawImage(bmp, ox * q, oy * q, bmp.width * esc0 * k * q, bmp.height * esc0 * k * q);
-    let url = '', qual = 0.82; do { url = o.toDataURL('image/jpeg', qual); qual -= 0.1; } while (url.length > 60000 && qual > 0.3);
-    if (!IMG_OK(url)) { msg.textContent = 'Não consegui gerar a imagem. Tente outra.'; return; }
+    if (!bmp) return; const o = document.createElement('canvas'); o.width = SAIDA; o.height = SAIDAH; const c2 = o.getContext('2d'), q = SAIDA / SW;
+    c2.fillStyle = '#000'; c2.fillRect(0, 0, SAIDA, SAIDAH); c2.imageSmoothingQuality = 'high'; c2.drawImage(bmp, ox * q, oy * q, bmp.width * esc0 * k * q, bmp.height * esc0 * k * q);
+    let url = '', qual = 0.82; do { url = o.toDataURL('image/jpeg', qual); qual -= 0.1; } while (url.length > LIM && qual > 0.3);
+    if (!OKF(url)) { msg.textContent = 'Não consegui gerar a imagem. Tente outra.'; return; }
     fecha(); aoSalvar(url);
   };
   ov.querySelector('#rcCan').onclick = fecha;
@@ -2515,6 +2635,7 @@ function cfgHtml(){
   const tog = (k, tit, desc) => '<div class="sw"><div><b>' + tit + '</b><span>' + desc + '</span></div><button type="button" class="tog" role="switch" data-a="cfgTog" data-k="' + k + '" aria-checked="' + !!CFG[k] + '" aria-label="' + tit + '"></button></div>';
   const seg = (c, rot, ops) => '<div class="seg" role="group" aria-label="' + rot + '">' + ops.map(o => '<button type="button" data-a="cfgOpc" data-c="' + c + '" data-v="' + o[0] + '" aria-pressed="' + (CFG[c] === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
   return '<div class="cfg">' +
+    '<section class="card larga"><h3>Cartão de perfil</h3><p class="sub">Cor, imagem de fundo, lema e foto do seu cartão na tela inicial.</p><div class="rc-ac"><button type="button" data-a="cartaoEd">' + ic('pencil') + 'Personalizar cartão</button></div></section>' +
     '<section class="card larga"><h3>Aparência</h3><h4 class="gt">Temas do Music RPG</h4><div class="temas">' +
       TEMAS.slice(0, 8).map(t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>').join('') + '</div><h4 class="gt">Paletas conhecidas</h4><p class="sub">Esquemas de cores populares entre quem programa e escreve, adaptados ao site.</p><div class="temas">' +
       TEMAS.slice(8).map(t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>').join('') + '</div></section>' +
