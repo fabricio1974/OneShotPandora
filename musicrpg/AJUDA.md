@@ -50,3 +50,6 @@ Na aba Cenas: **Troca suave** (0, 2, 4 ou 8 s) baixa o som atual e sobe o novo (
 
 ## Imagens das obras (suas)
 Frieren já usa as suas três imagens: tema geral no fundo da obra aberta, combate atrás das músicas de combate e calma atrás das calmas. As demais obras seguem com as imagens de domínio público até você enviar as suas.
+
+## Pasta padrão e aviso
+O botão + do player manda a música para uma pasta. Na primeira vez você escolhe a pasta (ou Favoritas); ela vira a padrão enquanto a sessão durar, e os próximos + vão direto para ela. Um aviso com som aparece no canto inferior esquerdo. Toque duas vezes nele para trocar de pasta. Tocar no + de uma música que já está na pasta padrão tira ela de lá.

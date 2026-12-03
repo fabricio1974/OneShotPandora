@@ -615,6 +615,20 @@ li.faixa.bg{border-radius:14px}
 li.faixa>button{border-radius:11px}
 /* filtro todas/combate/tranquilas com fundo sólido */
 .seg{background:var(--painel2)}
+/* aviso de pasta (canto inferior esquerdo) e escolha de pasta */
+.pst-aviso{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(var(--barH,84px) + 10px);z-index:7;max-width:min(86vw,360px);background:var(--barra);color:var(--texto);border:1px solid var(--latao);border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px #0006;display:flex;align-items:center;gap:10px;cursor:pointer;transition:opacity .2s,transform .2s;user-select:none}
+.pst-aviso[hidden]{display:none}.pst-aviso.sai{opacity:0;transform:translateY(6px)}
+.pst-aviso .ic{width:20px;height:20px;flex:none;color:var(--latao)}
+.pst-aviso b{font-weight:600}.pst-aviso small{display:block;color:var(--suave);font-size:.74rem;margin-top:1px}
+html.g-aberta .pst-aviso{bottom:calc(24px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){.pst-aviso{transition:none}}
+#modal .pl-lista{display:grid;gap:6px;margin-top:12px}
+#modal .pl-lista button{justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+#modal .pl-lista button.on{border-color:var(--latao);color:var(--latao)}
+/* espaço entre o título de uma categoria e o primeiro grupo = espaço entre grupos irmãos */
+:root{--gg:10px}
+details.cat>.corpo{padding-top:var(--gg)}
+details.grupo{margin-bottom:var(--gg)}
 </style>
 </head>
 <body>
@@ -716,6 +730,7 @@ li.faixa>button{border-radius:11px}
 <div id="yt"></div><div id="ytB"></div><div id="yt2"></div><div id="yt3"></div><div id="yt4"></div><div id="yt5"></div>
 <input type="file" id="bkFile" accept=".json,application/json" hidden aria-label="Arquivo de backup para importar">
 <div class="toast" id="toast" hidden role="status"></div>
+<div class="pst-aviso" id="pstAviso" hidden role="status" tabindex="0"></div>
 <div id="modal" hidden></div>
 
 <script>
@@ -987,6 +1002,43 @@ function toast(t){   // aviso curto, sem tirar o foco de nada (role=status)
   const o = $('toast'); o.textContent = t; o.hidden = false; o.classList.remove('sai'); clearTimeout(tToast); clearTimeout(tToast2);
   tToast = setTimeout(() => { o.classList.add('sai'); tToast2 = setTimeout(() => { o.hidden = true; o.classList.remove('sai'); }, 220); }, 3200);
 }
+/* pasta padrão da sessão: o + do player manda a música direto para ela; o aviso permite trocar com dois toques */
+let pastaPadrao = null, pstAviso = null, tPstAviso = 0, tPstAviso2 = 0, ultCliqueAviso = 0;
+const pastaOk = id => id === 'fav' || !!pastaDe(id);
+const pastaNome = id => id === 'fav' ? 'Favoritas' : ((pastaDe(id) || {}).nome || '');
+const pastaKeys = id => id === 'fav' ? est.fav : ((pastaDe(id) || {}).keys || []);
+function pstEscolhe(k, trocando){
+  const t = TR.get(k); if (!t) return; clearTimeout(tPstAviso); clearTimeout(tPstAviso2);
+  const op = [['fav', 'Favoritas']].concat(est.pastas.map(p => [p.id, p.nome]));
+  modalAbre('<h2>' + (trocando ? 'Trocar de pasta' : 'Adicionar a uma pasta') + '</h2><p><b>' + esc(t.nome) + '</b></p><p>A pasta que você escolher vira a padrão nesta sessão: as próximas músicas vão direto para ela.</p><div class="pl-lista">' +
+    op.map(o => '<button type="button" data-a="pstVai" data-p="' + esc(o[0]) + '" data-k="' + esc(k) + '"' + (trocando ? ' data-trocar="1"' : '') + (o[0] === pastaPadrao ? ' class="on"' : '') + '>' + ic('s-folder') + esc(o[1]) + '</button>').join('') +
+    '</div><div class="mb"><button type="button" data-a="modalNao" data-foco>Cancelar</button></div>');
+}
+function pstAvisa(k, dest, novo, tirou){
+  const o = $('pstAviso'); if (!o) return; pstAviso = {k, dest, novo};
+  o.innerHTML = ic(tirou ? 'trash-2' : 's-folder') + '<span>' + (tirou ? 'Removida de ' : 'Adicionada a ') + '<b>' + esc(pastaNome(dest)) + '</b>' + (tirou ? '' : '<small>Toque duas vezes para trocar de pasta</small>') + '</span>';
+  o.hidden = false; o.classList.remove('sai'); clearTimeout(tPstAviso); clearTimeout(tPstAviso2);
+  tPstAviso = setTimeout(() => { o.classList.add('sai'); tPstAviso2 = setTimeout(() => { o.hidden = true; o.classList.remove('sai'); }, 220); }, 6000);
+  somUi(tirou ? 'desliga' : 'ok', true);
+}
+function pstVai(k, dest, trocar){
+  modalFecha(); if (!viva(k) || !pastaOk(dest)) return;
+  if (trocar && pstAviso && pstAviso.k === k && pstAviso.dest !== dest && pstAviso.novo && pastaOk(pstAviso.dest)) { const a = pastaKeys(pstAviso.dest), i = a.indexOf(k); if (i >= 0) a.splice(i, 1); }
+  const arr = pastaKeys(dest), novo = !arr.includes(k); if (novo) arr.push(k);
+  pastaPadrao = dest; salva(); aoMudar(); if (aba === 'mesa') desenha(); pstAvisa(k, dest, novo, false);
+}
+function pstClica(){
+  if (!atual) return; const k = atual.k;
+  if (pastaPadrao && pastaOk(pastaPadrao)) {
+    const arr = pastaKeys(pastaPadrao), i = arr.indexOf(k);
+    if (i >= 0) { arr.splice(i, 1); salva(); aoMudar(); if (aba === 'mesa') desenha(); pstAvisa(k, pastaPadrao, false, true); } else pstVai(k, pastaPadrao, false);
+  } else pstEscolhe(k, false);
+}
+(function(){ const o = $('pstAviso'); if (!o) return;
+  const abre = () => { if (pstAviso && TR.has(pstAviso.k) && viva(pstAviso.k)) pstEscolhe(pstAviso.k, true); };
+  o.addEventListener('click', () => { const n = Date.now(); if (n - ultCliqueAviso < 450) { ultCliqueAviso = 0; abre(); } else ultCliqueAviso = n; });
+  o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); } });
+})();
 function comAPI(f){
   if (window.YT && YT.Player) return f();
   (window._ytq = window._ytq || []).push(f);
@@ -1413,7 +1465,7 @@ function desenhaGaveta(){
   const t = atual && TR.get(atual.k), ativos = '<div class="fila ativos" style="margin-top:14px"><h3>' + ic('v-ambiente') + ' Ambientes e loops ativos <span class="chip">' + (CAM.length + FXLOOP.size) + '</span></h3>' + camadasAtivasHtml() +
     (CAM.length + FXLOOP.size ? '<div class="acoes" style="margin:8px 0 0"><button type="button" data-a="ambPausa">' + ic('pause', true) + 'Pausar ou continuar</button><button type="button" data-a="ambParar">' + ic('x') + 'Tirar todos</button></div>' : '') + '</div>';
   if (!t) return '<div class="vazio">Nada tocando.</div>' + ativos;
-  const l = lista(atual.ctx), fav = est.fav.includes(atual.k), h = ctxHue(atual.ctx);
+  const l = lista(atual.ctx), fav = emPasta(atual.k), h = ctxHue(atual.ctx);
   const b = (a, lab, cls, ex) => '<button type="button" data-a="' + a + '" aria-label="' + lab + '"' + (cls ? ' class="' + cls + '"' : '') + (ex || '') + '>';
   return '<div class="pl"><div class="capa" style="background-image:url(https://i.ytimg.com/vi/' + t.videos[Math.min(vi, t.videos.length - 1)] + '/mqdefault.jpg)"></div>' +
     '<div class="pl-ctl"><h2>' + esc(t.nome) + '</h2><p class="sub">' + esc(ctxNome(atual.ctx) + (t.momento ? ' · ' + t.momento : '')) + '</p>' + ((t.em || t.md) ? '<div class="tagl">' + bdHtml(t) + '<span>' + esc((t.em ? EMO[t.em][0] : '') + (t.em && t.md ? ' · ' : '') + (t.md ? MODO[t.md][0] : '')) + '</span></div>' : '') +
@@ -1428,7 +1480,7 @@ function desenhaGaveta(){
       b('rep', 'Repetir: ' + ({lista:'esta lista', faixa:'só esta música', off:'desligado'})[est.rep], est.rep === 'off' ? '' : 'on') + ic(est.rep === 'faixa' ? 'repeat-1' : 'repeat') + '</button></div>' +
     '<div class="sec"><button type="button" data-a="mudo" aria-label="Silenciar ou voltar o som">' + ic(est.vol ? 'volume-2' : 'volume-x') + '</button><input type="range" id="vol" min="0" max="100" value="' + est.vol + '" style="--p:' + est.vol + '%" aria-label="Volume">' +
       '<button type="button" data-a="fade">' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="parar">' + ic('square', true) + 'Parar</button>' +
-      '<button type="button" data-a="favPl" class="mini' + (fav ? ' on' : '') + '" aria-pressed="' + fav + '" aria-label="Adicionar aos favoritos" title="Adicionar aos favoritos">' + ic(fav ? 'check' : 'plus') + '</button>' +
+      '<button type="button" data-a="favPl" class="mini' + (fav ? ' on' : '') + '" aria-label="Adicionar a uma pasta' + (pastaPadrao && pastaOk(pastaPadrao) ? ' (padrão: ' + esc(pastaNome(pastaPadrao)) + ')' : '') + '" title="' + (pastaPadrao && pastaOk(pastaPadrao) ? 'Adicionar à pasta ' + esc(pastaNome(pastaPadrao)) : 'Adicionar a uma pasta') + '">' + ic('plus') + '</button>' +
       '<button type="button" data-a="edita" data-k="' + esc(atual.k) + '" class="mini" aria-label="Editar emoção e tema" title="Editar emoção e tema">' + ic('pencil') + '</button></div></div>' +
     ativos + proxHtml() + '<div class="fila"><h3>Lista: ' + esc(ctxNome(atual.ctx)) + ' (' + l.length + ')</h3><ul class="faixas" style="--h:' + h + '">' + l.map(k => faixaFila(atual.ctx, k)).join('') + '</ul></div></div>';
 }
@@ -2112,7 +2164,8 @@ function clique(ev){
   else if (a === 'volta') { est.rem = est.rem.filter(x => x !== k); salva(); desenha(); }
   else if (a === 'renomear') { const p = pastaDe(b.dataset.p), inp = document.querySelector('input[data-nome="' + b.dataset.p + '"]'); if (p && inp && inp.value.trim()) { p.nome = inp.value.trim(); salva(); desenha(); aoMudar(); } }
   else if (a === 'excluirPasta') { if (confirma !== b.dataset.p) { confirma = b.dataset.p; desenha(); } else { delete est.imgs[b.dataset.p]; est.pastas = est.pastas.filter(p => p.id !== b.dataset.p); est.abertas = est.abertas.filter(x => x !== b.dataset.p); confirma = ''; if (atual && atual.ctx === b.dataset.p) pararTudo(); salva(); desenha(); } }
-  else if (a === 'favPl') { const i = est.fav.indexOf(atual.k); if (i < 0) est.fav.push(atual.k); else est.fav.splice(i, 1); salva(); aoMudar(); if (aba === 'mesa') desenha(); }
+  else if (a === 'favPl') pstClica();
+  else if (a === 'pstVai') pstVai(k, b.dataset.p, !!b.dataset.trocar);
   else if (a === 'amb') ambClica(k);
   else if (a === 'cfgTema') { CFG.tema = b.dataset.t; cfgSalva(); cfgAplica(); desenha(); }
   else if (a === 'cfgTog') { CFG[k] = k === 'fundos' ? CFG[k] === false : !CFG[k]; cfgSalva(); if (k === 'fundos') fundoK = null; desenha(); if (k === 'fundos') fundoUi(); if (k === 'som' && CFG.som) somUi('ok'); }
