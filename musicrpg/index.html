@@ -629,6 +629,20 @@ html.g-aberta .pst-aviso{bottom:calc(24px + env(safe-area-inset-bottom))}
 :root{--gg:10px}
 details.cat>.corpo{padding-top:var(--gg)}
 details.grupo{margin-bottom:var(--gg)}
+/* menos cromo, mais catálogo: abas somem ao rolar para baixo; player pode ser recolhido */
+#gRecolhe{position:absolute;right:0;top:-5px;min-width:44px;min-height:28px;height:28px;padding:0;border:0;background:none;color:var(--suave)}
+.mini-bar.aberta #gRecolhe{display:none}
+#abasBt,#barAbre{display:none;position:fixed;z-index:8;background:var(--barra);color:var(--texto);border:1px solid var(--linha);box-shadow:0 2px 10px #0006;padding:0;min-height:0;align-items:center;justify-content:center}
+#abasBt{top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);width:64px;height:24px;border-top:0;border-radius:0 0 14px 14px}
+#barAbre{right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%}
+html.bar-min #barAbre{display:inline-flex}
+html.bar-min .mini-bar{transform:translateY(105%);visibility:hidden;transition:transform .2s ease,visibility 0s .2s}
+@media (max-width:900px),(max-height:560px){
+  nav.abas{transition:transform .2s ease,visibility 0s}
+  html.abas-off nav.abas{transform:translateY(-115%);visibility:hidden;transition:transform .2s ease,visibility 0s .2s}
+  html.abas-off #abasBt{display:inline-flex}
+}
+@media (prefers-reduced-motion:reduce){nav.abas,html.bar-min .mini-bar{transition:none!important}}
 </style>
 </head>
 <body>
@@ -708,7 +722,7 @@ details.grupo{margin-bottom:var(--gg)}
 
 <div class="mini-bar" id="miniBar" hidden>
   <div class="bar" id="miniProg"></div>
-  <div class="g-topo" id="gTopo" role="button" tabindex="0" aria-label="Alça do player: arraste para cima para abrir, para baixo para fechar"><span class="g-alca" aria-hidden="true"></span><button type="button" id="gFecha" class="ic-b" aria-label="Fechar o player completo" title="Fechar (ou arraste a alça para baixo)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="g-topo" id="gTopo" role="button" tabindex="0" aria-label="Alça do player: arraste para cima para abrir, para baixo para fechar"><span class="g-alca" aria-hidden="true"></span><button type="button" id="gRecolhe" class="ic-b" aria-label="Recolher o player" title="Recolher o player (para ver mais do catálogo)"><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><button type="button" id="gFecha" class="ic-b" aria-label="Fechar o player completo" title="Fechar (ou arraste a alça para baixo)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="gaveta" id="gaveta" hidden role="region" aria-label="Player completo"></div>
   <div class="fixas" id="fixas" role="group" aria-label="Cenas fixadas" hidden></div>
   <div class="in">
@@ -730,6 +744,8 @@ details.grupo{margin-bottom:var(--gg)}
 <div id="yt"></div><div id="ytB"></div><div id="yt2"></div><div id="yt3"></div><div id="yt4"></div><div id="yt5"></div>
 <input type="file" id="bkFile" accept=".json,application/json" hidden aria-label="Arquivo de backup para importar">
 <div class="toast" id="toast" hidden role="status"></div>
+<button type="button" id="abasBt" aria-label="Mostrar as abas" title="Mostrar as abas"><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+<button type="button" id="barAbre" aria-label="Mostrar o player" title="Mostrar o player"><svg class="ic" aria-hidden="true"><use href="#i-chevron-down" style="transform:rotate(180deg);transform-origin:center"/></svg></button>
 <div class="pst-aviso" id="pstAviso" hidden role="status" tabindex="0"></div>
 <div id="modal" hidden></div>
 
@@ -898,7 +914,7 @@ function lixHtml(){
 /* ---------- perfis ---------- */
 async function mostraPerfis(){
   pararTudo(); ambParar(); tempCancela(); hist = []; perfil = null; est = null; clearInterval(tTic); fechaGaveta();
-  $('app').hidden = true; $('miniBar').hidden = true; $('fixas').hidden = true; $('fixas').innerHTML = ''; fixasHtmlAnt = ''; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
+  barMin(false); $('app').hidden = true; $('miniBar').hidden = true; $('fixas').hidden = true; $('fixas').innerHTML = ''; fixasHtmlAnt = ''; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
   $('painel').innerHTML = ''; $('painel').dataset.aba = ''; cenaEd = ''; linkCena = null; recebida = null; $('notaLink').hidden = !/^#cena-/.test(hashPend);
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando perfis…</span>'; $('btNovo').disabled = false; $('btNovo').textContent = 'Criar e entrar';
   try {
@@ -1358,6 +1374,7 @@ function menuFaixa(a, ctx, k){
 }
 let gAnim = 0, barFechada = 84, gSuprime = false;
 function abreGaveta(v, imediato){
+  if (v && document.documentElement.classList.contains('bar-min')) barMin(false);
   const b = $('miniBar'), g = $('gaveta'), app = $('app'), h0 = b.offsetHeight; clearTimeout(gAnim);
   const anima = !imediato && !matchMedia('(prefers-reduced-motion:reduce)').matches;
   b.style.transform = ''; b.style.opacity = '';
@@ -1378,7 +1395,7 @@ function fechaGaveta(imediato){ abreGaveta(false, imediato === true); }
 let gDrag = null;
 const gReset = () => { const b = $('miniBar'); b.style.transform = ''; b.style.opacity = ''; };
 $('miniBar').addEventListener('pointerdown', ev => {
-  if (ev.target.closest('#gFecha') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+  if (ev.target.closest('#gFecha, #gRecolhe') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
   const alca = !!ev.target.closest('#gTopo'), corpo = !gavetaAberta && !!ev.target.closest('.in') && (!ev.target.closest('button') || !!ev.target.closest('#miniNp'));
   if (!alca && !corpo) return;
   gDrag = {id: ev.pointerId, y0: ev.clientY, dy: 0, t0: performance.now(), alca, aberta: gavetaAberta};
@@ -2541,7 +2558,27 @@ function carregaCatalogo(){
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */
-(() => { const b = $('miniBar'), f = () => { if (gavetaAberta || b.classList.contains('aberta')) return; barFechada = b.offsetHeight; document.documentElement.style.setProperty('--barH', barFechada + 'px'); }; if (window.ResizeObserver) new ResizeObserver(f).observe(b); addEventListener('resize', f); f(); })();
+/* abas escondem ao rolar para baixo (celular); player de baixo recolhe para a direita */
+function barMin(v){
+  const h = document.documentElement; h.classList.toggle('bar-min', v);
+  h.style.setProperty('--barH', v ? '64px' : (barFechada || 86) + 'px');
+  if (!v) { const b = $('miniBar'); if (b) b.style.transform = ''; }
+}
+$('gRecolhe').onclick = () => { barMin(true); $('barAbre').focus({preventScroll: true}); };
+$('barAbre').onclick = () => { barMin(false); $('miniNp').focus({preventScroll: true}); };
+(() => {
+  const mq = matchMedia('(max-width:900px),(max-height:560px)'), h = document.documentElement; let ult = scrollY, off = false, trava = -1;
+  const set = v => { off = v; h.classList.toggle('abas-off', v); };
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - ult; ult = y;
+    if (!mq.matches || gavetaAberta) { if (off) set(false); return; }
+    if (y < 40) { trava = -1; if (off) set(false); }
+    else if (!off && d > 6 && (trava < 0 || y - trava > 90)) set(true);
+  }, {passive: true});
+  $('abasBt').onclick = () => { trava = scrollY; set(false); const t = document.querySelector('nav.abas [aria-selected=true]'); if (t) t.focus({preventScroll: true}); };
+  mq.addEventListener('change', () => { if (!mq.matches) set(false); });
+})();
+(() => { const b = $('miniBar'), f = () => { if (gavetaAberta || b.classList.contains('aberta') || document.documentElement.classList.contains('bar-min')) return; barFechada = b.offsetHeight; document.documentElement.style.setProperty('--barH', barFechada + 'px'); }; if (window.ResizeObserver) new ResizeObserver(f).observe(b); addEventListener('resize', f); f(); })();
 ambCarrega(); carregaCatalogo();
 })();
 </script>

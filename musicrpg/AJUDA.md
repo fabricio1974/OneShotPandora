@@ -53,3 +53,6 @@ Frieren já usa as suas três imagens: tema geral no fundo da obra aberta, comba
 
 ## Pasta padrão e aviso
 O botão + do player manda a música para uma pasta. Na primeira vez você escolhe a pasta (ou Favoritas); ela vira a padrão enquanto a sessão durar, e os próximos + vão direto para ela. Um aviso com som aparece no canto inferior esquerdo. Toque duas vezes nele para trocar de pasta. Tocar no + de uma música que já está na pasta padrão tira ela de lá.
+
+## Mais catálogo na tela (celular)
+Ao rolar para baixo, as abas do topo se escondem; elas voltam quando você chega ao topo ou toca na setinha pequena no meio da borda de cima. O player de baixo tem uma setinha à direita da alça para recolher; um botão redondo no canto inferior direito traz o player de volta.
