@@ -36,6 +36,15 @@ html[data-larg=estreita]{--larg:980px}html[data-larg=ampla]{--larg:1560px}
 html[data-dens=compacta]{--e:12px}
 *{box-sizing:border-box}
 .creditos{grid-column:1/-1;margin:4px 0 0;font-size:.8rem;color:var(--suave)}.creditos a{color:inherit}
+.faixa.bg,details.grupo>summary.com-img{background-image:linear-gradient(90deg,var(--painel) 0%,transparent 55%),linear-gradient(color-mix(in srgb,var(--painel) 62%,transparent),color-mix(in srgb,var(--painel) 62%,transparent)),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos,50% 50%);background-repeat:no-repeat}
+.faixa.bg{background-color:var(--painel2);border-radius:12px;overflow:hidden}
+.faixa.bg>button.tocar{background:transparent;border-color:transparent}
+.faixa.bg>button.mini{background:color-mix(in srgb,var(--painel) 75%,transparent)}
+details.grupo>summary.com-img{background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 30%,transparent 70%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 45%,transparent),color-mix(in srgb,var(--painel2) 45%,transparent)),var(--bgimg)}
+.faixa .t b,details.grupo>summary.com-img h3{text-shadow:0 1px 3px var(--painel2)}
+.faixa .t b{font-size:1.02rem}.faixa .av{color:var(--latao);font-weight:400;cursor:help}
+.j-topo{display:flex;justify-content:flex-end;margin:0 0 8px}.j-ed{margin-bottom:12px}.j-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.j-cab h3{margin:0!important}
+.j-cenas.cmp .j-cena span{display:none}.pads.fx.cmp .pad b,.pads.fx.cmp .pad small,.pads.fx.cmp .fxdel,.pads.fx.cmp .fxfav{display:none}
 .fa-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}@media (max-width:640px){.fa-duo{grid-template-columns:minmax(0,1fr)}}
 .fa-prev{width:100%;max-height:240px;margin:0 auto;border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:var(--painel2)}.fa-prev i{display:block;width:100%;height:100%;background:center/cover no-repeat}
 .fa-l{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center;margin-top:6px;font-size:.88rem;color:var(--suave)}
@@ -682,7 +691,7 @@ html.g-aberta .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
     </div>
     <div class="ctl-d">
     <button class="ic-b pill" id="mTemp" type="button" hidden aria-label="Temporizador de sono ativo: toque para cancelar" title="Temporizador de sono: toque para cancelar"></button>
-    <button class="ic-b" id="mAmb" type="button" hidden aria-label="Parar o ambiente" title="Parar o ambiente"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></button>
+    <button class="ic-b" id="mAmb" type="button" hidden aria-label="Sons de ambiente: volume, pausar e tirar" title="Sons de ambiente"><svg class="ic" aria-hidden="true"><use href="#i-v-ambiente"/></svg></button>
     <button class="ic-b" id="mLix" type="button" aria-label="Excluir esta música (vai para a lixeira)" title="Excluir esta música" disabled><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
     <button class="ic-b" id="mAbrir" type="button" aria-expanded="false" aria-label="Abrir o player completo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-down" style="transform-origin:center"/></svg></button>
     </div>
@@ -727,7 +736,7 @@ async function rpc(nome, corpo, ms){
   } finally { clearTimeout(t); }
 }
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '').slice(0, 24);
-const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[], imgs:{}, avatar:'', lix:[], fxLix:[], ambLix:[], ed:{}});
+const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[], imgs:{}, avatar:'', lix:[], fxLix:[], ambLix:[], ed:{}, jogoOff:[], jogoCmp:[]});
 const estadoLocal = n => { try { return JSON.parse(localStorage.getItem(LS_EST + n)); } catch (e) { return null; } };
 function status(t, off){ const e = $('estado'); e.textContent = t; e.className = 'estado' + (off ? ' off' : ''); }
 function salvaJa(){
@@ -920,6 +929,7 @@ async function entrar(nome, exibicao){
   est.ambFav = [...new Set((Array.isArray(est.ambFav) ? est.ambFav : []).filter(CH11))].slice(0, 100);
   est.fxFav = [...new Set((Array.isArray(est.fxFav) ? est.fxFav : []).filter(x => typeof x === 'string' && x.length < 80))].slice(0, 24);
   const lixA = (a, max) => [...new Set((Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && x.length < 80))].slice(0, max);
+  est.jogoOff = lixA(est.jogoOff, 10).filter(x => JOGO_SEC.some(y => y[0] === x)); est.jogoCmp = lixA(est.jogoCmp, 10).filter(x => x === 'fx' || x === 'cenas');
   est.lix = lixA(est.lix, 1500); est.fxLix = lixA(est.fxLix, 400); est.ambLix = lixA(est.ambLix, 1500);
   est.cenas.forEach(c => { if (Array.isArray(c.ambs)) { c.ambs = ambsLimpa(c.ambs); if (!c.ambs.length) delete c.ambs; } else delete c.ambs; });
   est.custom.forEach(c => { if (!TR.has(c.k)) TR.set(c.k, {k:c.k, nome:c.nome, momento:'Adicionada por você', videos:[c.k], cena:'', custom:1}); });
@@ -1086,13 +1096,21 @@ function camadasAtivasHtml(){
 }
 function ambUi(){
   const n = CAM.length + FXLOOP.size, b = $('mAmb'); b.hidden = !n;
-  if (n) { const t = (n > 1 ? 'Parar os ' + n + ' sons de fundo em loop: ' : 'Parar o som de fundo em loop: ') + nomesAmb(CAM).concat([...FXLOOP.keys()].map(fxNome)).join(', '); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('leaf') + (n > 1 ? '<small>' + n + '</small>' : ''); }
+  if (n) { const t = 'Controlar ' + (n > 1 ? 'os ' + n + ' sons de ambiente: ' : 'o som de ambiente: ') + nomesAmb(CAM).concat([...FXLOOP.keys()].map(fxNome)).join(', '); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('v-ambiente') + (n > 1 ? '<small>' + n + '</small>' : ''); }
   if (est && (aba === 'cen' || aba === 'pads')) { const ae = document.activeElement; if (ae && $('painel').contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) { if (aba === 'cen') mixAtualiza(); } else redesenha(); }
   else if (est && (aba === 'cenas' || aba === 'jogo')) redesenha();
   if (gavetaAberta && est && !gDrag) redesenhaGaveta();
   rapidoUi(); fixasUi(); mediaSessao();
 }
-$('mAmb').onclick = () => ambParar(true);
+$('mAmb').onclick = () => { abreGaveta(true, true); setTimeout(() => { const a = document.querySelector('#gaveta .ativos'); if (a) a.scrollIntoView({block: 'start', behavior: 'smooth'}); }, 60); };
+function ambPausaToggle(){
+  const ligado = CAM.some(c => c.tocando) || [...FXLOOP.values()].some(a => !a.paused);
+  try {
+    CAM.forEach(c => { const x = SL[c.i]; if (x && x.pronto) { if (ligado) x.p.pauseVideo(); else x.p.playVideo(); } });
+    FXLOOP.forEach(a => { if (ligado) a.pause(); else { const r = a.play(); if (r && r.catch) r.catch(() => {}); } });
+  } catch (e) {}
+  setTimeout(() => { if (gavetaAberta) redesenhaGaveta(); }, 400);
+}
 $('mLix').onclick = () => { if (atual) lixPergunta(atual.k); };
 let ytq = null, ytqPronto = false, pre = null, tPre = 0, plano = null;   // ytq: segundo player, que já deixa a próxima música carregada e pausada
 function criaMus(id){
@@ -1316,6 +1334,13 @@ const gFim = ev => {
 document.addEventListener('pointerup', gFim); document.addEventListener('pointercancel', gFim);
 $('gTopo').addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abreGaveta(!gavetaAberta, true); } });
 $('gFecha').onclick = () => { fechaGaveta(); $('miniNp').focus({preventScroll:true}); };
+function partesNome(n){
+  const m = /^(.+?)\s+[—–]\s+(.+)$/.exec(n); if (!m) return {tit: n, art: ''};
+  const resto = m[2], q = /[“"]([^”"]+)[”"]/.exec(resto), minus = x => /^[a-zà-ú]/.test(x); let tit = resto, nota = '';
+  if (q) { tit = q[1]; const pos = resto.slice(resto.indexOf(q[0]) + q[0].length), pp = /\((.*)\)\s*$/.exec(pos); if (pp && minus(pp[1])) nota = pp[1]; }
+  else { const fim = /\s*\(([^()]*)\)\s*$/.exec(resto); if (fim && !minus(fim[1])) tit = resto.slice(0, fim.index).trim(); }
+  return {tit, art: m[1] + (nota ? ' · ' + nota : '')};
+}
 function faixaHtml(ctx, k, simples){
   const t = TR.get(k); if (!t) return '';
   const on = atual && atual.k === k && atual.ctx === ctx, ab = aberto.split('|');
@@ -1325,8 +1350,9 @@ function faixaHtml(ctx, k, simples){
   if (mEng) { const lv = ehPasta(ctx) && ctx !== 'busca' ? lista(ctx) : [], ix = lv.indexOf(k);
     menu = '<div class="menu">' + (ehPasta(ctx) && ctx !== 'busca' ? '<button type="button" data-a="sobe"' + (ix <= 0 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-up') + 'Subir</button><button type="button" data-a="desce"' + (ix < 0 || ix >= lv.length - 1 ? ' aria-disabled="true"' : '') + '>' + ic('arrow-down') + 'Descer</button><button type="button" class="perigo" data-a="tirarPasta">' + ic('trash-2') + 'Tirar desta pasta</button>' : '<button type="button" class="perigo" data-a="tirar">' + ic('trash-2') + 'Tirar das listas</button>') + '<button type="button" data-a="edita">' + ic('pencil') + 'Editar emoção e tema</button><button type="button" class="perigo" data-a="lixo">' + ic('trash-2') + 'Excluir do catálogo</button><button type="button" data-a="fechar">Fechar</button></div>'; }
   if (mPst) menu = '<div class="menu"><button type="button" data-a="inpasta" data-p="fav" class="' + (est.fav.includes(k) ? 'on' : '') + '" aria-pressed="' + est.fav.includes(k) + '">' + ic(est.fav.includes(k) ? 'check' : 'plus') + 'Favoritas</button>' + est.pastas.map(p => '<button type="button" data-a="inpasta" data-p="' + esc(p.id) + '" class="' + (p.keys.includes(k) ? 'on' : '') + '" aria-pressed="' + p.keys.includes(k) + '">' + esc(p.nome) + '</button>').join('') + '<button type="button" data-a="fechar">Fechar</button></div>';
-  return '<li class="faixa' + (on ? ' atual' : '') + '" data-ctx="' + esc(ctx) + '" data-k="' + esc(k) + '">' +
-    '<button type="button" class="tocar" data-a="tocar">' + icone + '<span class="t"><b>' + esc(t.nome) + '</b>' + (t.momento || t.aviso ? '<span>' + esc((t.momento || '') + (t.aviso ? (t.momento ? ' ' : '') + '⚠ Não conferida de ouvido: ' + t.aviso : '')) + '</span>' : '') + '</span>' + bdHtml(t) + '</button>' +
+  const nm = partesNome(t.nome), bg = balaoFaixa(t);
+  return '<li class="faixa' + (on ? ' atual' : '') + (bg ? '' : '"') + (bg || '') + ' data-ctx="' + esc(ctx) + '" data-k="' + esc(k) + '">' +
+    '<button type="button" class="tocar" data-a="tocar">' + icone + '<span class="t"><b>' + esc(nm.tit) + (t.aviso ? ' <span class="av" title="Não conferida de ouvido" aria-label="Não conferida de ouvido">⚠</span>' : '') + '</b>' + (nm.art ? '<span>' + esc(nm.art) + '</span>' : '') + '</span>' + bdHtml(t) + '</button>' +
     '<button type="button" class="mini' + (guardada ? ' on' : '') + '" data-a="pst" aria-expanded="' + mPst + '" aria-label="Adicionar a uma pasta: ' + esc(t.nome) + '" title="Adicionar a uma pasta ou aos favoritos">' + ic(guardada ? 'check' : 'plus') + '</button>' +
     '<button type="button" class="mini" data-a="eng" aria-expanded="' + mEng + '" aria-label="Opções de ' + esc(t.nome) + '" title="Opções desta música">' + ic('settings-2') + '</button>' + menu + '</li>';
 }
@@ -1340,10 +1366,12 @@ function grupoCorpo(g){
     (l.length ? '<ul class="faixas">' + l.map(k => faixaHtml(g.id, k)).join('') + '</ul>' : '<div class="vazio" style="padding:14px">Nenhuma música visível aqui' + '' + (est.modoG || est.emoF.length ? ' (filtros de combate/emoção ligados)' : '') + '.</div>') +
     (tira.length ? '<details class="tiradas"><summary>Tiradas (' + tira.length + ')</summary>' + tira.map(k => '<div class="lin"><span>' + esc(TR.get(k).nome) + '</span><button type="button" data-a="volta" data-k="' + k + '">' + ic('rotate-ccw') + 'Restaurar</button></div>').join('') + '</details>' : '');
 }
+const sumBg = b => b ? ' class="com-img"' + b.replace(/^ bg"/, '') : '';
+const pastaBg = id => est.imgs && est.imgs[id] && CFG.fundos !== false ? ' bg" style="' + esc('--bgimg:url("' + est.imgs[id] + '");--bgpos:50% 50%') + '"' : '';
 function grupoHtml(g){
   const l = lista(g.id), tocandoG = atual && atual.ctx === g.id, ab = est.abertas.includes(g.id);
   return '<details class="grupo' + (tocandoG ? ' tocando' : '') + '" data-g="' + g.id + '" data-ctx="' + g.id + '" style="--h:' + g.hue + '"' + (ab ? ' open' : '') + '>' +
-    '<summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(g.nome) + '</h3>' + (g.tags.length ? '<div class="tags">' + g.tags.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div><span class="n">' + l.length + '</span>' + setaIc() + '</summary>' +
+    '<summary' + sumBg(balaoGrupo(g.id)) + '><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(g.nome) + '</h3>' + (g.tags.length ? '<div class="tags">' + g.tags.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div><span class="n">' + l.length + '</span>' + setaIc() + '</summary>' +
     '<div class="corpo"' + (ab ? '>' + grupoCorpo(g) : ' data-lazy="g">') + '</div></details>';
 }
 function catHtml(c){
@@ -1365,7 +1393,8 @@ document.addEventListener('click', ev => {
   requestAnimationFrame(() => { const r = sm.getBoundingClientRect(), barra = $('miniBar').offsetHeight; if (r.top < 60 || r.top > innerHeight - barra - 160) window.scrollBy({top: r.top - (document.querySelector('nav.abas').offsetHeight + 10), behavior: reduzido() ? 'auto' : 'smooth'}); });
 }, true);
 function desenhaGaveta(){
-  const t = atual && TR.get(atual.k), ativos = '<div class="fila ativos" style="margin-top:14px"><h3>Ambientes e loops ativos <span class="chip">' + (CAM.length + FXLOOP.size) + '</span></h3>' + camadasAtivasHtml() + '</div>';
+  const t = atual && TR.get(atual.k), ativos = '<div class="fila ativos" style="margin-top:14px"><h3>' + ic('v-ambiente') + ' Ambientes e loops ativos <span class="chip">' + (CAM.length + FXLOOP.size) + '</span></h3>' + camadasAtivasHtml() +
+    (CAM.length + FXLOOP.size ? '<div class="acoes" style="margin:8px 0 0"><button type="button" data-a="ambPausa">' + ic('pause', true) + 'Pausar ou continuar</button><button type="button" data-a="ambParar">' + ic('x') + 'Tirar todos</button></div>' : '') + '</div>';
   if (!t) return '<div class="vazio">Nada tocando.</div>' + ativos;
   const l = lista(atual.ctx), fav = est.fav.includes(atual.k), h = ctxHue(atual.ctx);
   const b = (a, lab, cls, ex) => '<button type="button" data-a="' + a + '" aria-label="' + lab + '"' + (cls ? ' class="' + cls + '"' : '') + (ex || '') + '>';
@@ -1405,7 +1434,7 @@ function resultadoMus(){
 }
 function pastaHtml(id, nome, fixa){
   const l = lista(id), ctx = id, tocandoG = atual && atual.ctx === ctx;
-  return '<details class="grupo' + (tocandoG ? ' tocando' : '') + '" data-g="' + esc(id) + '" data-ctx="' + esc(ctx) + '" style="--h:45"' + (est.abertas.includes(id) ? ' open' : '') + '><summary>' + thumbPasta(id) + '<div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(nome) + '</h3></div><span class="n">' + l.length + '</span>' + setaIc() + '</summary><div class="corpo">' +
+  return '<details class="grupo' + (tocandoG ? ' tocando' : '') + '" data-g="' + esc(id) + '" data-ctx="' + esc(ctx) + '" style="--h:45"' + (est.abertas.includes(id) ? ' open' : '') + '><summary' + sumBg(pastaBg(id)) + '><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(nome) + '</h3></div><span class="n">' + l.length + '</span>' + setaIc() + '</summary><div class="corpo">' +
     (fixa ? '<div class="pasta-ed"><button type="button" data-a="imgPasta" data-p="' + esc(id) + '">' + ic('image') + (est.imgs[id] ? 'Trocar imagem' : 'Adicionar imagem') + '</button></div>' : '<div class="pasta-ed"><input data-nome="' + esc(id) + '" value="' + esc(nome) + '" maxlength="40" aria-label="Nome da pasta"><button type="button" data-a="renomear" data-p="' + esc(id) + '">Renomear</button><button type="button" data-a="imgPasta" data-p="' + esc(id) + '">' + ic('image') + (est.imgs[id] ? 'Trocar imagem' : 'Adicionar imagem') + '</button><button type="button" class="perigo" data-a="excluirPasta" data-p="' + esc(id) + '" style="border-color:var(--perigo);color:var(--perigo)">' + (confirma === id ? 'Confirmar exclusão' : 'Excluir pasta') + '</button></div>') +
     '<div class="centro" style="gap:10px;flex-wrap:wrap"><div class="seg modo" style="margin:0" role="group" aria-label="Filtrar pasta">' + [['', 'Todas', 'filter'], ['c', 'Combate', 'swords'], ['p', 'Tranquilas', 'leaf']].map(m => '<button type="button" data-modop="' + esc(id) + '|' + m[0] + '" aria-pressed="' + ((est.modo[id] || '') === m[0]) + '">' + ic(m[2]) + m[1] + '</button>').join('') + '</div><button type="button" class="play-grande" data-a="lista" data-ctx="' + esc(ctx) + '"' + (l.length ? '' : ' disabled') + '>' + ic('play', true) + (tocandoG ? 'Próxima desta pasta' : 'Tocar esta pasta') + '</button></div>' +
     (l.length ? '<ul class="faixas">' + l.map(k => faixaHtml(ctx, k)).join('') + '</ul>' : '<div class="vazio" style="padding:14px">' + (est.modo[id] ? 'Nenhuma faixa desta pasta é ' + (est.modo[id] === 'c' ? 'de combate' : 'tranquila') + '.' : 'Pasta vazia. Em Músicas, toque no + de uma faixa e escolha esta pasta.') + '</div>') + '</div></details>';
@@ -1881,6 +1910,10 @@ function setVol(v){
 }
 function onbHtml(){ return ''; }
 
+const JOGO_SEC = [['agora', 'Tocando agora'], ['rap', 'Combate e Calma'], ['cenas', 'Cenas'], ['fx', 'Efeitos rápidos'], ['ativos', 'Sons ativos']];
+let jogoEd = false;
+const jOn = id => !est.jogoOff.includes(id), jCmp = id => est.jogoCmp.includes(id);
+const jCab = (tit, id) => '<div class="j-cab"><h3>' + tit + '</h3><button type="button" class="mini" data-a="jogoCmp" data-s="' + id + '" aria-pressed="' + jCmp(id) + '" aria-label="' + (jCmp(id) ? 'Mostrar os nomes' : 'Recolher os nomes') + '" title="' + (jCmp(id) ? 'Mostrar os nomes' : 'Recolher os nomes') + '">' + ic(jCmp(id) ? 'chevrons-up-down' : 'chevrons-down-up') + '</button></div>';
 function jogoHtml(){
   fxCarrega();
   const t = atual && TR.get(atual.k), tem = tocando || ambTocando(), algo = !!(t || CAM.length || FXLOOP.size);
@@ -1892,16 +1925,19 @@ function jogoHtml(){
     const T = c.k && TR.get(c.k), LA = nomesAmb(camadasValidas(c)), fxn = (c.fx || []).map(x => fxNome(x.g)), det = [T ? T.nome : '', ...LA.slice(0, 1), ...fxn.slice(0, 1)].filter(Boolean).join(' · ');
     return '<button type="button" class="j-cena" data-a="cena" data-id="' + esc(c.id) + '" aria-pressed="' + cenaAtiva(c) + '">' + '<b>' + (c.fv ? ic('pin', true) + ' ' : '') + esc(c.nome) + '</b><span>' + esc(det) + '</span></button>';
   }).join('');
-  const cenas = '<section class="card" aria-label="Cenas"><h3>Cenas</h3>' + (cs ? '<div class="j-cenas">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena salva.</p>') +
+  const cenas = '<section class="card" aria-label="Cenas">' + jCab('Cenas', 'cenas') + (cs ? '<div class="j-cenas' + (jCmp('cenas') ? ' cmp' : '') + '">' + cs + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhuma cena salva.</p>') +
     '<div class="j-acoes"><button type="button" data-a="irCenas">' + ic('s-layers') + 'Gerenciar cenas</button></div></section>';
   const fxF = FX ? est.fxFav.map(id => FXG.get(id)).filter(g => g && !est.fxLix.includes(g.id)) : [];
-  const efeitos = '<section class="card" aria-label="Efeitos rápidos"><h3>Efeitos rápidos</h3>' + (!FX ? (FXERRO ? '<p class="dica" style="margin:0">Não consegui carregar os efeitos. Verifique a conexão.</p>' : '<div class="esq" role="status" aria-label="Carregando efeitos"><i></i><i></i><i></i></div>') :
-    fxF.length ? '<div class="pads fx" style="--pad-min:150px">' + fxF.map(padFxHtml).join('') + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhum efeito aqui. Use o + de um pad na aba Pads.</p>') +
+  const efeitos = '<section class="card" aria-label="Efeitos rápidos">' + jCab('Efeitos rápidos', 'fx') + (!FX ? (FXERRO ? '<p class="dica" style="margin:0">Não consegui carregar os efeitos. Verifique a conexão.</p>' : '<div class="esq" role="status" aria-label="Carregando efeitos"><i></i><i></i><i></i></div>') :
+    fxF.length ? '<div class="pads fx' + (jCmp('fx') ? ' cmp' : '') + '" style="--pad-min:' + (jCmp('fx') ? 84 : 150) + 'px">' + fxF.map(padFxHtml).join('') + '</div>' : '<p class="dica" style="margin:0 0 10px">Nenhum efeito aqui. Use o + de um pad na aba Pads.</p>') +
     '<div class="j-acoes"><button type="button" data-a="irPads">' + ic('s-grid') + 'Abrir Pads</button></div></section>';
   const ativos = '<section class="card ativos" aria-label="Sons ativos"><h3>Sons ativos <span class="chip">' + (CAM.length + FXLOOP.size) + ' em loop</span></h3>' + camadasAtivasHtml() +
     '<div class="vols" style="margin-top:12px">' + vol('cvol', 'v-musica', 'Música', est.vol) + vol('cambvol', 'v-ambiente', 'Ambientes', est.ambVol) + vol('fxvolG', 'v-efeito', 'Efeitos', FXVOL) + '</div>' +
     '<div class="j-acoes"><button type="button" data-a="pausaTudo"' + (algo ? '' : ' disabled') + '>' + ic(tem ? 'pause' : 'play', true) + (tem ? 'Pausar tudo' : 'Continuar tudo') + '</button><button type="button" data-a="baixaTudo"' + (tem ? '' : ' disabled') + '>' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="paraTudo"' + (algo ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div></section>';
-  return '<div class="jogo"><div class="j-col">' + agora + rap + cenas + '</div><div class="j-col">' + efeitos + ativos + '</div></div>';
+  const ed = '<div class="j-topo"><button type="button" class="mini" data-a="jogoEd" aria-expanded="' + jogoEd + '" aria-label="Escolher o que aparece na aba Jogar" title="Escolher o que aparece">' + ic('s-gear') + '</button></div>' +
+    (jogoEd ? '<div class="card j-ed"><h3>Mostrar na aba Jogar</h3><div class="seg" role="group" aria-label="Seções da aba Jogar">' + JOGO_SEC.map(x => '<button type="button" data-a="jogoSec" data-s="' + x[0] + '" aria-pressed="' + jOn(x[0]) + '">' + x[1] + '</button>').join('') + '</div></div>' : '');
+  const c1 = (jOn('agora') ? agora : '') + (jOn('rap') ? rap : '') + (jOn('cenas') ? cenas : ''), c2 = (jOn('fx') ? efeitos : '') + (jOn('ativos') ? ativos : '');
+  return ed + '<div class="jogo">' + (c1 ? '<div class="j-col">' + c1 + '</div>' : '') + (c2 ? '<div class="j-col">' + c2 + '</div>' : '') + '</div>';
 }
 function desenha2(){
   const p = $('painel');
@@ -1970,7 +2006,7 @@ document.addEventListener('input', ev => {
   else if (t.classList && t.classList.contains('camvol')) { const c = camDe(+t.dataset.i); if (c) { c.vol = +t.value; t.style.setProperty('--p', t.value + '%'); aplicaVolCam(c); } }
   else if (t.id === 'cfgVolSom') { CFG.volSom = +t.value; t.style.setProperty('--p', t.value + '%'); cfgSalva(); clearTimeout(cfgVolT); cfgVolT = setTimeout(() => { if (CFG.som) somUi('clique', true); }, 120); }
   else if (t.dataset && t.dataset.fa) { const key = t.dataset.key, a = ajDe(key), v = +t.value; a[t.dataset.fa] = v; CFG.fundoAj[key] = a; t.style.setProperty('--p', ((v - t.min) / (t.max - t.min) * 100) + '%'); cfgSalva();
-    const pv = document.querySelector('[data-prev="' + key + '"]'); if (pv) aplicaAj(pv, a); fundoUi(); }
+    const pv = document.querySelector('[data-prev="' + key + '"]'); if (pv) aplicaAj(pv, a); }
   else if (t.id === 'ambBusca') { ambBuscaTxt = t.value; $('ambRes').innerHTML = aba === 'pads' ? padsConteudo() : ambListaHtml(); }
   else if (t.id === 'fxvolG') { FXVOL = +t.value; t.style.setProperty('--p', t.value + '%'); try { localStorage.setItem('musicrpg-fxvol', String(FXVOL)); } catch (e) {} fxAplicaVol(); }
   else if (t.classList && t.classList.contains('fxvol')) { const a = FXLOOP.get(t.dataset.g); if (a) { a.dataset.v = t.value; t.style.setProperty('--p', t.value + '%'); fxAplicaVol(); } }
@@ -2040,7 +2076,11 @@ function clique(ev){
   }
   else if (a === 'fundoArq') { const fi = $('fundoFile'); if (fi) { fi.dataset.key = b.dataset.key; fundoEdAberto = true; fi.click(); } }
   else if (a === 'fundoDel') fundoRemove(b.dataset.key);
-  else if (a === 'fundoRes') { delete CFG.fundoAj[b.dataset.key]; cfgSalva(); fundoUi(); redesenha(); }
+  else if (a === 'fundoRes') { delete CFG.fundoAj[b.dataset.key]; cfgSalva(); redesenha(); }
+  else if (a === 'jogoEd') { jogoEd = !jogoEd; desenha(); }
+  else if (a === 'jogoSec') { const x = b.dataset.s, i = est.jogoOff.indexOf(x); if (i < 0) est.jogoOff.push(x); else est.jogoOff.splice(i, 1); salva(); desenha(); }
+  else if (a === 'jogoCmp') { const x = b.dataset.s, i = est.jogoCmp.indexOf(x); if (i < 0) est.jogoCmp.push(x); else est.jogoCmp.splice(i, 1); salva(); desenha(); }
+  else if (a === 'ambPausa') ambPausaToggle();
   else if (a === 'lixo') { aberto = ''; lixPergunta(k); }
   else if (a === 'edita') { aberto = ''; edAbre(k); }
   else if (a === 'modalNao') modalFecha();
@@ -2131,14 +2171,14 @@ cfgAplica();
 /* ---------- fundos (plano de fundo por obra: calma x combate) ---------- */
 let FUNDOS = null, fundoK = '', fundoTrocas = 0;
 const INT_FUNDO = {suave: .18, media: .3, forte: .48};
-function fundoUrl(f){ return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f.arq.replace(/ /g, '_')) + '?width=1280'; }
+function fundoUrl(f, w){ return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f.arq.replace(/ /g, '_')) + '?width=' + (w || 1280); }
 function fundoPagina(f){ return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.arq.replace(/ /g, '_')); }
 const FIDB = {abre: () => new Promise((ok, no) => { try { const r = indexedDB.open('musicrpg-fundos', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } })};
 const idbOp = (modo, fn) => FIDB.abre().then(db => new Promise((ok, no) => { const tx = db.transaction('f', modo), st = tx.objectStore('f'), r = fn(st); tx.oncomplete = () => ok(r && r.result); tx.onerror = () => no(tx.error); }));
 const MEUS = new Map();   // 'obra:p|c' -> {url, blob}: imagens que a pessoa escolheu (ficam só neste aparelho)
 function meusCarrega(){
   FIDB.abre().then(db => { const st = db.transaction('f').objectStore('f'), rk = st.getAllKeys(), rv = st.getAll();
-    rv.onsuccess = () => { rk.result.forEach((k, i) => { if (rv.result[i] instanceof Blob) MEUS.set(k, {url: URL.createObjectURL(rv.result[i]), blob: rv.result[i]}); }); fundoK = null; fundoUi(); if (aba === 'cfg') redesenha(); }; }).catch(() => {});
+    rv.onsuccess = () => { rk.result.forEach((k, i) => { if (rv.result[i] instanceof Blob) MEUS.set(k, {url: URL.createObjectURL(rv.result[i]), blob: rv.result[i]}); }); fundoRefresh(); if (aba === 'cfg') redesenha(); }; }).catch(() => {});
 }
 const ajDe = key => { const a = (CFG.fundoAj && CFG.fundoAj[key]) || {}, n = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; return {x: n(a.x, 50, 0, 100), y: n(a.y, 50, 0, 100), z: n(a.z, 100, 100, 300)}; };
 const ajEstilo = a => 'background-position:' + a.x + '% ' + a.y + '%;transform-origin:' + a.x + '% ' + a.y + '%;transform:scale(' + (a.z / 100) + ')';
@@ -2149,17 +2189,17 @@ function fundoDe(t){
 }
 const fundoSrc = d => { const o = MEUS.get(d.key); return o ? o.url : fundoUrl(d.f); };
 function aplicaAj(el, a){ el.style.backgroundPosition = a.x + '% ' + a.y + '%'; el.style.transformOrigin = a.x + '% ' + a.y + '%'; el.style.transform = 'scale(' + (a.z / 100) + ')'; }
-function fundoUi(){
-  const box = $('fundoImg'); if (!box) return; const t = atual && TR.get(atual.k), d = fundoDe(t), h = document.documentElement;
-  box.style.setProperty('--fundoOp', INT_FUNDO[CFG.fundoInt] || .3);
-  const camadas = box.querySelectorAll('i'), url = d ? fundoSrc(d) : '';
-  if (url === fundoK) { const on = box.querySelector('i.on'); if (on && d) aplicaAj(on, ajDe(d.key)); return; }
-  fundoK = url;
-  if (!d) { camadas.forEach(c => c.classList.remove('on')); h.classList.remove('tem-fundo'); return; }
-  const img = new Image(), meu = ++fundoTrocas, aj = ajDe(d.key);
-  img.onload = () => { if (meu !== fundoTrocas) return; const n = fundoTrocas % 2, nova = camadas[n], velha = camadas[1 - n]; nova.style.backgroundImage = 'url("' + url + '")'; aplicaAj(nova, aj); h.classList.add('tem-fundo'); nova.classList.add('on'); velha.classList.remove('on'); };
-  img.onerror = () => { if (meu !== fundoTrocas) return; fundoK = ''; camadas.forEach(c => c.classList.remove('on')); h.classList.remove('tem-fundo'); };
-  img.src = url;
+function fundoUi(){ document.documentElement.classList.remove('tem-fundo'); }   // o fundo agora vive nos balões (músicas e pastas), não na tela toda
+function fundoRefresh(){ if (est && (aba === 'mus' || aba === 'pastas' || aba === 'jogo')) redesenha(); }
+/* imagem do balão: faixa -> imagem da obra (calma/combate); grupo de obra -> imagem de calma; pasta -> imagem escolhida pela pessoa */
+function balaoDe(d){
+  if (!d) return ''; const o = MEUS.get(d.key), a = ajDe(d.key), url = o ? o.url : fundoUrl(d.f, 640);
+  return ' bg" style="' + esc('--bgimg:url("' + url + '");--bgpos:' + a.x + '% ' + a.y + '%') + '"';
+}
+function balaoFaixa(t){ return balaoDe(fundoDe(t)); }
+function balaoGrupo(id){
+  if (!FUNDOS || CFG.fundos === false || !id.startsWith('t-') || !FUNDOS.fundos[id.slice(2)]) return '';
+  const k = id.slice(2); return balaoDe({key: k + ':p', f: FUNDOS.fundos[k].p});
 }
 async function fundoEscolhe(key, file){
   if (!file || !/^image\//.test(file.type)) { toast('Escolha um arquivo de imagem (JPG, PNG ou WebP).'); return; }
@@ -2170,12 +2210,12 @@ async function fundoEscolhe(key, file){
     const blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .86)); if (!blob) throw new Error('falha ao converter');
     await idbOp('readwrite', st => st.put(blob, key));
     const ant = MEUS.get(key); if (ant) URL.revokeObjectURL(ant.url);
-    MEUS.set(key, {url: URL.createObjectURL(blob), blob}); fundoK = null; fundoUi(); redesenha(); toast('Imagem salva neste aparelho.');
+    MEUS.set(key, {url: URL.createObjectURL(blob), blob}); redesenha(); toast('Imagem salva neste aparelho.');
   } catch (e) { toast('Não consegui usar esta imagem.'); }
 }
 async function fundoRemove(key){
   try { await idbOp('readwrite', st => st.delete(key)); } catch (e) {}
-  const ant = MEUS.get(key); if (ant) URL.revokeObjectURL(ant.url); MEUS.delete(key); fundoK = null; fundoUi(); redesenha();
+  const ant = MEUS.get(key); if (ant) URL.revokeObjectURL(ant.url); MEUS.delete(key); redesenha();
 }
 let fundoObra = '', fundoEdAberto = false;
 function fundoPainel(id, m){
@@ -2188,7 +2228,7 @@ function fundoPainel(id, m){
     (meu ? '<button type="button" data-a="fundoDel" data-key="' + key + '">' + ic('trash-2') + 'Voltar à padrão</button>' : '') + '<button type="button" data-a="fundoRes" data-key="' + key + '">' + ic('rotate-ccw') + 'Centralizar</button></div></div>';
 }
 meusCarrega();
-fetch('catalogo/fundos.json?v=1', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { FUNDOS = d; fundoUi(); }).catch(() => {});
+fetch('catalogo/fundos.json?v=1', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { FUNDOS = d; fundoRefresh(); }).catch(() => {});
 function fundosHtml(){
   const f = FUNDOS && FUNDOS.fundos, seg = (v, r) => '<button type="button" data-a="cfgOpc" data-c="fundoInt" data-v="' + v + '" aria-pressed="' + (CFG.fundoInt === v) + '">' + r + '</button>';
   let cred = '', editor = '';
@@ -2198,8 +2238,8 @@ function fundosHtml(){
   if (f) { const vis = new Map(); Object.keys(f).forEach(k => ['p', 'c'].forEach(m => { const x = f[k][m]; if (!vis.has(x.arq)) vis.set(x.arq, x); }));
     cred = '<details class="tiradas"><summary>Créditos das imagens (domínio público)</summary><div class="dica" style="margin:8px 0 0">' + [...vis.values()].map(x => '<div class="lin"><span>' + esc(x.autor) + ' — ' + esc(x.titulo) + '</span><a href="' + fundoPagina(x) + '" target="_blank" rel="noopener">Commons</a></div>').join('') + '</div></details>'; }
   return '<section class="card"><h3>Fundo das músicas</h3><p class="sub">Uma imagem para calma e outra para combate, por obra. As padrão são obras de domínio público.</p>' +
-    '<div class="sw"><div><b>Mostrar fundo</b><span>Troca a imagem conforme a música que está tocando.</span></div><button type="button" class="tog" role="switch" data-a="cfgTog" data-k="fundos" aria-checked="' + (CFG.fundos !== false) + '" aria-label="Mostrar fundo"></button></div>' +
-    '<div class="linha-c"><label>Intensidade</label><div class="seg" role="group" aria-label="Intensidade do fundo">' + seg('suave', 'Suave') + seg('media', 'Média') + seg('forte', 'Forte') + '</div></div>' + editor + cred + '</section>';
+    '<div class="sw"><div><b>Imagens nos balões</b><span>Fundo das músicas e das obras.</span></div><button type="button" class="tog" role="switch" data-a="cfgTog" data-k="fundos" aria-checked="' + (CFG.fundos !== false) + '" aria-label="Mostrar fundo"></button></div>' +
+    '' + editor + cred + '</section>';
 }
 let AC = null, ultSom = 0;
 function acx(){ if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume().catch(() => {}); return AC; }
