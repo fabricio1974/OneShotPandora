@@ -677,7 +677,7 @@ details.grupo.com-img>.bgx{position:absolute;inset:0;z-index:-1;border-radius:in
 .perfis h2{font-size:2.4rem}
 .lista-perfis{gap:14px}
 .pcard{position:relative;border-radius:22px;--cor:#d1a85a;--esc:.45;box-shadow:0 10px 30px rgba(0,0,0,.28)}
-.pcard .pc-ent{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:24px;width:100%;min-height:152px;padding:22px 68px 26px 26px;border-radius:22px;border:1px solid color-mix(in srgb,var(--cor) 60%,#000);background:linear-gradient(115deg,color-mix(in srgb,var(--cor) 34%,#0d0d12),#121217 78%);color:#f6f0e3;text-align:left;overflow:hidden;cursor:pointer}
+.pcard .pc-ent{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:24px;width:100%;min-height:152px;padding:22px 68px 26px;border-radius:22px;border:1px solid color-mix(in srgb,var(--cor) 60%,#000);background:linear-gradient(115deg,color-mix(in srgb,var(--cor) 34%,#0d0d12),#121217 78%);color:#f6f0e3;text-align:left;overflow:hidden;cursor:pointer}
 .pc-bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
 .pc-vel{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .pcard.com-img .pc-vel{background:linear-gradient(90deg,rgba(8,8,12,calc(var(--esc) + .25)) 0%,rgba(8,8,12,var(--esc)) 55%,rgba(8,8,12,calc(var(--esc) * .55)) 100%)}
@@ -698,7 +698,7 @@ details.grupo.com-img>.bgx{position:absolute;inset:0;z-index:-1;border-radius:in
 .pcard.prev .pc-ent:hover{filter:none}
 @media (max-width:640px){
   .perfis{margin-top:3vh}.perfis h2{font-size:2rem}
-  .pcard .pc-ent{min-height:120px;gap:16px;padding:16px 58px 24px 18px}
+  .pcard .pc-ent{min-height:120px;gap:16px;padding:16px 56px 24px}
   .pc-av{width:66px;height:66px;box-shadow:0 0 0 2px var(--cor),0 0 0 6px color-mix(in srgb,var(--cor) 30%,transparent),0 6px 16px rgba(0,0,0,.45)}
   .pc-av .avi.ini{font-size:1.7rem}.pc-nome{font-size:1.5rem}.pc-lema{font-size:.92rem}.pc-dt{right:16px;bottom:9px}
   .pcard .pc-ed{width:44px;height:44px;min-width:44px;top:8px;right:8px}
@@ -719,6 +719,23 @@ details.grupo.com-img>.bgx{position:absolute;inset:0;z-index:-1;border-radius:in
 .cd-linha{display:flex;gap:8px;flex-wrap:wrap}
 .cd input[type=range],.cd input#cdLema{width:100%}
 .rc-area.faixa{aspect-ratio:4/1;width:min(360px,100%);border-radius:10px}
+
+/* ---- fila editável (gaveta do player) ---- */
+.pl .fila .faixas{max-height:none;overflow:visible}
+.pl .fila.edit>.faixas{grid-template-columns:1fr!important;gap:6px}
+.fila-dica{font-size:.85rem;margin:0 0 8px;text-align:left}
+.fila-it{display:grid;align-items:center;gap:6px}
+.fila-it .grip{width:34px;min-width:34px;height:34px;min-height:34px;padding:0}
+.fila-it.arrastando{position:relative;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.fila-it.prox>.tocar{border-color:var(--latao)}
+.fila .chip.prox-chip{background:var(--latao);color:var(--sobre);border-color:var(--latao)}
+.fila-salvar{margin-top:16px;padding-top:12px;border-top:1px solid var(--linha);text-align:left}
+.fila-salvar h4{margin:0 0 8px;font:600 1rem var(--serif)}
+.capa{position:relative}
+.prox-tag{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.86));color:#fff;font-size:.85rem;text-align:left;pointer-events:none}
+.prox-tag b{flex:none;background:var(--latao);color:var(--sobre);border-radius:999px;padding:1px 10px;font:600 .75rem var(--sans)}
+.prox-tag span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#modal .cx form input{width:100%}
 </style>
 </head>
 <body>
@@ -990,7 +1007,7 @@ function lixHtml(){
 /* ---------- perfis ---------- */
 async function mostraPerfis(){
   pararTudo(); ambParar(); tempCancela(); hist = []; perfil = null; est = null; clearInterval(tTic); fechaGaveta();
-  barMin(false); $('app').hidden = true; $('miniBar').hidden = true; $('fixas').hidden = true; $('fixas').innerHTML = ''; fixasHtmlAnt = ''; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
+  filaEd = null; barMin(false); $('app').hidden = true; $('miniBar').hidden = true; $('fixas').hidden = true; $('fixas').innerHTML = ''; fixasHtmlAnt = ''; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
   $('painel').innerHTML = ''; $('painel').dataset.aba = ''; cenaEd = ''; linkCena = null; recebida = null; $('notaLink').hidden = !/^#cena-/.test(hashPend);
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando perfis…</span>'; $('btNovo').disabled = false; $('btNovo').textContent = 'Criar e entrar';
   try {
@@ -1293,6 +1310,27 @@ function criaMus(id){
   return p;
 }
 function iniciaYT(){ ytp = criaMus('yt'); ytq = criaMus('ytB'); }
+/* fila editável da sessão: a pessoa muda a ordem ou tira músicas da lista que está tocando, sem mexer nas pastas.
+   rem guarda o que foi tirado; músicas novas da pasta entram no fim. Zera ao trocar de lista. */
+let filaEd = null, filaLim = 100, fa = null;
+function filaCtx(ctx){
+  const base = lista(ctx); if (!filaEd || filaEd.ctx !== ctx) return base;
+  const ok = new Set(base), vistos = new Set(), out = [];
+  filaEd.keys.forEach(k => { if (ok.has(k) && !vistos.has(k)) { vistos.add(k); out.push(k); } });
+  base.forEach(k => { if (!vistos.has(k) && !filaEd.rem.has(k)) out.push(k); });
+  return out;
+}
+function filaSet(ctx, keys){ if (!filaEd || filaEd.ctx !== ctx) filaEd = {ctx, keys: [], rem: new Set()}; filaEd.keys = keys; }
+function filaMudou(){ plano = null; preQuando(); aoMudar(); }
+function filaTira(k){
+  if (!atual || !k || k === atual.k) return; const l = filaCtx(atual.ctx); if (!l.includes(k)) return;
+  filaSet(atual.ctx, l.filter(x => x !== k)); filaEd.rem.add(k); filaMudou();
+}
+function filaMove(k, d){
+  if (!atual) return; const l = filaCtx(atual.ctx), i = l.indexOf(k), j = i + d; if (i < 0 || j < 0 || j >= l.length) return;
+  l.splice(i, 1); l.splice(j, 0, k); filaSet(atual.ctx, l); filaMudou();
+  const g = $('gaveta'), el = g && g.querySelector('li[data-k="' + k + '"] .fila-grip'); if (el) el.focus({preventScroll: false});
+}
 /* próxima música: decidida de antemão, para a fila mostrar a verdadeira e para o segundo player carregá-la */
 function escolhaProx(){
   if (!atual) return null; const t = TR.get(atual.k);
@@ -1300,7 +1338,7 @@ function escolhaProx(){
     if (plano && plano.de === atual.k && plano.sm && viva(plano.k)) return plano;
     const k = t && escolheSmart(t); plano = k ? {de: atual.k, ctx: ctxDe(k, null), k, sm: true} : null; return plano;
   }
-  const l = lista(atual.ctx); if (!l.length) return null; const i = l.indexOf(atual.k);
+  const l = filaCtx(atual.ctx); if (!l.length) return null; const i = l.indexOf(atual.k);
   if ((est.aleat || atual.ctx === 'q-c' || atual.ctx === 'q-p') && l.length > 1) {
     if (plano && plano.de === atual.k && !plano.sm && plano.ctx === atual.ctx && l.includes(plano.k)) return plano;
     let k; do { k = l[Math.floor(Math.random() * l.length)]; } while (k === atual.k);
@@ -1337,6 +1375,7 @@ function tocar(ctx, k, semHist, auto, sm){
   if (atual && !semHist) { hist.push({ctx: atual.ctx, k: atual.k, sm: !!atual.sm}); if (hist.length > 50) hist.shift(); }
   const ms = transMs(), saindo = !auto && tocando && ytPronto && ms > 0 && est.vol > 0;
   const rc = (ctx === 'busca' || ctx === 'q-c' || ctx === 'q-p') ? ctxDe(k, null) : ctx;
+  if (filaEd && filaEd.ctx !== ctx) { filaEd = null; filaLim = 100; }
   atual = {ctx, k, sm: !!sm}; vi = 0; est.ult = {ctx: rc, k};
   carregaMus = true; clearTimeout(tCarrega);
   tCarrega = setTimeout(() => { if (carregaMus) { carregaMus = false; aoMudar(); toast('A música está demorando para começar. Se não tocar, confira a conexão ou toque em Tocar (o navegador pode ter bloqueado o som).'); } }, 9000);
@@ -1359,7 +1398,7 @@ function escolheSmart(t){
 }
 function proxima(auto){
   if (!atual) return;
-  if (!atual.sm) { const l = lista(atual.ctx); if (!l.length) { pararTudo(); return; } if (auto && est.rep === 'off' && !est.aleat && atual.ctx !== 'q-c' && atual.ctx !== 'q-p' && l.indexOf(atual.k) === l.length - 1) { pararTudo(); return; } }
+  if (!atual.sm) { const l = filaCtx(atual.ctx); if (!l.length) { pararTudo(); return; } if (auto && est.rep === 'off' && !est.aleat && atual.ctx !== 'q-c' && atual.ctx !== 'q-p' && l.indexOf(atual.k) === l.length - 1) { pararTudo(); return; } }
   const e = escolhaProx(); if (!e) { pararTudo(); return; }
   tocar(e.ctx, e.k, false, auto, e.sm);
 }
@@ -1403,11 +1442,11 @@ function aoMudar(){
 }
 /* a gaveta é refeita a cada mudança do player; guarda rolagem, foco e a capa para não piscar nem voltar ao topo */
 function redesenhaGaveta(){
-  const g = $('gaveta'); { const a0 = document.activeElement; if (a0 && a0.type === 'range' && a0.id !== 'seek' && g.contains(a0) && a0.dataset.arrasta !== '0' && a0.matches(':active')) return; }
+  if (fa) return; const g = $('gaveta'); { const a0 = document.activeElement; if (a0 && a0.type === 'range' && a0.id !== 'seek' && g.contains(a0) && a0.dataset.arrasta !== '0' && a0.matches(':active')) return; }
   const ul = g.querySelector('.fila .faixas'), st = g.scrollTop, st2 = ul ? ul.scrollTop : 0, capa = g.querySelector('.capa'), antes = g.dataset.k || '', ae = document.activeElement;
   let sel = null; try { if (ae && g.contains(ae)) sel = seletorFoco(ae); } catch (e) {}
   g.innerHTML = desenhaGaveta(); g.dataset.k = atual ? atual.ctx + '|' + atual.k : '';
-  const nova = g.querySelector('.capa'); if (capa && nova && capa.getAttribute('style') === nova.getAttribute('style')) nova.replaceWith(capa);
+  const nova = g.querySelector('.capa'); if (capa && nova && capa.getAttribute('style') === nova.getAttribute('style')) { capa.innerHTML = nova.innerHTML; nova.replaceWith(capa); }
   g.scrollTop = st; const u2 = g.querySelector('.fila .faixas'); if (u2) u2.scrollTop = st2;
   if (u2 && g.dataset.k !== antes) { const li = u2.querySelector('li.atual'); if (li) { const dr = li.getBoundingClientRect().top - u2.getBoundingClientRect().top; if (dr < 0 || dr > u2.clientHeight - li.offsetHeight) u2.scrollTop += dr - u2.clientHeight / 2; } }
   if (sel) { try { const el = g.querySelector(sel); if (el && el !== document.activeElement) el.focus({preventScroll:true}); } catch (e) {} }
@@ -1560,9 +1599,9 @@ function desenhaGaveta(){
   const t = atual && TR.get(atual.k), ativos = '<div class="fila ativos" style="margin-top:14px"><h3>' + ic('v-ambiente') + ' Ambientes e loops ativos <span class="chip">' + (CAM.length + FXLOOP.size) + '</span></h3>' + camadasAtivasHtml() +
     (CAM.length + FXLOOP.size ? '<div class="acoes" style="margin:8px 0 0"><button type="button" data-a="ambPausa">' + ic('pause', true) + 'Pausar ou continuar</button><button type="button" data-a="ambParar">' + ic('x') + 'Tirar todos</button></div>' : '') + '</div>';
   if (!t) return '<div class="vazio">Nada tocando.</div>' + ativos;
-  const l = lista(atual.ctx), fav = emPasta(atual.k), h = ctxHue(atual.ctx);
+  const l = filaCtx(atual.ctx), fav = emPasta(atual.k), h = ctxHue(atual.ctx), px = escolhaProx(), pxK = px && TR.has(px.k) ? px.k : '';
   const b = (a, lab, cls, ex) => '<button type="button" data-a="' + a + '" aria-label="' + lab + '"' + (cls ? ' class="' + cls + '"' : '') + (ex || '') + '>';
-  return '<div class="pl"><div class="capa" style="background-image:url(https://i.ytimg.com/vi/' + t.videos[Math.min(vi, t.videos.length - 1)] + '/mqdefault.jpg)"></div>' +
+  return '<div class="pl"><div class="capa" style="background-image:url(https://i.ytimg.com/vi/' + t.videos[Math.min(vi, t.videos.length - 1)] + '/mqdefault.jpg)">' + (pxK ? '<div class="prox-tag"><b>Próxima</b><span>' + esc(TR.get(pxK).nome) + '</span></div>' : '') + '</div>' +
     '<div class="pl-ctl"><h2>' + esc(t.nome) + '</h2><p class="sub">' + esc(ctxNome(atual.ctx) + (t.momento ? ' · ' + t.momento : '')) + '</p>' + ((t.em || t.md) ? '<div class="tagl">' + bdHtml(t) + '<span>' + esc((t.em ? EMO[t.em][0] : '') + (t.em && t.md ? ' · ' : '') + (t.md ? MODO[t.md][0] : '')) + '</span></div>' : '') +
     '<div class="prog"><span id="tAtual">0:00</span><input type="range" id="seek" min="0" max="1" value="0" aria-label="Posição da música"><span id="tTotal">0:00</span></div>' +
     '<div class="ctl">' +
@@ -1577,13 +1616,80 @@ function desenhaGaveta(){
       '<button type="button" data-a="fade">' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="parar">' + ic('square', true) + 'Parar</button>' +
       '<button type="button" data-a="favPl" class="mini' + (fav ? ' on' : '') + '" aria-label="Adicionar a uma pasta' + (pastaPadrao && pastaOk(pastaPadrao) ? ' (padrão: ' + esc(pastaNome(pastaPadrao)) + ')' : '') + '" title="' + (pastaPadrao && pastaOk(pastaPadrao) ? 'Adicionar à pasta ' + esc(pastaNome(pastaPadrao)) : 'Adicionar a uma pasta') + '">' + ic('plus') + '</button>' +
       '<button type="button" data-a="edita" data-k="' + esc(atual.k) + '" class="mini" aria-label="Editar emoção e tema" title="Editar emoção e tema">' + ic('pencil') + '</button></div></div>' +
-    ativos + proxHtml() + '<div class="fila"><h3>Lista: ' + esc(ctxNome(atual.ctx)) + ' (' + l.length + ')</h3><ul class="faixas" style="--h:' + h + '">' + l.map(k => faixaFila(atual.ctx, k)).join('') + '</ul></div></div>';
+    ativos + filaHtml(l, h, pxK) + '</div>';
 }
-function proxHtml(){
-  const e = escolhaProx(); if (!e || !TR.has(e.k)) return '';
-  return '<div class="fila"><h3>Próxima</h3><ul class="faixas" style="--h:' + ctxHue(e.ctx) + '">' + faixaFila(e.ctx, e.k) + '</ul></div>';
+function filaHtml(l, h, pxK){
+  const ctx = atual.ctx, idx = l.indexOf(atual.k), grande = l.length > filaLim, ini = grande ? Math.max(0, idx - 2) : 0, vis = l.slice(ini, ini + filaLim), alea = est.aleat || ctx === 'q-c' || ctx === 'q-p';
+  return '<div class="fila edit"><h3>Lista: ' + esc(ctxNome(ctx)) + ' (' + l.length + ')</h3>' +
+    '<p class="sub fila-dica">' + (alea ? 'A ordem aleatória está ligada: a próxima é sorteada, e a ordem abaixo só vale com ela desligada. ' : '') + 'Arraste pela alça para mudar a ordem (ou use as setas do teclado) e use o X para tirar da lista. Isso não altera as pastas.</p>' +
+    '<ul class="faixas" style="--h:' + h + '" data-i0="' + ini + '">' + vis.map(k => faixaFila(ctx, k, k === pxK)).join('') + '</ul>' +
+    (grande ? '<div class="acoes"><button type="button" data-a="filaMais">Mostrando ' + vis.length + ' de ' + l.length + '. Mostrar todas</button></div>' : '') +
+    '<div class="fila-salvar"><h4>Salvar esta lista (' + l.length + ' músicas, na ordem acima)</h4><div class="acoes"><button type="button" data-a="filaNova">' + ic('plus') + 'Salvar como nova pasta</button><button type="button" data-a="filaSobre">' + ic('upload') + 'Substituir uma pasta</button>' +
+    (filaEd && filaEd.ctx === ctx ? '<button type="button" data-a="filaReset">' + ic('rotate-ccw') + 'Voltar à ordem original</button>' : '') + '</div></div></div>';
 }
-function faixaFila(ctx, k){ const t = TR.get(k), on = atual && atual.k === k; return '<li class="faixa' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr" data-ctx="' + ctx + '" data-k="' + k + '"><button type="button" class="tocar" data-a="tocar"><span class="ico" data-on="' + !!on + '">' + icoUm(on) + '</span><span class="t"><b>' + esc(t.nome) + '</b></span>' + bdHtml(t) + '</button></li>'; }
+function faixaFila(ctx, k, prox){
+  const t = TR.get(k), on = atual && atual.k === k;
+  return '<li class="faixa fila-it' + (on ? ' atual' : '') + (prox ? ' prox' : '') + '" style="grid-template-columns:auto minmax(0,1fr)' + (on ? '' : ' auto') + '" data-ctx="' + ctx + '" data-k="' + k + '">' +
+    '<button type="button" class="mini grip fila-grip" aria-label="Mudar a ordem: ' + esc(t.nome) + ' (setas para cima e para baixo)" title="Arrastar para mudar a ordem">' + ic('grip-vertical') + '</button>' +
+    '<button type="button" class="tocar" data-a="tocar"><span class="ico" data-on="' + !!on + '">' + icoUm(on) + '</span><span class="t"><b>' + esc(t.nome) + '</b></span>' + (prox ? '<span class="chip prox-chip">Próxima</span>' : '') + bdHtml(t) + '</button>' +
+    (on ? '' : '<button type="button" class="mini" data-a="filaTira" aria-label="Tirar da lista: ' + esc(t.nome) + '" title="Tirar da lista">' + ic('x') + '</button>') + '</li>';
+}
+/* arrastar na fila: alça com pointer events (mouse, toque e caneta); a linha segue o dedo e as outras abrem espaço */
+document.addEventListener('pointerdown', ev => {
+  const g = ev.target.closest && ev.target.closest('.fila-grip'); if (!g || !atual || fa) return;
+  const li = g.closest('li.faixa'), ul = li && li.parentNode; if (!ul) return; ev.preventDefault();
+  fa = {id: ev.pointerId, li, ul, y: ev.clientY, grab: ev.clientY - li.getBoundingClientRect().top, ctx: atual.ctx, i0: +ul.dataset.i0 || 0, n: ul.children.length, t: 0};
+  li.classList.add('arrastando'); try { g.setPointerCapture(ev.pointerId); } catch (e) {}
+  fa.t = setInterval(() => { const gv = $('gaveta'), r = gv.getBoundingClientRect(); if (fa.y < r.top + 50) gv.scrollTop -= 12; else if (fa.y > r.bottom - 50) gv.scrollTop += 12; else return; faPos(); }, 30);
+});
+function faPos(){
+  const {li, ul, y, grab} = fa; li.style.transform = '';
+  const ir = [...ul.children].filter(x => x !== li); let ref = null;
+  for (const x of ir) { const r = x.getBoundingClientRect(); if (y < r.top + r.height / 2) { ref = x; break; } }
+  if (ref !== li.nextElementSibling) ul.insertBefore(li, ref);
+  li.style.transform = 'translateY(' + (y - grab - li.getBoundingClientRect().top) + 'px)';
+}
+document.addEventListener('pointermove', ev => { if (!fa || ev.pointerId !== fa.id) return; ev.preventDefault(); fa.y = ev.clientY; faPos(); });
+const faFim = ev => {
+  if (!fa || ev.pointerId !== fa.id) return; const d = fa; fa = null; clearInterval(d.t); d.li.style.transform = ''; d.li.classList.remove('arrastando');
+  if (ev.type === 'pointerup' && atual && atual.ctx === d.ctx) {
+    const ks = [...d.ul.children].map(x => x.dataset.k), l = filaCtx(d.ctx);
+    if (ks.join() !== l.slice(d.i0, d.i0 + d.n).join()) { filaSet(d.ctx, l.slice(0, d.i0).concat(ks, l.slice(d.i0 + d.n))); filaMudou(); return; }
+  }
+  redesenhaGaveta();
+};
+document.addEventListener('pointerup', faFim); document.addEventListener('pointercancel', faFim);
+document.addEventListener('keydown', ev => {
+  const g = ev.target.closest && ev.target.closest('.fila-grip'); if (!g || (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown')) return;
+  const li = g.closest('li.faixa'); if (!li) return; ev.preventDefault(); filaMove(li.dataset.k, ev.key === 'ArrowUp' ? -1 : 1);
+});
+/* salvar a fila como pasta */
+function filaNovaAsk(){
+  if (!atual) return; const n = TXT(ctxNome(atual.ctx) + ' (minha ordem)', 40);
+  modalAbre('<h2>Salvar como nova pasta</h2><p>A lista atual, com ' + filaCtx(atual.ctx).length + ' músicas, vai para uma pasta nova.</p><form id="filaForm" autocomplete="off"><label for="filaNome">Nome da pasta</label><input id="filaNome" data-foco maxlength="40" value="' + esc(n) + '">' +
+    '<div class="mb"><button type="button" data-a="modalNao">Cancelar</button><button type="submit">' + ic('check') + 'Salvar pasta</button></div></form>');
+  const i = $('filaNome'); if (i) i.select();
+}
+function filaNovaSim(nome){
+  if (!atual) return; const n = TXT(nome, 40); if (!n) { toast('Escreva um nome para a pasta.'); return; }
+  if (est.pastas.length >= 60) { toast('Você já tem o máximo de 60 pastas.'); return; }
+  const ks = filaCtx(atual.ctx).slice(0, 600); est.pastas.push({id: novoId(), nome: n, keys: ks}); salva(); modalFecha(); desenha(); toast('Pasta criada: ' + n + ' (' + ks.length + ' músicas).');
+}
+function filaSobreAsk(){
+  if (!atual) return;
+  modalAbre('<h2>Substituir uma pasta</h2><p>Escolha a pasta que vai receber esta lista (' + filaCtx(atual.ctx).length + ' músicas).</p>' +
+    (est.pastas.length ? '<div class="pl-lista">' + est.pastas.map(p => '<button type="button" data-a="filaSobreEsc" data-p="' + esc(p.id) + '"' + (p.id === est.pastas[0].id ? ' data-foco' : '') + '>' + esc(p.nome) + ' (' + p.keys.length + ')</button>').join('') + '</div>' : '<p>Você ainda não tem pastas. Use “Salvar como nova pasta”.</p>') +
+    '<div class="mb"><button type="button" data-a="modalNao">Cancelar</button></div>');
+}
+function filaSobreConf(id){
+  const p = pastaDe(id); if (!p || !atual) return;
+  modalAbre('<h2>Substituir “' + esc(p.nome) + '”?</h2><p>A pasta tem ' + p.keys.length + ' músicas e passa a ter as ' + filaCtx(atual.ctx).length + ' da lista atual, na ordem mostrada. As músicas que só estavam nela saem da pasta. Não dá para desfazer.</p>' + modalBts('filaSobreSim', ic('upload') + 'Substituir', id));
+}
+function filaSobreSim(id){
+  const p = pastaDe(id); if (!p || !atual) return;
+  p.keys = filaCtx(atual.ctx).slice(0, 600); if (filaEd && filaEd.ctx === id) filaEd = null;
+  salva(); modalFecha(); desenha(); aoMudar(); toast('Pasta “' + p.nome + '” atualizada (' + p.keys.length + ' músicas).');
+}
 const VISOES = [['cena', 'Tipo de cena'], ['emocao', 'Emoção'], ['tema', 'Temática']];
 function resultadoMus(){
   const q = busca.trim();
@@ -2192,10 +2298,11 @@ document.addEventListener('change', async ev => {
 });
 function ytId(u){ const m = String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || String(u).trim().match(/^([\w-]{11})$/); return m ? m[1] : null; }
 document.addEventListener('submit', async ev => {
-  const f = ev.target; if (f.id !== 'formPasta' && f.id !== 'formLink' && f.id !== 'formCena' && f.id !== 'formRen' && f.id !== 'formMix') return; ev.preventDefault();
+  const f = ev.target; if (f.id !== 'formPasta' && f.id !== 'formLink' && f.id !== 'formCena' && f.id !== 'formRen' && f.id !== 'formMix' && f.id !== 'filaForm') return; ev.preventDefault();
   if (f.id === 'formMix') { salvaMixer($('mixNome').value); return; }
   if (f.id === 'formRen') { renomeiaCena(f.dataset.id, $('cenaRen').value); return; }
   if (f.id === 'formCena') { if (salvaCena($('cenaNome').value.trim())) desenha(); return; }
+  if (f.id === 'filaForm') { filaNovaSim($('filaNome').value); return; }
   if (f.id === 'formPasta') { const n = $('novaPasta').value.trim(); if (!n) return; est.pastas.push({id:novoId(), nome:n, keys:[]}); salva(); desenha(); return; }
   const id = ytId($('linkUrl').value), msg = $('linkMsg'); if (!id) { msg.textContent = 'Não reconheci esse link do YouTube.'; return; }
   let nome = $('linkNome').value.trim();
@@ -2274,6 +2381,13 @@ function clique(ev){
   else if (a === 'cdFundo') { if (cdR) recortaImg('Imagem de fundo do cartão', 'faixa', !!cdR.fundo, url => { cdR.fundo = url; cdPinta(); }, () => { cdR.fundo = ''; cdPinta(); }, b); }
   else if (a === 'cdFoto') { if (cdR) recortaImg('Foto do perfil', 'redondo', !!(cdR.av !== undefined ? cdR.av : cdR.avAtual), url => { cdR.av = url; cdPinta(); }, () => { cdR.av = ''; cdPinta(); }, b); }
   else if (a === 'cdSalva') cdSalva();
+  else if (a === 'filaTira') filaTira(k);
+  else if (a === 'filaReset') { filaEd = null; filaMudou(); }
+  else if (a === 'filaMais') { filaLim = Infinity; redesenhaGaveta(); }
+  else if (a === 'filaNova') filaNovaAsk();
+  else if (a === 'filaSobre') filaSobreAsk();
+  else if (a === 'filaSobreEsc') filaSobreConf(b.dataset.p);
+  else if (a === 'filaSobreSim') filaSobreSim(k);
   else if (a === 'imgEu') { recortaImg('Foto do perfil', 'redondo', !!est.avatar, url => { est.avatar = url; avLocal(perfil.nome, url); desenhaAv(); salva(); toast('Foto do perfil salva.'); }, () => { est.avatar = ''; avLocal(perfil.nome, ''); desenhaAv(); salva(); }, b); }
   else if (a === 'offTodos') offBaixa(null);
   else if (a === 'offCenas') offBaixa([...new Set(est.cenas.flatMap(c => (c.fx || []).map(x => x.g)))]);

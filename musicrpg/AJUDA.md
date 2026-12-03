@@ -71,3 +71,10 @@ Cada obra pode ter várias imagens de geral, calma e combate. Cada música receb
 - Toque no lápis do cartão (ou em Configurações, "Cartão de perfil") para personalizar: cor, imagem de fundo (corte em faixa), quanto escurecer o fundo, lema de até 40 letras e a foto do perfil. A prévia muda na hora.
 - O cartão e a foto ficam salvos no banco, junto com o perfil, e aparecem na tela inicial em qualquer aparelho.
 - Dá para editar o cartão antes de entrar; a alteração é enviada ao banco assim que você entra no perfil.
+
+## Fila do player (aba aberta pelo botão de baixo)
+- A faixa "Próxima" saiu. Agora uma etiqueta "Próxima" aparece sobre a capa, com o nome da música que vem a seguir, e a mesma etiqueta marca a linha dela na lista.
+- A lista não tem mais rolagem própria: role a janela do player para ver todas as músicas (100 por vez; "Mostrar todas" abre o resto).
+- Para mudar a ordem, arraste pela alça à esquerda da música (ou foque a alça e use as setas do teclado). O X tira a música da lista. Isso vale só para a sessão e não altera as pastas.
+- Com a ordem aleatória ligada, a próxima é sorteada e a ordem manual não é usada.
+- Embaixo da lista: "Salvar como nova pasta", "Substituir uma pasta" (pede confirmação) e "Voltar à ordem original".
