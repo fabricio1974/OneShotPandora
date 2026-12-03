@@ -36,7 +36,7 @@ html[data-larg=estreita]{--larg:980px}html[data-larg=ampla]{--larg:1560px}
 html[data-dens=compacta]{--e:12px}
 *{box-sizing:border-box}
 .creditos{grid-column:1/-1;margin:4px 0 0;font-size:.8rem;color:var(--suave)}.creditos a{color:inherit}
-.faixa.bg{background-image:linear-gradient(90deg,var(--painel) 0%,transparent 55%),linear-gradient(color-mix(in srgb,var(--painel) 62%,transparent),color-mix(in srgb,var(--painel) 62%,transparent)),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos,50% 50%);background-repeat:no-repeat}
+.faixa.bg{background-image:linear-gradient(90deg,var(--painel) 0%,transparent 55%),linear-gradient(color-mix(in srgb,var(--painel) 62%,transparent),color-mix(in srgb,var(--painel) 62%,transparent)),var(--bgimg);background-size:auto,cover;background-position:0 0,var(--bgpos,50% 50%);background-repeat:no-repeat}
 .faixa.bg{background-color:var(--painel2);border-radius:12px;overflow:hidden}
 .faixa.bg>button.tocar{background:transparent;border-color:transparent}
 .faixa.bg>button.mini{background:color-mix(in srgb,var(--painel) 75%,transparent)}
@@ -592,7 +592,7 @@ html.g-aberta .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 .jogo{display:grid;gap:14px;max-width:1180px;margin:0 auto}
 .j-col{display:grid;gap:14px;align-content:start;min-width:0}
 @media (min-width:900px){.jogo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}}
-.j-agora{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.j-agora{display:flex;gap:12px;align-items:flex-end;align-content:flex-end;flex-wrap:wrap}
 .j-np{flex:1 1 200px;min-width:0;display:grid;gap:2px}
 .j-np b{font:700 1.2rem/1.2 var(--serif);overflow-wrap:anywhere}
 .j-np span{color:var(--suave);font-size:.86rem;overflow-wrap:anywhere}
@@ -670,7 +670,7 @@ html.bar-min .mini-bar{transform:translateY(105%);visibility:hidden;transition:t
 .pads-lado .camada .cam-ctl .camvol,.pads-lado .camada .cam-ctl .fxvol{flex:1 1 auto;min-width:0}
 @media (min-width:900px){.pads-lado{max-height:calc(100vh - 90px);overflow:auto}}
 /* janela "tocando agora" da aba Jogar: imagem do tema e etiquetas */
-.j-agora.com-fundo{position:relative;overflow:hidden;min-height:132px;background-image:linear-gradient(90deg,var(--painel) 0%,color-mix(in srgb,var(--painel) 62%,transparent) 50%,color-mix(in srgb,var(--painel) 20%,transparent) 100%),linear-gradient(color-mix(in srgb,var(--painel) 28%,transparent),color-mix(in srgb,var(--painel) 28%,transparent)),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos,50% 50%);background-repeat:no-repeat}
+.j-agora.com-fundo{position:relative;overflow:hidden;min-height:132px;background-image:linear-gradient(0deg,color-mix(in srgb,var(--painel) 88%,transparent) 0%,color-mix(in srgb,var(--painel) 55%,transparent) 38%,transparent 72%),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos,50% 50%);background-repeat:no-repeat}
 .j-agora.com-fundo .j-np b,.j-agora.com-fundo .j-np span{text-shadow:0 1px 3px var(--painel2)}
 .j-agora.com-fundo .j-ctl button{background:color-mix(in srgb,var(--painel) 72%,transparent);backdrop-filter:blur(3px)}
 .j-agora.com-fundo .j-ctl button.grande{background:var(--latao);color:var(--sobre)}
