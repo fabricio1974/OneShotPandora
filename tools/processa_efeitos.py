@@ -57,14 +57,15 @@ PACOTES = {
    (r'fire|flame|burn|inferno', 'feitico-fogo'), (r'ice|frost|freez|cold', 'feitico-gelo'), (r'light|elec|thunder|zap|shock|bolt', 'feitico-raio'),
    (r'heal|cure|bless|holy|restor|buff', 'feitico-cura'), (r'dark|shadow|curse|death|necro|drain', 'feitico-sombrio'), (r'wind|water|air|gust|wave', 'feitico-vento'), (r'.', 'feitico')]),
  '80-cc0-rpg-sfx': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/80-cc0-rpg-sfx', r=[
-   (r'fire|flame', 'feitico-fogo'), (r'ice|frost', 'feitico-gelo'), (r'zap|elec|light|thunder', 'feitico-raio'), (r'heal|bless|holy|cure', 'feitico-cura'),
-   (r'dark|curse|shadow', 'feitico-sombrio'), (r'spell|magic|cast|power|buff|charge', 'feitico')]),
- '25-cc0-bang-firework': dict(autor='OpenGameArt (conferir autor na página)', lic='licença em branco na página; CONFERIR', url='https://opengameart.org/content/25-cc0-bang-firework-sfx', aviso=True, r=[
-   (r'explo|boom|blast', 'explosao'), (r'.', 'fogos')]),
+   (r'spell_fire', 'feitico-fogo'), (r'spell', 'feitico'), (r'blade', 'espada-ar'), (r'book', 'livro'), (r'chain', 'armadura'),
+   (r'creature_(roar|monster)', 'rugido'), (r'creature_(die|hurt)', 'cr-grunhido'), (r'creature_slime', 'cr-gosma'), (r'creature_misc', 'cr-diversas'),
+   (r'item_coins', 'moedas'), (r'item_gem|^[^/]*/metal', 'metal-pequeno'), (r'item_stone|stones', 'impacto-leve'), (r'item_wood|/wood', 'madeira-pequena'), (r'/lock', 'trinco')]),
+ '25-cc0-bang-firework': dict(autor='OpenGameArt (conferir autor na página)', lic='licença em branco na página; CONFERIR', url='https://opengameart.org/content/25-cc0-bang-firework-sfx', aviso=True, r=[(r'bang|cannon', 'explosao'), (r'fw', 'fogos')]),
  '80-cc0-creature-sfx': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/80-cc0-creature-sfx', r=[
-   (r'roar|howl|scream|shout|yell', 'rugido'), (r'wing|flap|fly', 'cr-asas'), (r'bite|attack|claw|slash', 'cr-mordida'), (r'.', 'cr-grunhido')]),
+   (r'roar|scream|howl|troll', 'rugido'), (r'grunt|hurt|bark|burp|cough|spit|breath|snore', 'cr-grunhido'), (r'monster|alien|bug|burble|eat|misc|weird|nose|ooh', 'cr-diversas')]),
  '100-cc0-sfx': dict(autor='rubberduck (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/100-cc0-sfx', r=[
-   (r'glass|plate|dish|cup|bottle|clink', 'prato-vidro'), (r'bell|gong|chime', 'sino-gongo'), (r'spring|slam|trap|snap', 'mola-batida'), (r'door|gate', 'porta')]),
+   (r'key_|lock', 'trinco'), (r'/door|door_', 'porta'), (r'glass|dishes|pot', 'prato-vidro'), (r'bell|gong', 'sino-gongo'), (r'spring|slam', 'mola-batida'),
+   (r'explosion', 'explosao'), (r'/hit|metal', 'impacto-leve'), (r'wooden', 'madeira-impacto')]),
  'door-open-door-close-set': dict(autor='qubodup (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/door-open-door-close-set', r=[(r'.', 'porta')]),
  'door-lock-sounds': dict(autor='Cough-E (OpenGameArt)', lic='CC0 (página do OpenGameArt)', url='https://opengameart.org/content/door-lock-sounds', r=[(r'.', 'trinco')]),
  'medieval-weapon-impacts': dict(autor='StillNorthMedia / FreeFirearmsSFX (OpenGameArt)', lic='CC0 declarado no texto da página (campo de licença em branco); CONFERIR', url='https://opengameart.org/content/medieval-sound-effects-weapon-impacts', aviso=True, r=[
@@ -137,6 +138,9 @@ def main():
         base = os.path.join(a.pacotes, pk); fontes[pk] = {k: cfg[k] for k in ('autor', 'lic', 'url') if k in cfg}
         if cfg.get('aviso'): fontes[pk]['conferir'] = True
         arqs = sorted(p for p in glob.glob(base + '/**/*', recursive=True) if re.search(r'\.(ogg|wav|mp3)$', p, re.I) and '__MACOSX' not in p)
+        _v = {}   # mesmo nome em formatos diferentes (ex.: .ogg e .wav): fica só um (prefere wav)
+        for p_ in arqs: k_ = os.path.splitext(p_)[0].lower(); _v[k_] = p_ if (k_ not in _v or p_.lower().endswith('.wav')) else _v[k_]
+        arqs = sorted(_v.values())
         if not arqs: print('AVISO: pacote vazio ou ausente:', pk); fontes.pop(pk, None); continue
         for p in arqs:
             rel = os.path.relpath(p, base).replace('\\', '/')

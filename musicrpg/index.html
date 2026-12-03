@@ -1837,7 +1837,7 @@ let FX = null, FXERRO = false, FXG = new Map(), FXON = new Set(), FXLOOP = new M
 let FXVOL = 80; try { const v = +localStorage.getItem('musicrpg-fxvol'); if (v >= 0 && v <= 100 && localStorage.getItem('musicrpg-fxvol') !== null) FXVOL = v; } catch (e) {}
 function fxCarrega(){
   if (FX || fxCarrega.p) return fxCarrega.p; FXERRO = false;
-  fxCarrega.p = fetch('catalogo/efeitos.json?v=2', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { FX = d; FXG = new Map(d.grupos.map(g => [g.id, g])); if (est && (aba === 'pads' || aba === 'jogo' || aba === 'cenas')) redesenha(); ambUi(); })
+  fxCarrega.p = fetch('catalogo/efeitos.json?v=3', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { FX = d; FXG = new Map(d.grupos.map(g => [g.id, g])); if (est && (aba === 'pads' || aba === 'jogo' || aba === 'cenas')) redesenha(); ambUi(); })
     .catch(() => { FXERRO = true; fxCarrega.p = null; if (est && aba === 'pads') redesenha(); }); return fxCarrega.p;
 }
 const fxSrc = (g, v) => 'sons/fx/' + v.a;

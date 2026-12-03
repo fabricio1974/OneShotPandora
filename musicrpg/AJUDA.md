@@ -91,3 +91,7 @@ A aba Ambientes agora tem 148 grupos e cerca de 460 faixas, reunidos em 8 famíl
 - A busca olha o nome do grupo, sinônimos (em português e inglês), a família, o nome da faixa e o canal. Ex.: "goteira", "dungeon", "taverna".
 - Cada faixa mostra canal e duração quando se sabe.
 - Aviso honesto: ninguém ouviu estas faixas. Os IDs são de vídeos reais (conferidos no YouTube), mas 374 estão marcadas como "provável" (título não diz "no music"). O aviso ⚠ em cada faixa diz o risco (música, narração, duração curta). Se uma não servir, dá para tirá-la dos favoritos e seguir.
+
+## Mais efeitos sonoros (dezembro)
+
+Entraram cerca de 227 sons CC0 novos nos pads: criaturas e rugidos, portas e chaves, passos (cascalho e lama), explosões e fogos, vidro e pratos, sinos, armadilhas (mola e batida), feitiços de fogo e raio, entre outros. Os créditos de cada pacote (autor, licença e link) estão na lista de fontes dos efeitos. O pacote "Spell sounds" é OGA-BY 3.0 e exige crédito ao autor (Augmentality), que já consta lá.
