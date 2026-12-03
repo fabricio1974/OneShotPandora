@@ -69,5 +69,5 @@ Cada obra pode ter várias imagens de geral, calma e combate. Cada música receb
 ## Cartão de perfil (tela inicial)
 - Cada perfil aparece como um cartão largo: foto redonda à esquerda, nome, lema e imagem de fundo.
 - Toque no lápis do cartão (ou em Configurações, "Cartão de perfil") para personalizar: cor, imagem de fundo (corte em faixa), quanto escurecer o fundo, lema de até 40 letras e a foto do perfil. A prévia muda na hora.
-- O cartão fica salvo no perfil. Na tela inicial, ele só aparece com a aparência personalizada nos aparelhos em que você já entrou nesse perfil (ou onde você o editou).
-- Dá para editar o cartão antes de entrar; a alteração vale assim que você entra no perfil.
+- O cartão e a foto ficam salvos no banco, junto com o perfil, e aparecem na tela inicial em qualquer aparelho.
+- Dá para editar o cartão antes de entrar; a alteração é enviada ao banco assim que você entra no perfil.

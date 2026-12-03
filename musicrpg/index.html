@@ -995,7 +995,7 @@ async function mostraPerfis(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando perfis…</span>'; $('btNovo').disabled = false; $('btNovo').textContent = 'Criar e entrar';
   try {
     const l = await rpc('rpg_perfis_listar', {}, 7000); if (!Array.isArray(l)) throw new Error('resposta inválida');
-    lp.innerHTML = l.length ? l.filter(p => p && typeof p.nome === 'string' && typeof p.exibicao === 'string').map(p => cartaoHtml(p.nome, p.exibicao, new Date(p.atualizado).toLocaleDateString('pt-BR'))).join('') : '<span class="estado">Ainda não há perfis. Escreva um nome abaixo e toque em “Criar e entrar”.</span>';
+    lp.innerHTML = l.length ? l.filter(p => p && typeof p.nome === 'string' && typeof p.exibicao === 'string').map(p => cartaoHtml(p.nome, p.exibicao, new Date(p.atualizado).toLocaleDateString('pt-BR'), p)).join('') : '<span class="estado">Ainda não há perfis. Escreva um nome abaixo e toque em “Criar e entrar”.</span>';
     if (!l.length && matchMedia('(pointer:fine)').matches) $('novoNome').focus();
   } catch (e) {
     let ult = null; try { ult = JSON.parse(localStorage.getItem(LS_ULT)); } catch (x) {} if (!ult || typeof ult.nome !== 'string' || typeof ult.exibicao !== 'string') ult = null;
@@ -2506,9 +2506,17 @@ function cartaoMiolo(c, nome, exib, avUrl, dt){
     '<span class="pc-av">' + (avUrl ? '<img class="avi" alt="" src="' + avUrl + '">' : '<span class="avi ini" aria-hidden="true">' + esc((exib || nome || '?').trim().charAt(0).toUpperCase()) + '</span>') + '</span>' +
     '<span class="pc-txt"><span class="pc-nome">' + esc(exib) + '</span>' + (c && c.lema ? '<span class="pc-lema">' + esc(c.lema) + '</span>' : '') + '</span>' + (dt ? '<small class="pc-dt">' + esc(dt) + '</small>' : '');
 }
-function cartaoHtml(nome, exib, dt){
-  const c = (cartaoLer(nome) || {}).c || null;
-  return '<div class="pcard' + (c && c.fundo ? ' com-img' : '') + '" style="' + cartaoEstilo(c, nome) + '"><button type="button" class="pc-ent" data-p="' + esc(nome) + '" data-x="' + esc(exib) + '">' + cartaoMiolo(c, nome, exib, avGet(nome), dt) + '</button>' +
+/* junta o que veio do banco (cartão e foto, valem em qualquer aparelho) com o que foi editado aqui e ainda não foi sincronizado: vale o mais recente */
+function cartaoDe(nome, srv){
+  const loc = cartaoLer(nome), s = srv ? cartaoOk(srv.cartao) : null, pend = !!(loc && loc.av !== undefined);
+  let c = loc ? loc.c : null, av = avGet(nome);
+  if (s && (!loc || s.ts >= loc.c.ts)) { c = s; cartaoGrava(nome, s); }
+  if (srv && 'avatar' in srv && !pend) { const a = IMG_OK(srv.avatar) ? srv.avatar : ''; if (a !== av) avLocal(nome, a); av = a; }
+  return {c, av};
+}
+function cartaoHtml(nome, exib, dt, srv){
+  const d = cartaoDe(nome, srv), c = d.c;
+  return '<div class="pcard' + (c && c.fundo ? ' com-img' : '') + '" style="' + cartaoEstilo(c, nome) + '"><button type="button" class="pc-ent" data-p="' + esc(nome) + '" data-x="' + esc(exib) + '">' + cartaoMiolo(c, nome, exib, d.av, dt) + '</button>' +
     '<button type="button" class="pc-ed" data-ed="' + esc(nome) + '" data-x="' + esc(exib) + '" aria-label="Personalizar o cartão de ' + esc(exib) + '" title="Personalizar o cartão">' + ic('pencil') + '</button></div>';
 }
 let cdR = null;

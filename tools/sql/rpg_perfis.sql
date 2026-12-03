@@ -36,10 +36,15 @@ begin
   return t;
 end $$;
 
--- Listar: nomes dos perfis para a tela de escolha (não devolve o estado).
-create or replace function public.rpg_perfis_listar()
-returns table (nome text, exibicao text, atualizado timestamptz) language sql security definer set search_path = public as $$
-  select nome, exibicao, atualizado from public.rpg_perfis order by atualizado desc limit 200;
+-- Listar: perfis para a tela de escolha, com o cartão (cor, fundo, lema) e a foto, mas sem o resto do estado.
+drop function if exists public.rpg_perfis_listar();
+create function public.rpg_perfis_listar()
+returns table (nome text, exibicao text, atualizado timestamptz, cartao jsonb, avatar text)
+language sql security definer set search_path = public as $$
+  select nome, exibicao, atualizado,
+         case when jsonb_typeof(estado->'cartao') = 'object' then estado->'cartao' else null end,
+         case when jsonb_typeof(estado->'avatar') = 'string' then estado->>'avatar' else null end
+  from public.rpg_perfis order by atualizado desc limit 60;
 $$;
 
 revoke all on function public.rpg_perfil_entrar(text, text), public.rpg_perfil_salvar(text, jsonb), public.rpg_perfis_listar() from public;
