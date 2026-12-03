@@ -736,6 +736,26 @@ details.grupo.com-img>.bgx{position:absolute;inset:0;z-index:-1;border-radius:in
 .prox-tag b{flex:none;background:var(--latao);color:var(--sobre);border-radius:999px;padding:1px 10px;font:600 .75rem var(--sans)}
 .prox-tag span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #modal .cx form input{width:100%}
+
+/* ---- layout editável da aba Jogar ---- */
+.jogo-tudo{display:grid;gap:14px;max-width:1180px;margin:0 auto}
+@media (min-width:900px){.jogo-tudo{gap:20px}}
+.jogo-tudo .jogo{max-width:none;margin:0}
+.jogo.jogo-1{grid-template-columns:minmax(0,1fr)!important}
+.jl-tab{padding:16px;border-radius:18px}
+@media (max-width:640px){.jl-tab{padding:8px}}
+.jl-img{--texto:#f4efe6;--suave:#d3ccbb;--linha:rgba(255,255,255,.26);--painel:rgba(14,14,18,.62);--painel2:rgba(255,255,255,.1);color:#f4efe6;background-color:#16161b;border-radius:14px;overflow:hidden}
+.j-rap.jl-img{padding:8px;border:1px solid rgba(255,255,255,.2)}
+.lay-lista{display:grid;gap:10px;margin:10px 0}
+.lay-it{border:1px solid var(--linha);border-radius:12px;padding:10px 12px;display:grid;gap:10px;background:var(--painel2);margin-top:8px}
+.lay-lista .lay-it{margin-top:0}
+.lay-cab{display:flex;align-items:center;gap:8px}
+.lay-cab b{flex:1;min-width:0;font:700 1.05rem var(--serif)}
+.lay-corpo{display:grid;gap:10px}
+.lay-it.off .lay-corpo{opacity:.5}
+.lay-r{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;color:var(--suave);font-size:.86rem}
+.lay-r input{grid-column:1/-1;width:100%}
+.lay-r output{color:var(--texto);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1033,7 +1053,7 @@ function limpaEstado(){
   E.custom = (Array.isArray(E.custom) ? E.custom : []).filter(c => c && CH11(c.k) && !vistos.has(c.k) && vistos.add(c.k)).slice(0, 200).map(c => ({k: c.k, nome: TXT(c.nome, 120) || 'Música do YouTube (' + c.k + ')'}));
   if (Array.isArray(E.pastas)) { const ids = new Set(); E.pastas = E.pastas.filter(p => p && ID_OK(p.id, 32) && !ids.has(p.id) && ids.add(p.id)).slice(0, 60).map(p => ({id: p.id, nome: TXT(p.nome, 40) || 'Pasta', keys: ks(p.keys).slice(0, 600)})); }
   { const im = {}; Object.keys(obj0(E.imgs)).forEach(id => { if ((id === 'fav' || ID_OK(id, 32)) && IMG_OK(E.imgs[id])) im[id] = E.imgs[id]; }); E.imgs = im; E.avatar = IMG_OK(E.avatar) ? E.avatar : ''; }
-  E.cartao = cartaoOk(E.cartao);
+  E.cartao = cartaoOk(E.cartao); E.jogoLay = layOk(E.jogoLay);
   E.abertas = (Array.isArray(E.abertas) ? E.abertas : []).filter(x => ID_OK(x, 40)).slice(0, 300);
   const m = {}; Object.keys(obj0(E.modo)).forEach(id => { if (ID_OK(id, 32) && (E.modo[id] === 'c' || E.modo[id] === 'p')) m[id] = E.modo[id]; }); E.modo = m;
   E.emoF = (Array.isArray(E.emoF) ? E.emoF : []).filter(x => typeof x === 'string' && Object.prototype.hasOwnProperty.call(EMO, x));
@@ -2183,6 +2203,22 @@ const JOGO_SEC = [['agora', 'Tocando agora'], ['rap', 'Combate e Calma'], ['cena
 let jogoEd = false;
 const jOn = id => !est.jogoOff.includes(id), jCmp = id => est.jogoCmp.includes(id);
 const jCab = (tit, id) => '<div class="j-cab"><h3>' + tit + '</h3><button type="button" class="mini" data-a="jogoCmp" data-s="' + id + '" aria-pressed="' + jCmp(id) + '" aria-label="' + (jCmp(id) ? 'Mostrar os nomes' : 'Recolher os nomes') + '" title="' + (jCmp(id) ? 'Mostrar os nomes' : 'Recolher os nomes') + '">' + ic(jCmp(id) ? 'chevrons-up-down' : 'chevrons-down-up') + '</button></div>';
+const LAY_POS = {agora: '1', rap: '1', cenas: '1', fx: '2', ativos: '2'};
+function layOk(L){
+  const o = obj0(L), ids = JOGO_SEC.map(x => x[0]), n = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : d;
+  const ord = (Array.isArray(o.ord) ? o.ord : []).filter((x, i, a) => ids.includes(x) && a.indexOf(x) === i); ids.forEach(x => { if (!ord.includes(x)) ord.push(x); });
+  const so = obj0(o.s), s = {}; ids.forEach(id => { const q = obj0(so[id]); s[id] = {pos: ['1', '2', 'full'].includes(q.pos) ? q.pos : LAY_POS[id], alt: n(q.alt, 0, 0, 900), esc: n(q.esc, 45, 0, 85)}; });
+  return {ord, tab: {esc: n(obj0(o.tab).esc, 45, 0, 85)}, s};
+}
+/* aplica tamanho e imagem de fundo (as imagens ficam só neste aparelho, em MEUS) nas janelas da aba Jogar */
+function layPinta(raiz){
+  const L = est.jogoLay;
+  raiz.querySelectorAll('[data-jl]').forEach(el => {
+    const id = el.dataset.jl, tab = id === 'tab', c = tab ? L.tab : L.s[id], m = MEUS.get('jogo:' + id); if (!c) return;
+    if (!tab && c.alt) el.style.minHeight = c.alt + 'px';
+    if (m) { const e = c.esc / 100; el.style.backgroundImage = 'linear-gradient(rgba(8,8,12,' + e + '),rgba(8,8,12,' + e + ')),url(' + m.url + ')'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; el.classList.add(tab ? 'jl-tab' : 'jl-img'); }
+  });
+}
 function jogoHtml(){
   fxCarrega();
   const t = atual && TR.get(atual.k), tem = tocando || ambTocando(), algo = !!(t || CAM.length || FXLOOP.size);
@@ -2208,8 +2244,11 @@ function jogoHtml(){
     '<div class="j-acoes"><button type="button" data-a="pausaTudo"' + (algo ? '' : ' disabled') + '>' + ic(tem ? 'pause' : 'play', true) + (tem ? 'Pausar tudo' : 'Continuar tudo') + '</button><button type="button" data-a="baixaTudo"' + (tem ? '' : ' disabled') + '>' + ic('timer-reset') + 'Baixar aos poucos</button><button type="button" data-a="paraTudo"' + (algo ? '' : ' disabled') + '>' + ic('square', true) + 'Parar tudo</button></div></section>';
   const ed = '<div class="j-topo"><button type="button" class="mini" data-a="jogoEd" aria-expanded="' + jogoEd + '" aria-label="Escolher o que aparece na aba Jogar" title="Escolher o que aparece">' + ic('s-gear') + '</button></div>' +
     (jogoEd ? '<div class="card j-ed"><h3>Mostrar na aba Jogar</h3><div class="seg" role="group" aria-label="Seções da aba Jogar">' + JOGO_SEC.map(x => '<button type="button" data-a="jogoSec" data-s="' + x[0] + '" aria-pressed="' + jOn(x[0]) + '">' + x[1] + '</button>').join('') + '</div></div>' : '');
-  const c1 = (jOn('agora') ? agora : '') + (jOn('rap') ? rap : '') + (jOn('cenas') ? cenas : ''), c2 = (jOn('fx') ? efeitos : '') + (jOn('ativos') ? ativos : '');
-  return ed + '<div class="jogo">' + (c1 ? '<div class="j-col">' + c1 + '</div>' : '') + (c2 ? '<div class="j-col">' + c2 + '</div>' : '') + '</div>';
+  const blocos = {agora, rap, cenas, fx: efeitos, ativos}, L = est.jogoLay; let out = '', c1 = '', c2 = '';
+  const fecha = () => { if (c1 || c2) out += '<div class="jogo' + (c1 && c2 ? '' : ' jogo-1') + '">' + (c1 ? '<div class="j-col">' + c1 + '</div>' : '') + (c2 ? '<div class="j-col">' + c2 + '</div>' : '') + '</div>'; c1 = c2 = ''; };
+  L.ord.filter(jOn).forEach(id => { const h = blocos[id].replace('<section ', '<section data-jl="' + id + '" '), pos = L.s[id].pos; if (pos === 'full') { fecha(); out += '<div class="jogo jogo-1"><div class="j-col">' + h + '</div></div>'; } else if (pos === '2') c2 += h; else c1 += h; });
+  fecha();
+  return ed + '<div class="jogo-tudo" data-jl="tab">' + out + '</div>';
 }
 function desenha2(){
   const p = $('painel');
@@ -2233,7 +2272,7 @@ function desenha2(){
     p.querySelectorAll('[data-emo]').forEach(b => b.setAttribute('aria-pressed', String(est.emoF.includes(b.dataset.emo))));
     $('res').innerHTML = resultadoMus();
   } else if (aba === 'jogo') {
-    p.dataset.aba = 'jogo'; p.innerHTML = jogoHtml();
+    p.dataset.aba = 'jogo'; p.innerHTML = jogoHtml(); layPinta(p);
   } else if (aba === 'mesa') {
     p.dataset.aba = 'mesa'; p.innerHTML = mesaHtml();
   } else if (aba === 'cenas') {
@@ -2293,6 +2332,7 @@ document.addEventListener('change', async ev => {
     return;
   }
   if (ev.target.id === 'fundoObra') { fundoObra = ev.target.value; fundoEdAberto = true; redesenha(); return; }
+  if (ev.target.id === 'layFile') { const f = ev.target.files && ev.target.files[0], key = ev.target.dataset.key; ev.target.value = ''; if (f && key) fundoEscolhe(key, f); return; }
   if (ev.target.id === 'fundoFile') { const f = ev.target.files && ev.target.files[0], key = ev.target.dataset.key; ev.target.value = ''; if (f && key) fundoEscolhe(key, f); return; }
   if (ev.target.id === 'transSel') { est.trans = +ev.target.value; salva(); } if (ev.target.id === 'seek') { if (ytPronto) ytp.seekTo(+ev.target.value, true); delete ev.target.dataset.arrasta; }
 });
@@ -2381,6 +2421,10 @@ function clique(ev){
   else if (a === 'cdFundo') { if (cdR) recortaImg('Imagem de fundo do cartão', 'faixa', !!cdR.fundo, url => { cdR.fundo = url; cdPinta(); }, () => { cdR.fundo = ''; cdPinta(); }, b); }
   else if (a === 'cdFoto') { if (cdR) recortaImg('Foto do perfil', 'redondo', !!(cdR.av !== undefined ? cdR.av : cdR.avAtual), url => { cdR.av = url; cdPinta(); }, () => { cdR.av = ''; cdPinta(); }, b); }
   else if (a === 'cdSalva') cdSalva();
+  else if (a === 'layArq') { const fi = $('layFile'); if (fi) { fi.dataset.key = b.dataset.key; fi.click(); } }
+  else if (a === 'layPos') { est.jogoLay.s[b.dataset.s].pos = b.dataset.v; salva(); desenha(); }
+  else if (a === 'layOrd') { const o = est.jogoLay.ord, i = o.indexOf(b.dataset.s), j = i + +b.dataset.d; if (i >= 0 && j >= 0 && j < o.length) { o.splice(j, 0, o.splice(i, 1)[0]); salva(); desenha(); } }
+  else if (a === 'layReset') { const o = est.jogoLay; est.jogoLay = layOk(null); est.jogoLay.tab.esc = o.tab.esc; Object.keys(est.jogoLay.s).forEach(id => { est.jogoLay.s[id].esc = o.s[id].esc; }); salva(); desenha(); toast('Posições e tamanhos restaurados.'); }
   else if (a === 'filaTira') filaTira(k);
   else if (a === 'filaReset') { filaEd = null; filaMudou(); }
   else if (a === 'filaMais') { filaLim = Infinity; redesenhaGaveta(); }
@@ -2664,6 +2708,11 @@ function cdSalva(){
   cdR = null; modalFecha(); toast('Cartão de perfil salvo.');
   if (!$('telaPerfis').hidden) { const o = document.querySelector('#listaPerfis .pc-ent[data-p="' + CSS.escape(r.nome) + '"]'), card = o && o.closest('.pcard'); if (card) { const d = o.querySelector('.pc-dt'); card.outerHTML = cartaoHtml(r.nome, r.exib, d ? d.textContent : ''); } }
 }
+document.addEventListener('input', e => {
+  const t = e.target; if (!est || !t.dataset || !t.dataset.lay) return; const L = est.jogoLay, id = t.dataset.s, v = +t.value;
+  if (t.dataset.lay === 'alt' && L.s[id]) L.s[id].alt = v; else if (t.dataset.lay === 'esc') { if (id === 'tab') L.tab.esc = v; else if (L.s[id]) L.s[id].esc = v; else return; } else return;
+  const o = t.parentNode.querySelector('output'); if (o) o.textContent = t.dataset.lay === 'alt' ? (v ? v + ' px' : 'automática') : v + '%'; salva();
+});
 $('modal').addEventListener('input', e => {
   if (!cdR) return; const t = e.target;
   if (t.id === 'cdCorIn') cdR.cor = t.value; else if (t.id === 'cdEsc') cdR.esc = +t.value; else if (t.id === 'cdLema') cdR.lema = TXT(t.value, 40); else return;
@@ -2753,11 +2802,28 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 addEventListener('offline', () => { toast('Sem internet. Efeitos e loops locais guardados continuam funcionando; YouTube não.'); if (est && aba === 'cfg') redesenha(); });
 addEventListener('online', () => { toast('Internet de volta.'); if (est && aba === 'cfg') redesenha(); });
 offConta();
+function layCfgHtml(){
+  const L = est.jogoLay, nome = id => JOGO_SEC.find(x => x[0] === id)[1];
+  const img = id => { const k = 'jogo:' + id, tem = MEUS.has(k); return '<div class="cd-linha"><button type="button" data-a="layArq" data-key="' + k + '">' + ic('image') + (tem ? 'Trocar imagem' : 'Escolher imagem') + '</button>' + (tem ? '<button type="button" data-a="fundoDel" data-key="' + k + '">' + ic('trash') + 'Tirar imagem</button>' : '') + '</div>'; };
+  const esc = (id, v) => '<label class="lay-r">Escurecer a imagem <output>' + v + '%</output><input type="range" min="0" max="85" step="5" value="' + v + '" data-lay="esc" data-s="' + id + '" aria-label="Escurecer a imagem"></label>';
+  return '<section class="card larga"><h3>Layout da aba Jogar</h3><p class="sub">Escolha o que aparece, a ordem, a posição e a altura de cada janela, e coloque imagens de fundo nelas ou na aba toda. As imagens ficam só neste aparelho.</p>' +
+    '<div class="lay-it"><div class="lay-cab"><b>Fundo da aba inteira</b></div><div class="lay-corpo">' + img('tab') + (MEUS.has('jogo:tab') ? esc('tab', L.tab.esc) : '') + '</div></div>' +
+    '<div class="lay-lista">' + L.ord.map((id, i) => { const c = L.s[id], on = jOn(id);
+      return '<div class="lay-it' + (on ? '' : ' off') + '"><div class="lay-cab"><b>' + nome(id) + '</b>' +
+        '<button type="button" class="mini" data-a="layOrd" data-s="' + id + '" data-d="-1"' + (i === 0 ? ' disabled' : '') + ' aria-label="Subir ' + nome(id) + '">' + ic('arrow-up') + '</button>' +
+        '<button type="button" class="mini" data-a="layOrd" data-s="' + id + '" data-d="1"' + (i === L.ord.length - 1 ? ' disabled' : '') + ' aria-label="Descer ' + nome(id) + '">' + ic('arrow-down') + '</button>' +
+        '<button type="button" class="tog" role="switch" data-a="jogoSec" data-s="' + id + '" aria-checked="' + on + '" aria-label="Mostrar ' + nome(id) + '"></button></div>' +
+      '<div class="lay-corpo"><div class="seg" role="group" aria-label="Posição de ' + nome(id) + '">' + [['1', 'Esquerda'], ['2', 'Direita'], ['full', 'Linha inteira']].map(o => '<button type="button" data-a="layPos" data-s="' + id + '" data-v="' + o[0] + '" aria-pressed="' + (c.pos === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' +
+      '<label class="lay-r">Altura mínima <output>' + (c.alt ? c.alt + ' px' : 'automática') + '</output><input type="range" min="0" max="900" step="10" value="' + c.alt + '" data-lay="alt" data-s="' + id + '" aria-label="Altura mínima de ' + nome(id) + '"></label>' +
+      img(id) + (MEUS.has('jogo:' + id) ? esc(id, c.esc) : '') + '</div></div>'; }).join('') + '</div>' +
+    '<div class="rc-ac"><button type="button" data-a="layReset">' + ic('rotate-ccw') + 'Restaurar posições e tamanhos</button></div><input type="file" id="layFile" accept="image/*" hidden aria-label="Escolher imagem de fundo"></section>';
+}
 function cfgHtml(){
   const tog = (k, tit, desc) => '<div class="sw"><div><b>' + tit + '</b><span>' + desc + '</span></div><button type="button" class="tog" role="switch" data-a="cfgTog" data-k="' + k + '" aria-checked="' + !!CFG[k] + '" aria-label="' + tit + '"></button></div>';
   const seg = (c, rot, ops) => '<div class="seg" role="group" aria-label="' + rot + '">' + ops.map(o => '<button type="button" data-a="cfgOpc" data-c="' + c + '" data-v="' + o[0] + '" aria-pressed="' + (CFG[c] === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
   return '<div class="cfg">' +
     '<section class="card larga"><h3>Cartão de perfil</h3><p class="sub">Cor, imagem de fundo, lema e foto do seu cartão na tela inicial.</p><div class="rc-ac"><button type="button" data-a="cartaoEd">' + ic('pencil') + 'Personalizar cartão</button></div></section>' +
+    layCfgHtml() +
     '<section class="card larga"><h3>Aparência</h3><h4 class="gt">Temas do Music RPG</h4><div class="temas">' +
       TEMAS.slice(0, 8).map(t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>').join('') + '</div><h4 class="gt">Paletas conhecidas</h4><p class="sub">Esquemas de cores populares entre quem programa e escreve, adaptados ao site.</p><div class="temas">' +
       TEMAS.slice(8).map(t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>').join('') + '</div></section>' +

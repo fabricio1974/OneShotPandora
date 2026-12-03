@@ -78,3 +78,8 @@ Cada obra pode ter várias imagens de geral, calma e combate. Cada música receb
 - Para mudar a ordem, arraste pela alça à esquerda da música (ou foque a alça e use as setas do teclado). O X tira a música da lista. Isso vale só para a sessão e não altera as pastas.
 - Com a ordem aleatória ligada, a próxima é sorteada e a ordem manual não é usada.
 - Embaixo da lista: "Salvar como nova pasta", "Substituir uma pasta" (pede confirmação) e "Voltar à ordem original".
+
+## Layout da aba Jogar (Configurações)
+- Em Configurações, "Layout da aba Jogar": para cada janela dá para mostrar ou esconder, subir ou descer na ordem, escolher a posição (esquerda, direita ou linha inteira) e definir uma altura mínima de até 900 px.
+- Cada janela, e a aba inteira, aceita uma imagem de fundo com controle de quanto escurecer. As imagens ficam só neste aparelho; as posições e tamanhos ficam salvos no perfil.
+- "Restaurar posições e tamanhos" volta ao padrão sem apagar as imagens.
