@@ -40,7 +40,7 @@ html[data-dens=compacta]{--e:12px}
 .faixa.bg{background-color:var(--painel2);border-radius:12px;overflow:hidden}
 .faixa.bg>button.tocar{background:transparent;border-color:transparent}
 .faixa.bg>button.mini{background:color-mix(in srgb,var(--painel) 75%,transparent)}
-details.grupo.com-img{background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 30%,transparent 70%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 45%,transparent),color-mix(in srgb,var(--painel2) 45%,transparent)),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,center;background-repeat:no-repeat}
+details.grupo.com-img{background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 30%,transparent 70%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 45%,transparent),color-mix(in srgb,var(--painel2) 45%,transparent)),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos,50% 50%);background-repeat:no-repeat}
 details.grupo.com-img[open]{background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 12%,transparent 88%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 48%,transparent),color-mix(in srgb,var(--painel2) 48%,transparent)),var(--bgimg)}
 details.grupo.com-img .faixa.bg,details.grupo.com-img .faixa{background-image:none;background-color:color-mix(in srgb,var(--painel) 62%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 details.grupo.com-img .faixa.bg>button.mini,details.grupo.com-img .faixa>button.mini{background:color-mix(in srgb,var(--painel) 70%,transparent)}
@@ -2180,7 +2180,7 @@ cfgAplica();
 /* ---------- fundos (plano de fundo por obra: calma x combate) ---------- */
 let FUNDOS = null, fundoK = '', fundoTrocas = 0;
 const INT_FUNDO = {suave: .18, media: .3, forte: .48};
-function fundoUrl(f, w){ return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f.arq.replace(/ /g, '_')) + '?width=' + (w || 1280); }
+function fundoUrl(f, w){ if (f.src) return (w && w <= 700 && f.sm && innerWidth <= 700) ? f.sm : f.src; return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f.arq.replace(/ /g, '_')) + '?width=' + (w || 1280); }
 function fundoPagina(f){ return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.arq.replace(/ /g, '_')); }
 const FIDB = {abre: () => new Promise((ok, no) => { try { const r = indexedDB.open('musicrpg-fundos', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } })};
 const idbOp = (modo, fn) => FIDB.abre().then(db => new Promise((ok, no) => { const tx = db.transaction('f', modo), st = tx.objectStore('f'), r = fn(st); tx.oncomplete = () => ok(r && r.result); tx.onerror = () => no(tx.error); }));
@@ -2189,12 +2189,13 @@ function meusCarrega(){
   FIDB.abre().then(db => { const st = db.transaction('f').objectStore('f'), rk = st.getAllKeys(), rv = st.getAll();
     rv.onsuccess = () => { rk.result.forEach((k, i) => { if (rv.result[i] instanceof Blob) MEUS.set(k, {url: URL.createObjectURL(rv.result[i]), blob: rv.result[i]}); }); fundoRefresh(); if (aba === 'cfg') redesenha(); }; }).catch(() => {});
 }
-const ajDe = key => { const a = (CFG.fundoAj && CFG.fundoAj[key]) || {}, n = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; return {x: n(a.x, 50, 0, 100), y: n(a.y, 50, 0, 100), z: n(a.z, 100, 100, 300)}; };
+const fundoF = (id, m) => { const o = FUNDOS && FUNDOS.fundos[id]; if (!o) return null; const l = o.local && o.local[m]; return l || o[m] || null; };
+const ajDe = key => { const a = (CFG.fundoAj && CFG.fundoAj[key]) || {}, ps = key.split(':'), l = FUNDOS && FUNDOS.fundos[ps[0]] && FUNDOS.fundos[ps[0]].local && FUNDOS.fundos[ps[0]].local[ps[1]] || {}, n = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; return {x: n(a.x, typeof l.x === 'number' ? l.x : 50, 0, 100), y: n(a.y, typeof l.y === 'number' ? l.y : 50, 0, 100), z: n(a.z, 100, 100, 300)}; };
 const ajEstilo = a => 'background-position:' + a.x + '% ' + a.y + '%;transform-origin:' + a.x + '% ' + a.y + '%;transform:scale(' + (a.z / 100) + ')';
 function fundoDe(t){
   if (!FUNDOS || !t || !t.tm || CFG.fundos === false) return null;
   const id = t.tm.find(x => FUNDOS.fundos[x]); if (!id) return null; const m = t.md === 'c' ? 'c' : 'p';
-  return {id, m, key: id + ':' + m, f: FUNDOS.fundos[id][m]};
+  return {id, m, key: id + ':' + m, f: fundoF(id, m)};
 }
 const fundoSrc = d => { const o = MEUS.get(d.key); return o ? o.url : fundoUrl(d.f); };
 function aplicaAj(el, a){ el.style.backgroundPosition = a.x + '% ' + a.y + '%'; el.style.transformOrigin = a.x + '% ' + a.y + '%'; el.style.transform = 'scale(' + (a.z / 100) + ')'; }
@@ -2208,7 +2209,7 @@ function balaoDe(d){
 function balaoFaixa(t){ return balaoDe(fundoDe(t)); }
 function balaoGrupo(id){
   if (!FUNDOS || CFG.fundos === false || !id.startsWith('t-') || !FUNDOS.fundos[id.slice(2)]) return '';
-  const k = id.slice(2); return balaoDe({key: k + ':p', f: FUNDOS.fundos[k].p});
+  const k = id.slice(2), lg = FUNDOS.fundos[k].local && FUNDOS.fundos[k].local.g; return lg ? balaoDe({key: k + ':g', f: lg}) : balaoDe({key: k + ':p', f: fundoF(k, 'p')});
 }
 async function fundoEscolhe(key, file){
   if (!file || !/^image\//.test(file.type)) { toast('Escolha um arquivo de imagem (JPG, PNG ou WebP).'); return; }
@@ -2228,7 +2229,7 @@ async function fundoRemove(key){
 }
 let fundoObra = '', fundoEdAberto = false;
 function fundoPainel(id, m){
-  const key = id + ':' + m, f = FUNDOS.fundos[id][m], a = ajDe(key), meu = MEUS.has(key), url = fundoSrc({key, f}), prop = Math.max(.45, Math.min(2.2, innerWidth / Math.max(1, innerHeight)));
+  const key = id + ':' + m, f = fundoF(id, m), a = ajDe(key), meu = MEUS.has(key), url = fundoSrc({key, f}), prop = Math.max(.45, Math.min(2.2, innerWidth / Math.max(1, innerHeight)));
   const sl = (c, rot, mn, mx, v) => '<label class="fa-l"><span>' + rot + '</span><input type="range" data-fa="' + c + '" data-key="' + key + '" min="' + mn + '" max="' + mx + '" value="' + v + '" style="--p:' + ((v - mn) / (mx - mn) * 100) + '%" aria-label="' + rot + ' (' + (m === 'c' ? 'combate' : 'calma') + ')"></label>';
   return '<div class="fa"><h4 class="gt">' + (m === 'c' ? 'Combate' : 'Calma') + '</h4>' +
     '<div class="fa-prev" style="aspect-ratio:' + prop.toFixed(3) + '" aria-hidden="true"><i data-prev="' + key + '" style="background-image:url(&quot;' + esc(url) + '&quot;);' + ajEstilo(a) + '"></i></div>' +
@@ -2237,7 +2238,7 @@ function fundoPainel(id, m){
     (meu ? '<button type="button" data-a="fundoDel" data-key="' + key + '">' + ic('trash-2') + 'Voltar à padrão</button>' : '') + '<button type="button" data-a="fundoRes" data-key="' + key + '">' + ic('rotate-ccw') + 'Centralizar</button></div></div>';
 }
 meusCarrega();
-fetch('catalogo/fundos.json?v=1', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { FUNDOS = d; fundoRefresh(); }).catch(() => {});
+fetch('catalogo/fundos.json?v=2', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { FUNDOS = d; fundoRefresh(); }).catch(() => {});
 function fundosHtml(){
   const f = FUNDOS && FUNDOS.fundos, seg = (v, r) => '<button type="button" data-a="cfgOpc" data-c="fundoInt" data-v="' + v + '" aria-pressed="' + (CFG.fundoInt === v) + '">' + r + '</button>';
   let cred = '', editor = '';
@@ -2474,7 +2475,7 @@ function ambCarrega(){
 function carregaCatalogo(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); $('btNovo').disabled = true;
   lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando o catálogo de músicas…</span>';
-  fetch('catalogo/musicas.json?v=13', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
+  fetch('catalogo/musicas.json?v=14', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */

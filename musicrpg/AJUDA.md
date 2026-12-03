@@ -47,3 +47,6 @@ Na aba Cenas: **Troca suave** (0, 2, 4 ou 8 s) baixa o som atual e sobe o novo (
 - **Imagens nos balões**: o fundo agora fica dentro de cada música (imagem da obra, com o título em destaque e o artista embaixo) e de cada pasta (a imagem da pasta no meio, esmaecendo nas bordas). Dá para desligar em Configurações.
 - **Aba Jogar**: a engrenagem no canto escolhe quais seções aparecem. Em Cenas e Efeitos rápidos, o botão do canto recolhe os nomes e deixa só os ícones.
 - **Sons de ambiente**: o botão de ambiente na barra de baixo abre o player completo na lista dos ambientes ativos, onde dá para ajustar o volume, silenciar, pausar tudo ou tirar da cena.
+
+## Imagens das obras (suas)
+Frieren já usa as suas três imagens: tema geral no fundo da obra aberta, combate atrás das músicas de combate e calma atrás das calmas. As demais obras seguem com as imagens de domínio público até você enviar as suas.

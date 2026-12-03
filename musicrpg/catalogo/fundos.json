@@ -12,6 +12,26 @@
     "arq": "Gustave Doré - Dante Alighieri - Inferno - Plate 1 (I found myself within a forest dark...).jpg",
     "titulo": "Inferno, prancha 1 (1857)",
     "autor": "Gustave Doré"
+   },
+   "local": {
+    "g": {
+     "src": "imagens/frieren/geral.jpg",
+     "sm": "imagens/frieren/geral-sm.jpg",
+     "x": 50,
+     "y": 74
+    },
+    "c": {
+     "src": "imagens/frieren/combate.jpg",
+     "sm": "imagens/frieren/combate-sm.jpg",
+     "x": 50,
+     "y": 40
+    },
+    "p": {
+     "src": "imagens/frieren/calma.jpg",
+     "sm": "imagens/frieren/calma-sm.jpg",
+     "x": 50,
+     "y": 71
+    }
    }
   },
   "aot": {
