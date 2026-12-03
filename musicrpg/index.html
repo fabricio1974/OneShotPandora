@@ -1610,6 +1610,7 @@ function catHtml(c){
 function enche(d){
   const c = d.querySelector(':scope > .corpo[data-lazy]'); if (!c || !est) return;
   const id = d.dataset.g, tipo = c.dataset.lazy; c.removeAttribute('data-lazy');
+  if (tipo === 'amf') { if (AMB) c.innerHTML = ambFamCorpo(d.dataset.fam || ''); return; }
   if (tipo === 'cat') { const cat = DADOS.vistas[est.visao].find(x => x.id === id); if (cat) c.innerHTML = cat.grupos.map(grupoHtml).join(''); }
   else { const g = GRP.get(id); if (g) c.innerHTML = grupoCorpo(g); }
 }
@@ -1759,19 +1760,37 @@ function mesaHtml(){
     '<div class="acoes" style="margin:0 0 10px"><button type="button" data-a="recolher">' + ic('chevrons-down-up') + 'Recolher todas</button></div>' +
     pastaHtml('fav', 'Favoritas', true) + est.pastas.map(p => pastaHtml(p.id, p.nome, false)).join('');
 }
-const ambCasa = (g, f, q) => !q.length || q.every(w => norm(g.nome + ' ' + f.nome).includes(w));
+const ambCasa = (g, f, q) => !q.length || q.every(w => norm(g.nome + ' ' + (g.tags || []).join(' ') + ' ' + (g.famNome || '') + ' ' + f.nome + ' ' + (f.canal || '')).includes(w));
 function ambLinhaHtml(x){
   const on = CAM.some(c => c.k === x.k), fav = est.ambFav.includes(x.k);
-  return '<li class="faixa amb' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr auto"><button type="button" class="tocar" data-a="amb" data-k="' + x.k + '" aria-pressed="' + on + '"><span class="ico">' + icoUm(on) + '</span><span class="t"><b>' + esc(x.nome) + '</b>' + (x.aviso ? '<span>⚠ ' + esc(x.aviso) + '</span>' : '') + '</span></button>' +
+  return '<li class="faixa amb' + (on ? ' atual' : '') + '" style="grid-template-columns:1fr auto"><button type="button" class="tocar" data-a="amb" data-k="' + x.k + '" aria-pressed="' + on + '"><span class="ico">' + icoUm(on) + '</span><span class="t"><b>' + esc(x.nome) + '</b>' + ((x.canal || x.dur) ? '<span>' + esc([x.canal, x.dur].filter(Boolean).join(' · ')) + '</span>' : '') + (x.aviso ? '<span>⚠ ' + esc(x.aviso) + '</span>' : '') + '</span></button>' +
     '<button type="button" class="mini' + (fav ? ' on' : '') + '" data-a="ambFav" data-k="' + x.k + '" aria-pressed="' + fav + '" aria-label="Adicionar aos favoritos: ' + esc(x.nome) + '" title="Adicionar aos favoritos">' + ic(fav ? 'check' : 'plus') + '</button></li>';
 }
+function ambGrupoHtml(id, nome, hue, fx, busca){
+  return '<details class="grupo" ' + (busca || ambSoFav ? 'data-gb' : 'data-g') + '="' + esc(id) + '" style="--h:' + hue + '"' + ((busca || ambSoFav || est.abertas.includes(id)) ? ' open' : '') + '><summary><span class="g-ic">' + ic(id === 'amb-fav' ? 'star' : iconeSom(nome)) + '</span><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(nome) + '</h3></div><span class="n">' + fx.length + '</span>' + setaIc() + '</summary><div class="corpo"><ul class="faixas">' + fx.map(ambLinhaHtml).join('') + '</ul></div></details>';
+}
+/* grupos de uma família (sem busca); também usado ao abrir a família (montagem sob demanda) */
+function ambFamCorpo(famId){ return AMB.grupos.filter(g => (g.fam || '') === famId).map(g => ambGrupoHtml(g.id, g.nome, g.hue, g.faixas, false)).join(''); }
 function ambListaHtml(){
-  const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean), busca = q.length > 0, vistos = new Set();
-  const grupo = (id, nome, hue, fx, forca) => '<details class="grupo" ' + (busca || ambSoFav ? 'data-gb' : 'data-g') + '="' + id + '" style="--h:' + hue + '"' + ((busca || ambSoFav || est.abertas.includes(id)) ? ' open' : '') + '><summary><span class="g-ic">' + ic(id === 'amb-fav' ? 'star' : iconeSom(nome)) + '</span><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(nome) + '</h3></div><span class="n">' + fx.length + '</span>' + setaIc() + '</summary><div class="corpo"><ul class="faixas">' + fx.map(ambLinhaHtml).join('') + '</ul></div></details>';
+  const q = norm(ambBuscaTxt.trim()).split(/\s+/).filter(Boolean), busca = q.length > 0;
+  const fams = AMB.familias || [], famNome = {}; fams.forEach(f => famNome[f.id] = f.nome);
+  AMB.grupos.forEach(g => { g.famNome = famNome[g.fam] || ''; });
   const todas = []; AMB.grupos.forEach(g => g.faixas.forEach(f => { if (!todas.some(x => x.k === f.k)) todas.push(f); }));
   const favs = est.ambFav.map(k => todas.find(f => f.k === k)).filter(Boolean).filter(f => ambCasa({nome:'Favoritos'}, f, q));
-  let h = favs.length ? grupo('amb-fav', 'Favoritos', 45, favs) : '';
-  if (!ambSoFav) AMB.grupos.forEach(g => { const fx = g.faixas.filter(f => ambCasa(g, f, q)); if (fx.length) h += grupo(g.id, g.nome, g.hue, fx); });
+  let h = favs.length ? ambGrupoHtml('amb-fav', 'Favoritos', 45, favs, busca) : '';
+  if (!ambSoFav) {
+    if (!fams.length) AMB.grupos.forEach(g => { const fx = g.faixas.filter(f => ambCasa(g, f, q)); if (fx.length) h += ambGrupoHtml(g.id, g.nome, g.hue, fx, busca); });
+    else [...fams, {id: '', nome: 'Outros', hue: 200}].forEach(F => {
+      const gs = AMB.grupos.filter(g => (g.fam || '') === F.id); if (!gs.length) return;
+      const total = gs.reduce((n, g) => n + g.faixas.length, 0), fid = 'amf-' + (F.id || 'outros'), ab = est.abertas.includes(fid);
+      if (busca) {
+        const ach = gs.map(g => ({g, fx: g.faixas.filter(f => ambCasa(g, f, q))})).filter(x => x.fx.length); if (!ach.length) return;
+        h += '<details class="cat" data-gb="' + fid + '" open style="--h:' + F.hue + '"><summary><div class="tt"><h2>' + esc(F.nome) + '</h2></div><span class="n">' + ach.reduce((n, x) => n + x.fx.length, 0) + ' ambientes</span>' + setaIc() + '</summary><div class="corpo">' + ach.map(x => ambGrupoHtml(x.g.id, x.g.nome, x.g.hue, x.fx, true)).join('') + '</div></details>';
+      } else {
+        h += '<details class="cat" data-g="' + fid + '" data-fam="' + esc(F.id) + '" style="--h:' + F.hue + '"' + (ab ? ' open' : '') + '><summary><div class="tt"><h2>' + esc(F.nome) + '</h2></div><span class="n">' + gs.length + ' grupos · ' + total + ' faixas</span>' + setaIc() + '</summary><div class="corpo"' + (ab ? '>' + ambFamCorpo(F.id) : ' data-lazy="amf">') + '</div></details>';
+      }
+    });
+  }
   const cc = busca ? AMB.cc0.filter(c => q.every(w => norm(c.cat + ' ' + c.nome).includes(w))) : AMB.cc0;
   if (!h && (busca || ambSoFav)) h = '<div class="vazio">' + (ambSoFav && !busca ? 'Nenhum ambiente favorito ainda. Toque na estrela de um ambiente.' : 'Nenhum ambiente encontrado para “' + esc(ambBuscaTxt.trim()) + '”.') + '</div>';
   const cc0 = ambSoFav ? '' : '<details class="tiradas"' + (busca && cc.length ? ' open' : '') + '><summary>Efeitos em seleção: ' + cc.length + (busca ? ' de ' + AMB.cc0.length : '') + ' sons livres (CC0) para baixar depois</summary><p class="dica">Ainda não tocam aqui. Cada link abre a página do som, com a licença.</p>' +
@@ -2933,7 +2952,7 @@ document.addEventListener('keydown', ev => {
 let ambP = null;
 function ambCarrega(){
   AMBERRO = false;
-  ambP = fetch('catalogo/ambientes.json?v=2', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { AMB = d; if (est && (aba === 'cen' || aba === 'pads')) redesenha(); }).catch(() => { AMBERRO = true; if (est && (aba === 'cen' || aba === 'pads')) redesenha(); });
+  ambP = fetch('catalogo/ambientes.json?v=3', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { AMB = d; if (est && (aba === 'cen' || aba === 'pads')) redesenha(); }).catch(() => { AMBERRO = true; if (est && (aba === 'cen' || aba === 'pads')) redesenha(); });
   return ambP;
 }
 function carregaCatalogo(){

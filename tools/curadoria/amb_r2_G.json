@@ -1,0 +1,817 @@
+{
+ "grupos": [
+  {
+   "id": "feywild",
+   "nome": "Feywild / floresta feérica",
+   "fam": "sobrenatural",
+   "tags": [
+    "feywild",
+    "fey",
+    "feérico",
+    "fada",
+    "enchanted forest",
+    "floresta encantada",
+    "witchlight"
+   ],
+   "faixas": [
+    {
+     "k": "n3uOK6QCmLI",
+     "nome": "Feywild Ambience",
+     "canal": "Frostglow ASMR",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "descrição cita só riacho, pássaros e sinos de vento; não diz 'no music'"
+    },
+    {
+     "k": "nbkPqk5ZFUs",
+     "nome": "Dark Feywild Ambience",
+     "canal": "Argyle Audio",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada; pode ter música de fundo"
+    },
+    {
+     "k": "SwoprEeed7Q",
+     "nome": "Feywild Ambience - Twilight Forest",
+     "canal": "Lairbrew",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada; pode ter música"
+    },
+    {
+     "k": "ITVztxIqg5E",
+     "nome": "Enchanted Feywild Forest Ambience (Witchlight)",
+     "canal": "Delver's Symphony",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter música suave"
+    },
+    {
+     "k": "aBCsmEHvAA8",
+     "nome": "Feywild Ambience - Spirit of the Fey",
+     "canal": "Arcane Bard",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada; pode ter música"
+    },
+    {
+     "k": "CvXwrtkmT0w",
+     "nome": "You are in an enchanted forest - RPG Ambience",
+     "canal": "RPG Music Maker - Travis Savoie",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada; pode ter música"
+    }
+   ]
+  },
+  {
+   "id": "shadowfell",
+   "nome": "Shadowfell / mundo das sombras",
+   "fam": "sobrenatural",
+   "tags": [
+    "shadowfell",
+    "sombras",
+    "plano das sombras",
+    "mundo sombrio",
+    "dark realm"
+   ],
+   "faixas": [
+    {
+     "k": "qst4N2h42HI",
+     "nome": "D&D - Music & Ambience - Shadowfell",
+     "canal": "hyper cardioide",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "título diz 'music'; risco de música"
+    },
+    {
+     "k": "c-ZHTlqLp8U",
+     "nome": "D&D/Shadowfell/Music",
+     "canal": "YourTreasureRpg",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "título diz 'music'; risco de música"
+    }
+   ]
+  },
+  {
+   "id": "infernos",
+   "nome": "Nove Infernos / Abismo",
+   "fam": "sobrenatural",
+   "tags": [
+    "inferno",
+    "hell",
+    "abismo",
+    "abyss",
+    "nove infernos",
+    "demônios",
+    "fogo e gritos"
+   ],
+   "faixas": [
+    {
+     "k": "i1oHWSyKoo4",
+     "nome": "Sounds of Hell Ambience | Echoes from the Abyss",
+     "canal": "Fantasy Realm",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter gritos fortes"
+    },
+    {
+     "k": "XyxFzeFeKqY",
+     "nome": "Hell Ambience - 8 Hours of Burning in Hell, Screams...",
+     "canal": "Horror Ambience",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "gritos humanos; sem canto presumido"
+    },
+    {
+     "k": "P-NNHQydBR8",
+     "nome": "Hellfire Ambience [No Music]",
+     "canal": "Little Fairy Fox Ambience",
+     "dur": "",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "plano-fogo",
+   "nome": "Plano elemental do fogo",
+   "fam": "sobrenatural",
+   "tags": [
+    "plano do fogo",
+    "fire plane",
+    "elemental fire",
+    "lava",
+    "magma",
+    "fogo"
+   ],
+   "faixas": [
+    {
+     "k": "73PGjY_RSA8",
+     "nome": "The Elemental Plane of Fire - D&D Ambience + Dark/Eerie Music",
+     "canal": "Hourglass Ambience",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "título cita 'music'; risco de música"
+    },
+    {
+     "k": "5VWKJ5hjOi8",
+     "nome": "Campfire & Erupting Volcano 10 Hours Fire Sounds, Lava Flow",
+     "canal": "Deep Cozy",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "inclui fogueira e neve; sem música presumida"
+    },
+    {
+     "k": "1HGVt3jzHkI",
+     "nome": "Sullust's Fiery Landscape 10-Hour Ambiance. No Music",
+     "canal": "Ambient Gaming Scenes",
+     "dur": "10:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "plano-agua",
+   "nome": "Plano da água / submerso",
+   "fam": "sobrenatural",
+   "tags": [
+    "plano da água",
+    "water plane",
+    "underwater",
+    "submerso",
+    "oceano profundo",
+    "deep sea",
+    "submarino"
+   ],
+   "faixas": [
+    {
+     "k": "sCc3UtzZDEo",
+     "nome": "Deeply Relaxing Underwater Sounds - 10 Hours",
+     "canal": "The Sleepy Guy",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter tons suaves"
+    },
+    {
+     "k": "9FEt4cKptDA",
+     "nome": "10 hours of Deep Ocean Under Ice Underwater Ambience",
+     "canal": "Asleep In Perfection",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "_dJDFGvkc1Y",
+     "nome": "Underwater Ambience 10 Hours | Deep Sea",
+     "canal": "Asleep In Perfection",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "vlPJBKcgaBM",
+     "nome": "Submarine Ambience 10 Hours",
+     "canal": "Asleep In Perfection",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "inclui sons de submarino"
+    }
+   ]
+  },
+  {
+   "id": "plano-ar",
+   "nome": "Plano do ar / céu",
+   "fam": "sobrenatural",
+   "tags": [
+    "plano do ar",
+    "air plane",
+    "vento alto",
+    "sky",
+    "altitude",
+    "céu aberto",
+    "ventania"
+   ],
+   "faixas": [
+    {
+     "k": "3aiYedm1J98",
+     "nome": "Heavy Howling Wind Sounds ~10 hours",
+     "canal": "SleepDroid Studios",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "vento forte constante"
+    },
+    {
+     "k": "9j-cmRCpQuI",
+     "nome": "10 Hours Howling Wind White Noise",
+     "canal": "Black Screen Ambient Sounds",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "78J8aMt6QjM",
+     "nome": "Mountain Blizzard Ambience - Howling Wind & Heavy Snow",
+     "canal": "YourSleepScape-ASMR",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "inclui neve/nevasca"
+    }
+   ]
+  },
+  {
+   "id": "plano-terra",
+   "nome": "Plano da terra / subsolo profundo",
+   "fam": "sobrenatural",
+   "tags": [
+    "plano da terra",
+    "earth plane",
+    "subterrâneo",
+    "rumble",
+    "rochas",
+    "underground",
+    "caverna profunda"
+   ],
+   "faixas": [
+    {
+     "k": "3URQXeEf_7w",
+     "nome": "Plane Of Earth | Exploration Ambience | 1 Hour",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    },
+    {
+     "k": "dXIbbxPF67M",
+     "nome": "D&D - Music & Ambience - Elemental Plane of Earth",
+     "canal": "hyper cardioide",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "título cita 'music'"
+    },
+    {
+     "k": "UXFa0GuiIvY",
+     "nome": "Cave Rumble - Sounds for Sleeping - White Noise",
+     "canal": "BlackAtom Productions",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "6aiBWZeQc4s",
+     "nome": "Windy Cavern Depths - 10 Hours Sleep Sound",
+     "canal": "White Noise Sleep Sounds by TMSOFT",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "goGSLWsMIpM",
+     "nome": "Hollow Cave White Noise | 10 Hours Deep Underground",
+     "canal": "ZenNoizes",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "astral",
+   "nome": "Plano Astral / mar astral",
+   "fam": "sobrenatural",
+   "tags": [
+    "astral",
+    "astral sea",
+    "plano astral",
+    "vazio",
+    "githyanki",
+    "cosmos"
+   ],
+   "faixas": [
+    {
+     "k": "ATNNRwIbpOs",
+     "nome": "RPG Music The Astral Sea Ambience for D&D",
+     "canal": "Dungeon Crawler Audio",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "pode ter música ambiente"
+    },
+    {
+     "k": "6NnICF9HKMw",
+     "nome": "Baldur's Gate 3 - Astral Plane Ambience (1 Hour)",
+     "canal": "Ambient Gamer",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter trilha do jogo"
+    },
+    {
+     "k": "O3MeuOp4L9k",
+     "nome": "Astral Sea | Relaxing Medieval Fantasy Ambience",
+     "canal": "Fantastic Fables of Flavor",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "'relaxing' sugere música; duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "espaco-profundo",
+   "nome": "Espaço profundo / vazio cósmico",
+   "fam": "sobrenatural",
+   "tags": [
+    "deep space",
+    "espaço",
+    "espacial",
+    "cosmos",
+    "vácuo",
+    "white noise space",
+    "estação espacial"
+   ],
+   "faixas": [
+    {
+     "k": "NkzTpwZqthw",
+     "nome": "Purple Spaceship Bedroom - Deep Space Ambience (10 Hours, Engine Hum)",
+     "canal": "Starship Room",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "zumbido de motor"
+    },
+    {
+     "k": "Y2D7kX0bs70",
+     "nome": "Deep Space White Noise 10 Hours",
+     "canal": "Sereen Spaces",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter tons celestiais"
+    },
+    {
+     "k": "dH9gauXO4-M",
+     "nome": "WHITE NOISE Drone Spaceship Sounds 10 Hours",
+     "canal": "YourPeacefulSound",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "dHxuFmDx5xo",
+     "nome": "Drifting Through Deep Space | Cabin Ambience & Engine Hum (10 Hours)",
+     "canal": "Dreams of the Warp",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "nave-scifi",
+   "nome": "Nave espacial / sci-fi",
+   "fam": "sobrenatural",
+   "tags": [
+    "nave",
+    "spaceship",
+    "starship",
+    "cockpit",
+    "ficção científica",
+    "sci-fi",
+    "cyberpunk",
+    "ship hum"
+   ],
+   "faixas": [
+    {
+     "k": "fLESrN3Idqo",
+     "nome": "Spaceship Cockpit Ambience | White Noise | 10 Hours",
+     "canal": "The Rest Initiative",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "RsRNhadF1BQ",
+     "nome": "Cyberpunk Space Room - Neon Spaceship Cabin (No Music, 10 Hours)",
+     "canal": "Starship Room",
+     "dur": "10:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "opg3GeMhgPY",
+     "nome": "Spaceship Ambience for Sleeping or Studying 10 Hours",
+     "canal": "Relaxing White Noise",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "TvUHt54Ucrg",
+     "nome": "Space Sounds for Sleep or Studying | Spaceship Ambience 10 Hours",
+     "canal": "Relaxing White Noise",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "portal-arcano",
+   "nome": "Portal mágico / energia arcana",
+   "fam": "sobrenatural",
+   "tags": [
+    "portal",
+    "magia",
+    "arcano",
+    "vórtice",
+    "energia mágica",
+    "teleporte",
+    "arcane",
+    "vortex"
+   ],
+   "faixas": [
+    {
+     "k": "UGr8N__ONQs",
+     "nome": "[1 Hour] Magic Portal in 4k with sound",
+     "canal": "Solid Screen",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "som de portal; sem música presumida"
+    },
+    {
+     "k": "VzUVQMWyrWE",
+     "nome": "RPG Ambience - Magical Vortex (energy storm, spirits whispering, bells)",
+     "canal": "The Ambience Channel",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "sinos e sussurros; duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "ritual",
+   "nome": "Ritual / invocação",
+   "fam": "sobrenatural",
+   "tags": [
+    "ritual",
+    "invocação",
+    "summoning",
+    "oculto",
+    "occult",
+    "drone",
+    "culto",
+    "cult"
+   ],
+   "faixas": [
+    {
+     "k": "UFJUWDKRcvE",
+     "nome": "Occult Ritual Ambience - Summoning The Underworld Power | 1 HOUR",
+     "canal": "Relaxing Background Noise",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter coro/cantos; conferir"
+    },
+    {
+     "k": "ebp41plWSR0",
+     "nome": "The Amber Temple - NO AI - Dark Ritual Ambience for Curse of Strahd",
+     "canal": "MAB Music TTRPG",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "canal de música TTRPG; risco de melodia/vozes"
+    },
+    {
+     "k": "5Wm1_14Pc6U",
+     "nome": "Dark Ritual: Enigmatic Ambient Soundscape",
+     "canal": "Serenity Vibes",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada; pode ter canto"
+    }
+   ]
+  },
+  {
+   "id": "onirico",
+   "nome": "Dimensão onírica / sonho",
+   "fam": "sobrenatural",
+   "tags": [
+    "sonho",
+    "dream",
+    "dreamscape",
+    "onírico",
+    "dreamwalking",
+    "pesadelo"
+   ],
+   "faixas": [
+    {
+     "k": "4KIDlLA6TLk",
+     "nome": "1 Hour in a Silent Fantasy World | 4K Dreamscape Ambience",
+     "canal": "Architects of Paradise",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "'silent' sugere sem música"
+    },
+    {
+     "k": "-KLIpA0bwoo",
+     "nome": "Dreamwalking | Adventure Ambience | 1 Hour #dnd",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    }
+   ]
+  },
+  {
+   "id": "mente-psionico",
+   "nome": "Mente / psiônico / sussurros",
+   "fam": "sobrenatural",
+   "tags": [
+    "psiônico",
+    "psionic",
+    "mente",
+    "sussurros",
+    "whispers",
+    "illithid",
+    "espírito",
+    "ethereal"
+   ],
+   "faixas": [
+    {
+     "k": "7dybi4aaAJc",
+     "nome": "D&D Ambience | Dissonant Whispers Catacombs: Exploration",
+     "canal": "Tabletop Prophet",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    },
+    {
+     "k": "pOcn6oltjWk",
+     "nome": "D&D Ambience | Dissonant Whispers Catacombs: Combat",
+     "canal": "Tabletop Prophet",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "faixa de combate; provável música"
+    },
+    {
+     "k": "YRXCh3oIdX4",
+     "nome": "Spirit World | Ethereal Ambience | 1 Hour #dnd",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    }
+   ]
+  },
+  {
+   "id": "cemiterio-assombrado",
+   "nome": "Cemitério assombrado / fantasmas",
+   "fam": "sobrenatural",
+   "tags": [
+    "cemitério",
+    "graveyard",
+    "fantasmas",
+    "ghosts",
+    "assombrado",
+    "haunted",
+    "halloween"
+   ],
+   "faixas": [
+    {
+     "k": "1STj3_7a5c0",
+     "nome": "Haunted Graveyard at Night - Ghosts, Insects, Bats, Owls, Crows, Wolves",
+     "canal": "Ambient Vue",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "rGsYFC4HHhE",
+     "nome": "Halloween Ambience: Ghost Cabin (NO MUSIC)",
+     "canal": "Cause and Cash",
+     "dur": "",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "cjrWhVheO8c",
+     "nome": "HAUNTED Graveyard Cemetery Sounds - 2 Hours",
+     "canal": "Luna Strata Ambience",
+     "dur": "2:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "h_GrHQ76EGw",
+     "nome": "Halloween Ambience with Ghost Sounds (No Music) | Ghost Whispers",
+     "canal": "Realms of Ambience",
+     "dur": "",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "horror-cosmico",
+   "nome": "Loucura / horror cósmico",
+   "fam": "sobrenatural",
+   "tags": [
+    "loucura",
+    "madness",
+    "horror cósmico",
+    "lovecraft",
+    "cosmic horror",
+    "eldritch",
+    "cthulhu"
+   ],
+   "faixas": [
+    {
+     "k": "f4v7qZ3jc0o",
+     "nome": "Lovecraft Ambience - The Sound of Cosmic Horror",
+     "canal": "Peter Vodden",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada; pode ter drone musical"
+    },
+    {
+     "k": "5RFARfoOdV8",
+     "nome": "Cosmic Horror Ambience - Lovecraftian Nightmare",
+     "canal": "Siriusway",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "cidade-celeste",
+   "nome": "Cidade celeste / nuvens",
+   "fam": "sobrenatural",
+   "tags": [
+    "cidade nas nuvens",
+    "cloud city",
+    "celestial",
+    "nuvens",
+    "castelo no céu",
+    "sky city"
+   ],
+   "faixas": [
+    {
+     "k": "U5dcaYAOJrA",
+     "nome": "Star Wars Ambience - Bespin - Cloud City (relaxing wind sounds, no music)",
+     "canal": "Kusari Space",
+     "dur": "",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "pTYe5pJfMU8",
+     "nome": "Star Wars Ambience - Bespin - Cloud City (ambient sounds, no music)",
+     "canal": "Kusari Space",
+     "dur": "",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "3jDVwGht42s",
+     "nome": "Serene Sounds & Ambience Of The Clouds 7 HRS",
+     "canal": "Visual Escape",
+     "dur": "7:00:00",
+     "conf": "provavel",
+     "aviso": "canal de música relaxante; conferir"
+    },
+    {
+     "k": "8l-DkWXMfW8",
+     "nome": "Fantasy Castle Amongst The Clouds | Wind Ambience",
+     "canal": "Visual Escape",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "biblioteca-arcana",
+   "nome": "Biblioteca flutuante / arcana",
+   "fam": "sobrenatural",
+   "tags": [
+    "biblioteca mágica",
+    "arcane library",
+    "wizard library",
+    "mago",
+    "estudo arcano",
+    "tomo"
+   ],
+   "faixas": [
+    {
+     "k": "RULFe7G9b2I",
+     "nome": "Arcane Library Magic Study - Wizard Study Ambience with Magical Energy",
+     "canal": "Fantasy World Ambience",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada; pode ter música"
+    },
+    {
+     "k": "7OZZHm55bpY",
+     "nome": "Wizard's Magic Library, Sounds & Ambience ASMR, Page Turning & Fantasy Music",
+     "canal": "Midnight Ambience",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "título cita 'Fantasy Music'; risco"
+    },
+    {
+     "k": "2zXlbo9tLa8",
+     "nome": "Secret Magic Library - Fantasy Ambient & ASMR",
+     "canal": "Vibe Architect",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    }
+   ]
+  },
+  {
+   "id": "laboratorio-steampunk",
+   "nome": "Laboratório steampunk / oficina",
+   "fam": "sobrenatural",
+   "tags": [
+    "steampunk",
+    "laboratório",
+    "engrenagens",
+    "clockwork",
+    "oficina",
+    "máquinas",
+    "artífice"
+   ],
+   "faixas": [
+    {
+     "k": "9jyxxWYDHtw",
+     "nome": "Steampunk Workshop Ambience | Ticking Clocks & Whirring Gears",
+     "canal": "Tunes Through Time",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "yFyiDVGhRSE",
+     "nome": "Steampunk Lab Ambience - Steampunk Workshop RPG",
+     "canal": "Roleplaying Ambience",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "iZzNaNpiIGg",
+     "nome": "Clockwork City Steampunk Ambience with No Music",
+     "canal": "Streams of Ambience",
+     "dur": "",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "qydPoDHLm3E",
+     "nome": "Steampunk Laboratory Ambience",
+     "canal": "Dystopian Wall",
+     "dur": "",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    }
+   ]
+  }
+ ]
+}

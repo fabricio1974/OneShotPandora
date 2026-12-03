@@ -1,0 +1,810 @@
+{
+ "grupos": [
+  {
+   "id": "floresta-feerica",
+   "nome": "Floresta encantada/feérica",
+   "fam": "floresta",
+   "tags": [
+    "fada",
+    "feywild",
+    "enchanted forest",
+    "magica",
+    "mística"
+   ],
+   "faixas": [
+    {
+     "k": "baA6mTCn54A",
+     "nome": "A Night in the Enchanted Forest ASMR Ambience",
+     "canal": "Miracle Forest",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não informada no título; pode ter sons sintéticos/chimes"
+    },
+    {
+     "k": "X5B5vYS8atg",
+     "nome": "Enchanted Fairy Cottage - Magical Forest Ambience",
+     "canal": "Starry Woods",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Título não diz 'no music'; pode haver chimes ou música suave; duração desconhecida"
+    },
+    {
+     "k": "QHwDYwi0rSU",
+     "nome": "Enchanted Forest Nature Sounds Ambience: Crunching Leaf & Bird Sounds",
+     "canal": "Autumn Cozy",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração desconhecida; ambiente 'fantasy' pode incluir sons sintéticos"
+    }
+   ]
+  },
+  {
+   "id": "floresta-densa-chuva",
+   "nome": "Floresta densa com chuva",
+   "fam": "floresta",
+   "tags": [
+    "chuva na mata",
+    "forest rain",
+    "rain in woods",
+    "chuva leve"
+   ],
+   "faixas": [
+    {
+     "k": "D7D2EmtNNT0",
+     "nome": "Light Rain Sounds at Night - Summer Forest Ambience",
+     "canal": "Music Sphere for Relaxation",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Canal 'Music Sphere' - título não diz 'no music'; checar início"
+    },
+    {
+     "k": "Utzv8E7e8vg",
+     "nome": "Forest Rain Sounds for Sleep, Focus & Study",
+     "canal": "Niko khorrami",
+     "dur": "2:00:00",
+     "conf": "provavel",
+     "aviso": "Só 2h; sem declaração de 'no music'"
+    },
+    {
+     "k": "4ca_xk0gBcI",
+     "nome": "Night Jungle Rain 8 Hours - Dark Forest Rain Sounds No Music",
+     "canal": "Loomia - Sleep & Focus Sounds",
+     "dur": "8:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "selva-tropical",
+   "nome": "Selva/jungle tropical",
+   "fam": "floresta",
+   "tags": [
+    "jungle",
+    "rainforest",
+    "amazônia",
+    "tropical",
+    "trópicos"
+   ],
+   "faixas": [
+    {
+     "k": "IQYl1Ue6l_M",
+     "nome": "Rainforest Sounds - Tropical Rain, Stream & Forest Ambience (No Mid-Roll Ads)",
+     "canal": "Relaxing Drops",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "Não diz 'no music' explicitamente"
+    },
+    {
+     "k": "TXDPHyMj4sU",
+     "nome": "Tropical Jungle Rain - Heavy Rain Sounds 2 Hours No Music",
+     "canal": "itsangeapos",
+     "dur": "2:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "yG7nSznY9SA",
+     "nome": "10 Hours of Rain Sounds in the Jungle - Blackscreen, No Ads",
+     "canal": "BLACK SCREEN ASMR",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Foco em chuva; sem 'no music' explícito"
+    },
+    {
+     "k": "LVnQJXnCwb0",
+     "nome": "Rainforest Night Sounds for Sleeping - No Talking - 8 Hours",
+     "canal": "Sleep Soundscape",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "Diz 'no talking', não 'no music'"
+    },
+    {
+     "k": "smkqpBFwqjY",
+     "nome": "Amazon Rainforest Rain Sounds - 1 Hour",
+     "canal": "Jungle Healing by Julia Neubauer",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Só 1h; sem 'no music' explícito"
+    }
+   ]
+  },
+  {
+   "id": "rio-riacho",
+   "nome": "Rio/riacho",
+   "fam": "agua",
+   "tags": [
+    "river",
+    "stream",
+    "creek",
+    "água corrente",
+    "riacho"
+   ],
+   "faixas": [
+    {
+     "k": "Ycugr10W8Pg",
+     "nome": "Calm Forest Creek Water Sounds For 7 Hours In 4K",
+     "canal": "Visual Escape",
+     "dur": "7:00:00",
+     "conf": "provavel",
+     "aviso": "Canal costuma ter música; título sugere só água, conferir início"
+    },
+    {
+     "k": "YpzUtvZRXZg",
+     "nome": "8 Hours of Gentle Stream - Relaxing Forest Creek Sounds",
+     "canal": "BEO Nature",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "6oSlBpNt-8w",
+     "nome": "4k Mountain River Flowing for 10 Hours - Pure Water Sounds, No Birds",
+     "canal": "Nature Zilla",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Só água, sem pássaros; sem 'no music' explícito"
+    },
+    {
+     "k": "7g3GGw8YYxo",
+     "nome": "Forest Creek Sounds & Birds Singing - Peaceful Nature Ambience, No Music",
+     "canal": "Wildflow Nature",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "Duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "cachoeira",
+   "nome": "Cachoeira",
+   "fam": "agua",
+   "tags": [
+    "waterfall",
+    "queda d'água",
+    "água forte"
+   ],
+   "faixas": [
+    {
+     "k": "rfaQWxsp_xc",
+     "nome": "Beautiful Autumn Waterfall Scene - Relaxing Waterfall Sounds (No Music) - 12 Hours",
+     "canal": "Cat Trumpet",
+     "dur": "12:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "3SpjL9HKE9c",
+     "nome": "10 Hours of Relaxing Waterfall Sounds in a Japanese Forest - No Music, Pure Nature",
+     "canal": "Cat Trumpet",
+     "dur": "10:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "8OELv2OuveE",
+     "nome": "8 Hours Mountain River & Waterfall Sounds - Deep Sleep & Focus - No Music",
+     "canal": "Flowing Tranquility",
+     "dur": "8:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "03t7aaKoSLg",
+     "nome": "Powerful Roaring River & Waterfall Sounds - Pure Water White Noise (No Birds)",
+     "canal": "Nature Zilla",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada; sem 'no music' explícito"
+    },
+    {
+     "k": "qUbC8ldJTPY",
+     "nome": "Waterfall Sounds for Sleeping with Birds - No Music - 12 Hours",
+     "canal": "The Mindfulness Studio",
+     "dur": "12:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "lago-calmo-sapos",
+   "nome": "Lago calmo/sapos e grilos",
+   "fam": "agua",
+   "tags": [
+    "lake",
+    "lagoa",
+    "frogs",
+    "sapos",
+    "crickets",
+    "grilos",
+    "lakeside"
+   ],
+   "faixas": [
+    {
+     "k": "BCcXAHfJqqg",
+     "nome": "Peaceful Lakeside Night Ambience - Lake Waves, Crickets, Loons & Bullfrogs",
+     "canal": "BlackAtom Productions",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada; sem 'no music' explícito"
+    },
+    {
+     "k": "p1HzxO_SKOI",
+     "nome": "Peaceful Lake Sounds at Night - Frogs, Crickets, Owls",
+     "canal": "Winter Whale",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada; sem 'no music' explícito"
+    },
+    {
+     "k": "Ee9VO5DWRhs",
+     "nome": "Rain on Lake at Night - Crickets, Frogs, Calm Rain 10 Hours",
+     "canal": "The Relaxing Town",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Tem chuva calma misturada; sem 'no music' explícito"
+    },
+    {
+     "k": "xRuY6mjgXAI",
+     "nome": "Cricket and Frogs at Night, Black Screen, 12 Hours, No Ads",
+     "canal": "WRLX Relax Radio",
+     "dur": "12:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    }
+   ]
+  },
+  {
+   "id": "campo-pradaria",
+   "nome": "Campo aberto/pradaria",
+   "fam": "campo",
+   "tags": [
+    "meadow",
+    "grassland",
+    "prairie",
+    "planície",
+    "campos",
+    "vento na grama"
+   ],
+   "faixas": [
+    {
+     "k": "vpzdhPJ_vWo",
+     "nome": "SILENCE - Calm Countryside Wind - Field Ambience & Distant Birds - No Music 8 Hours",
+     "canal": "Yves",
+     "dur": "8:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "dd212H6kjEQ",
+     "nome": "Relaxing Wind Sounds Through The Grass Field 8 Hours",
+     "canal": "Relaxing Sounds Of Nature",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "d4OnCw88iFs",
+     "nome": "Gentle Wind in Meadow - 4 Hours Relaxing Nature Ambience",
+     "canal": "Grazzy asmr",
+     "dur": "4:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "ajH4c5xuh3E",
+     "nome": "Relaxing Meadow Summer Ambience - Nature and Bird Sounds",
+     "canal": "Nature ASMR",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "colina-vento-passaros",
+   "nome": "Colina com vento e pássaros",
+   "fam": "campo",
+   "tags": [
+    "hill",
+    "hilltop",
+    "breeze",
+    "brisa",
+    "pássaros",
+    "birds"
+   ],
+   "faixas": [
+    {
+     "k": "3dIZh3CT3kU",
+     "nome": "Gentle Wind & Birds Chirping - Pure Nature Sounds",
+     "canal": "Nature Calling",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "xnR71UKLZYM",
+     "nome": "Mountain Lake Ambience - Birds Singing and Lapping Water with Soothing Wind",
+     "canal": "Calmed By Nature",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "4IPS0pMiLDw",
+     "nome": "Pure Birds Singing, No Music - 3 Hours of Relaxing Bird Sounds & Forest Ambience",
+     "canal": "Tranquility Now",
+     "dur": "3:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "vpzdhPJ_vWo",
+     "nome": "SILENCE - Calm Countryside Wind - Field Ambience & Distant Birds - No Music 8 Hours",
+     "canal": "Yves",
+     "dur": "8:00:00",
+     "conf": "confirmado",
+     "aviso": "Mesma faixa do grupo campo; vento leve com pássaros distantes"
+    }
+   ]
+  },
+  {
+   "id": "praia-ondas-calmas",
+   "nome": "Praia/ondas calmas",
+   "fam": "costa",
+   "tags": [
+    "beach",
+    "ocean waves",
+    "mar calmo",
+    "areia",
+    "litoral"
+   ],
+   "faixas": [
+    {
+     "k": "IT1b2EGpYXA",
+     "nome": "Deep Sleep Ocean Waves - 3 Hours of Relaxing Beach Sounds, No Music",
+     "canal": "Blue Hush",
+     "dur": "3:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "t0P2e7yXHKE",
+     "nome": "Dark Seaside at Midnight - Calm Ocean Waves (No Music - 3 Hours)",
+     "canal": "Dark Ocean",
+     "dur": "3:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "bOPMJ91jxtw",
+     "nome": "8 Hours of Calm Ocean Waves - Relaxing Sea Sounds for Sleep & Study",
+     "canal": "Calm Ocean Sounds",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "bbHDVZ1G_rQ",
+     "nome": "Gentle Sea Waves & Soft Coastal Wind - 4 Hours",
+     "canal": "Real Sound & Noises",
+     "dur": "4:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    }
+   ]
+  },
+  {
+   "id": "penhasco-costa-vento",
+   "nome": "Penhasco/costa com vento",
+   "fam": "costa",
+   "tags": [
+    "cliff",
+    "coast",
+    "seaside",
+    "farol",
+    "lighthouse",
+    "gaivotas",
+    "seagulls"
+   ],
+   "faixas": [
+    {
+     "k": "v8Tn06NvOiM",
+     "nome": "Seaside Lighthouse Ambience - Waves, Wind & Seagulls (8 Hours)",
+     "canal": "Nocturnal Ambience",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "JofhV-hetbU",
+     "nome": "4 Hours of Crashing Waves & Sea Foam - Slow TV Ocean Ambience - No Talking, No Music",
+     "canal": "Natuurdam",
+     "dur": "4:00:00",
+     "conf": "confirmado",
+     "aviso": "Ondas fortes, sem vento forte garantido"
+    },
+    {
+     "k": "QHx8VIBuYtg",
+     "nome": "4K Coastal Cliff Walk - No Music, Just Natural Wind & Waves",
+     "canal": "Romas Sounds",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "Duração não verificada (pode ser curto, < 20 min)"
+    }
+   ]
+  },
+  {
+   "id": "montanha-aguias",
+   "nome": "Montanha com águias",
+   "fam": "montanha",
+   "tags": [
+    "mountain",
+    "alpes",
+    "águia",
+    "eagle",
+    "pico",
+    "cume",
+    "summit"
+   ],
+   "faixas": [
+    {
+     "k": "zndV6ZuSofk",
+     "nome": "SILENCE - Calm Wind through Swiss Alps - 8 Hours (No Music)",
+     "canal": "Yves",
+     "dur": "8:00:00",
+     "conf": "confirmado",
+     "aviso": "Sem águias garantidas; é basicamente vento alpino"
+    },
+    {
+     "k": "9nZyCgtC8Cg",
+     "nome": "Mountain Wind Ambience - Windy Summit & Peak Sounds",
+     "canal": "Silent Orest.",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada; vento, sem águias garantidas"
+    },
+    {
+     "k": "hEC_4oAfw7A",
+     "nome": "Mountain Wind White Noise - 8 Hours of Immersive Natural Ambience",
+     "canal": "Aphoria",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "Só vento, sem águias"
+    },
+    {
+     "k": "4uFUpCnBpzg",
+     "nome": "Windy Mountain Top Ambience - Strong Wind Sounds (6 Hours)",
+     "canal": "Ambient Loops",
+     "dur": "6:00:00",
+     "conf": "provavel",
+     "aviso": "Vento forte; sem águias"
+    }
+   ]
+  },
+  {
+   "id": "tundra-geleira",
+   "nome": "Tundra/geleira",
+   "fam": "gelo",
+   "tags": [
+    "tundra",
+    "glacier",
+    "ártico",
+    "arctic",
+    "gelo",
+    "blizzard",
+    "vento gelado"
+   ],
+   "faixas": [
+    {
+     "k": "y7iQdvH1WlQ",
+     "nome": "Cold Winter Winds [12 Hour] Sounds to Study, Sleep and Relax",
+     "canal": "Windlass",
+     "dur": "12:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "RhvyGiJs120",
+     "nome": "Frozen Tundra - Arctic Ambience - 1 Hour #dnd",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Só 1h; ambience de D&D pode ter camada sutil de música"
+    },
+    {
+     "k": "SqaRfgN7Zvg",
+     "nome": "The Wind From Nowhere: Arctic Tundra Soundscape",
+     "canal": "Cataclysm Whispers",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Soundscape pode ter drones musicais; duração desconhecida"
+    },
+    {
+     "k": "4j8FzL2jhm4",
+     "nome": "Arctic Blizzard Through an Igloo Window - 1 Hour, No Music",
+     "canal": "Beykana",
+     "dur": "1:00:00",
+     "conf": "confirmado",
+     "aviso": "Só 1h"
+    }
+   ]
+  },
+  {
+   "id": "aurora-noite-gelada",
+   "nome": "Aurora/noite gelada",
+   "fam": "gelo",
+   "tags": [
+    "northern lights",
+    "aurora boreal",
+    "winter night",
+    "noite de inverno",
+    "nevasca"
+   ],
+   "faixas": [
+    {
+     "k": "TEu3l7pj0vQ",
+     "nome": "Blizzard Sounds with Northern Lights, Blowing Snow & Howling Wind - 12 Hours",
+     "canal": "Relaxing Guru",
+     "dur": "12:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "hrIYtEPPUUA",
+     "nome": "Northern Lights Wind Sounds - 4K Aurora Borealis Night Ambience",
+     "canal": "Stillfire Studio",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "-p2Ky3BmPng",
+     "nome": "Northern Lights Over a Frozen Lake - Peaceful Winter Night Ambience",
+     "canal": "The Mother Nature",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada; pode haver música suave"
+    }
+   ]
+  },
+  {
+   "id": "manha-passaros",
+   "nome": "Manhã com pássaros",
+   "fam": "aves",
+   "tags": [
+    "dawn chorus",
+    "amanhecer",
+    "birdsong",
+    "canto de pássaros",
+    "morning"
+   ],
+   "faixas": [
+    {
+     "k": "WarL4vURLYw",
+     "nome": "4 HOURS Natural sounds: Morning Birds singing - NO MUSIC",
+     "canal": "1HarryH",
+     "dur": "4:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "Smebl8rp16U",
+     "nome": "Dawn Chorus, 3hrs of Soothing Natural Sounds",
+     "canal": "Scottish Wildlife Garden",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito; gravação real"
+    },
+    {
+     "k": "IGsFVa96dYg",
+     "nome": "10 Hours - DAWN CHORUS - Birds in the Morning",
+     "canal": "Sleep Sounds Express",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "4IPS0pMiLDw",
+     "nome": "Pure Birds Singing, No Music - 3 Hours",
+     "canal": "Tranquility Now",
+     "dur": "3:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "noite-grilos",
+   "nome": "Noite com grilos",
+   "fam": "noite",
+   "tags": [
+    "crickets",
+    "grilos",
+    "summer night",
+    "noite de verão",
+    "insetos",
+    "cigarras"
+   ],
+   "faixas": [
+    {
+     "k": "AwfdbTvJDaQ",
+     "nome": "Cricket Sounds - Crickets Chirping at Night - 11 Hours",
+     "canal": "TheSilentWatcher",
+     "dur": "11:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "7GoXVDH656g",
+     "nome": "Night Time Summer Nature Sounds, Cricket Conversations - 12 Hours",
+     "canal": "Jason Stephenson",
+     "dur": "12:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "HKdT3LOk9zQ",
+     "nome": "10 Hours Relaxing Cricket Sounds For Sleep - Ambient Summer Night",
+     "canal": "Personal Wellness",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Canal genérico; sem 'no music' explícito"
+    }
+   ]
+  },
+  {
+   "id": "bosque-outono",
+   "nome": "Bosque de outono/folhas",
+   "fam": "floresta",
+   "tags": [
+    "autumn",
+    "fall",
+    "folhas secas",
+    "outono",
+    "leaves",
+    "rustling"
+   ],
+   "faixas": [
+    {
+     "k": "HAgL4CPAaGo",
+     "nome": "Autumn Ambience - Calm Woodland Stream & Fallen Leaves - No Music - 3 Hours",
+     "canal": "Zen Sleep Japan",
+     "dur": "3:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "h59UkHFDsiA",
+     "nome": "No AI // Autumn Forest Ambience - Falling Golden Leaves, 4K, No Music",
+     "canal": "Vesper Soundscapes",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "ltt05T90hI8",
+     "nome": "Autumn Winds in the Forest - Rustling Leaves & Night Atmosphere 10 HOURS",
+     "canal": "LONG STORM JONES",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "nSZU7AMv0HI",
+     "nome": "Misty Autumn Ambience - Strong Rustling Leaves, Wind and Gentle Crickets",
+     "canal": "Serenity Escapes",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "g2kMFtSOJZk",
+     "nome": "Wind Blowing through the Forest Trees in Autumn - Rustling Leaves",
+     "canal": "Noise of calmness",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "savana",
+   "nome": "Savana",
+   "fam": "campo",
+   "tags": [
+    "savannah",
+    "áfrica",
+    "african",
+    "serengeti",
+    "bush",
+    "safari"
+   ],
+   "faixas": [
+    {
+     "k": "7uvkGutVQWI",
+     "nome": "Savanna ambience for relaxation - 12 hours of uninterrupted African sounds [no loop]",
+     "canal": "George Vlad",
+     "dur": "12:00:00",
+     "conf": "provavel",
+     "aviso": "Gravação real; sem 'no music' explícito"
+    },
+    {
+     "k": "OfcmpTGBi8U",
+     "nome": "African ambience & nature sounds - Black screen - No ads - 8+ hours",
+     "canal": "AmonRa ASMR",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "qlC5Ulrh4g4",
+     "nome": "Exquisite African night ambience",
+     "canal": "George Vlad",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada; noite africana"
+    },
+    {
+     "k": "54PzAvJgGxE",
+     "nome": "Nature sounds - So sleeps the Congo savanna",
+     "canal": "George Vlad",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada; floresta/savana do Congo"
+    }
+   ]
+  },
+  {
+   "id": "oasis",
+   "nome": "Oásis",
+   "fam": "deserto",
+   "tags": [
+    "oasis",
+    "deserto com água",
+    "palmeiras",
+    "palm",
+    "fonte no deserto"
+   ],
+   "faixas": [
+    {
+     "k": "Ok7PJzlpCgE",
+     "nome": "Desert Oasis Stream Sounds for Sleeping - Flowing Water - 10 Hours",
+     "canal": "Audio Relax",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito; mais riacho que deserto"
+    },
+    {
+     "k": "vWCs_v9axiI",
+     "nome": "Desert Oasis - Nature Ambience - 1 Hour",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Só 1h; ambience de D&D pode ter camada sutil de música"
+    }
+   ]
+  }
+ ]
+}

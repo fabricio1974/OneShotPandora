@@ -1,0 +1,946 @@
+{
+ "grupos": [
+  {
+   "id": "caverna-profunda",
+   "nome": "Caverna profunda/drone",
+   "fam": "subterraneo",
+   "tags": [
+    "cave",
+    "deep cave",
+    "drone",
+    "caverna",
+    "gruta",
+    "underground"
+   ],
+   "faixas": [
+    {
+     "k": "f_lo2vX4YP0",
+     "nome": "Dark Cave Ambience (water drips)",
+     "canal": "Nocturnirae",
+     "dur": "2:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explicito; descricao lista so gotas e ecos"
+    },
+    {
+     "k": "PpC3mSaIX_o",
+     "nome": "Cave Ambience",
+     "canal": "Frostglow ASMR",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada; titulo curto"
+    },
+    {
+     "k": "vKlFSK6QOPQ",
+     "nome": "Dark Cave Ambience (Quiet Version)",
+     "canal": "The Ambient Warrior",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada; pode ter drone tonal"
+    },
+    {
+     "k": "MI4C1ZRlZtU",
+     "nome": "Dark Bass Drone Ambience",
+     "canal": "Cosmic Scapes",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Drone puro, mas e 'meditacao': pode ter tom musical continuo"
+    },
+    {
+     "k": "lOSfI_zhJzk",
+     "nome": "Cave & Dungeon Ambience (D&D)",
+     "canal": "LoreKeeper RPG",
+     "dur": "1:04:00",
+     "conf": "provavel",
+     "aviso": "Curto (64 min); titulo diz 'Music & Ambience', pode ter musica"
+    }
+   ]
+  },
+  {
+   "id": "mina-anea",
+   "nome": "Mina anã/escavação",
+   "fam": "subterraneo",
+   "tags": [
+    "mina",
+    "dwarven mine",
+    "mine",
+    "anao",
+    "dwarf",
+    "escavacao",
+    "minerio"
+   ],
+   "faixas": [
+    {
+     "k": "F6_ZuJSWQ4c",
+     "nome": "Active Mine - Workers, Boulders, Dwarves",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Diz 'no voice'; nao afirma 'no music'; pode ter vozes de fundo estilizadas"
+    },
+    {
+     "k": "4098xm5Mog8",
+     "nome": "Dwarven mine - Dark and Creepy Cave ruins",
+     "canal": "enviro ambient",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "CXHDzj4s9zA",
+     "nome": "Abandoned Mines - D&D/RPG Ambience",
+     "canal": "Arondight Studios",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Titulo tem icone de musica; risco de musica de fundo"
+    },
+    {
+     "k": "xiyqp4E_kFI",
+     "nome": "Dwarven Ruin Ambience",
+     "canal": "RPG PHD",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "zKzRusT528s",
+     "nome": "Skyrim Dwarven Ruins Ambiance (echos, water, white noise)",
+     "canal": "Ambiance Magic",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Do jogo; pode ter drone"
+    }
+   ]
+  },
+  {
+   "id": "tuneis-esgoto",
+   "nome": "Túneis/esgoto",
+   "fam": "subterraneo",
+   "tags": [
+    "esgoto",
+    "sewer",
+    "tunnel",
+    "tuneis",
+    "canos",
+    "sewers"
+   ],
+   "faixas": [
+    {
+     "k": "56krVHWNoIg",
+     "nome": "Sewers AMBIENCE no Music",
+     "canal": "DnDmusic",
+     "dur": "desconhecida",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "MPA54Hmtu1E",
+     "nome": "Sewer Ambience Without Music (No Jumpscares)",
+     "canal": "Relax'n'listen",
+     "dur": "desconhecida",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "K9mC0JRkIMU",
+     "nome": "Medieval Sewers Ambience",
+     "canal": "RPG Ambient Sounds",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explicito"
+    },
+    {
+     "k": "4ltGOgEXVIo",
+     "nome": "Dark Sewer Ambience",
+     "canal": "ODDAUD - Ambient & Soundscapes",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explicito; pode ter drone"
+    },
+    {
+     "k": "oGgVpM44iWY",
+     "nome": "Sewer Ambience (D&D Background)",
+     "canal": "The Dungeon Builder",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Titulo diz 'Background Music'; risco de musica"
+    },
+    {
+     "k": "f3IERtJv8ug",
+     "nome": "Tunnels Ambience - Amnesia (No Music)",
+     "canal": "Atmospheric Gaming",
+     "dur": "3:00:00",
+     "conf": "confirmado",
+     "aviso": "Tuneis escuros; pode ter ruidos de susto"
+    }
+   ]
+  },
+  {
+   "id": "catacumbas",
+   "nome": "Catacumbas/ossuário",
+   "fam": "subterraneo",
+   "tags": [
+    "catacombs",
+    "ossuario",
+    "ossuary",
+    "catacumba",
+    "bones"
+   ],
+   "faixas": [
+    {
+     "k": "ryNCIUypJ80",
+     "nome": "1 Hour of Dark Ambience - Catacombs (field recordings)",
+     "canal": "Soundscapes & Ambience",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Field recordings; sem 'no music' explicito"
+    },
+    {
+     "k": "-3h8K1DrlDE",
+     "nome": "Catacombs Ambience",
+     "canal": "TyTritium",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "eB5QsgCxs7Q",
+     "nome": "Catacombs Ambience",
+     "canal": "MrSilbarita",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "3HTq11kkVv0",
+     "nome": "Catacombs Ambience",
+     "canal": "SumrekoIRL",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    }
+   ]
+  },
+  {
+   "id": "tumba-egipcia",
+   "nome": "Tumba egípcia/pirâmide",
+   "fam": "subterraneo",
+   "tags": [
+    "egyptian tomb",
+    "pyramid",
+    "piramide",
+    "faraó",
+    "pharaoh",
+    "tumba",
+    "sarcofago",
+    "desert temple"
+   ],
+   "faixas": [
+    {
+     "k": "Q_eDRaIX4j0",
+     "nome": "Egyptian Tomb Ambience",
+     "canal": "SoundsForStories",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "FJtTmuh_vh4",
+     "nome": "Ancient Egyptian Tomb ASMR Ambience",
+     "canal": "Fresh Brewed ASMR",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "ASMR: pode ter sons tonais/cantos"
+    },
+    {
+     "k": "Zost8sfrQA8",
+     "nome": "Desert Temple - Mysterious Ambience (D&D)",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Pode ter musica sutil"
+    },
+    {
+     "k": "SAxSItyPmf0",
+     "nome": "Desert Cave sounds (D&D Fantasy ruins)",
+     "canal": "enviro ambient",
+     "dur": "2:00:00",
+     "conf": "provavel",
+     "aviso": "Caverna de deserto, serve de interior de tumba"
+    }
+   ]
+  },
+  {
+   "id": "ruinas-vento",
+   "nome": "Ruínas antigas ao vento",
+   "fam": "ruinas",
+   "tags": [
+    "ruins",
+    "ruinas",
+    "vento",
+    "wind",
+    "lost places",
+    "ruinas antigas"
+   ],
+   "faixas": [
+    {
+     "k": "eQtVeyvsVWg",
+     "nome": "Lost Places Ambience - Ruins Winds Trees Rain",
+     "canal": "ugress",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Pos-apocaliptico (pode ter ruido industrial); sem 'no music' explicito"
+    },
+    {
+     "k": "C-x27e4uWEs",
+     "nome": "Lost Ruins At Night ASMR Ambience",
+     "canal": "The Sound Experience",
+     "dur": "0:45:00",
+     "conf": "provavel",
+     "aviso": "Curto (45 min)"
+    },
+    {
+     "k": "XLxapj8Ht4w",
+     "nome": "D&D Soundscape - Ruins of Elturel (Minimal, No Music)",
+     "canal": "Soundscapes & Ambience",
+     "dur": "desconhecida",
+     "conf": "confirmado",
+     "aviso": "Titulo de busca dizia 'No Music Soundscape'; titulo oembed nao repete"
+    },
+    {
+     "k": "hlbxUJ3Dgho",
+     "nome": "D&D Ambience - Creepy Quiet Castle (Cragmaw)",
+     "canal": "Sword Coast Soundscapes",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "templo-selva",
+   "nome": "Templo perdido na selva",
+   "fam": "ruinas",
+   "tags": [
+    "jungle temple",
+    "selva",
+    "templo",
+    "mayan",
+    "maia",
+    "tomb of annihilation",
+    "jungle ruins"
+   ],
+   "faixas": [
+    {
+     "k": "XhT7nyvsLqA",
+     "nome": "Exploring Jungle Temple Ruins - Tomb of Annihilation",
+     "canal": "Enchanted Tabletop",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "scvohaypqZk",
+     "nome": "Ancient Mayan Ruins Ambience",
+     "canal": "Earthly Echoes",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Nature sounds; pode ter musica leve"
+    },
+    {
+     "k": "hMJ32qJZ6I0",
+     "nome": "Jungle Temple Meditation - Mayan Ruins Ambience",
+     "canal": "Ambience Universe",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "'Meditation' sugere musica de fundo"
+    }
+   ]
+  },
+  {
+   "id": "laboratorio-mago",
+   "nome": "Laboratório de mago/alquimista",
+   "fam": "arcano",
+   "tags": [
+    "laboratorio",
+    "alchemy",
+    "alquimia",
+    "alchemist",
+    "lab",
+    "wizard lab",
+    "borbulhar"
+   ],
+   "faixas": [
+    {
+     "k": "YMBroT6YoIo",
+     "nome": "Alchemist's Laboratory - Fantasy D&D Ambience",
+     "canal": "Arcane Lore",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explicito"
+    },
+    {
+     "k": "k9tm3WwSpM4",
+     "nome": "Alchemy Lab Ambience",
+     "canal": "Ambience Lab",
+     "dur": "2:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explicito"
+    }
+   ]
+  },
+  {
+   "id": "torre-mago",
+   "nome": "Torre de mago",
+   "fam": "arcano",
+   "tags": [
+    "wizard tower",
+    "torre",
+    "mago",
+    "observatorio",
+    "magic tower",
+    "arcano"
+   ],
+   "faixas": [
+    {
+     "k": "TPs5PGBarIA",
+     "nome": "Wizard Tower Ambience",
+     "canal": "Ambience Lab",
+     "dur": "2:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explicito"
+    },
+    {
+     "k": "L0FOViN03Mc",
+     "nome": "Wizard's Tower Ambience - Magical Mirrors",
+     "canal": "The Dead of Night",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "ASMR: pode ter tons magicos"
+    },
+    {
+     "k": "l7DFgVBbJSw",
+     "nome": "Wizard's Tower ASMR Ambience",
+     "canal": "Miracle Forest",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "ASMR; duracao nao verificada"
+    },
+    {
+     "k": "uYycFIpwvMQ",
+     "nome": "Minecraft Wizard Tower - Thunderstorm",
+     "canal": "ThematiCraft",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "Tempestade dominante"
+    }
+   ]
+  },
+  {
+   "id": "cripta-vampiro",
+   "nome": "Cripta/castelo de vampiro",
+   "fam": "gotico",
+   "tags": [
+    "vampire",
+    "vampiro",
+    "castelo vampiro",
+    "gothic",
+    "strahd",
+    "dracula",
+    "gotico"
+   ],
+   "faixas": [
+    {
+     "k": "HcW9VPO7_Kw",
+     "nome": "Vampire Castle - Haunted Gothic Ambience",
+     "canal": "Otherworldly Soundscapes",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Pode ter musica gotica"
+    },
+    {
+     "k": "ydTYNI-7XpI",
+     "nome": "Vampire Castle Ambience: Bats, Rain, Thunder, Fog",
+     "canal": "Transported Realms",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Chuva e trovao dominantes"
+    },
+    {
+     "k": "UPLSih5z2qI",
+     "nome": "Vampire Castle Ambience / ASMR",
+     "canal": "Aristote's Daydreaming",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "ASMR; duracao nao verificada"
+    },
+    {
+     "k": "ysZIa40XcbY",
+     "nome": "Skyrim - Vampire Castle Volkihar Ambience (Loopable)",
+     "canal": "Tertiary",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Do jogo; pode ter musica"
+    }
+   ]
+  },
+  {
+   "id": "mansao-assombrada",
+   "nome": "Mansão assombrada",
+   "fam": "gotico",
+   "tags": [
+    "haunted mansion",
+    "mansao",
+    "casa assombrada",
+    "haunted house",
+    "fantasmas",
+    "ghost"
+   ],
+   "faixas": [
+    {
+     "k": "yxY9jDXvhaI",
+     "nome": "Haunted Mansion Ambience ASMR (thunder, ghostly chains)",
+     "canal": "Atmospheric Ambience",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Pode ter vozes/sussurros fantasmagoricos"
+    },
+    {
+     "k": "FIm_XRLl4js",
+     "nome": "Haunted Victorian Manor - Thunderstorm",
+     "canal": "Autumn Cozy",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Tempestade dominante"
+    }
+   ]
+  },
+  {
+   "id": "cela-calabouco",
+   "nome": "Cela/calabouço",
+   "fam": "masmorra",
+   "tags": [
+    "prison",
+    "prisao",
+    "cela",
+    "dungeon cell",
+    "calabouco",
+    "jail",
+    "masmorra"
+   ],
+   "faixas": [
+    {
+     "k": "dF80I6sgQ5Y",
+     "nome": "3 Hours of Prison Ambience - Amnesia (No Music)",
+     "canal": "Atmospheric Gaming",
+     "dur": "3:00:00",
+     "conf": "confirmado",
+     "aviso": "Pode ter ruidos de susto do jogo"
+    },
+    {
+     "k": "1NX-vMqlsgs",
+     "nome": "Prison Cell Ambience - One-Hour Continuous",
+     "canal": "Hansfield Records",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Ambiente moderno (white noise), nao medieval"
+    },
+    {
+     "k": "YFlZtAFkVG0",
+     "nome": "You're in a prison cell - RPG Ambience",
+     "canal": "RPG Music Maker",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    }
+   ]
+  },
+  {
+   "id": "caverna-cristal",
+   "nome": "Caverna de cristal",
+   "fam": "arcano",
+   "tags": [
+    "crystal cave",
+    "cristal",
+    "gruta cristalina",
+    "geode",
+    "crystal"
+   ],
+   "faixas": [
+    {
+     "k": "-ck5wXXD-_4",
+     "nome": "Crystal Cave - Magical Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Pode ter tons magicos"
+    },
+    {
+     "k": "NI8A9ufbHqo",
+     "nome": "Ambient Souls - Crystal Cave (Dark Souls ambience)",
+     "canal": "Ambient Souls",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Do jogo; pode ter musica de fundo"
+    },
+    {
+     "k": "-FaJZohaJIc",
+     "nome": "Enchanted Crystal Cave ASMR - Sleep Sounds",
+     "canal": "Sam'Relaxe",
+     "dur": "6:00:00",
+     "conf": "provavel",
+     "aviso": "Pode ter tons de cristal musicais"
+    }
+   ]
+  },
+  {
+   "id": "lago-subterraneo",
+   "nome": "Lago/rio subterrâneo",
+   "fam": "subterraneo",
+   "tags": [
+    "underground lake",
+    "lago",
+    "rio subterraneo",
+    "cavern water",
+    "blackreach",
+    "grotto"
+   ],
+   "faixas": [
+    {
+     "k": "HwH6ck0RgmI",
+     "nome": "Skyrim Blackreach Ambience (No Music)",
+     "canal": "Interstitial",
+     "dur": "1:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "q_o9pY3FVdE",
+     "nome": "Cave Lake Ambience - Lake Waves and Cave Sounds",
+     "canal": "BlackAtom Productions",
+     "dur": "11:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explicito"
+    },
+    {
+     "k": "6mgItFDSQMk",
+     "nome": "Water Sounds In Cave - White Noise",
+     "canal": "Relaxing White Noise",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "hhcH1_eEzUc",
+     "nome": "Watery Cavern Ambience ASMR",
+     "canal": "Chetta Monster",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "ASMR; duracao nao verificada"
+    }
+   ]
+  },
+  {
+   "id": "fenda-lava",
+   "nome": "Fenda de lava/caverna vulcânica",
+   "fam": "subterraneo",
+   "tags": [
+    "lava",
+    "volcanic",
+    "vulcao",
+    "magma",
+    "fire cave",
+    "fenda"
+   ],
+   "faixas": [
+    {
+     "k": "9IjLfddFXfA",
+     "nome": "D&D Ambience - Volcanic Cavern (lava, earthquake, sulphur jets)",
+     "canal": "The Ambience Channel",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "YBZlV6qAhmg",
+     "nome": "Volcanic Ambience - Lava Flow Sounds (4K)",
+     "canal": "Still Ambience",
+     "dur": "4:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "tjvXhJGOnQo",
+     "nome": "Iceland Lava Flow Sounds - Deep Earth Rumble (NO AI)",
+     "canal": "Sounds of the Earth",
+     "dur": "5:00:00",
+     "conf": "provavel",
+     "aviso": "'NO AI' no titulo; sem 'no music' explicito"
+    },
+    {
+     "k": "0AvzZYQ4cKs",
+     "nome": "Ambience Volcanic Sounds / Calming Lava Flow",
+     "canal": "Pahoehoe Lava",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    }
+   ]
+  },
+  {
+   "id": "ninho-aranhas",
+   "nome": "Ninho de aranhas/insetos",
+   "fam": "criaturas",
+   "tags": [
+    "spider",
+    "aranha",
+    "ninho",
+    "insect",
+    "inseto",
+    "nest",
+    "hive",
+    "colmeia"
+   ],
+   "faixas": [
+    {
+     "k": "JNYFhsuBJLU",
+     "nome": "RPG Sounds: Spider Nest",
+     "canal": "RPG Sounds",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "-8U4tTlG5n4",
+     "nome": "Spiders' Cave - Fantasy ASMR Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Pode ter musica sutil"
+    },
+    {
+     "k": "WwHMrF5YSHs",
+     "nome": "Spider's Den - Ambience 1 Hour Extended",
+     "canal": "SoundsForStories",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "KoaX4UsBoZA",
+     "nome": "The Spider's Den - Ambience",
+     "canal": "SoundsForStories",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Versao curta/original do anterior"
+    }
+   ]
+  },
+  {
+   "id": "covil-dragao",
+   "nome": "Covil de dragão",
+   "fam": "criaturas",
+   "tags": [
+    "dragon lair",
+    "dragao",
+    "covil",
+    "dragon",
+    "tesouro",
+    "hoard"
+   ],
+   "faixas": [
+    {
+     "k": "fVRJ63WGdTg",
+     "nome": "Blue Dragon Lair Ambience - 1 Hour",
+     "canal": "Dungeon Crawler Audio",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explicito"
+    },
+    {
+     "k": "FngQK5Ka3Rg",
+     "nome": "Black Dragon's Lair Ambience - 3 Hour (swamp)",
+     "canal": "Dungeon Crawler Audio",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "Variante pantano"
+    },
+    {
+     "k": "0ILyGEPRGvw",
+     "nome": "White Dragon Lair and Sleeping White Dragon",
+     "canal": "Lairbrew",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "PVlt7fQyShg",
+     "nome": "Bronze Dragon Lair",
+     "canal": "Lairbrew",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "geznTDqWya0",
+     "nome": "Dragon's Lair ASMR Ambience",
+     "canal": "Miracle Forest",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "ASMR; duracao nao verificada"
+    }
+   ]
+  },
+  {
+   "id": "fortaleza-abandonada",
+   "nome": "Fortaleza/castelo abandonado",
+   "fam": "ruinas",
+   "tags": [
+    "abandoned fortress",
+    "castle ruins",
+    "fortaleza",
+    "castelo em ruinas",
+    "forte",
+    "citadel"
+   ],
+   "faixas": [
+    {
+     "k": "vyRi3lzcXTY",
+     "nome": "DnD Background - One Hour Castle Ruins Ambience",
+     "canal": "Score VFX",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explicito"
+    },
+    {
+     "k": "le3Bw33YpTA",
+     "nome": "Chilling Wind & Dark Castle - Icecrown Citadel (No Music)",
+     "canal": "Peacebloom",
+     "dur": "desconhecida",
+     "conf": "confirmado",
+     "aviso": "Vento frio dominante"
+    },
+    {
+     "k": "v32PsgGMrtw",
+     "nome": "Walking to the Deserted Castle - Ruins ASMR 4K No Music",
+     "canal": "Just A Walker",
+     "dur": "desconhecida",
+     "conf": "confirmado",
+     "aviso": "Passos do caminhante (pode ter voz/passos)"
+    },
+    {
+     "k": "hlbxUJ3Dgho",
+     "nome": "Creepy Quiet Castle (Cragmaw Castle)",
+     "canal": "Sword Coast Soundscapes",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "maquinario-golem",
+   "nome": "Maquinário antigo/golem/engrenagens",
+   "fam": "arcano",
+   "tags": [
+    "golem",
+    "gears",
+    "engrenagens",
+    "clockwork",
+    "dwemer",
+    "machinery",
+    "maquinas",
+    "construct"
+   ],
+   "faixas": [
+    {
+     "k": "kwhHSVLq8Y8",
+     "nome": "Skyrim - Dwemer Machinery Ambiance (gears, steam)",
+     "canal": "Ambiance Magic",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Do jogo"
+    },
+    {
+     "k": "7ODXREubFxs",
+     "nome": "Machine Room Sounds, no music",
+     "canal": "Peter Rozen",
+     "dur": "1:00:00",
+     "conf": "confirmado",
+     "aviso": "Sala de maquinas moderna; serve como hum mecanico"
+    },
+    {
+     "k": "xb4NEbju9aU",
+     "nome": "Abandoned Factory Ambience",
+     "canal": "Fantasy Realm",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada"
+    },
+    {
+     "k": "9ChtLnRcABs",
+     "nome": "Steampunk Gears Sound Effects - Clockwork",
+     "canal": "The Creative Middle of Life",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Pode ter tique-taque repetitivo"
+    }
+   ]
+  },
+  {
+   "id": "poco-sem-fundo",
+   "nome": "Poço sem fundo/abismo/eco",
+   "fam": "subterraneo",
+   "tags": [
+    "abyss",
+    "abismo",
+    "poco",
+    "chasm",
+    "pit",
+    "eco",
+    "void",
+    "vazio"
+   ],
+   "faixas": [
+    {
+     "k": "ZUS_D3Kap6g",
+     "nome": "Echoes from the Abyss (1 hour of deep dark ambient)",
+     "canal": "Glacient",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "'Dark ambient' pode ser musica de drone"
+    },
+    {
+     "k": "lcmPnrZ9reM",
+     "nome": "013 Grand Chasm - Cold Facility Ambient Soundfield",
+     "canal": "OBSIDIAN SOUNDFIELDS",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Soundfield sci-fi; pode ter tons"
+    },
+    {
+     "k": "oX1K7q_yu1M",
+     "nome": "Echoes of the Abyss",
+     "canal": "Space Diseño",
+     "dur": "desconhecida",
+     "conf": "provavel",
+     "aviso": "Duracao nao verificada; risco musical"
+    }
+   ]
+  }
+ ],
+ "extra_existentes": [
+  {
+   "nome_grupo": "Caverna/masmorra gotejando",
+   "faixas": [
+    {
+     "k": "OSmUH4F0ocE",
+     "nome": "Dark Dungeon Ambience - 1 Hour of Creepy Fantasy Sounds",
+     "canal": "Phoenix RPG",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explicito"
+    }
+   ]
+  }
+ ]
+}

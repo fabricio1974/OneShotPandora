@@ -1,0 +1,715 @@
+{
+ "grupos": [
+  {
+   "id": "batalha-campal",
+   "nome": "Batalha campal/exército",
+   "fam": "guerra",
+   "tags": [
+    "battle",
+    "army",
+    "exército",
+    "guerra",
+    "clash",
+    "war"
+   ],
+   "faixas": [
+    {
+     "k": "3S1_mb0cRhg",
+     "nome": "Medieval Battle Sounds / Army Ambience",
+     "canal": "Dynamic Relaxing",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Descrição fala em 'dark ambient'; pode ter camada musical"
+    },
+    {
+     "k": "-pSCxok55zw",
+     "nome": "Battle | War Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Não confirmado 'no music'"
+    },
+    {
+     "k": "nJTyTFi9Tho",
+     "nome": "Medieval Fight Ambience | War Weapons Sounds",
+     "canal": "Sound Illusion",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "ZMJDaEzMz5Q",
+     "nome": "War Ambience (Battle of Denerim)",
+     "canal": "Tertiary",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada; pode ter música do jogo"
+    }
+   ]
+  },
+  {
+   "id": "cerco-castelo",
+   "nome": "Cerco a castelo",
+   "fam": "guerra",
+   "tags": [
+    "siege",
+    "cerco",
+    "muralha",
+    "catapulta",
+    "assalto"
+   ],
+   "faixas": [
+    {
+     "k": "EspwQ6Phw0g",
+     "nome": "Siege Battle | Combat Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "Li4na1A1izM",
+     "nome": "Siege Battle Ambience",
+     "canal": "Sound Illusion",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "RowkxXCGvZc",
+     "nome": "Medieval Siege Ambience | Burning Bodies & Rain",
+     "canal": "Grim Shelter",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "acampamento-orc",
+   "nome": "Acampamento de guerra orc/goblin",
+   "fam": "guerra",
+   "tags": [
+    "orc camp",
+    "goblin",
+    "warcamp",
+    "acampamento",
+    "horda"
+   ],
+   "faixas": [
+    {
+     "k": "ScL1pIWy7w0",
+     "nome": "You are near an Orc camp - RPG Ambience",
+     "canal": "RPG Music Maker",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Pode ter trilha leve; duração não verificada"
+    },
+    {
+     "k": "YP3TSRt0VJk",
+     "nome": "Orc War Camp | Dark Fantasy Ambience, Battle Drums & Fire",
+     "canal": "The Ambient Inn",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Tambores de guerra; risco de ritmo musical"
+    },
+    {
+     "k": "XB4h5et-6GE",
+     "nome": "Baldur's Gate 3 - Army Camp Ambience (No Music)",
+     "canal": "Sukkulentenzüchter",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "Duração não verificada; pode ter vozes de fundo"
+    },
+    {
+     "k": "M0FHaVuZHJA",
+     "nome": "The Orc Camp - 10 Hour Ambience (Gothic 1)",
+     "canal": "Ambient Gothic",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Trilha de jogo, risco de música"
+    }
+   ]
+  },
+  {
+   "id": "pos-batalha",
+   "nome": "Campo de batalha pós-guerra (corvos/vento)",
+   "fam": "guerra",
+   "tags": [
+    "aftermath",
+    "corvos",
+    "crows",
+    "ravens",
+    "battlefield",
+    "depois da batalha"
+   ],
+   "faixas": [
+    {
+     "k": "am2SL1uO_8o",
+     "nome": "Battle Aftermath | Gravediggers, Crows, Fires",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "Pode ter gemidos/vozes distantes"
+    },
+    {
+     "k": "JElsb_pLXqg",
+     "nome": "After a Battle / Empty Battlefield (crows, wounded warriors)",
+     "canal": "The Ambience Channel",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Gemidos de feridos; duração não verificada"
+    },
+    {
+     "k": "MFRP-rXNlZ8",
+     "nome": "Sekiro - Gyoubu Battlefield (fire, crows, white noise)",
+     "canal": "Ambiance Magic",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "hM4I7cwCuYI",
+     "nome": "Bloodborne - Gehrman's Flower Field 2 (distant fire, wind)",
+     "canal": "Ambiance Magic",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "Duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "duelo-arena",
+   "nome": "Duelo/arena",
+   "fam": "guerra",
+   "tags": [
+    "arena",
+    "gladiator",
+    "gladiador",
+    "duel",
+    "torneio",
+    "coliseu"
+   ],
+   "faixas": [
+    {
+     "k": "v5c0zLmVZR4",
+     "nome": "Arena Fight | Medieval Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Multidão pode ter gritos"
+    },
+    {
+     "k": "pUypls1WgCg",
+     "nome": "Welcome to the Arena - RPG Ambience",
+     "canal": "RPG Music Maker",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "plUgICpVAoc",
+     "nome": "Arena Crowd | Layer Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Camada de multidão; só torcida"
+    },
+    {
+     "k": "Y2vOc56M2oc",
+     "nome": "Stadium Gladiator Ambience, Swords & Crowd",
+     "canal": "Sound Effects Library",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Curto?; duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "lobos-floresta",
+   "nome": "Floresta com lobos",
+   "fam": "criaturas",
+   "tags": [
+    "wolves",
+    "lobos",
+    "howl",
+    "uivos",
+    "werewolf"
+   ],
+   "faixas": [
+    {
+     "k": "MJmW4gsvaVE",
+     "nome": "Wolves howling in the night. 8 Hours",
+     "canal": "Nature Sounds TV",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "Sem 'no music' explícito"
+    },
+    {
+     "k": "2uAukwQtU7g",
+     "nome": "Night forest ambience with wolves, wind, crows",
+     "canal": "Nature Sounds TV",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "6NQyYXVqmpA",
+     "nome": "10 Hours Spooky Howling Wolf & Wind",
+     "canal": "AMBIENCE CINEMA",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "pweJtsKJuMM",
+     "nome": "10 Hours Haunted Woods - Wolf Howl & Owl Echo",
+     "canal": "frumplelumps",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Risco de música"
+    },
+    {
+     "k": "128kAIlwh4g",
+     "nome": "D&D Ambience - Werewolf Forest",
+     "canal": "The Ambience Channel",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "ninho-dragao",
+   "nome": "Ninho de dragão/respiração grande",
+   "fam": "criaturas",
+   "tags": [
+    "dragon lair",
+    "dragão",
+    "covil",
+    "hoard"
+   ],
+   "faixas": [
+    {
+     "k": "UvT2r-NJ8Jo",
+     "nome": "Dragon's Lair - Dragon's Cave Ambience",
+     "canal": "Audiozoic Ambience",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "fVRJ63WGdTg",
+     "nome": "Blue Dragon Lair Ambience",
+     "canal": "Dungeon Crawler Audio",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "ZItFgTVs87I",
+     "nome": "Green Dragon Lair Ambience",
+     "canal": "Dungeon Crawler Audio",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "MmbYAtvR_TE",
+     "nome": "Black Dragon Lair Ambience (swamp)",
+     "canal": "Dungeon Crawler Audio",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "PVlt7fQyShg",
+     "nome": "Bronze Dragon Lair",
+     "canal": "Lairbrew",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "vCJlFy-Y6rU",
+     "nome": "Swamp Dragon Lair | Adventure Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "covil-monstro",
+   "nome": "Covil de monstro (respiração/rugidos)",
+   "fam": "criaturas",
+   "tags": [
+    "monster lair",
+    "troll",
+    "besta",
+    "creature",
+    "covil"
+   ],
+   "faixas": [
+    {
+     "k": "W7aCI5lXAlA",
+     "nome": "Dungeon Ambience | Monster Lair Sounds",
+     "canal": "Dungeon Crawler Audio",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "_MNjdO4y5v8",
+     "nome": "Monster Sound Collection 2h Ambience (D&D)",
+     "canal": "canal com nome estilizado",
+     "dur": "2:00:00",
+     "conf": "provavel",
+     "aviso": "Coletânea; pode ser sons soltos"
+    },
+    {
+     "k": "ag51iPTbNr8",
+     "nome": "The Trolls Lair | 1 Hour Troll Cave Ambience",
+     "canal": "RPG Audio Vault",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "enxame-insetos",
+   "nome": "Enxame de insetos",
+   "fam": "criaturas",
+   "tags": [
+    "insects",
+    "swarm",
+    "moscas",
+    "flies",
+    "bees",
+    "enxame"
+   ],
+   "faixas": [
+    {
+     "k": "oZ2aCy43AOI",
+     "nome": "RPG Ambience - Buzzing Hive",
+     "canal": "The Ambience Channel",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "kPdkUPiZJWg",
+     "nome": "A Fly Buzzing Sounds [1 HOUR]",
+     "canal": "Bug's Life Matters",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "KXun7IWkbSE",
+     "nome": "The sounds of flies buzzing and swarming",
+     "canal": "George Vlad",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "pantano-mortos",
+   "nome": "Pântano de mortos-vivos",
+   "fam": "criaturas",
+   "tags": [
+    "undead swamp",
+    "mortos-vivos",
+    "marsh",
+    "dead marshes",
+    "bruma"
+   ],
+   "faixas": [
+    {
+     "k": "NQIoLiQ_uNU",
+     "nome": "Dead Marshes | Adventure Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "CFB5xO0mWzI",
+     "nome": "Mere of Dead Men | Zombie Swamp Ambience",
+     "canal": "Dungeon Crawler Audio",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "juMabblyLZU",
+     "nome": "D&D Ambience - Fetid Swamp",
+     "canal": "Sword Coast Soundscapes",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "kLVD1hTPqe8",
+     "nome": "D&D Exploration Minimal Ambience, No Music - Neverswamps",
+     "canal": "Soundscapes & Ambience",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "ersQr2kySA4",
+     "nome": "Skyrim Foggy Swamp Ambience (No Music) 5 Hours",
+     "canal": "Interstitial",
+     "dur": "5:00:00",
+     "conf": "confirmado",
+     "aviso": "Sem mortos-vivos específicos"
+    }
+   ]
+  },
+  {
+   "id": "zumbis",
+   "nome": "Zumbis/gemidos distantes",
+   "fam": "criaturas",
+   "tags": [
+    "zombie",
+    "zumbi",
+    "moaning",
+    "gemidos",
+    "undead",
+    "horda"
+   ],
+   "faixas": [
+    {
+     "k": "gwmUlqKF3ZI",
+     "nome": "Zombie Apocalypse Ambience / Undead Safe Zone",
+     "canal": "The ASMR Geek",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada; pode ter gemidos vocais"
+    },
+    {
+     "k": "f7Wl0P-ATvc",
+     "nome": "Zombie Apocalypse Night | Rain & Scary Sounds",
+     "canal": "UNZEEN Ambience",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada; cenário moderno"
+    }
+   ]
+  },
+  {
+   "id": "lava-vulcao",
+   "nome": "Mar de lava com vulcão",
+   "fam": "ambiente",
+   "tags": [
+    "lava",
+    "volcano",
+    "vulcão",
+    "magma",
+    "fire plane",
+    "plano do fogo"
+   ],
+   "faixas": [
+    {
+     "k": "I-nsSqg17ZE",
+     "nome": "Volcano lava sounds 9hrs",
+     "canal": "Midwest Ambience",
+     "dur": "9:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "YBZlV6qAhmg",
+     "nome": "Volcanic Ambience 4 Hours",
+     "canal": "Still Ambience",
+     "dur": "4:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "tjvXhJGOnQo",
+     "nome": "Iceland Lava Flow Sounds | Volcano Ambience",
+     "canal": "Sounds of the Earth",
+     "dur": "5:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "1HGVt3jzHkI",
+     "nome": "Sullust's Fiery Landscape 10-Hour No Music",
+     "canal": "Ambient Gaming Scenes",
+     "dur": "10:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "rugido-dragao",
+   "nome": "Rugido de dragão distante",
+   "fam": "criaturas",
+   "tags": [
+    "dragon roar",
+    "dragão",
+    "rugido",
+    "distant dragon"
+   ],
+   "faixas": [
+    {
+     "k": "miZ7O9O7C_k",
+     "nome": "Colossal Dragon Roar Ambience | 8 hours",
+     "canal": "Fantasy Realm",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "Pode ter trilha"
+    },
+    {
+     "k": "CK_M3q8X530",
+     "nome": "Skyrim - Eastmarch Dragon Ambiance 2 [NO MUSIC]",
+     "canal": "Ambiance Magic",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "Duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "passos-gigante",
+   "nome": "Passos pesados/gigante",
+   "fam": "criaturas",
+   "tags": [
+    "giant",
+    "gigante",
+    "footsteps",
+    "stomp",
+    "kaiju",
+    "passos"
+   ],
+   "faixas": [
+    {
+     "k": "HkCSrnsd2F8",
+     "nome": "D&D Ambience - Giant's Home (steps, grunts)",
+     "canal": "The Ambience Channel",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Grunhidos; duração não verificada"
+    },
+    {
+     "k": "PJuyggog3Xc",
+     "nome": "Giant Monster Footsteps Sound Effect",
+     "canal": "Brand Name Audio",
+     "dur": "curto",
+     "conf": "provavel",
+     "aviso": "Efeito pontual (curto)"
+    },
+    {
+     "k": "UM7VjF_FIwM",
+     "nome": "Monster Footsteps Sound effects",
+     "canal": "Film Masters",
+     "dur": "curto",
+     "conf": "provavel",
+     "aviso": "Efeito pontual (curto)"
+    }
+   ]
+  },
+  {
+   "id": "tensao-suspense",
+   "nome": "Tensão/suspense silencioso",
+   "fam": "tensao",
+   "tags": [
+    "suspense",
+    "tension",
+    "dread",
+    "silêncio",
+    "drone",
+    "horror"
+   ],
+   "faixas": [
+    {
+     "k": "P9XUdUEtalk",
+     "nome": "12 Hours of Creepy Ambience: Horror no music",
+     "canal": "Solace Soundcraft",
+     "dur": "12:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "IgJTp34rXUA",
+     "nome": "Horror Soundscape No Ads RPG 1 Hour",
+     "canal": "Dreamstate Sounds",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Não diz 'no music'"
+    },
+    {
+     "k": "MI4C1ZRlZtU",
+     "nome": "1 Hour Dark Bass Drone Ambience",
+     "canal": "Cosmic Scapes",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Drone pode soar como música"
+    },
+    {
+     "k": "ZKt76R1435I",
+     "nome": "Failed Harvest - 1 Hour Drone Ambience",
+     "canal": "Drax",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Dark ambient, risco de música"
+    }
+   ]
+  },
+  {
+   "id": "perseguicao-coracao",
+   "nome": "Perseguição/coração acelerado",
+   "fam": "tensao",
+   "tags": [
+    "chase",
+    "heartbeat",
+    "batimento",
+    "pânico",
+    "fuga",
+    "pursuit"
+   ],
+   "faixas": [
+    {
+     "k": "I3SEIZmPcbU",
+     "nome": "Heartbeat - Ambient sound",
+     "canal": "Sounds Majestic",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "HUxS21-cf80",
+     "nome": "Heartbeat sound White Noise 10 hours",
+     "canal": "LULANKO",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "Batimento calmo, não acelerado"
+    },
+    {
+     "k": "gtbYQ2qN4zo",
+     "nome": "Ambient noise with heartbeat",
+     "canal": "Mr. Rain and Thunder",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "Duração não verificada"
+    },
+    {
+     "k": "whtz44p9oII",
+     "nome": "Panicking Crowd | Realistic Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "Multidão em pânico; possíveis gritos"
+    }
+   ]
+  }
+ ]
+}

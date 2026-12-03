@@ -1,0 +1,905 @@
+{
+ "grupos": [
+  {
+   "id": "rua-medieval-noite",
+   "nome": "Rua de cidade medieval à noite",
+   "fam": "cidade",
+   "tags": [
+    "street",
+    "night",
+    "rua",
+    "noite",
+    "medieval city",
+    "slums",
+    "becos"
+   ],
+   "faixas": [
+    {
+     "k": "gnG3XHQNtSY",
+     "nome": "Medieval City Night Ambience - Heavy Rain, Thunderstorm, Blacksmiths",
+     "canal": "Daria Ambience",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "chuva forte e trovões dominam; duração não verificada"
+    },
+    {
+     "k": "5MFcR8kZrE4",
+     "nome": "Medieval city sound effect - night",
+     "canal": "TheMSsoundeffects",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "provavelmente curto/loop de SFX; checar duração"
+    },
+    {
+     "k": "0AE06CWxil0",
+     "nome": "Medieval city sound effect, slums - night",
+     "canal": "TheMSsoundeffects",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "provavelmente curto/loop de SFX; checar duração"
+    },
+    {
+     "k": "e9ifO76uZe0",
+     "nome": "Medieval City Ambience - Festival In The City",
+     "canal": "Gaming Targaryen",
+     "dur": "4:00:00",
+     "conf": "provavel",
+     "aviso": "é festival de dia; pode ter música de fundo"
+    }
+   ]
+  },
+  {
+   "id": "praca-festival",
+   "nome": "Praça / festival / feira medieval",
+   "fam": "cidade",
+   "tags": [
+    "square",
+    "festival",
+    "praça",
+    "feira",
+    "market",
+    "town square",
+    "crowd"
+   ],
+   "faixas": [
+    {
+     "k": "USQ_HtP0XYM",
+     "nome": "Medieval Market Ambience No Music - Fantasy Town Marketplace",
+     "canal": "Ambient Universe",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "GEanlntdFLQ",
+     "nome": "Medieval village square ambiance - D&D and TTRPG",
+     "canal": "FerTheBard",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "sem 'no music' no título"
+    },
+    {
+     "k": "V6ytoxRdkFc",
+     "nome": "Medieval Town Square Ambience (Age of Empires 2)",
+     "canal": "GAMEBIENT",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "ambiente de jogo, pode ter música leve"
+    },
+    {
+     "k": "1NdgbR53_cc",
+     "nome": "The Grand Citadel Square Festival - Medieval Celtic Ambience",
+     "canal": "Whispers of the Flame",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "'Celtic' sugere música"
+    }
+   ]
+  },
+  {
+   "id": "souk-bazar",
+   "nome": "Feira / mercado árabe (souk)",
+   "fam": "cidade",
+   "tags": [
+    "souk",
+    "bazaar",
+    "bazar",
+    "arab market",
+    "middle east",
+    "oriental"
+   ],
+   "faixas": [
+    {
+     "k": "bMVAVXsBIUI",
+     "nome": "Taza Taza! Arabian Bazaar Ambience - 8 Hours",
+     "canal": "Pulse Of Pure",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "possível música de fundo"
+    },
+    {
+     "k": "PrJ8DUb9Pa8",
+     "nome": "Eastern Market Ambience - Exotic Busy Marketplace - 10 Hours",
+     "canal": "Relaxation Ambience",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "canal pode incluir música étnica"
+    },
+    {
+     "k": "1I0eHoei4AU",
+     "nome": "Arabian Medieval Ambience - Night at the Bazaar",
+     "canal": "GLYZA",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode haver música; noite"
+    },
+    {
+     "k": "R2upVAB3sK0",
+     "nome": "Eastern Bazaar Ambience | Market | 1 Hour | Egypt",
+     "canal": "The Ambient Mood",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "1h; possível música"
+    }
+   ]
+  },
+  {
+   "id": "mercado-peixe-porto",
+   "nome": "Mercado de peixe / porto",
+   "fam": "porto",
+   "tags": [
+    "fish market",
+    "harbor",
+    "harbour",
+    "wharf",
+    "docks",
+    "porto",
+    "peixe",
+    "gaivotas"
+   ],
+   "faixas": [
+    {
+     "k": "_h1JJSoZE0U",
+     "nome": "Fish Market Soundscape: Fantasy Wharf",
+     "canal": "BattleBards",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode ser curto; sem 'no music' explícito"
+    },
+    {
+     "k": "ak4_iq1TuP4",
+     "nome": "Night Harbor Ambience No Music - Fantasy Evening Port",
+     "canal": "Ambient Universe",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "zXn2PwfgWbU",
+     "nome": "Seagulls and Harbour Sounds (4 hours)",
+     "canal": "Gentle Sounds of Nature",
+     "dur": "4:00:00",
+     "conf": "provavel",
+     "aviso": "mais natureza que mercado"
+    },
+    {
+     "k": "Fj4bhSj6Bso",
+     "nome": "Fishing Harbor Ambience | Black Screen",
+     "canal": "Relax Sleep Dream Repeat",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "vila-fazenda",
+   "nome": "Vila de fazenda",
+   "fam": "rural",
+   "tags": [
+    "farm",
+    "farmstead",
+    "village",
+    "fazenda",
+    "vila",
+    "animals",
+    "galinhas"
+   ],
+   "faixas": [
+    {
+     "k": "h6CACBStJxI",
+     "nome": "Medieval Village Ambience & Gentle River Sounds (No Music)",
+     "canal": "Realms of Ambience",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "OiOo9xTShi4",
+     "nome": "Quiet Life in a Medieval French Village - Natural Sounds Only",
+     "canal": "French Vibes",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "73ZADANBkDc",
+     "nome": "Relax with the Animals on the Farm - No Music",
+     "canal": "Into the Ambience",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "fazenda moderna, sem medieval"
+    },
+    {
+     "k": "5zyFn9TNa_M",
+     "nome": "Medieval Farmstead Ambience (Age of Empires 2)",
+     "canal": "GAMEBIENT",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "ambiente de jogo"
+    },
+    {
+     "k": "amAEAvOpwk4",
+     "nome": "Peaceful Village Ambience, Medieval Morning, Farm animals",
+     "canal": "Muny Autumn",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    }
+   ]
+  },
+  {
+   "id": "moinho-celeiro",
+   "nome": "Moinho / celeiro",
+   "fam": "rural",
+   "tags": [
+    "mill",
+    "watermill",
+    "windmill",
+    "moinho",
+    "barn",
+    "celeiro"
+   ],
+   "faixas": [
+    {
+     "k": "WsAst3miPhg",
+     "nome": "Water Mill | Immersive RPG Ambience | 3 Hours",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "RPG ambience, deve ser sem música"
+    },
+    {
+     "k": "WwLIDgnu0fw",
+     "nome": "Old Windmill Ambience - Wind, Windmill and Birds - 8 hours",
+     "canal": "Nature and Relaxation",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "vento forte"
+    },
+    {
+     "k": "JTDJT0eWqxw",
+     "nome": "Peaceful Windmill Ambience for Relax / Sleep / Study",
+     "canal": "quietly moving",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "TnU9phka3uA",
+     "nome": "The Watermill [Relaxing Scene]",
+     "canal": "Mystic Sword Studios",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    }
+   ]
+  },
+  {
+   "id": "estalagem-quarto",
+   "nome": "Estalagem quieta / quarto",
+   "fam": "interior",
+   "tags": [
+    "inn",
+    "room",
+    "bedroom",
+    "estalagem",
+    "quarto",
+    "rainy night"
+   ],
+   "faixas": [
+    {
+     "k": "Pnol76XDprs",
+     "nome": "Quiet, Rainy Night at the Prancing Pony - 3H Rain & Fireplace",
+     "canal": "Relax Mode: Movies & Games",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "chuva + lareira; checar música"
+    },
+    {
+     "k": "GM5daeNBeTY",
+     "nome": "Sleeping In A Medieval Tavern Inn - Rain, Sleet & Thunder",
+     "canal": "Soothing Sounds",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "trovoada pode assustar"
+    },
+    {
+     "k": "Lsk_l4z1kS8",
+     "nome": "Medieval Fireplace Ambience in 4K - 12 Hours, No Music",
+     "canal": "Quiet Hours in Other Places",
+     "dur": "12:00:00",
+     "conf": "confirmado",
+     "aviso": "só fogo, sem vozes"
+    }
+   ]
+  },
+  {
+   "id": "taverna-calma",
+   "nome": "Taverna com lareira (calma)",
+   "fam": "interior",
+   "tags": [
+    "tavern",
+    "fireplace",
+    "lareira",
+    "taverna",
+    "calm",
+    "cozy"
+   ],
+   "faixas": [
+    {
+     "k": "_P2O9ZXpKD8",
+     "nome": "Medieval Fantasy Tavern Ambience No Music - Cozy Fireplace & Chatter",
+     "canal": "Ambient Universe",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "há murmúrio de conversa"
+    },
+    {
+     "k": "TfNFOv5UiAY",
+     "nome": "Medieval Fantasy Tavern Atmosphere [No Music]",
+     "canal": "Sonorus Nexus",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "Lsk_l4z1kS8",
+     "nome": "Medieval Fireplace Ambience 12 Hours, No Music",
+     "canal": "Quiet Hours in Other Places",
+     "dur": "12:00:00",
+     "conf": "confirmado",
+     "aviso": "só lareira, sem vozes"
+    }
+   ]
+  },
+  {
+   "id": "ferreiro-forja",
+   "nome": "Ferreiro / forja trabalhando",
+   "fam": "oficio",
+   "tags": [
+    "blacksmith",
+    "forge",
+    "anvil",
+    "ferreiro",
+    "forja",
+    "martelo"
+   ],
+   "faixas": [
+    {
+     "k": "jtryyOoJROY",
+     "nome": "Blacksmith Work Sound Effect 1 Hour, Anvil, Hammer Hits, Forge",
+     "canal": "Calm and Peace Sounds",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "golpes repetitivos e altos"
+    },
+    {
+     "k": "xmvgvdjSqkU",
+     "nome": "Forge Work Blacksmith Work 1 Hour",
+     "canal": "Calm and Peace Sounds",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "vdb8oZwcWL0",
+     "nome": "Blacksmith's Workshop - Hammering Metal - Crackling Forge",
+     "canal": "retox44 Ambient & ASMR",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "6ffFmmgya6U",
+     "nome": "The Blacksmith Workshop | Rain and Crackling Fireplace | D&D",
+     "canal": "New Bliss",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "chuva misturada"
+    }
+   ]
+  },
+  {
+   "id": "alquimista-laboratorio",
+   "nome": "Alquimista / laboratório",
+   "fam": "oficio",
+   "tags": [
+    "alchemist",
+    "laboratory",
+    "lab",
+    "alquimia",
+    "potions",
+    "poções"
+   ],
+   "faixas": [
+    {
+     "k": "wwYwMKufgCo",
+     "nome": "Alchemist's Lab - Immersive Ambient Soundscape - D&D RPG",
+     "canal": "AMBIENT METHOD",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode ter pad musical"
+    },
+    {
+     "k": "rk45hWfyOXc",
+     "nome": "Alchemist's Workshop - Fantasy RPG Ambient",
+     "canal": "Ambient Grimoire",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    },
+    {
+     "k": "xBgtl56OirM",
+     "nome": "Potion Sounds & Alchemist Ambience | ASMR | 1 Hour",
+     "canal": "World Of Evermore",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "estilo ASMR"
+    }
+   ]
+  },
+  {
+   "id": "boticario-ervas",
+   "nome": "Boticário / herbalista",
+   "fam": "oficio",
+   "tags": [
+    "apothecary",
+    "herbalist",
+    "boticário",
+    "potion shop",
+    "ervas"
+   ],
+   "faixas": [
+    {
+     "k": "07CQrNIFXdc",
+     "nome": "Apothecary Sounds & ASMR Ambience - Potion Shop 3 Hours",
+     "canal": "The Sounds of Solitude",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "estilo ASMR"
+    },
+    {
+     "k": "gmuG25LIZ6Y",
+     "nome": "Apothecary Ambience - Bubbling, Mortar and Pestle, Quill",
+     "canal": "Serene Station",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "CKUKUqZh6dU",
+     "nome": "Dark Herbalist Apothecary Ambience ASMR",
+     "canal": "Copper Kettle Farms",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    },
+    {
+     "k": "UZ_q5dJ9UcE",
+     "nome": "Cozy Apothecary Ambience - Potion Shop Soundscape",
+     "canal": "The Ambient Library",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    }
+   ]
+  },
+  {
+   "id": "arena-multidao",
+   "nome": "Arena / coliseu / mercado de escravos (multidão)",
+   "fam": "multidao",
+   "tags": [
+    "arena",
+    "colosseum",
+    "gladiator",
+    "slave market",
+    "crowd",
+    "multidão",
+    "coliseu"
+   ],
+   "faixas": [
+    {
+     "k": "plUgICpVAoc",
+     "nome": "Arena Crowd | Layer Ambience | 1 Hour",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "camada de multidão, sem música provável"
+    },
+    {
+     "k": "pUypls1WgCg",
+     "nome": "Welcome to the Arena - RPG Ambience",
+     "canal": "RPG Music Maker - Travis Savoie",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    },
+    {
+     "k": "Y2vOc56M2oc",
+     "nome": "Stadium Gladiator Ambience, Heavy Swords & Crowd Cheering",
+     "canal": "Sound Effects Library - Topic",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "Gp9qhn8oHjU",
+     "nome": "Crowd Cheering Sound Effect (10 Hours) Stadium",
+     "canal": "Calming Audio: Sleep & Ambience",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "estádio moderno (torcida)"
+    }
+   ]
+  },
+  {
+   "id": "templo-catedral",
+   "nome": "Templo / catedral reverberante",
+   "fam": "sagrado",
+   "tags": [
+    "temple",
+    "cathedral",
+    "church",
+    "templo",
+    "catedral",
+    "reverb"
+   ],
+   "faixas": [
+    {
+     "k": "wPacls_T6hQ",
+     "nome": "Ancient blood cathedral... 12 hour ambience",
+     "canal": "Temple of Serenity",
+     "dur": "12:00:00",
+     "conf": "provavel",
+     "aviso": "dark ambient, pode ter drone musical"
+    },
+    {
+     "k": "9T45DRPC8Ew",
+     "nome": "Cathedral Crowd Ambience Sound Effect Clips",
+     "canal": "SFX Frenzy",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "coletânea de clipes, pode ser curta; só 2 faixas (cota de busca esgotada)"
+    }
+   ]
+  },
+  {
+   "id": "mosteiro-ambiente",
+   "nome": "Mosteiro / cantos distantes (sem letra)",
+   "fam": "sagrado",
+   "tags": [
+    "monastery",
+    "monastério",
+    "mosteiro",
+    "chant",
+    "monk"
+   ],
+   "faixas": [
+    {
+     "k": "Gteimt_WYFU",
+     "nome": "Gregorian Monastery Ambience | 2 Hours",
+     "canal": "Epic Ambience",
+     "dur": "2:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter canto gregoriano (com letra) - risco"
+    },
+    {
+     "k": "j02ALktR628",
+     "nome": "Monastery ASMR Ambience",
+     "canal": "Miracle Forest",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "checar canto"
+    },
+    {
+     "k": "RJ7fBP3d9C4",
+     "nome": "Tibetan Buddhist Monastery & Meditation, 4 Hours",
+     "canal": "Cozy Relaxation",
+     "dur": "4:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter mantras/tigelas"
+    }
+   ]
+  },
+  {
+   "id": "corte-salao-festa",
+   "nome": "Corte real / salão de festa",
+   "fam": "castelo",
+   "tags": [
+    "royal court",
+    "great hall",
+    "feast",
+    "banquet",
+    "corte",
+    "salão"
+   ],
+   "faixas": [
+    {
+     "k": "R4RmlwPpUTU",
+     "nome": "Feast in Medieval Great Hall (No-Music Version), 4 Hours",
+     "canal": "Ambience of Yesteryear",
+     "dur": "4:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "OLrRN5Ycmbo",
+     "nome": "Medieval Great Hall Ambience | Rain & Fireplace",
+     "canal": "AmbientRealms",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "chuva e lareira"
+    },
+    {
+     "k": "7XOOv2ePKeg",
+     "nome": "Royal Medieval Feast | D&D/Pathfinder Music & Ambience",
+     "canal": "Mr. Vercotti",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "título cita Music - provável música"
+    }
+   ]
+  },
+  {
+   "id": "biblioteca-arcana",
+   "nome": "Biblioteca arcana",
+   "fam": "magia",
+   "tags": [
+    "arcane library",
+    "wizard",
+    "library",
+    "biblioteca",
+    "magic study"
+   ],
+   "faixas": [
+    {
+     "k": "RULFe7G9b2I",
+     "nome": "Arcane Library Magic Study - Wizard Study Ambience",
+     "canal": "Fantasy World Ambience",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "energia mágica, pode ter pads"
+    },
+    {
+     "k": "2zXlbo9tLa8",
+     "nome": "Secret Magic Library - Fantasy Ambient & ASMR",
+     "canal": "Vibe Architect",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "'Ambient' pode ser música"
+    },
+    {
+     "k": "x83ItuoG-mI",
+     "nome": "another quiet night in the arcane library",
+     "canal": "Chili Billie",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "trilha de jogo, risco de música"
+    }
+   ]
+  },
+  {
+   "id": "esgoto-cidade",
+   "nome": "Esgoto de cidade",
+   "fam": "subterraneo",
+   "tags": [
+    "sewer",
+    "esgoto",
+    "drips",
+    "rats",
+    "underground"
+   ],
+   "faixas": [
+    {
+     "k": "56krVHWNoIg",
+     "nome": "Sewers AMBIENCE no Music",
+     "canal": "DnDmusic",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "G6nYB1GefRE",
+     "nome": "Dark Sewer Ambience with Sounds (No Music)",
+     "canal": "Realms of Ambience",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "MPA54Hmtu1E",
+     "nome": "Sewer Ambience Without Music (No Jumpscares)",
+     "canal": "Relax'n'listen",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "K9mC0JRkIMU",
+     "nome": "Medieval Sewers Ambience",
+     "canal": "RPG Ambient Sounds",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "becos-ladroes",
+   "nome": "Becos / guilda dos ladrões",
+   "fam": "cidade",
+   "tags": [
+    "thieves guild",
+    "alley",
+    "becos",
+    "ladrões",
+    "rogue",
+    "dark alley"
+   ],
+   "faixas": [
+    {
+     "k": "5PCvdlrbDG8",
+     "nome": "Thief Ambience: A night in the gothic city of thieves, No music. 1 Hour",
+     "canal": "Atmospheres 2.0",
+     "dur": "1:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "5E_HxtOGccA",
+     "nome": "Thieves' Dens & Dark Alleys | Dark Fantasy Ambience",
+     "canal": "Tabletop Tunes",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    },
+    {
+     "k": "Ag8sbpNXBEQ",
+     "nome": "Back Alley Tavern | Medieval Ambience | 1 Hour",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "taverna de beco, com vozes"
+    }
+   ]
+  },
+  {
+   "id": "prisao-calabouco",
+   "nome": "Prisão / calabouço",
+   "fam": "subterraneo",
+   "tags": [
+    "prison",
+    "dungeon",
+    "jail",
+    "cell",
+    "prisão",
+    "calabouço",
+    "masmorra"
+   ],
+   "faixas": [
+    {
+     "k": "dF80I6sgQ5Y",
+     "nome": "3 Hours of Prison Ambience - Amnesia (No Music)",
+     "canal": "Atmospheric Gaming",
+     "dur": "3:00:00",
+     "conf": "confirmado",
+     "aviso": "possíveis sons assustadores"
+    },
+    {
+     "k": "B9CDkgbcvlA",
+     "nome": "Medieval Dungeon - Castle Prison - 3 Hours",
+     "canal": "The Sounds of Solitude",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "estilo ASMR, creepy"
+    },
+    {
+     "k": "eU92TnOP5xc",
+     "nome": "Medieval Dungeon - Chains - Howling Wind - Dripping Water",
+     "canal": "retox44 Ambient & ASMR",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "1NX-vMqlsgs",
+     "nome": "Prison Cell Ambience | One-Hour White Noise",
+     "canal": "Hansfield Records",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "mais moderna"
+    }
+   ]
+  },
+  {
+   "id": "cidade-elfica",
+   "nome": "Cidade élfica",
+   "fam": "fantasia",
+   "tags": [
+    "elven city",
+    "elf",
+    "élfica",
+    "elfo",
+    "fantasy city"
+   ],
+   "faixas": [
+    {
+     "k": "k_FZHccg3Fc",
+     "nome": "Elven City - Night Ambience | ASMR",
+     "canal": "Atmosphere Ambience",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "pode ter música etérea"
+    },
+    {
+     "k": "lDDGzHOX39s",
+     "nome": "Elven City | Fantasy Adventure Ambience | D&D/RPG | 1 Hour",
+     "canal": "Bansmax",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "título cita Music; risco de música"
+    }
+   ]
+  },
+  {
+   "id": "cidade-anao",
+   "nome": "Cidade anã",
+   "fam": "fantasia",
+   "tags": [
+    "dwarven city",
+    "dwarf",
+    "anã",
+    "anão",
+    "underground city",
+    "kingdom beneath"
+   ],
+   "faixas": [
+    {
+     "k": "zDHTSfUKvsQ",
+     "nome": "Kingdom Beneath the Mountain | Dwarven City Ambience for TTRPGs",
+     "canal": "OtterSounds",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "pRuT1o4sLgU",
+     "nome": "Ancient Dwarven Ruins | 10 Hours Fantasy Ambience",
+     "canal": "The Ambient Inn",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "ruínas, não cidade viva; pode ter pads"
+    },
+    {
+     "k": "s3jbphBewBg",
+     "nome": "Ironforge Ambience | 3 Hours WoW Atmosphere",
+     "canal": "Glitch In The Narrative",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "título cita Music: risco alto"
+    }
+   ]
+  }
+ ]
+}

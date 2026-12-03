@@ -1,0 +1,892 @@
+{
+ "grupos": [
+  {
+   "id": "conves-vento",
+   "nome": "Convés de navio com vento",
+   "fam": "mar",
+   "tags": [
+    "convés",
+    "navio",
+    "veleiro",
+    "vento",
+    "velas",
+    "ship deck",
+    "sailing ship",
+    "wind"
+   ],
+   "faixas": [
+    {
+     "k": "v9FrJt3EPDQ",
+     "nome": "Sailing Ship Ambience - Ocean Sounds",
+     "canal": "Ambience World",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "sem declaração explícita de 'no music'"
+    },
+    {
+     "k": "QI3lHS55OaU",
+     "nome": "Sailing Ship Ambience - A Soothing Voyage Across the Sea",
+     "canal": "Soothing Audio",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "pode conter música leve; checar"
+    },
+    {
+     "k": "O7X0kMKWd6Q",
+     "nome": "Relaxing Pirate Ship Sailing Ambience (ondas e rangidos)",
+     "canal": "INNER ACADEMIA",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "título diz 'relaxing'; checar música"
+    },
+    {
+     "k": "beOw8MEojQ4",
+     "nome": "Sailing Ship - High Seas Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "canal de ambiência RPG; 1h"
+    }
+   ]
+  },
+  {
+   "id": "cabine-navio",
+   "nome": "Cabine de navio/rangidos",
+   "fam": "mar",
+   "tags": [
+    "cabine",
+    "camarote",
+    "rangido",
+    "madeira",
+    "cabin",
+    "creaking",
+    "captain's cabin"
+   ],
+   "faixas": [
+    {
+     "k": "dXE3qzfsGyY",
+     "nome": "Pirate Ship Ambience - Captain's Cabin, Creaky Wooden",
+     "canal": "Cozy Rain",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "checar música"
+    },
+    {
+     "k": "C4pq7H-AvJQ",
+     "nome": "Pirate Ship Cabin Ambience - Thunder Storm, Wood Creaking",
+     "canal": "Sound Chamber",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "tem trovoada de fundo"
+    },
+    {
+     "k": "HxGOs62HQjk",
+     "nome": "Creaky Wooden Pirate Ship Sounds For Sleep",
+     "canal": "Ambience Hub",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "D4juEBifIMk",
+     "nome": "D&D Ambience - Ship Cabin",
+     "canal": "Sword Coast Soundscapes",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "JDhjerpCEZQ",
+     "nome": "Cargo Ship Cabin Sleep Sound",
+     "canal": "TMSOFT",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "navio de carga moderno (motor/ventilador), menos fantasia"
+    }
+   ]
+  },
+  {
+   "id": "porao-navio",
+   "nome": "Porão do navio",
+   "fam": "mar",
+   "tags": [
+    "porão",
+    "hold",
+    "below deck",
+    "casco",
+    "bilge",
+    "navio"
+   ],
+   "faixas": [
+    {
+     "k": "KxEiSJMYIyg",
+     "nome": "Below Deck Ship Creaking - Sea of Thieves Background",
+     "canal": "Atomic Tech Media",
+     "dur": "2:00:00",
+     "conf": "provavel",
+     "aviso": "checar música"
+    },
+    {
+     "k": "FdTigaZ6uFA",
+     "nome": "Below Deck - Creaking Pirate Ship Ambience ASMR",
+     "canal": "A Winter's Night",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "bMvLR8VXWhw",
+     "nome": "Old Ship Creaking - Wooden Hull & Rope Groans",
+     "canal": "Serene Night Drift",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "taverna-pirata",
+   "nome": "Taverna de porto pirata",
+   "fam": "mar",
+   "tags": [
+    "taverna",
+    "pirata",
+    "porto",
+    "inn",
+    "pirate tavern",
+    "caneca"
+   ],
+   "faixas": [
+    {
+     "k": "WM4VWIngesE",
+     "nome": "Pirate Tavern Ambience - Cozy/Lively Inn Sounds",
+     "canal": "Sleep like a Pirate",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "1h; checar música"
+    },
+    {
+     "k": "0GCSMvtuUyU",
+     "nome": "Pirate Village Ambience - Waves, Creaky Ship, Seagulls (No Music)",
+     "canal": "Realms of Ambience",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "vila pirata, não taverna fechada; duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "porto-movimentado",
+   "nome": "Porto movimentado/docas",
+   "fam": "mar",
+   "tags": [
+    "porto",
+    "docas",
+    "cais",
+    "gaivotas",
+    "mercado portuário",
+    "harbor",
+    "docks",
+    "seagulls"
+   ],
+   "faixas": [
+    {
+     "k": "on_Dj9xMwZo",
+     "nome": "Harbor Docks Ambience - Port Market Sounds",
+     "canal": "Ambient Academy",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "aAaPJMLl2ZU",
+     "nome": "Harbor Sounds - Busy Medieval Dock and Seaside Market",
+     "canal": "Washweshny W",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada; vozes/mercado"
+    },
+    {
+     "k": "kQP7RzFRgRI",
+     "nome": "Port Town Docks at Dawn - Ocean Sounds & Distant Seagulls",
+     "canal": "Tunes Through Time",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada; checar música"
+    },
+    {
+     "k": "510ciFbx_o0",
+     "nome": "Harbor Sounds with Ocean / Sea / Seagulls",
+     "canal": "Mardeo Music",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "porto moderno, não medieval"
+    },
+    {
+     "k": "zXn2PwfgWbU",
+     "nome": "Seagulls and Harbour Sounds",
+     "canal": "Gentle Sounds of Nature",
+     "dur": "4:00:00",
+     "conf": "provavel",
+     "aviso": "mais calmo que movimentado"
+    },
+    {
+     "k": "ak4_iq1TuP4",
+     "nome": "Night Harbor Ambience No Music - Fantasy Evening Port",
+     "canal": "Ambient Universe",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "aMeqSAn1pxw",
+     "nome": "Medieval Peaceful Harbor Ambience",
+     "canal": "Medieval Serenity",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada; checar música"
+    }
+   ]
+  },
+  {
+   "id": "carroca-estrada",
+   "nome": "Carroça/cavalos na estrada",
+   "fam": "viagem",
+   "tags": [
+    "carroça",
+    "carruagem",
+    "cavalo",
+    "viagem",
+    "caravana",
+    "wagon",
+    "carriage",
+    "horse and cart"
+   ],
+   "faixas": [
+    {
+     "k": "65TV8jhp9Ns",
+     "nome": "D&D Ambience - Horse And Cart",
+     "canal": "Sword Coast Soundscapes",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "2UnwwWvqYIc",
+     "nome": "Horse And Cart - Travel Ambience",
+     "canal": "Michael Ghelfi Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "xE0cgp4DbwU",
+     "nome": "Carriage Ride Through the Woods - ASMR Ambience",
+     "canal": "The Vault of Ambience",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "sva5mneIIc4",
+     "nome": "Riding a Carriage in the Middle Ages - Ambience Traveling",
+     "canal": "TERAVIBE",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "MrZ0bSVfe9k",
+     "nome": "Oregon Trail Relaxing Horse Wagon Ambience",
+     "canal": "Captain Sleepy",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "tema velho oeste; pode ter narração/música"
+    }
+   ]
+  },
+  {
+   "id": "cavalo-floresta",
+   "nome": "Estrada de floresta a cavalo",
+   "fam": "viagem",
+   "tags": [
+    "cavalgada",
+    "cavalo",
+    "cascos",
+    "trilha",
+    "floresta",
+    "horse riding",
+    "hooves"
+   ],
+   "faixas": [
+    {
+     "k": "KunuaFdQYuE",
+     "nome": "Relaxing Horse Riding Sounds - Horse Hooves",
+     "canal": "Relaxing Sounds",
+     "dur": "5:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter música"
+    },
+    {
+     "k": "U7NZM6eVvK0",
+     "nome": "Relaxing Horses Hooves Sounds - clip clop walk & nature",
+     "canal": "Jove Meditation Music",
+     "dur": "2:00:00",
+     "conf": "provavel",
+     "aviso": "título diz 'no neighing'; canal de música, checar"
+    },
+    {
+     "k": "RE92uQkzLtE",
+     "nome": "Horse Riding in the Misty Forest - Pure Nature Sounds",
+     "canal": "Forest Rider",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "acampamento-noite",
+   "nome": "Acampamento à noite com grilos",
+   "fam": "acampamento",
+   "tags": [
+    "acampamento",
+    "grilos",
+    "fogueira",
+    "noite",
+    "crickets",
+    "campfire",
+    "night camp"
+   ],
+   "faixas": [
+    {
+     "k": "u0wORaoAwJY",
+     "nome": "Campfire Ambience - forest sounds, fire crackling, crickets, owls",
+     "canal": "Ellie",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "EUCzn76UFE0",
+     "nome": "Summer Campfire and Crickets Sleep Sound",
+     "canal": "TMSOFT",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "tela preta"
+    },
+    {
+     "k": "RsLXJXNT7VE",
+     "nome": "Campfire summer night ambience",
+     "canal": "Sleep Sounds HD",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "I5mGRlv7MBU",
+     "nome": "Deep Forest Campfire at Night",
+     "canal": "Volna ambient",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "6tl3H8InL1w",
+     "nome": "Campfire Ambience at the Forest at Night - Owls and Crickets",
+     "canal": "Cozy Moments",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada; checar música"
+    }
+   ]
+  },
+  {
+   "id": "acampamento-chuva",
+   "nome": "Acampamento na chuva",
+   "fam": "acampamento",
+   "tags": [
+    "chuva",
+    "barraca",
+    "tenda",
+    "acampamento",
+    "rain on tent",
+    "camping rain"
+   ],
+   "faixas": [
+    {
+     "k": "uKuOu-5h8_I",
+     "nome": "Rain on Tent Black Screen - Sleep Sounds, No Music",
+     "canal": "The Calm Sound Society",
+     "dur": "8:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "zJ6hzdc2PDc",
+     "nome": "Rain on Camping Tent, no thunder",
+     "canal": "The Rain Box",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "1MFNf6M0-WA",
+     "nome": "8 Hour Rain on Tent for Deep Sleep (No Thunder)",
+     "canal": "Delta Drift",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "k7SWV2e26Wc",
+     "nome": "3 Hours of Rain on a Tent",
+     "canal": "DarkAmbientSleepNook",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "qyupO4-aiYI",
+     "nome": "Rainy Night Camping Tent - Rain on Tarp & Campfire",
+     "canal": "Nope Something",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "1h; tem fogueira junto"
+    }
+   ]
+  },
+  {
+   "id": "fogueira-lobos",
+   "nome": "Fogueira com lobos ao longe",
+   "fam": "acampamento",
+   "tags": [
+    "lobos",
+    "uivos",
+    "fogueira",
+    "floresta",
+    "wolves",
+    "howling",
+    "campfire"
+   ],
+   "faixas": [
+    {
+     "k": "aEayP_6lJ9I",
+     "nome": "Crackling campfire sounds with wolves howling",
+     "canal": "Nature Sounds TV",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "kA3r2EJBgQg",
+     "nome": "Wolf Howling and Campfire Sounds",
+     "canal": "Divine Sounds",
+     "dur": "0:40:00",
+     "conf": "provavel",
+     "aviso": "curto (40 min)"
+    },
+    {
+     "k": "Q9cjG5NxVZk",
+     "nome": "Cozy Camp in Eerie Forest - Campfire and Spooky Woods",
+     "canal": "Outdoor relaxing vibe",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada; sem lobos garantidos"
+    }
+   ]
+  },
+  {
+   "id": "tenda-guerra",
+   "nome": "Tenda de guerra/acampamento militar",
+   "fam": "acampamento",
+   "tags": [
+    "tenda de guerra",
+    "exército",
+    "acampamento militar",
+    "war camp",
+    "army camp",
+    "military encampment"
+   ],
+   "faixas": [
+    {
+     "k": "vQddBEyp0cc",
+     "nome": "A Knight's Camp in Heavy Rain - Medieval Fantasy Rain Ambience (No Music)",
+     "canal": "Heavy Rain Ambience",
+     "dur": "8:00:00",
+     "conf": "confirmado",
+     "aviso": "chuva pesada, não neutro"
+    },
+    {
+     "k": "9-D-A6FZERw",
+     "nome": "Medieval Camp Ambience - Rain Sounds, Crackling Fire",
+     "canal": "The Relaxing Town",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "chuva + fogo"
+    },
+    {
+     "k": "XB4h5et-6GE",
+     "nome": "Baldur's Gate 3 - Absolute Army Camp Ambience (No Music)",
+     "canal": "Sukkulentenzüchter",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "duração não verificada; rip de jogo, pode ser curto/loop"
+    },
+    {
+     "k": "J-1JR8lU1is",
+     "nome": "D&D Ambience - Military Encampment (banter, smith, marching)",
+     "canal": "The Ambience Channel",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "tem murmúrios/vozes de fundo; duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "mar-calmo",
+   "nome": "Mar aberto calmo",
+   "fam": "mar",
+   "tags": [
+    "mar calmo",
+    "oceano",
+    "ondas suaves",
+    "alto-mar",
+    "calm ocean",
+    "open sea",
+    "sailing"
+   ],
+   "faixas": [
+    {
+     "k": "bOPMJ91jxtw",
+     "nome": "8 Hours of Calm Ocean Waves - Relaxing Sea Sounds",
+     "canal": "Calm Ocean Sounds",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "NBOPMTuIQ28",
+     "nome": "Full Day Sailing Ambience: 8 Hours of Relaxing Waves",
+     "canal": "SoundDrops1022",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "BtymGGCvhTQ",
+     "nome": "7 hours of sailing - Unedited - No music",
+     "canal": "Sailing Melody",
+     "dur": "7:00:00",
+     "conf": "confirmado",
+     "aviso": "filmagem real de veleiro; pode ter vento forte/microfone"
+    }
+   ]
+  },
+  {
+   "id": "mar-tempestuoso",
+   "nome": "Mar tempestuoso",
+   "fam": "mar",
+   "tags": [
+    "tempestade no mar",
+    "navio",
+    "trovões",
+    "ondas",
+    "storm at sea",
+    "ship in storm",
+    "thunder"
+   ],
+   "faixas": [
+    {
+     "k": "901_MQ9l6Hk",
+     "nome": "Rain, Thunder, and Stormy Ocean Sounds on Wooden Ship",
+     "canal": "Relaxing White Noise",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "gkNVv_Pkyt0",
+     "nome": "8 Hours Pirate Ship in Storm - Rain, Thunder & Ocean Waves",
+     "canal": "Nocturne Realms - MG",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "KS4yeyLqua0",
+     "nome": "Sailing Ship In Thunderstorm - Ocean Storm Ambience",
+     "canal": "Ambience World",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "HrAiWoVBEvs",
+     "nome": "Ocean Storm on an Old Ship - Sea Waves & Storm Sounds",
+     "canal": "Wild Ocean Ambience",
+     "dur": "6:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "yh7YvFJyums",
+     "nome": "Thunderstorm At Sea Sounds For Sleeping",
+     "canal": "Sounds4Sleeping",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "sem navio de madeira"
+    }
+   ]
+  },
+  {
+   "id": "submarino-fundo-mar",
+   "nome": "Submarino/subaquático/fundo do mar",
+   "fam": "mar",
+   "tags": [
+    "submarino",
+    "subaquático",
+    "fundo do mar",
+    "oceano profundo",
+    "underwater",
+    "submarine",
+    "deep sea"
+   ],
+   "faixas": [
+    {
+     "k": "_35nKw_kVjY",
+     "nome": "Submarine Brown Noise - Deep Ocean Ambience (No Music)",
+     "canal": "NightNoise Studio",
+     "dur": "8:00:00",
+     "conf": "confirmado",
+     "aviso": "ruído marrom, bem grave"
+    },
+    {
+     "k": "sCc3UtzZDEo",
+     "nome": "Deeply Relaxing Underwater Sounds - Deep Ocean",
+     "canal": "The Sleepy Guy",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "checar música"
+    },
+    {
+     "k": "vlPJBKcgaBM",
+     "nome": "SUBMARINE Ambience - Underwater Sounds",
+     "canal": "Asleep In Perfection",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "4yFbjHSkJDk",
+     "nome": "Submarine Sonar Sound - Deep Underwater and Engine Noise",
+     "canal": "Black Screen Sounds",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": "tem pings de sonar"
+    }
+   ]
+  },
+  {
+   "id": "gruta-marinha",
+   "nome": "Gruta marinha",
+   "fam": "mar",
+   "tags": [
+    "gruta",
+    "caverna marinha",
+    "ondas na caverna",
+    "sea cave",
+    "grotto"
+   ],
+   "faixas": [
+    {
+     "k": "Zv_cwnWto-I",
+     "nome": "Fantasy Sea Cave - Sea waves sounds. No music",
+     "canal": "Sabi's Nook",
+     "dur": "1:00:00",
+     "conf": "confirmado",
+     "aviso": "1h"
+    },
+    {
+     "k": "Se1m9MyKF_I",
+     "nome": "Sea Cave Ambience - Waves, Nature Sounds",
+     "canal": "Moszen",
+     "dur": "?",
+     "conf": "provavel",
+     "aviso": "duração não verificada"
+    }
+   ]
+  },
+  {
+   "id": "ilha-deserta",
+   "nome": "Ilha deserta",
+   "fam": "mar",
+   "tags": [
+    "ilha",
+    "praia tropical",
+    "náufrago",
+    "palmeiras",
+    "deserted island",
+    "tropical beach"
+   ],
+   "faixas": [
+    {
+     "k": "4D-IwynyPPo",
+     "nome": "4 Hours of Tropical Beach Ambience (No music)",
+     "canal": "Ambience Getaway",
+     "dur": "4:00:00",
+     "conf": "confirmado",
+     "aviso": ""
+    },
+    {
+     "k": "F8sWZ_fRBOo",
+     "nome": "Tropical Island Beach Wave Sounds - No Music Just Nature",
+     "canal": "TRANQUOLOGY",
+     "dur": "?",
+     "conf": "confirmado",
+     "aviso": "duração não verificada"
+    },
+    {
+     "k": "zTLWfT6MkHM",
+     "nome": "Waves on the Beach of a Deserted Island in the South Pacific",
+     "canal": "BroScienceMoe",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "Hsbq2pAD1KU",
+     "nome": "8 Hours of Tropical Beach Ambience - Ocean Waves, Palm Trees",
+     "canal": "World of Rest",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter pássaros"
+    }
+   ]
+  },
+  {
+   "id": "barco-fantasma",
+   "nome": "Barco fantasma/navio fantasma",
+   "fam": "mar",
+   "tags": [
+    "navio fantasma",
+    "naufrágio",
+    "abandonado",
+    "assombrado",
+    "ghost ship",
+    "haunted ship"
+   ],
+   "faixas": [
+    {
+     "k": "NXW6f3obLZs",
+     "nome": "Ghost Ship - 8 Hours of Ambient Sounds from the Deck of an Abandoned Sea Vessel",
+     "canal": "Soundtrack Relaxation",
+     "dur": "8:00:00",
+     "conf": "provavel",
+     "aviso": "pode ter drones/música"
+    },
+    {
+     "k": "4RTfgU-2r-s",
+     "nome": "Spectral Seas - 3 Hour Soundscape for Tabletop RPG",
+     "canal": "Parallel Worlds Ambience",
+     "dur": "3:00:00",
+     "conf": "provavel",
+     "aviso": "soundscape RPG: pode ter música"
+    },
+    {
+     "k": "v-zQ-goysIQ",
+     "nome": "Haunted Ghost Ship In Thunderstorm Ambience",
+     "canal": "Relaxation and Meditation Nation",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "1h; trovoada"
+    },
+    {
+     "k": "qbYCIv_j7x8",
+     "nome": "Haunted Ghost Ship Ambience",
+     "canal": "Arondight Studios",
+     "dur": "1:00:00",
+     "conf": "provavel",
+     "aviso": "1h; pode ter música sinistra"
+    }
+   ]
+  },
+  {
+   "id": "aeronave-zeppelin",
+   "nome": "Aeronave mágica/zeppelin",
+   "fam": "viagem",
+   "tags": [
+    "zeppelin",
+    "dirigível",
+    "aeronave",
+    "airship",
+    "steampunk"
+   ],
+   "faixas": [
+    {
+     "k": "AfjCbt35Tsk",
+     "nome": "12 Hours of Authentic Zeppelin in Flight - Gentle Airship Engine Sounds",
+     "canal": "BlackAtom Productions",
+     "dur": "12:00:00",
+     "conf": "provavel",
+     "aviso": "motor constante"
+    },
+    {
+     "k": "3W1rbQcD-bg",
+     "nome": "The Sound of a Zeppelin Airship - White Noise",
+     "canal": "BlackAtom Productions",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "-9XW_7Ink4w",
+     "nome": "Airship Drone White Noise - Steampunk Sounds",
+     "canal": "Relaxing White Noise",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  },
+  {
+   "id": "trem-vapor",
+   "nome": "Trem a vapor",
+   "fam": "viagem",
+   "tags": [
+    "trem",
+    "locomotiva",
+    "vapor",
+    "trilhos",
+    "steam train",
+    "railway"
+   ],
+   "faixas": [
+    {
+     "k": "NbUCTZlv8tI",
+     "nome": "Steam Train Idling at Night - Vintage Ambience",
+     "canal": "BlackAtom Productions",
+     "dur": "12:00:00",
+     "conf": "provavel",
+     "aviso": "trem parado"
+    },
+    {
+     "k": "rdxrASOCX7E",
+     "nome": "Steam Train Sounds for Sleep - No Whistle",
+     "canal": "Leaves, Sky, Water",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    },
+    {
+     "k": "YLkfTJI6lHE",
+     "nome": "Steam Train In The Rain - Slow Steam Train Ambience",
+     "canal": "Ambience World",
+     "dur": "10:00:00",
+     "conf": "provavel",
+     "aviso": ""
+    }
+   ]
+  }
+ ]
+}

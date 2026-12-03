@@ -1,0 +1,72 @@
+{"grupos":[
+{"id":"chuva-telhado","nome":"Chuva no telhado/janela","fam":"clima","tags":["chuva telhado","janela","tin roof","rain on window","zinco"],"faixas":[
+{"k":"26wk8M8HdEo","nome":"Steady Night Rain on a Tin Roof","canal":"Rainhaven","dur":"10:00:00","conf":"confirmado","aviso":""},
+{"k":"KOEsb1x40Lc","nome":"Rain On Tin Roof, No Thunder (Black Screen)","canal":"Still Point","dur":"10:00:00","conf":"provavel","aviso":"titulo nao diz 'no music'; sem trovao"},
+{"k":"uahFA3aXkjg","nome":"Rain on the Window","canal":"SleepDrift Sounds","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"c1XOgrBz6sU","nome":"Gentle Rain Sounds on Window","canal":"The Relaxed Guy","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"GqzbqEZvPlM","nome":"Rain On Window, Heavy Rain","canal":"Still Point","dur":"?","conf":"provavel","aviso":"duracao nao verificada; chuva forte"}]},
+{"id":"chuva-tenda","nome":"Chuva em tenda/lona","fam":"clima","tags":["tenda","lona","camping","rain on tent","tarp"],"faixas":[
+{"k":"JkCXTgokhUs","nome":"Night Rain On Tarp Tent","canal":"Sleepy Fox - Relaxing Videos","dur":"12:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"zJ6hzdc2PDc","nome":"Rain on Camping Tent, No Thunder","canal":"The Rain Box","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"9v-4HHmrleo","nome":"Sound of Rain on a Tent (no ads)","canal":"Wanders & Wonders","dur":"9:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"CwNvJcDZ6RE","nome":"Gentle Rain on Tent, Cozy Camping","canal":"The Shoreline Sanctuary","dur":"8:00:00","conf":"provavel","aviso":"sem 'no music' explicito"}]},
+{"id":"chuva-floresta","nome":"Chuva na floresta","fam":"clima","tags":["floresta","bosque","bambu","rain forest","woods"],"faixas":[
+{"k":"D7D2EmtNNT0","nome":"Light Rain at Night, Summer Forest","canal":"Music Sphere for Relaxation","dur":"10:00:00","conf":"provavel","aviso":"nome do canal sugere musica; checar inicio"},
+{"k":"nHB_zvAHuGs","nome":"Rain in a Bamboo Forest","canal":"Calm Nature Hours","dur":"3:00:00","conf":"provavel","aviso":"bambu, tom mais oriental; sem 'no music' explicito"},
+{"k":"7qJFyxZkTuU","nome":"Heavy Rain and Wind, Countryside","canal":"Jason Lewis - Mind Amend","dur":"10:00:00","conf":"provavel","aviso":"chuva forte com vento; sem 'no music' explicito"}]},
+{"id":"garoa","nome":"Garoa leve/chuvisco","fam":"clima","tags":["garoa","chuvisco","chuva fraca","light rain","drizzle","gentle rain"],"faixas":[
+{"k":"00aKiIjaHx4","nome":"Gentle Rain Sounds (No Thunder, No Music)","canal":"Moon Rain","dur":"10:00:00","conf":"confirmado","aviso":""},
+{"k":"E5xS4GTdllM","nome":"Gentle Rain, No Music","canal":"CUONG RELAXING SOUNDS","dur":"3:00:00","conf":"confirmado","aviso":""},
+{"k":"n4W5kGIhV0o","nome":"Gentle Night Rain","canal":"WL - Nature","dur":"3:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"oHr1dnzufWM","nome":"Rain on Window, Gentle Rain (No Music)","canal":"La Trastienda Digital","dur":"3:00:00","conf":"confirmado","aviso":""}]},
+{"id":"trovao-distante","nome":"Trovão distante/rumores","fam":"clima","tags":["trovao","thunder","sem chuva","no rain","rolling thunder"],"faixas":[
+{"k":"ie5fZ0AvjA4","nome":"Distant Thunder No Rain, Rolling Thunder","canal":"Endless Ambience","dur":"8:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"Y50vTlQuN6c","nome":"Thunder Storm Sound (no Rain)","canal":"TMSOFT White Noise","dur":"10:00:00","conf":"provavel","aviso":"canal de white noise, risco baixo de musica"},
+{"k":"vXURsUz0oCw","nome":"Loud Rumbling Thunderstorm without rain","canal":"Cosy Ambiance","dur":"5:00:00","conf":"provavel","aviso":"trovoes altos"},
+{"k":"vLAx6IiEdNs","nome":"Relaxing Storm Ambience, Rain with Thunder","canal":"minifrog","dur":"10:00:00","conf":"provavel","aviso":"tem chuva junto"}]},
+{"id":"furacao","nome":"Furacão/tempestade violenta","fam":"clima","tags":["furacao","hurricane","tufao","tempestade forte","storm"],"faixas":[
+{"k":"-LSdsuZXV2E","nome":"Hurricane Wind Sound, Black Screen","canal":"Sleep Sounds ASMR","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"EcGMGO7ckcc","nome":"Black Screen Hurricane Winds, Powerful Storm","canal":"PARANORMAL WEATHER","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"4X6ELGwGaAs","nome":"Hurricane Wind with Heavy Rain, Thunder and Lightning","canal":"Nature Sounds TV","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"wAgW5FLuPPo","nome":"Heavy Rain and Thunderstorm (No Ads, No Music)","canal":"SANTRI NAHWU","dur":"10:00:00","conf":"confirmado","aviso":"tempestade pesada, nao especificamente furacao"}]},
+{"id":"nevasca","nome":"Nevasca/blizzard","fam":"clima","tags":["nevasca","blizzard","snowstorm","tempestade de neve","gelo"],"faixas":[
+{"k":"OD5worsS-Mg","nome":"Blizzard Snowstorm & Arctic Howling Wind (Igloo)","canal":"Nature Therapy","dur":"?","conf":"provavel","aviso":"duracao nao verificada; sem 'no music' explicito"},
+{"k":"3cf06MrEtCY","nome":"Winter Blizzard Sounds, Howling Winds","canal":"Sleeep12","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"HsUQafAsM00","nome":"Howling Blizzard Wind Sounds","canal":"The RavenKnight","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"dFcog-1cxq4","nome":"Blizzard Sounds, Howling Wind & Blowing Snow","canal":"Lotus Snow","dur":"?","conf":"provavel","aviso":"duracao nao verificada"},
+{"k":"P1kzmjdX134","nome":"Blizzard Sounds, Howling Wind & Blowing Snow","canal":"Serena Winter","dur":"?","conf":"provavel","aviso":"duracao nao verificada; titulo igual ao do Lotus Snow, pode ser reupload"}]},
+{"id":"vento-uivante","nome":"Vento uivante","fam":"clima","tags":["vento","uivante","howling wind","ventania","assobio"],"faixas":[
+{"k":"3aiYedm1J98","nome":"Heavy Howling Wind, Storm and Fog","canal":"SleepDroid Studios","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"9j-cmRCpQuI","nome":"Howling Wind White Noise, Dark Screen","canal":"Black Screen Ambient Sounds","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"zB0_HlRARYo","nome":"Relaxing Howling Wind, Wind Blowing in the Mountains","canal":"Curing Nature","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"}]},
+{"id":"tempestade-areia","nome":"Tempestade de areia","fam":"clima","tags":["areia","sandstorm","deserto","simum","poeira"],"faixas":[
+{"k":"MGV4frS6CWg","nome":"Desert Sandstorm Ambience","canal":"Lumora Studios Weather & Nature","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"UlCl_Q-nRww","nome":"Sand Storm Ambience","canal":"Unreal Nature","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"J8LR9s89o9w","nome":"Desert Wind Sandstorm Sounds","canal":"Dynamic Relaxing","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"u5kx7y-lbG0","nome":"Wind in the Sahara, Sandstorm (white noise)","canal":"Audio Relax","dur":"?","conf":"provavel","aviso":"duracao nao verificada"}]},
+{"id":"neblina-noite-silenciosa","nome":"Neblina/noite silenciosa","fam":"clima","tags":["neblina","nevoa","fog","noite quieta","grilos","crickets","silencio"],"faixas":[
+{"k":"jIjYBrMrKLE","nome":"Crickets at Night (No Music, Black Screen)","canal":"J.O.N","dur":"10:00:00","conf":"confirmado","aviso":"grilos, nao neblina propriamente"},
+{"k":"GEj3rx4LPZU","nome":"Cricket Sound and Fireflies, Without Music","canal":"Sounds of Dream World","dur":"1:00:00","conf":"confirmado","aviso":"1h apenas"}]},
+{"id":"terremoto","nome":"Terremoto/rumbles","fam":"clima","tags":["terremoto","tremor","rumble","earthquake","estrondo grave"],"faixas":[
+{"k":"UXFa0GuiIvY","nome":"Cave Rumble, Deep Rumble White Noise","canal":"BlackAtom Productions","dur":"?","conf":"provavel","aviso":"duracao nao verificada; rumble continuo, nao terremoto pontual"},
+{"k":"Z_HEbn0F1oI","nome":"Low Earthquake Rumble","canal":"Sound Effects Library - Topic","dur":"curto","conf":"provavel","aviso":"efeito pontual curto; duracao nao verificada"}]},
+{"id":"granizo","nome":"Granizo","fam":"clima","tags":["granizo","hail","saraiva","pedras de gelo"],"faixas":[
+{"k":"P43G4glM1_M","nome":"Tin Roof Hail Thunderstorm, Heavy Rain","canal":"Easy Sounds & Relaxation Channel","dur":"12:00:00","conf":"provavel","aviso":"chuva e trovao junto"},
+{"k":"fx23JCAZ7FU","nome":"Relaxing Hail Storm on Tin Roof","canal":"ThinkBrainBox","dur":"3:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"7Z0ZJ6z78RI","nome":"Hail Storm Sounds, Black Screen","canal":"The Big Relax","dur":"?","conf":"provavel","aviso":"duracao nao verificada"},
+{"k":"vZNfGTmM-_M","nome":"Hailstones On Glass Roof Light","canal":"Relaxing Videos","dur":"2:00:00","conf":"provavel","aviso":"sem 'no music' explicito"}]},
+{"id":"tempestade-mar","nome":"Tempestade no mar","fam":"clima","tags":["tempestade no mar","ship storm","ondas","navio","thunderstorm at sea"],"faixas":[
+{"k":"9VWclG_sy6A","nome":"Thunderstorm at Sea, Ocean Waves & Rain","canal":"Cozy Vibe Kingdom","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"KS4yeyLqua0","nome":"Sailing Ship in Thunderstorm, Ocean Storm","canal":"Ambience World","dur":"10:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"oPUVLYr1ePM","nome":"Thunderstorm At Sea, Waves, Thunder, Rain","canal":"Relaxing K","dur":"8:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"gkNVv_Pkyt0","nome":"Pirate Ship in Storm, Rain, Thunder & Waves","canal":"Nocturne Realms - MG","dur":"8:00:00","conf":"provavel","aviso":"canal de ambience tematico; risco de musica"}]},
+{"id":"calor-cigarras","nome":"Calor/cigarras","fam":"clima","tags":["calor","cigarras","cicadas","verao","summer","insetos"],"faixas":[
+{"k":"rhMZPFdxydg","nome":"Summer Night Sounds with Cicadas & Insects","canal":"Cozy Nights","dur":"6:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"Bx3XzAdUWjk","nome":"Summer Nature Ambience, Crickets & Cicadas","canal":"Noise of calmness","dur":"4:00:00","conf":"provavel","aviso":"sem 'no music' explicito"},
+{"k":"wafAVYN76fk","nome":"Calming Summer Field Ambience, Birds, Bees, Cicadas","canal":"Nature Soundscapes","dur":"8:00:00","conf":"provavel","aviso":"tem passaros e abelhas"},
+{"k":"PNTelsGgI0o","nome":"Cicada Sounds, Pure & Uninterrupted","canal":"ELEHEAR","dur":"4:00:00","conf":"provavel","aviso":"sem 'no music' explicito"}]},
+{"id":"eclipse-silencio-estranho","nome":"Eclipse/silêncio estranho","fam":"clima","tags":["eclipse","silencio estranho","presagio","drone","ominoso","eerie"],"faixas":[
+{"k":"MI4C1ZRlZtU","nome":"Dark Bass Drone Ambience","canal":"Cosmic Scapes","dur":"1:00:00","conf":"provavel","aviso":"drone grave; pode soar como musica ambient"},
+{"k":"Y64CpooiWs4","nome":"Eerie Foggy Abandoned House, Dark Ambient Drone","canal":"Sorrow Dark Ambient Music","dur":"?","conf":"provavel","aviso":"canal de dark ambient MUSIC; risco alto de musica, ouvir antes"}]}
+],
+"extra_existentes":[]}

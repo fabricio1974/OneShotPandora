@@ -83,3 +83,11 @@ Cada obra pode ter várias imagens de geral, calma e combate. Cada música receb
 - Na aba Jogar, a engrenagem tem o botão "Editar layout", que leva direto a este ponto de Configurações. Lá, em "Layout da aba Jogar": para cada janela dá para mostrar ou esconder, subir ou descer na ordem, escolher a posição (esquerda, direita ou linha inteira) e definir uma altura mínima de até 900 px.
 - Cada janela, e a aba inteira, aceita uma imagem de fundo com controle de quanto escurecer. As imagens ficam só neste aparelho; as posições e tamanhos ficam salvos no perfil.
 - "Restaurar posições e tamanhos" volta ao padrão sem apagar as imagens.
+
+## Catálogo de ambientes ampliado
+
+A aba Ambientes agora tem 148 grupos e cerca de 460 faixas, reunidos em 8 famílias (Natureza, Clima, Cidades, Masmorras, Mar e viagem, Guerra e criaturas, Magia e planos, Efeitos longos). Toque na família para abrir; os grupos dentro dela só são montados quando você abre (a lista continua leve).
+
+- A busca olha o nome do grupo, sinônimos (em português e inglês), a família, o nome da faixa e o canal. Ex.: "goteira", "dungeon", "taverna".
+- Cada faixa mostra canal e duração quando se sabe.
+- Aviso honesto: ninguém ouviu estas faixas. Os IDs são de vídeos reais (conferidos no YouTube), mas 374 estão marcadas como "provável" (título não diz "no music"). O aviso ⚠ em cada faixa diz o risco (música, narração, duração curta). Se uma não servir, dá para tirá-la dos favoritos e seguir.
