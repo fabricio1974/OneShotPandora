@@ -42,7 +42,7 @@ html[data-dens=compacta]{--e:12px}
 .faixa.bg>button.mini{background:color-mix(in srgb,var(--painel) 75%,transparent)}
 details.grupo.com-img{background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 30%,transparent 70%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 45%,transparent),color-mix(in srgb,var(--painel2) 45%,transparent)),var(--bgimg);background-size:auto,auto,cover;background-position:0 0,0 0,var(--bgpos,50% 50%);background-repeat:no-repeat}
 details.grupo.com-img[open]{background-image:linear-gradient(90deg,var(--painel2) 0%,transparent 12%,transparent 88%,var(--painel2) 100%),linear-gradient(color-mix(in srgb,var(--painel2) 48%,transparent),color-mix(in srgb,var(--painel2) 48%,transparent)),var(--bgimg)}
-details.grupo.com-img .faixa.bg,details.grupo.com-img .faixa{background-image:none;background-color:color-mix(in srgb,var(--painel) 62%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+details.grupo.com-img .faixa:not(.bg){background-image:none;background-color:color-mix(in srgb,var(--painel) 62%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 details.grupo.com-img .faixa.bg>button.mini,details.grupo.com-img .faixa>button.mini{background:color-mix(in srgb,var(--painel) 70%,transparent)}
 details.grupo>summary:focus-visible{outline:none}
 details.grupo:has(>summary:focus-visible){outline:2px solid var(--latao);outline-offset:2px}
@@ -606,6 +606,9 @@ html.g-aberta .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
   nav.abas{grid-template-columns:repeat(4,1fr)}
   nav.abas button{flex-direction:column;gap:2px;font-size:.78rem;min-height:54px;padding:6px 1px}
 }
+/* espaço padrão entre o título de uma pasta/grupo e o que vem logo abaixo */
+details.cat>summary,details.grupo>summary{padding-bottom:12px}
+.centro{margin:0 0 12px}
 </style>
 </head>
 <body>
