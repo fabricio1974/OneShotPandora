@@ -285,6 +285,7 @@ details.filtros>.barra,details.filtros>.chips{padding:0 14px 12px;margin:0}
 .linkbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px;padding:10px 12px;border:1px solid var(--latao);border-radius:12px}
 .linkbox input{flex:1;min-width:0;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;color:var(--texto);padding:8px 12px;font:inherit}
 .card.destaque{border-color:var(--latao)}
+.j-cenmodo{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:10px}.j-cenmodo>span{display:flex;gap:6px;align-items:center;min-width:0;overflow-wrap:anywhere}.pronta small{color:var(--suave);font-weight:400}
 .pronta{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linha)}
 .pronta .t{min-width:0}.pronta .t b{display:block;font-weight:600}.pronta .t span{display:block;color:var(--suave);font-size:.8rem;overflow-wrap:anywhere}
 .campo{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -994,7 +995,7 @@ async function rpc(nome, corpo, ms){
   } finally { clearTimeout(t); }
 }
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '').slice(0, 24);
-const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[], imgs:{}, avatar:'', lix:[], fxLix:[], ambLix:[], ed:{}, jogoOff:[], jogoCmp:[], fxCfg:{}, fxVarLix:{}});
+const estadoPadrao = () => ({tema:'fantasia', vol:70, aleat:false, rep:'lista', fav:[], rem:[], ult:null, visao:'cena', abertas:[], soInstr:true, ambVol:50, pastas:null, custom:[], modoG:'', emoF:[], modo:{}, cenModo:{}, cenAtivo:'', cenas:[], recentes:[], trans:4, ambModo:'add', ambFav:[], dicaOk:false, mixers:[], imgs:{}, avatar:'', lix:[], fxLix:[], ambLix:[], ed:{}, jogoOff:[], jogoCmp:[], fxCfg:{}, fxVarLix:{}});
 const estadoLocal = n => { try { return JSON.parse(localStorage.getItem(LS_EST + n)); } catch (e) { return null; } };
 function status(t, off){ const e = $('estado'); e.textContent = t; e.className = 'estado' + (off ? ' off' : ''); }
 function salvaJa(){
@@ -1013,6 +1014,54 @@ function montaCatalogo(d){
   Object.values(d.vistas).forEach(cats => cats.forEach(c => c.grupos.forEach(g => { GRP.set(g.id, g); g.keys.forEach(k => GN.set(k, (GN.get(k) || '') + ' ' + g.nome)); })));
 }
 const pastaDe = id => est.pastas.find(p => p.id === id);
+/* ========== CENÁRIOS: catálogo de pastas importáveis, cada uma com modo Calma e modo Combate ========== */
+const MAXPASTAS = 120;
+let CEN = null, CENM = new Map();
+function cenCarrega(){
+  return fetch('catalogo/cenarios.json?v=1', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (!d || !Array.isArray(d.cenarios)) return; CEN = d; CENM = new Map(d.cenarios.map(c => [c.id, c])); if (est) redesenha(); }).catch(() => {});
+}
+const pastaCen = id => { const p = typeof id === 'string' && id.startsWith('p-') && est ? pastaDe(id) : null; return p && p.cen && CENM.has(p.cen) ? p : null; };
+const cenModoDe = p => est.cenModo && est.cenModo[p.id] === 'c' ? 'c' : 'p';
+function cenKeys(p, m){ const c = CENM.get(p.cen), ks = (m === 'c' ? c.combate : c.calmo).keys.filter(k => TR.has(k)); return ks.concat(p.keys.filter(k => !ks.includes(k))); }
+function cenImporta(cid){
+  const c = CENM.get(cid); if (!c) return null; let p = est.pastas.find(x => x.cen === cid); if (p) return p;
+  if (est.pastas.length >= MAXPASTAS) { toast('Você já tem o máximo de ' + MAXPASTAS + ' pastas.'); return null; }
+  let id = ('p-' + cid).slice(0, 32); while (est.pastas.some(x => x.id === id)) id = id.slice(0, 29) + Math.floor(Math.random() * 900 + 100);
+  p = {id, nome: c.nome, keys: [], cen: cid}; est.pastas.push(p); return p;
+}
+function cenSeg(p){
+  const m = cenModoDe(p);
+  return '<div class="seg modo" style="margin:0" role="group" aria-label="Modo do cenário">' + [['p', 'Calma', 'leaf'], ['c', 'Combate', 'swords']].map(x => '<button type="button" data-a="cenModo" data-id="' + esc(p.id) + '" data-m="' + x[0] + '" aria-pressed="' + (m === x[0]) + '">' + ic(x[2]) + x[1] + '</button>').join('') + '</div>';
+}
+async function cenAplica(p, m, musica){
+  const c = CENM.get(p.cen); if (!c) return; const M = m === 'c' ? c.combate : c.calmo; if (!M) return;
+  est.cenModo[p.id] = m === 'c' ? 'c' : 'p'; est.cenAtivo = p.id;
+  if (typeof M.vol === 'number') est.vol = VOL(M.vol, est.vol); if (typeof M.ambVol === 'number') est.ambVol = VOL(M.ambVol, est.ambVol);
+  if (musica) {
+    const l = lista(p.id); if (l.length) { const rec = new Set(est.recentes.map(r => r.k)); let pool = l.filter(k => !rec.has(k) && !(atual && atual.k === k)); if (!pool.length) pool = l.filter(k => !(atual && atual.k === k)); if (!pool.length) pool = l; tocar(p.id, pool[Math.floor(Math.random() * pool.length)]); }
+    else toast('Este cenário ainda não tem músicas disponíveis.');
+  }
+  if (!AMB) { try { await (ambP || ambCarrega()); } catch (e) {} }
+  const L = (M.ambs || []).map(x => ({k: x[0], v: VOL(x[1], 60), m: 0})).filter(x => AMB && ambFaixa(x.k)).slice(0, MAXC);
+  if (L.length) camAplica(L); else if (AMB) { camAplica([]); }
+  fxAplicaCena((M.fx || []).map(x => ({g: x[0], v: VOL(x[1], 80)})));
+  salva(); toast(c.nome + ' · ' + (m === 'c' ? 'Combate' : 'Calma')); desenha();
+}
+function cenJogoHtml(){
+  const p = est.cenAtivo && pastaCen(est.cenAtivo); if (!p) return '';
+  return '<div class="j-cenmodo"><span>' + ic('s-castle') + '<b>' + esc(p.nome) + '</b></span>' + cenSeg(p) + '</div>';
+}
+function cenCatHtml(){
+  if (!CEN) return '';
+  const tem = new Set(est.pastas.filter(p => p.cen).map(p => p.cen)), n = CEN.cenarios.length;
+  const cats = (CEN.categorias || []).slice().sort((a, b) => (a.ordem || 0) - (b.ordem || 0)).map(ct => {
+    const L = CEN.cenarios.filter(c => c.cat === ct.id); if (!L.length) return '';
+    const rows = L.map(c => '<div class="pronta"><div class="t"><b>' + esc(c.nome) + (tem.has(c.id) ? ' <small>(nas suas pastas)</small>' : '') + '</b><span>' + esc(c.desc || '') + '</span></div><div class="acoes" style="margin:0;flex:none"><button type="button" data-a="cenTocar" data-m="p" data-id="' + esc(c.id) + '">' + ic('leaf', true) + 'Calma</button><button type="button" data-a="cenTocar" data-m="c" data-id="' + esc(c.id) + '">' + ic('swords', true) + 'Combate</button>' + (tem.has(c.id) ? '' : '<button type="button" data-a="cenImp" data-id="' + esc(c.id) + '">' + ic('plus') + 'Importar</button>') + '</div></div>').join('');
+    return '<details class="tiradas" data-g="cen-' + esc(ct.id) + '"' + (est.abertas.includes('cen-' + ct.id) ? ' open' : '') + '><summary><b>' + esc(ct.nome) + '</b> (' + L.length + ')</summary>' + rows + '</details>';
+  }).join('');
+  return '<details class="tiradas card" data-g="cen-cat"' + (est.abertas.includes('cen-cat') ? ' open' : '') + '><summary><b>Catálogo de cenários</b> (' + n + ')</summary><p class="dica" style="margin:8px 0">Cada cenário é uma pasta pronta com modo Calma e modo Combate: música, ambientes e efeitos. Tocar um cenário já configura a aba Jogar, onde você alterna entre Calma e Combate. Importar copia a pasta para as suas.</p>' + cats + '</details>';
+}
+
 function ctxNome(ctx){
   if (ctx === 'busca') return 'Resultados da busca'; if (ctx === 'fav') return 'Favoritas'; if (ctx === 'q-c') return 'Combate (atalho)'; if (ctx === 'q-p') return 'Calma (atalho)';
   if (ctx.startsWith('p-')) { const p = pastaDe(ctx); return p ? p.nome : 'Pasta'; }
@@ -1022,14 +1071,14 @@ const ctxHue = ctx => { const g = GRP.get(ctx); return g ? g.hue : ctx === 'q-c'
 const ehPasta = id => id === 'fav' || id.startsWith('p-');
 function chavesCtx(id){
   if (id === 'busca') { const q = norm(busca.trim()).split(/\s+/).filter(Boolean); return q.length ? DADOS.faixas.filter(t => { const h = norm(t.nome + ' ' + (t.momento || '') + ' ' + (GN.get(t.k) || '')); return q.every(w => h.includes(w)); }).map(t => t.k) : []; }
-  if (id === 'fav') return est.fav; if (id.startsWith('p-')) { const p = pastaDe(id); return p ? p.keys : []; }
+  if (id === 'fav') return est.fav; if (id.startsWith('p-')) { const p = pastaDe(id); return p ? (p.cen && CENM.has(p.cen) ? cenKeys(p, cenModoDe(p)) : p.keys) : []; }
   const g = GRP.get(id); return g ? g.keys : [];
 }
 function lista(id){
   if (id === 'q-c' || id === 'q-p') return DADOS.faixas.filter(t => viva(t.k) && t.md === id[2] && !est.rem.includes(t.k) && !(est.soInstr && t.voc)).map(t => t.k);   // atalhos Combate/Calma: respeitam só "instrumental" e as tiradas
   let ks = chavesCtx(id).filter(viva);
   if (!ehPasta(id)) { ks = ks.filter(k => !est.rem.includes(k)); if (est.soInstr) ks = ks.filter(k => !TR.get(k).voc); if (est.emoF.length) ks = ks.filter(k => est.emoF.includes(TR.get(k).em)); }
-  const m = ehPasta(id) ? est.modo[id] : est.modoG;
+  const pc = id.startsWith('p-') ? pastaDe(id) : null, m = pc && pc.cen ? '' : ehPasta(id) ? est.modo[id] : est.modoG;
   if (m) ks = ks.filter(k => { const md = TR.get(k).md; return !md || md === m; });
   return ks;
 }
@@ -1149,12 +1198,13 @@ function limpaEstado(){
   E.fav = ks(E.fav).slice(0, 600); E.rem = ks(E.rem).slice(0, 600);
   const vistos = new Set();
   E.custom = (Array.isArray(E.custom) ? E.custom : []).filter(c => c && CH11(c.k) && !vistos.has(c.k) && vistos.add(c.k)).slice(0, 200).map(c => ({k: c.k, nome: TXT(c.nome, 120) || 'Música do YouTube (' + c.k + ')'}));
-  if (Array.isArray(E.pastas)) { const ids = new Set(); E.pastas = E.pastas.filter(p => p && ID_OK(p.id, 32) && !ids.has(p.id) && ids.add(p.id)).slice(0, 60).map(p => ({id: p.id, nome: TXT(p.nome, 40) || 'Pasta', keys: ks(p.keys).slice(0, 600)})); }
+  if (Array.isArray(E.pastas)) { const ids = new Set(); E.pastas = E.pastas.filter(p => p && ID_OK(p.id, 32) && !ids.has(p.id) && ids.add(p.id)).slice(0, MAXPASTAS).map(p => ({id: p.id, nome: TXT(p.nome, 40) || 'Pasta', keys: ks(p.keys).slice(0, 600), ...(ID_OK(p.cen, 40) ? {cen: p.cen} : {})})); }
   { const im = {}; Object.keys(obj0(E.imgs)).forEach(id => { if ((id === 'fav' || ID_OK(id, 32)) && IMG_OK(E.imgs[id])) im[id] = E.imgs[id]; }); E.imgs = im; E.avatar = IMG_OK(E.avatar) ? E.avatar : ''; }
   E.cartao = cartaoOk(E.cartao); E.jogoLay = layOk(E.jogoLay);
   { const fc = {}, num = (v, d, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; Object.keys(obj0(E.fxCfg)).slice(0, 150).forEach(id => { if (!ID_OK(id, 40)) return; const q = obj0(E.fxCfg[id]); fc[id] = {loop: q.loop === true, iv: Math.round(num(q.iv, 8, 1, 600) * 10) / 10, al: Math.round(num(q.al, 30, 0, 100)), av: Math.round(num(q.av, 0, 0, 50)), ap: Math.round(num(q.ap, 0, 0, 30))}; }); E.fxCfg = fc; }
   { const vl = {}; let n = 0; Object.keys(obj0(E.fxVarLix)).slice(0, 200).forEach(id => { if (!ID_OK(id, 40) || !Array.isArray(E.fxVarLix[id])) return; const a = [...new Set(E.fxVarLix[id].filter(x => typeof x === 'string' && x.length < 80))].slice(0, 80); if (a.length && n + a.length <= 1500) { vl[id] = a; n += a.length; } }); E.fxVarLix = vl; }
   E.abertas = (Array.isArray(E.abertas) ? E.abertas : []).filter(x => ID_OK(x, 40)).slice(0, 300);
+  { const cm = {}; Object.keys(obj0(E.cenModo)).forEach(id => { if (ID_OK(id, 32) && E.cenModo[id] === 'c') cm[id] = 'c'; }); E.cenModo = cm; E.cenAtivo = ID_OK(E.cenAtivo, 32) && Array.isArray(E.pastas) && E.pastas.some(p => p.id === E.cenAtivo) ? E.cenAtivo : ''; }
   const m = {}; Object.keys(obj0(E.modo)).forEach(id => { if (ID_OK(id, 32) && (E.modo[id] === 'c' || E.modo[id] === 'p')) m[id] = E.modo[id]; }); E.modo = m;
   E.emoF = (Array.isArray(E.emoF) ? E.emoF : []).filter(x => typeof x === 'string' && Object.prototype.hasOwnProperty.call(EMO, x));
   E.recentes = (Array.isArray(E.recentes) ? E.recentes : []).filter(r => r && CH11(r.k) && ID_OK(r.ctx, 40)).slice(0, 12).map(r => ({ctx: r.ctx, k: r.k}));
@@ -1866,7 +1916,7 @@ function filaNovaAsk(){
 }
 function filaNovaSim(nome){
   if (!atual) return; const n = TXT(nome, 40); if (!n) { toast('Escreva um nome para a pasta.'); return; }
-  if (est.pastas.length >= 60) { toast('Você já tem o máximo de 60 pastas.'); return; }
+  if (est.pastas.length >= MAXPASTAS) { toast('Você já tem o máximo de ' + MAXPASTAS + ' pastas.'); return; }
   const ks = filaCtx(atual.ctx).slice(0, 600); est.pastas.push({id: novoId(), nome: n, keys: ks}); salva(); modalFecha(); desenha(); toast('Pasta criada: ' + n + ' (' + ks.length + ' músicas).');
 }
 function filaSobreAsk(){
@@ -1901,13 +1951,13 @@ function pastaHtml(id, nome, fixa){
   const bg = bgSep(pastaBg(id));
   return '<details class="grupo' + (tocandoG ? ' tocando' : '') + bg.cls + '" data-g="' + esc(id) + '" data-ctx="' + esc(ctx) + '" style="--h:45' + bg.sty + '"' + (est.abertas.includes(id) ? ' open' : '') + '><summary><div class="tt"><h3 style="font:700 1.25rem/1.15 var(--serif);margin:0">' + esc(nome) + '</h3></div><span class="n">' + l.length + '</span>' + setaIc() + '</summary><div class="corpo">' +
     (fixa ? '<div class="pasta-ed"><button type="button" data-a="imgPasta" data-p="' + esc(id) + '">' + ic('image') + (est.imgs[id] ? 'Trocar imagem' : 'Adicionar imagem') + '</button></div>' : '<div class="pasta-ed"><input data-nome="' + esc(id) + '" value="' + esc(nome) + '" maxlength="40" aria-label="Nome da pasta"><button type="button" data-a="renomear" data-p="' + esc(id) + '">Renomear</button><button type="button" data-a="imgPasta" data-p="' + esc(id) + '">' + ic('image') + (est.imgs[id] ? 'Trocar imagem' : 'Adicionar imagem') + '</button><button type="button" class="perigo" data-a="excluirPasta" data-p="' + esc(id) + '" style="border-color:var(--perigo);color:var(--perigo)">' + (confirma === id ? 'Confirmar exclusão' : 'Excluir pasta') + '</button></div>') +
-    '<div class="centro" style="gap:10px;flex-wrap:wrap"><div class="seg modo" style="margin:0" role="group" aria-label="Filtrar pasta">' + [['', 'Todas', 'filter'], ['c', 'Combate', 'swords'], ['p', 'Tranquilas', 'leaf']].map(m => '<button type="button" data-modop="' + esc(id) + '|' + m[0] + '" aria-pressed="' + ((est.modo[id] || '') === m[0]) + '">' + ic(m[2]) + m[1] + '</button>').join('') + '</div><button type="button" class="play-grande" data-a="lista" data-ctx="' + esc(ctx) + '"' + (l.length ? '' : ' disabled') + '>' + ic('play', true) + (tocandoG ? 'Próxima desta pasta' : 'Tocar esta pasta') + '</button></div>' +
+    '<div class="centro" style="gap:10px;flex-wrap:wrap">' + (pastaCen(id) ? cenSeg(pastaCen(id)) : '<div class="seg modo" style="margin:0" role="group" aria-label="Filtrar pasta">' + [['', 'Todas', 'filter'], ['c', 'Combate', 'swords'], ['p', 'Tranquilas', 'leaf']].map(m => '<button type="button" data-modop="' + esc(id) + '|' + m[0] + '" aria-pressed="' + ((est.modo[id] || '') === m[0]) + '">' + ic(m[2]) + m[1] + '</button>').join('') + '</div>') + '<button type="button" class="play-grande" data-a="lista" data-ctx="' + esc(ctx) + '"' + (l.length ? '' : ' disabled') + '>' + ic('play', true) + (tocandoG ? 'Próxima desta pasta' : 'Tocar esta pasta') + '</button></div>' +
     (l.length ? '<ul class="faixas">' + l.map(k => faixaHtml(ctx, k)).join('') + '</ul>' : '<div class="vazio" style="padding:14px">' + (est.modo[id] ? 'Nenhuma faixa desta pasta é ' + (est.modo[id] === 'c' ? 'de combate' : 'tranquila') + '.' : 'Pasta vazia. Em Músicas, toque no + de uma faixa e escolha esta pasta.') + '</div>') + '</div></details>';
 }
 function mesaHtml(){
   return '<div class="mesa-topo"><form class="pasta-ed" id="formPasta" autocomplete="off"><input id="novaPasta" maxlength="40" placeholder="Nome da nova pasta (ex.: Taverna, Chefe final)" aria-label="Nome da nova pasta"><button type="submit">' + ic('list-music') + 'Criar pasta</button></form>' +
     '<details class="tiradas"><summary>Adicionar música do YouTube por link</summary><form class="addlink" id="formLink" autocomplete="off"><input id="linkUrl" placeholder="Cole o link do vídeo" aria-label="Link do YouTube"><input id="linkNome" placeholder="Nome (opcional)" aria-label="Nome da música"><select id="linkPasta" aria-label="Pasta"><option value="fav">Favoritas</option>' + est.pastas.map(p => '<option value="' + esc(p.id) + '">' + esc(p.nome) + '</option>').join('') + '</select><button type="submit">Adicionar</button><span class="estado" id="linkMsg" role="status"></span></form></details></div>' +
-    '<div class="acoes" style="margin:0 0 10px"><button type="button" data-a="recolher">' + ic('chevrons-down-up') + 'Recolher todas</button></div>' +
+    '<div class="acoes" style="margin:0 0 10px"><button type="button" data-a="recolher">' + ic('chevrons-down-up') + 'Recolher todas</button></div>' + cenCatHtml() +
     pastaHtml('fav', 'Favoritas', true) + est.pastas.map(p => pastaHtml(p.id, p.nome, false)).join('');
 }
 const ambCasa = (g, f, q) => !q.length || q.every(w => norm(g.nome + ' ' + (g.tags || []).join(' ') + ' ' + (g.famNome || '') + ' ' + f.nome + ' ' + (f.canal || '')).includes(w));
@@ -2321,21 +2371,25 @@ function renomeiaCena(id, nome){
 }
 /* cenas prontas (medievais). Só IDs que já existem nos catálogos musicas.json e ambientes.json; não conferidas de ouvido. */
 const PRONTAS = [
-  {id:'taverna', nome:'Taverna', k:'qQ0HZpR1giQ', amb:'_P2O9ZXpKD8', vol:65, ambVol:40, extra:[['kX4I_q8cQXk', 30]]},            // + chuva lá fora
-  {id:'estrada', nome:'Viagem na estrada', k:'b9lMREucSGg', amb:'6Em9tLXbhfo', vol:60, ambVol:35, extra:[['rlAZfQZhpNE', 30]]},   // + vento
-  {id:'combate', nome:'Combate', k:'uOmathIK2_M', amb:'ks03fM48Pcc', vol:70, ambVol:30, extra:[['rlAZfQZhpNE', 30]]},          // + vento
-  {id:'masmorra', nome:'Masmorra', k:'jUaPwTL5vL8', amb:'1nS7vjVUjBg', vol:55, ambVol:45, extra:[['EBzmXH6duSc', 25]]},        // + tochas
-  {id:'cidade', nome:'Cidade', k:'dMafFIP-Les', amb:'USQ_HtP0XYM', vol:60, ambVol:40, extra:[['n4xnCuMkm-w', 25]]},             // + porto
-  {id:'floresta', nome:'Floresta', k:'DS0IRxtWH3g', amb:'-L9YokiUoTQ', vol:55, ambVol:45, extra:[['kX4I_q8cQXk', 25]]},        // + chuva leve
-  {id:'cripta', nome:'Cripta', k:'HyO9Qt4QNQM', amb:'q7f8SZVBZQg', vol:50, ambVol:45, extra:[['1nS7vjVUjBg', 40]]},            // + gotas de caverna
-  {id:'batalha', nome:'Batalha final', k:'xZfIUz1S97U', amb:'iI7AtxC1fk0', vol:75, ambVol:30, extra:[['ks03fM48Pcc', 60]]}      // + campo de batalha
+  {id:"caminhar-floresta", nome:"Caminhar na floresta", k:"DS0IRxtWH3g", amb:"-L9YokiUoTQ", vol:60, ambVol:45, extra:[["IGsFVa96dYg", 30], ["YpzUtvZRXZg", 20]], fx:[["passos-grama", 40], ["madeira-pequena", 25]]},
+  {id:"explorar-caverna", nome:"Explorar uma caverna", k:"wtMNcOYjwCA", amb:"vKlFSK6QOPQ", vol:50, ambVol:50, extra:[["q_o9pY3FVdE", 35], ["1nS7vjVUjBg", 25]], fx:[["passos-pedra", 40], ["fs-caverna-masmorra-gotejando", 30]]},
+  {id:"caminhar-cidade", nome:"Caminhar pela cidade", k:"RZY8dFxleWo", amb:"USQ_HtP0XYM", vol:60, ambVol:45, extra:[["V6ytoxRdkFc", 25], ["e9ifO76uZe0", 20]], fx:[["passos-pedra", 35], ["moedas", 25]]},
+  {id:"entrar-taverna", nome:"Entrar numa taverna", k:"nWqI45o-7Y0", amb:"TfNFOv5UiAY", vol:60, ambVol:50, extra:[["Lsk_l4z1kS8", 15]], fx:[["porta", 45], ["prato-vidro", 35], ["moedas", 25]]},
+  {id:"viagem-estrada", nome:"Viagem na estrada", k:"b9lMREucSGg", amb:"sva5mneIIc4", vol:60, ambVol:45, extra:[["d4OnCw88iFs", 30], ["RE92uQkzLtE", 20]], fx:[["fs-cavalo", 35], ["passos-cascalho", 35]]},
+  {id:"acampamento-noite", nome:"Acampamento à noite", k:"OCpF2cwm_04", amb:"EBzmXH6duSc", vol:50, ambVol:50, extra:[["EUCzn76UFE0", 35], ["aEayP_6lJ9I", 20]], fx:[["fs-lobo-uivando", 30], ["madeira-pequena", 25]]},
+  {id:"masmorra", nome:"Masmorra", k:"jUaPwTL5vL8", amb:"OSmUH4F0ocE", vol:45, ambVol:55, extra:[["f3IERtJv8ug", 30], ["YFlZtAFkVG0", 20]], fx:[["passos-pedra", 40], ["porta", 35], ["rangido", 30]]},
+  {id:"cripta-cemiterio", nome:"Cripta e cemitério", k:"G-kJVmEWWV8", amb:"WPpVMmTt74Q", vol:45, ambVol:55, extra:[["cjrWhVheO8c", 40], ["3HTq11kkVv0", 25]], fx:[["morto-vivo", 35], ["sino", 30], ["passos-pedra", 25]]},
+  {id:"navegar-mar", nome:"Navegar no mar", k:"zcogD-hHEYs", amb:"beOw8MEojQ4", vol:55, ambVol:45, extra:[["BtymGGCvhTQ", 40], ["C4pq7H-AvJQ", 15]], fx:[["fs-navio-rangendo", 35], ["agua-respingo", 30]]},
+  {id:"boss-final", nome:"Combate: chefe final", k:"1Noz18wJqlY", amb:"fVRJ63WGdTg", vol:80, ambVol:25, extra:[["PJuyggog3Xc", 25], ["CK_M3q8X530", 20]], fx:[["fs-rugido-de-dragao-monstro", 55], ["feitico-fogo", 45], ["espada-choque", 45]]},
+  {id:"castelo-corte", nome:"Castelo e corte real", k:"96AQ2TTEQmM", amb:"OLrRN5Ycmbo", vol:50, ambVol:40, extra:[["Mf01HW8I6ls", 25]], fx:[["passos-tapete", 40], ["tecido", 25]]},
+  {id:"ruinas-antigas", nome:"Ruínas antigas", k:"KzaqrQuwr1k", amb:"hlbxUJ3Dgho", vol:50, ambVol:50, extra:[["vyRi3lzcXTY", 30]], fx:[["passos-pedra", 35], ["fs-desmoronamento", 20]]}
 ];
 function adicionaPronta(id, calado){
   const p = PRONTAS.find(x => x.id === id); if (!p || est.cenas.some(c => c.pre === id)) return false;
   if (!AMB) { if (!calado) toast('Os ambientes ainda estão carregando. Tente de novo em instantes.'); return false; }
   if (est.cenas.length >= 40) { if (!calado) toast('Limite de 40 cenas.'); return false; }
   const k = TR.has(p.k) ? p.k : null, ambs = [[p.amb, 100]].concat(p.extra || []).filter(x => ambFaixa(x[0])).map(x => ({k: x[0], v: x[1], m: 0})), amb = ambs.length ? ambs[0].k : null; if (!k && !amb) return false;
-  est.cenas.push({id: novoIdCena(), nome: p.nome, ctx: k ? ctxDe(k, null) : null, k, amb, ambs: ambs.length ? ambs : undefined, vol: p.vol, ambVol: p.ambVol, pre: p.id}); return true;
+  est.cenas.push({id: novoIdCena(), nome: p.nome, ctx: k ? ctxDe(k, null) : null, k, amb, ambs: ambs.length ? ambs : undefined, vol: p.vol, ambVol: p.ambVol, pre: p.id, ...(p.fx && p.fx.length ? {fx: p.fx.map(x => ({g: x[0], v: x[1]}))} : {})}); return true;
 }
 function prontasHtml(){
   const ab = est.abertas.includes('pre-cenas') || !est.cenas.length;
@@ -2343,7 +2397,7 @@ function prontasHtml(){
     const t = TR.get(p.k), f = AMB && ambFaixa(p.amb), nx = (p.extra || []).filter(x => AMB && ambFaixa(x[0])).length, tem = est.cenas.some(c => c.pre === p.id);
     return '<div class="pronta"><div class="t"><b>' + esc(p.nome) + '</b><span>' + (t ? esc(t.nome) : '') + '</span><span>' + (f ? esc(f.nome) + (nx ? ' + ' + nx + (nx > 1 ? ' camadas' : ' camada') : '') : '') + '</span></div>' + '<div class="acoes" style="margin:0;flex:none">' + '<button type="button" data-a="preTocar" data-id="' + p.id + '">' + ic('play', true) + 'Tocar</button>' + (tem ? '<span class="chip">adicionada</span>' : '<button type="button" data-a="preAdd" data-id="' + p.id + '">' + ic('plus') + 'Adicionar</button>') + '</div></div>';
   }).join('');
-  return '<details class="tiradas card' + (est.cenas.length ? '' : ' destaque') + '" data-g="pre-cenas"' + (ab ? ' open' : '') + '><summary><b>Cenas prontas medievais</b> (' + PRONTAS.length + ')</summary><p class="dica" style="margin:8px 0">Escolhidas pelo nome e pelo clima, sem ouvir. Se alguma não combinar, salve a sua por cima.</p>' + rows +
+  return '<details class="tiradas card' + (est.cenas.length ? '' : ' destaque') + '" data-g="pre-cenas"' + (ab ? ' open' : '') + '><summary><b>Cenas prontas</b> (' + PRONTAS.length + ')</summary><p class="dica" style="margin:8px 0">Já vêm com música, ambientes e efeitos. Escolhidas pelo nome e pelo clima, sem ouvir. Se alguma não combinar, salve a sua por cima.</p>' + rows +
     '<div class="acoes"><button type="button" data-a="preTodas">' + ic('plus') + 'Adicionar todas</button></div></details>';
 }
 /* backup em JSON: gera e importa (mescla, nunca apaga o que você já tem) */
@@ -2371,7 +2425,7 @@ function backupImporta(texto){
   (Array.isArray(d.pastas) ? d.pastas : []).slice(0, 40).forEach(p => {
     if (!p || typeof p.id !== 'string' || !/^p-[\w-]{1,30}$/.test(p.id)) { r.ign++; return; }
     let dest = pastaDe(p.id); const ks = chaves(p.keys);
-    if (!dest) { if (est.pastas.length >= 60) { r.ign++; return; } dest = {id:p.id, nome:TXT(p.nome, 40) || 'Pasta importada', keys:[]}; est.pastas.push(dest); r.pastas++; }
+    if (!dest) { if (est.pastas.length >= MAXPASTAS) { r.ign++; return; } dest = {id:p.id, nome:TXT(p.nome, 40) || 'Pasta importada', keys:[]}; est.pastas.push(dest); r.pastas++; }
     ks.forEach(k => { if (!dest.keys.includes(k)) { dest.keys.push(k); r.faixas++; } });
   });
   (Array.isArray(d.cenas) ? d.cenas : []).slice(0, 60).forEach(c => {
@@ -2515,7 +2569,7 @@ function jogoHtml(){
   const tags = t ? '<div class="j-tags">' + (temaNome ? '<span class="j-tag">' + ic('music') + esc(temaNome) + '</span>' : '') + (t.md ? '<span class="j-tag ' + (t.md === 'c' ? 'c' : 'p') + '">' + ic(MODO[t.md][1]) + MODO[t.md][0] + '</span>' : '') + (t.em ? '<span class="j-tag" style="--he:' + EMO[t.em][1] + '"><i class="pt" aria-hidden="true"></i>' + esc(EMO[t.em][0]) + '</span>' : '') + '</div>' : '';
   const agora = '<section class="card j-agora' + (fb.cls ? ' com-fundo' : '') + '" aria-label="Tocando agora"' + (fb.sty ? ' style="' + fb.sty.slice(1) + '"' : '') + '><div class="j-np"><b>' + (t ? esc(nmJ.tit) : 'Nada tocando') + '</b><span>' + (t ? esc((nmJ.art ? nmJ.art + ' · ' : '') + ctxNome(atual.ctx)) : 'Toque em Combate, Calma ou numa cena.') + '</span>' + tags + '</div>' +
     '<div class="j-ctl"><button type="button" data-a="ant" aria-label="Anterior">' + ic('skip-back', true) + '</button><button type="button" class="grande" data-a="play" aria-label="' + (tocando ? 'Pausar' : 'Tocar') + '">' + ic(tocando ? 'pause' : 'play', true) + '</button><button type="button" data-a="prox" aria-label="Próxima">' + ic('skip-forward', true) + '</button></div></section>';
-  const rap = '<section class="j-rap" aria-label="Música na hora"><button type="button" class="j-grande' + (atual && atual.ctx === 'q-c' ? ' on' : '') + '" data-a="rapC">' + ic('swords') + 'Combate</button><button type="button" class="j-grande' + (atual && atual.ctx === 'q-p' ? ' on' : '') + '" data-a="rapP">' + ic('leaf') + 'Calma</button></section>';
+  const rap = '<section class="j-rap" aria-label="Música na hora"><button type="button" class="j-grande' + (atual && atual.ctx === 'q-c' ? ' on' : '') + '" data-a="rapC">' + ic('swords') + 'Combate</button><button type="button" class="j-grande' + (atual && atual.ctx === 'q-p' ? ' on' : '') + '" data-a="rapP">' + ic('leaf') + 'Calma</button></section>' + cenJogoHtml();
   const cs = est.cenas.slice().sort((a, b) => (b.fv ? 1 : 0) - (a.fv ? 1 : 0)).map(c => {
     const T = c.k && TR.get(c.k), LA = nomesAmb(camadasValidas(c)), fxn = (c.fx || []).map(x => fxNome(x.g)), det = [T ? T.nome : '', ...LA.slice(0, 1), ...fxn.slice(0, 1)].filter(Boolean).join(' · ');
     return '<button type="button" class="j-cena" data-a="cena" data-id="' + esc(c.id) + '" aria-pressed="' + cenaAtiva(c) + '">' + '<b>' + (c.fv ? ic('pin', true) + ' ' : '') + esc(c.nome) + '</b><span>' + esc(det) + '</span></button>';
@@ -2779,6 +2833,10 @@ function clique(ev){
   if (b.getAttribute('aria-disabled') === 'true') return;
   const aqui = () => { if (gavetaAberta) aoMudar(); desenha(); };
   if (a === 'instr') { est.soInstr = !est.soInstr; salva(); aqui(); }
+  else if (a === 'lista' && pastaCen(ctx)) { if (atual && atual.ctx === ctx) proxima(); else cenAplica(pastaCen(ctx), cenModoDe(pastaCen(ctx)), true); }
+  else if (a === 'cenModo') { const pp = pastaDe(b.dataset.id); if (pp && pp.cen) cenAplica(pp, b.dataset.m === 'c' ? 'c' : 'p', true); }
+  else if (a === 'cenImp') { const c = CENM.get(b.dataset.id); if (c) { const ja = est.pastas.some(x => x.cen === c.id), pp = cenImporta(c.id); if (pp) { salva(); toast(ja ? c.nome + ' já está nas suas pastas.' : 'Cenário importado: ' + c.nome + '. Veja em Pastas.'); desenha(); } } }
+  else if (a === 'cenTocar') { const pp = cenImporta(b.dataset.id); if (pp) cenAplica(pp, b.dataset.m === 'c' ? 'c' : 'p', true); }
   else if (a === 'lista') { if (atual && atual.ctx === ctx) proxima(); else { const l = lista(ctx); if (l.length) tocar(ctx, est.aleat ? l[Math.floor(Math.random() * l.length)] : l[0]); } }
   else if (a === 'tocar') { tocar(ctx, k); }
   else if (a === 'pst' || a === 'eng') menuFaixa(a, ctx, k);
@@ -3476,7 +3534,7 @@ function ambCarrega(){
 function carregaCatalogo(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); $('btNovo').disabled = true;
   lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando o catálogo de músicas…</span>';
-  fetch('catalogo/musicas.json?v=14', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
+  fetch('catalogo/musicas.json?v=15', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */
@@ -3501,7 +3559,7 @@ $('barAbre').onclick = () => { barMin(false); $('miniNp').focus({preventScroll: 
   mq.addEventListener('change', () => { if (!mq.matches) set(false); });
 })();
 (() => { const b = $('miniBar'), f = () => { if (gavetaAberta || b.classList.contains('aberta') || document.documentElement.classList.contains('bar-min')) return; barFechada = b.offsetHeight; document.documentElement.style.setProperty('--barH', barFechada + 'px'); }; if (window.ResizeObserver) new ResizeObserver(f).observe(b); addEventListener('resize', f); f(); })();
-ambCarrega(); carregaCatalogo();
+ambCarrega(); cenCarrega(); carregaCatalogo();
 })();
 </script>
 </body>

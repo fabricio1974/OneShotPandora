@@ -137,3 +137,9 @@ Cada pad de efeito mostra uma tag com o número de variantes (ex.: "15 var."). T
 - "Largura da área" (no painel de edição) deixa as janelas ocuparem até 100% da largura da tela.
 - A alça de redimensionar (canto inferior direito) ficou discreta e acende ao passar o mouse.
 - As barras de rolagem agora têm fundo transparente, só o traço e as setinhas.
+
+## Cenários, cenas prontas e combate novo
+- **Pastas → Catálogo de cenários:** 48 cenários por bioma, lugar, temática e inspiração. Cada um tem modo **Calma** e modo **Combate** (músicas, ambientes e efeitos próprios). "Calma"/"Combate" tocam e configuram a aba Jogar; "Importar" copia a pasta para as suas.
+- **Jogar:** com um cenário ativo aparece o seletor Calma/Combate, que troca playlist, ambientes e pads.
+- **Cenas → Cenas prontas:** 12 cenas já configuradas (música, ambientes e efeitos).
+- **Combate:** +331 faixas em Temática (Combate · Obras / Regiões e países / Estilos gerais). Duração, canal e áudio não foram conferidos; algumas podem ser longas ou fora do tom.
