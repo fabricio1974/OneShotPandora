@@ -1159,7 +1159,7 @@ function padPergunta(tipo, id){
 }
 function padLixoSim(tipo, id){
   modalFecha();
-  if (tipo === 'fx') { if (FXLOOP.has(id)) fxParaLoop(id); if (FXTIM.has(id)) fxParaTim(id); if (!est.fxLix.includes(id)) est.fxLix.push(id); est.fxFav = est.fxFav.filter(x => x !== id); }
+  if (tipo === 'fx') { if (FXLOOP.has(id)) fxParaLoop(id); if (FXTIM.has(id)) fxParaTim(id); if (!est.fxLix.includes(id)) est.fxLix.push(id); est.fxFav = est.fxFav.filter(x => x !== id); if (FXPAUSA) FXPAUSA = FXPAUSA.filter(x => x !== id); }
   else { if (CAM.some(c => c.k === id)) ambClica(id); if (!est.ambLix.includes(id)) est.ambLix.push(id); est.ambFav = est.ambFav.filter(x => x !== id); }
   salva(); toast('Pad na lixeira'); desenha();
 }
@@ -2087,7 +2087,7 @@ function fxSorteia(g){
   const L = fxVars(g), n = L.length; if (n === 1) return L[0]; let i, u = FXULT.get(g.id); do { i = Math.floor(Math.random() * n); } while (i === u); FXULT.set(g.id, i); return L[i];
 }
 /* efeitos curtos que estão tocando (FXTOC, para dar para parar) e efeitos em repetição com intervalo (FXTIM) */
-let FXTOC = new Map(), FXTIM = new Map(), FXN = 0, FXTV = new Map();
+let FXTOC = new Map(), FXTIM = new Map(), FXN = 0, FXTV = new Map(), FXPAUSA = null;
 const FXCFG0 = {loop: false, iv: 8, al: 30, av: 0, ap: 0};
 const fxCfg = gid => Object.assign({}, FXCFG0, est && est.fxCfg && est.fxCfg[gid] || {});
 function fxInst(gid){ let n = 0; FXTOC.forEach(x => { if (x.g === gid) n++; }); return n; }
@@ -2140,7 +2140,7 @@ function pcAmb(k, v){ const ja = CAM.some(c => c.k === k); ambClica(k); if (!ja)
 function fxParaLoop(gid, redesenhar){
   const a = FXLOOP.get(gid); if (a) { try { a.pause(); } catch (e) {} FXLOOP.delete(gid); } FXON.delete(gid); fxMarca(gid); if (redesenhar && aba === 'pads') redesenha(); ambUi();
 }
-function fxPara(){ [...FXTIM.keys()].forEach(fxParaTim); [...FXTOC.keys()].forEach(fxUmPara); [...FXLOOP.keys()].forEach(g => fxParaLoop(g)); }
+function fxPara(){ FXPAUSA = null; [...FXTIM.keys()].forEach(fxParaTim); [...FXTOC.keys()].forEach(fxUmPara); [...FXLOOP.keys()].forEach(g => fxParaLoop(g)); }
 function fxAplicaVol(){ FXLOOP.forEach(a => { a.volume = Math.min(1, FXVOL / 100 * (+a.dataset.v || 100) / 100); }); }
 function fxRotulo(g){ if (g.tipo === 'ambiente') return 'loop'; const c = fxCfg(g.id); return c.loop ? 'repete ~' + c.iv + ' s' : ''; }
 function padFxHtml(g){
@@ -2305,7 +2305,7 @@ const nomeMus = () => { const t = atual && TR.get(atual.k); return t ? t.nome : 
 const nomeAmb = () => nomesAmb(CAM).join(' + ');
 function cenasHtml(){
   fxCarrega();
-  const m = nomeMus(), a = nomeAmb(), algo = !!(m || a || FXLOOP.size), tem = tocando || ambTocando();
+  const m = nomeMus(), a = nomeAmb(), algo = !!(m || a || FXLOOP.size || FXTIM.size || FXPAUSA), tem = tocando || ambTocando() || (FXTIM.size > 0 && !FXPAUSA);
   const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
   const agora = '<div class="card"><h3>Agora na mesa</h3><div class="agora"><div class="lin"><span>' + ic('music') + ' Música: <b>' + (m ? esc(m) : 'nada tocando') + '</b></span></div><div class="lin"><span>' + ic('leaf') + ' Ambiente: <b>' + (a ? esc(a) : 'nenhum') + '</b></span></div>' + '</div><h4 style="margin:10px 0 6px;font:600 .95rem var(--sans);color:var(--suave)">Sons em loop agora</h4><div class="ativos">' + camadasAtivasHtml() + '</div>' +
     '<div class="vols">' + vol('cvol', 'v-musica', 'Música', est.vol) + vol('cambvol', 'v-ambiente', 'Ambientes', est.ambVol) + '</div>' +
@@ -2573,11 +2573,10 @@ function baixaTudo(ms, fimTudo){
 }
 function tempDispara(){ tempAte = 0; $('mTemp').hidden = true; toast('Temporizador: baixando o som até parar.'); baixaTudo(20000, true); if (aba === 'cenas') redesenha(); }
 $('mTemp').onclick = () => { tempCancela(); toast('Temporizador cancelado.'); if (aba === 'cenas') desenha(); };
-let FXPAUSA = null;
 function pausaTudo(){
   const fxl = [...FXLOOP.values()], fxPar = (fxl.length && fxl.every(a => !a.paused)) || (!FXPAUSA && FXTIM.size > 0);
   if (tocando || ambTocando() || fxPar) { fxl.forEach(a => { try { a.pause(); } catch (e) {} }); if (FXTIM.size) { FXPAUSA = [...FXTIM.keys()]; FXPAUSA.forEach(g => fxParaTim(g)); } try { if (tocando) ytp.pauseVideo(); CAM.forEach(c => { if (c.tocando) SL[c.i].p.pauseVideo(); }); } catch (e) {} }
-  else { fxl.forEach(a => { try { a.play(); } catch (e) {} }); if (FXPAUSA) { const l = FXPAUSA; FXPAUSA = null; l.forEach(g => { if (FXG.has(g) && !FXTIM.has(g)) fxLigaTim(g); }); } try { if (atual && ytPronto) ytp.playVideo(); CAM.forEach(c => { if (SL[c.i].pronto) SL[c.i].p.playVideo(); }); } catch (e) {} }
+  else { fxl.forEach(a => { try { a.play(); } catch (e) {} }); if (FXPAUSA) { const l = FXPAUSA; FXPAUSA = null; l.forEach(g => { if (FXG.has(g) && !FXTIM.has(g) && !FXLOOP.has(g) && !est.fxLix.includes(g)) fxLigaTim(g); }); } try { if (atual && ytPronto) ytp.playVideo(); CAM.forEach(c => { if (SL[c.i].pronto) SL[c.i].p.playVideo(); }); } catch (e) {} }
 }
 function setVol(v){
   est.vol = Math.max(0, Math.min(100, Math.round(v))); if (ytPronto && !RAMPA.m) ytp.setVolume(est.vol); salva();
@@ -2608,7 +2607,7 @@ function layPinta(raiz){
 }
 function jogoHtml(){
   fxCarrega();
-  const t = atual && TR.get(atual.k), tem = tocando || ambTocando(), algo = !!(t || CAM.length || FXLOOP.size || FXTIM.size || FXTOC.size);
+  const t = atual && TR.get(atual.k), tem = tocando || ambTocando() || (FXTIM.size > 0 && !FXPAUSA), algo = !!(t || CAM.length || FXLOOP.size || FXTIM.size || FXTOC.size || FXPAUSA);
   const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
   const fd = t ? fundoDe(t) : null, fb = t ? bgSep(balaoFaixa(t)) : {cls: '', sty: ''}, nmJ = t ? partesNome(t.nome) : null;
   const temaId = t ? ((fd && GRP.has('t-' + fd.id) ? 't-' + fd.id : '') || idsCom('t-', t.k || atual.k)[0] || '') : '', temaNome = temaId && GRP.get(temaId) ? GRP.get(temaId).nome : '';
@@ -3587,7 +3586,7 @@ function ambCarrega(){
 function carregaCatalogo(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); $('btNovo').disabled = true;
   lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando o catálogo de músicas…</span>';
-  fetch('catalogo/musicas.json?v=24', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
+  fetch('catalogo/musicas.json?v=25', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */
