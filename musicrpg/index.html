@@ -1515,7 +1515,7 @@ function ambUi(){ pcUi();
   const n = nAtivos(), b = $('mAmb'); b.hidden = !n;
   if (n) { const t = 'Controlar ' + (n > 1 ? 'os ' + n + ' sons de ambiente: ' : 'o som de ambiente: ') + nomesAmb(CAM).concat([...FXLOOP.keys(), ...FXTIM.keys()].map(fxNome)).join(', '); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('v-ambiente') + (n > 1 ? '<small>' + n + '</small>' : ''); }
   if (est && (aba === 'cen' || aba === 'pads')) { const ae = document.activeElement; if (ae && $('painel').contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) { if (aba === 'cen') mixAtualiza(); } else redesenha(); }
-  else if (est && (aba === 'cenas' || aba === 'jogo')) redesenha();
+  else if (est && (aba === 'cenas' || aba === 'jogo')) { const sg = jogoSg(); if (sg !== jogoSig) { jogoSig = sg; redesenha(); } }
   if (gavetaAberta && est && !gDrag) redesenhaGaveta();
   rapidoUi(); fixasUi(); mediaSessao();
 }
@@ -1669,6 +1669,8 @@ function tic(){
 }
 
 /* ---------- interface ---------- */
+let jogoSig = '';
+const jogoSg = () => [atual && atual.k, tocando, !!carregaMus, CAM.map(c => c.k + (c.tocando ? 1 : 0)).join('.'), [...FXLOOP.keys()].join('.'), [...FXTIM.keys()].join('.'), [...FXON].join('.'), tempAte ? 1 : 0].join('|');
 function aoMudar(){
   const t = atual && TR.get(atual.k);
   $('npNome').textContent = t ? t.nome : 'Nada tocando';
@@ -1679,7 +1681,8 @@ function aoMudar(){
   $('mPlay').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
   if (gavetaAberta && est && !gDrag) { const r = $('seek'); if (!(r && r.dataset.arrasta)) redesenhaGaveta(); }
   fundoUi();
-  if (est) { marcaAtual(); rapidoUi(); fixasUi(); if (aba === 'cenas' || aba === 'jogo') redesenha(); }
+  if (est) { marcaAtual(); rapidoUi(); fixasUi();
+    if (aba === 'cenas' || aba === 'jogo') { const sg = jogoSg(); if (sg !== jogoSig) { jogoSig = sg; redesenha(); } } }
   mediaSessao();
 }
 /* a gaveta é refeita a cada mudança do player; guarda rolagem, foco e a capa para não piscar nem voltar ao topo */
@@ -2291,8 +2294,11 @@ function guardaAbertas(p){
   p.querySelectorAll('details[data-g]').forEach(d => { const g = d.dataset.g, i = est.abertas.indexOf(g); if (d.open && i < 0) { est.abertas.push(g); mudou = true; } else if (!d.open && i >= 0) { est.abertas.splice(i, 1); mudou = true; } });
   if (mudou) salva();
 }
+let desenhaMin = 0;
 function desenha(){
   const p = $('painel'), ae = document.activeElement, y0 = scrollY; let sel = null; guardaAbertas(p);
+  /* segura a altura do painel enquanto ele é refeito: imagens ainda sem carregar encurtam a página e o navegador joga a rolagem para cima */
+  if (p.dataset.aba && p.offsetHeight > 0) { p.style.minHeight = p.offsetHeight + 'px'; clearTimeout(desenhaMin); desenhaMin = setTimeout(() => { p.style.minHeight = ''; }, 900); }
   try { if (ae && ae !== document.body && p.contains(ae)) sel = seletorFoco(ae); } catch (e) {}
   fixasUi();
   try { desenha2(); } catch (e) { p.innerHTML = '<div class="vazio">Erro ao montar a tela: ' + esc(e.message) + '<br>Recarregue com Ctrl+F5.</div>'; }
@@ -3607,7 +3613,7 @@ function ambCarrega(){
 function carregaCatalogo(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); $('btNovo').disabled = true;
   lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando o catálogo de músicas…</span>';
-  fetch('catalogo/musicas.json?v=27', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
+  fetch('catalogo/musicas.json?v=28', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */

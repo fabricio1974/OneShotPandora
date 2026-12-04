@@ -2,8 +2,8 @@
    Guarda o site, os catálogos e os efeitos locais (sons/fx). Música e ambientes do YouTube NÃO funcionam sem internet.
    Páginas e catálogos: rede primeiro (para receber atualizações), cache se estiver sem rede.
    Efeitos (mp3): cache primeiro; a aba Configurações pode baixar todos de uma vez. */
-const SHELL = 'musicrpg-shell-v27', FXC = 'musicrpg-fx';
-const PRE = ['./', 'index.html', 'catalogo/musicas.json?v=27', 'catalogo/ambientes.json?v=3', 'catalogo/efeitos.json?v=3', 'catalogo/fundos.json?v=3', 'catalogo/cenarios.json?v=3'];
+const SHELL = 'musicrpg-shell-v28', FXC = 'musicrpg-fx';
+const PRE = ['./', 'index.html', 'catalogo/musicas.json?v=28', 'catalogo/ambientes.json?v=3', 'catalogo/efeitos.json?v=3', 'catalogo/fundos.json?v=3', 'catalogo/cenarios.json?v=3'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => Promise.all(PRE.map(u => c.add(new Request(u, {cache: 'reload'})).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('musicrpg-shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 async function intervalo(resp, range){
