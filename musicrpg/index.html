@@ -2305,7 +2305,7 @@ const nomeMus = () => { const t = atual && TR.get(atual.k); return t ? t.nome : 
 const nomeAmb = () => nomesAmb(CAM).join(' + ');
 function cenasHtml(){
   fxCarrega();
-  const m = nomeMus(), a = nomeAmb(), algo = !!(m || a || FXLOOP.size || FXTIM.size || FXPAUSA), tem = tocando || ambTocando() || (FXTIM.size > 0 && !FXPAUSA);
+  const m = nomeMus(), a = nomeAmb(), algo = !!(m || a || FXLOOP.size || FXTIM.size || FXPAUSA), tem = tocando || ambTocando() || (FXTIM.size > 0 && !FXPAUSA) || [...FXLOOP.values()].some(x => !x.paused) || [...FXLOOP.values()].some(a => !a.paused);
   const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
   const agora = '<div class="card"><h3>Agora na mesa</h3><div class="agora"><div class="lin"><span>' + ic('music') + ' Música: <b>' + (m ? esc(m) : 'nada tocando') + '</b></span></div><div class="lin"><span>' + ic('leaf') + ' Ambiente: <b>' + (a ? esc(a) : 'nenhum') + '</b></span></div>' + '</div><h4 style="margin:10px 0 6px;font:600 .95rem var(--sans);color:var(--suave)">Sons em loop agora</h4><div class="ativos">' + camadasAtivasHtml() + '</div>' +
     '<div class="vols">' + vol('cvol', 'v-musica', 'Música', est.vol) + vol('cambvol', 'v-ambiente', 'Ambientes', est.ambVol) + '</div>' +
@@ -2470,6 +2470,14 @@ function backupImporta(texto){
     let dest = pastaDe(p.id); const ks = chaves(p.keys);
     if (!dest) { if (est.pastas.length >= MAXPASTAS) { r.ign++; return; } dest = {id:p.id, nome:TXT(p.nome, 40) || 'Pasta importada', keys:[]}; est.pastas.push(dest); r.pastas++; }
     ks.forEach(k => { if (!dest.keys.includes(k)) { dest.keys.push(k); r.faixas++; } });
+    if (typeof p.cen === 'string' && /^[\w-]{1,40}$/.test(p.cen) && CENM.has(p.cen) && !dest.cen) dest.cen = p.cen;
+    if (!dest.cen) {
+      const nv = (x, d) => typeof x === 'number' && isFinite(x) ? Math.max(0, Math.min(100, Math.round(x))) : d;
+      if (!dest.amb && Array.isArray(p.amb)) { const a = p.amb.filter(x => x && CH11(x.k)).slice(0, 4).map(x => ({k: x.k, v: nv(x.v, 60), m: 0})); if (a.length) dest.amb = a; }
+      if (!dest.fx && Array.isArray(p.fx)) { const f = p.fx.filter(x => x && typeof x.g === 'string' && x.g.length < 40).slice(0, 12).map(x => ({g: x.g, v: nv(x.v, 80)})); if (f.length) dest.fx = f; }
+      if (!dest.fxr && Array.isArray(p.fxr)) { const f = p.fxr.filter(g => typeof g === 'string' && g.length < 40).slice(0, 24); if (f.length) dest.fxr = f; }
+    }
+    if (dest.cen && p.cen === dest.cen && (p.modo === 'c')) { est.cenModo[dest.id] = 'c'; }
   });
   (Array.isArray(d.cenas) ? d.cenas : []).slice(0, 60).forEach(c => {
     if (!c || typeof c !== 'object') { r.ign++; return; }
@@ -2607,7 +2615,7 @@ function layPinta(raiz){
 }
 function jogoHtml(){
   fxCarrega();
-  const t = atual && TR.get(atual.k), tem = tocando || ambTocando() || (FXTIM.size > 0 && !FXPAUSA), algo = !!(t || CAM.length || FXLOOP.size || FXTIM.size || FXTOC.size || FXPAUSA);
+  const t = atual && TR.get(atual.k), tem = tocando || ambTocando() || (FXTIM.size > 0 && !FXPAUSA) || [...FXLOOP.values()].some(x => !x.paused), algo = !!(t || CAM.length || FXLOOP.size || FXTIM.size || FXTOC.size || FXPAUSA);
   const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
   const fd = t ? fundoDe(t) : null, fb = t ? bgSep(balaoFaixa(t)) : {cls: '', sty: ''}, nmJ = t ? partesNome(t.nome) : null;
   const temaId = t ? ((fd && GRP.has('t-' + fd.id) ? 't-' + fd.id : '') || idsCom('t-', t.k || atual.k)[0] || '') : '', temaNome = temaId && GRP.get(temaId) ? GRP.get(temaId).nome : '';
@@ -3015,7 +3023,7 @@ function clique(ev){
   else if (a === 'recSalvar') { if (recebida && est.cenas.length < 40) { est.cenas.push(Object.assign({id: novoIdCena()}, recebida)); toast('Cena salva: ' + recebida.nome); recebida = null; salva(); desenha(); } else toast('Limite de 40 cenas. Apague alguma antes.'); }
   else if (a === 'recDispensa') { recebida = null; desenha(); }
   else if (a === 'cenaDel') { const id = 'c-' + b.dataset.id; if (confirma !== id) { confirma = id; desenha(); } else { est.cenas = est.cenas.filter(c => c.id !== b.dataset.id); confirma = ''; salva(); desenha(); } }
-  else if (a === 'pausaTudo') { pausaTudo(); }
+  else if (a === 'pausaTudo') { pausaTudo(); setTimeout(() => { if (aba === 'jogo' || aba === 'cenas') redesenha(); }, 250); }
   else if (a === 'baixaTudo') baixaTudo(8000, false);
   else if (a === 'paraTudo') { pararSuave(); ambParar(true); }
   else if (a === 'tempIni') tempIni(+($('tempMin').value) || 30);
@@ -3586,7 +3594,7 @@ function ambCarrega(){
 function carregaCatalogo(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); $('btNovo').disabled = true;
   lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando o catálogo de músicas…</span>';
-  fetch('catalogo/musicas.json?v=25', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
+  fetch('catalogo/musicas.json?v=26', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */

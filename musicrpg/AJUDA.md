@@ -20,6 +20,8 @@ Site de música e sons para mesa de RPG medieval. As músicas e os ambientes toc
 - **Alfinete**: fixa a cena na barra de baixo (até 8) para tocar com um toque de qualquer aba.
 - **Ordem**: arraste pela alça (⋮⋮), com o dedo ou o mouse, ou use as setas.
 - **Link** (ícone de corrente): copia um link; quem abrir escolhe o perfil e vê o cartão "Cena recebida". Só viajam músicas e ambientes do catálogo do site.
+- **Pastas, ambientes e pads**: cada pasta mostra “Ambientes desta pasta” e “Pads desta pasta” como botões clicáveis. Toque para ligar ou desligar (o aceso está tocando); os pads de disparo tocam uma vez. “Guardar ambientes e pads tocando agora” grava o que está ligado; “Limpar” esvazia. Pastas de cenário trazem o próprio mix, que muda com Calma/Combate.
+- **Só instrumental** também vale para os cenários: com ele ligado, a música do cenário sai só das faixas instrumentais (se sobrarem poucas, usa todas).
 - **Backup**: baixa um arquivo com cenas, pastas, favoritas, músicas por link e presets. Importar soma ao que você tem, nunca apaga.
 
 ## Player completo
