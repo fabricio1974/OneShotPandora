@@ -10,6 +10,10 @@ M = json.load(open(R/'catalogo'/'musicas.json', encoding='utf-8')); A = json.loa
 mk = {f['k']: f for f in M['faixas']}; ak = {x['k'] for g in A['grupos'] for x in g['faixas']}; ek = {g['id'] for g in E['grupos']}
 grp = {g['id']: g for c in M['vistas']['tema'] for g in c['grupos']}
 perd = []
+import re as _re
+RUIM_AMB = _re.compile(r'star wars|spaceship|bespin|sullust|cyberpunk|sci-?fi|heartbeat|batimento|\bmusic\b|música|rpg music|& ambience|and music', _re.I)
+RUIM_MUS = _re.compile(r'cyberpunk|darksynth|synthwave|chiptune|8-?bit', _re.I)
+amb_nome = {x['k']: x['nome'] for g in A['grupos'] for x in g['faixas']}
 CUR = {c['id']: c['nome'] + ' ' + c.get('desc', '') + ' ' + c['cat'] for c in raw['cenarios']}
 
 def auto_fxr(cid, nome, modo):
@@ -29,11 +33,12 @@ def limpa(modo, cid, nome):
     global perd
     ks = []
     for k in modo.get('keys', []) + [k for g in modo.get('cb_grupos', []) for k in grp.get(g, {}).get('keys', [])[:int(modo.get('cb_n', 4))]]:
-        if k in mk and k not in ks: ks.append(k)
+        if k in mk and RUIM_MUS.search(mk[k]['nome']): perd.append((cid, nome, 'musica-ruim', k))
+        elif k in mk and k not in ks: ks.append(k)
         elif k not in mk: perd.append((cid, nome, 'musica', k))
-    ambs = [[k, v] for k, v in modo.get('ambs', []) if k in ak]; perd += [(cid, nome, 'amb', k) for k, v in modo.get('ambs', []) if k not in ak]
+    ambs = [[k, v] for k, v in modo.get('ambs', []) if k in ak and not RUIM_AMB.search(amb_nome.get(k, ''))]; perd += [(cid, nome, 'amb', k) for k, v in modo.get('ambs', []) if k not in ak]
     fx = [[g, v] for g, v in modo.get('fx', []) if g in ek]; perd += [(cid, nome, 'fx', g) for g, v in modo.get('fx', []) if g not in ek]
-    fxr = [g for g in modo.get('fxr', auto_fxr(cid, nome, modo)) if g in ek][:8]
+    fxr = [g for g in modo.get('fxr', auto_fxr(cid, nome, modo)) if g in ek and g not in {x[0] for x in fx}][:8]
     return {'fxr': fxr, 'keys': ks[:int(modo.get('max', 16))], 'ambs': ambs[:4], 'fx': fx[:6], 'vol': modo.get('vol', 60), 'ambVol': modo.get('ambVol', 45)}
 cens = []
 for c in raw['cenarios']:

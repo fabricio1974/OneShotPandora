@@ -285,7 +285,7 @@ details.filtros>.barra,details.filtros>.chips{padding:0 14px 12px;margin:0}
 .linkbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px;padding:10px 12px;border:1px solid var(--latao);border-radius:12px}
 .linkbox input{flex:1;min-width:0;background:var(--painel2);border:1px solid var(--linha);border-radius:10px;color:var(--texto);padding:8px 12px;font:inherit}
 .card.destaque{border-color:var(--latao)}
-.pasta-sec{display:grid;gap:10px;margin:10px 0}.pasta-cfg ul{margin:4px 0 0;padding-left:18px}.pasta-cfg li{overflow-wrap:anywhere}.pasta-cfg b{display:block}
+.pasta-sec{display:grid;gap:10px;margin:10px 0}.pasta-cfg ul{margin:4px 0 0;padding-left:18px}.pasta-cfg li{overflow-wrap:anywhere}.pcs{list-style:none;padding:0!important;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}.pc{display:inline-flex;align-items:center;gap:6px;min-height:40px;max-width:100%;padding:6px 12px;border:1px solid var(--linha);border-radius:999px;background:var(--painel2);color:var(--texto);font:inherit;font-size:.9rem;text-align:left;cursor:pointer}.pc span{overflow-wrap:anywhere}.pc .ic{width:16px;height:16px;flex:none}.pc.on{background:var(--pad-on);color:var(--pad-on-t);border-color:var(--pad-on)}.pc-disp{border-style:dashed}.pasta-cfg b{display:block}
 .j-cenmodo{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:10px}.j-cenmodo>span{display:flex;gap:6px;align-items:center;min-width:0;overflow-wrap:anywhere}.pronta small{color:var(--suave);font-weight:400}
 .pronta{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linha)}
 .pronta .t{min-width:0}.pronta .t b{display:block;font-weight:600}.pronta .t span{display:block;color:var(--suave);font-size:.8rem;overflow-wrap:anywhere}
@@ -1019,7 +1019,7 @@ const pastaDe = id => est.pastas.find(p => p.id === id);
 const MAXPASTAS = 120;
 let CEN = null, CENM = new Map();
 function cenCarrega(){
-  return fetch('catalogo/cenarios.json?v=2', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (!d || !Array.isArray(d.cenarios)) return; CEN = d; CENM = new Map(d.cenarios.map(c => [c.id, c])); if (est) redesenha(); }).catch(() => {});
+  return fetch('catalogo/cenarios.json?v=3', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (!d || !Array.isArray(d.cenarios)) return; CEN = d; CENM = new Map(d.cenarios.map(c => [c.id, c])); if (est) redesenha(); }).catch(() => {});
 }
 const pastaCen = id => { const p = typeof id === 'string' && id.startsWith('p-') && est ? pastaDe(id) : null; return p && p.cen && CENM.has(p.cen) ? p : null; };
 const cenModoDe = p => est.cenModo && est.cenModo[p.id] === 'c' ? 'c' : 'p';
@@ -1497,7 +1497,7 @@ function fxAtivosUi(){
   if (b) { b.hidden = !n; if (n) { const t = 'Controlar ' + (n > 1 ? 'os ' + n + ' sons ativos' : 'o som ativo'); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('v-ambiente') + (n > 1 ? '<small>' + n + '</small>' : ''); } }
 }
 
-function ambUi(){
+function ambUi(){ pcUi();
   const n = nAtivos(), b = $('mAmb'); b.hidden = !n;
   if (n) { const t = 'Controlar ' + (n > 1 ? 'os ' + n + ' sons de ambiente: ' : 'o som de ambiente: ') + nomesAmb(CAM).concat([...FXLOOP.keys(), ...FXTIM.keys()].map(fxNome)).join(', '); b.title = t; b.setAttribute('aria-label', t); b.innerHTML = ic('v-ambiente') + (n > 1 ? '<small>' + n + '</small>' : ''); }
   if (est && (aba === 'cen' || aba === 'pads')) { const ae = document.activeElement; if (ae && $('painel').contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) { if (aba === 'cen') mixAtualiza(); } else redesenha(); }
@@ -1526,9 +1526,10 @@ function criaMus(id){
       if (ev.data === 1) { erros = 0; tocando = true; if (musSobe) { musSobe = false; rampa('m', 0, est.vol, transMs() / 2); } aoMudar(); preQuando(); }
       if (ev.data === 2) { tocando = false; aoMudar(); }
     },
-    onError: () => {
+    onError: ev => {
       if (p !== ytp) { pre = null; return; }
-      vi++; const t = atual && TR.get(atual.k); if (t && vi < t.videos.length) carrega(); else { erros++; if (erros > 3) { pararTudo(); toast('Nenhum vídeo desta lista abriu. Verifique a conexão.'); } else { toast('Esse vídeo não abriu, indo para o próximo.'); proxima(); } }
+      const cod = ev && ev.data, t0 = atual && TR.get(atual.k); if (t0 && [100, 101, 150].includes(cod) && t0.videos[vi]) { MORTOS.add(t0.videos[vi]); mortoSalva(); }
+      vi++; const t = atual && TR.get(atual.k); if (t && vi < t.videos.length) carrega(); else { erros++; if (erros > 3) { pararTudo(); toast([100, 101, 150].includes(cod) ? 'Vários vídeos desta lista foram removidos ou não permitem tocar aqui. Eles serão pulados da próxima vez.' : 'Nenhum vídeo desta lista abriu. Verifique a conexão.'); } else { toast('Esse vídeo não abriu, indo para o próximo.'); proxima(); } }
     }
   }});
   return p;
@@ -1600,7 +1601,7 @@ function tocar(ctx, k, semHist, auto, sm){
   const ms = transMs(), saindo = !auto && tocando && ytPronto && ms > 0 && est.vol > 0;
   const rc = (ctx === 'busca' || ctx === 'q-c' || ctx === 'q-p') ? ctxDe(k, null) : ctx;
   if (filaEd && filaEd.ctx !== ctx) { filaEd = null; filaLim = 100; }
-  atual = {ctx, k, sm: !!sm}; vi = 0; est.ult = {ctx: rc, k};
+  atual = {ctx, k, sm: !!sm}; vi = 0; { const tv = TR.get(k); while (tv && vi < tv.videos.length - 1 && MORTOS.has(tv.videos[vi])) vi++; } est.ult = {ctx: rc, k};
   carregaMus = true; clearTimeout(tCarrega);
   tCarrega = setTimeout(() => { if (carregaMus) { carregaMus = false; aoMudar(); toast('A música está demorando para começar. Se não tocar, confira a conexão ou toque em Tocar (o navegador pode ter bloqueado o som).'); } }, 9000);
   est.recentes = [{ctx: rc, k}].concat(est.recentes.filter(r => r.k !== k)).slice(0, 12);
@@ -1608,7 +1609,10 @@ function tocar(ctx, k, semHist, auto, sm){
   if (saindo) rampa('m', ytp.getVolume(), 0, ms / 2, () => carrega(true)); else carrega(true);
 }
 /* Próxima inteligente (cenas): mantém calma/combate, depois emoção, depois tema; só troca de tema se não houver outra faixa do mesmo modo nele. */
-const viva = k => TR.has(k) && !est.lix.includes(k);
+let MORTOS = new Set(); try { MORTOS = new Set(JSON.parse(localStorage.getItem('musicrpg-mortos') || '[]')); } catch (e) {}
+const mortoSalva = () => { try { localStorage.setItem('musicrpg-mortos', JSON.stringify([...MORTOS].slice(-600))); } catch (e) {} };
+const faixaMorta = t => !!t && t.videos.length > 0 && t.videos.every(v => MORTOS.has(v));
+const viva = k => TR.has(k) && !est.lix.includes(k) && !faixaMorta(TR.get(k));
 function escolheSmart(t){
   const rec = new Set(est.recentes.slice(0, 8).map(r => r.k)); rec.add(t.k);
   const base = DADOS.faixas.filter(x => viva(x.k) && x.k !== t.k && !est.rem.includes(x.k) && !(est.soInstr && x.voc));
@@ -1964,12 +1968,20 @@ function pastaCfg(p){
 }
 function pastaSecHtml(p){
   if (!p) return '';
-  const C = pastaCfg(p), A = C.amb.map(x => { const f = AMB && ambFaixa(x.k); return f ? f.nome : (AMB ? '' : 'carregando…'); }).filter(Boolean), F = C.fx.map(x => FXG.size ? fxNome(x.g) : x.g), R = (C.fxr || []).map(g => FXG.size ? fxNome(g) : g);
-  if ((C.fx.length || C.fxr.length) && !FXG.size && !pastaSecHtml.p) pastaSecHtml.p = fxCarrega().then(() => { if (aba === 'mesa') redesenha(); }).catch(() => {});
-  const lst = (tit, a, vazio) => '<div class="pasta-cfg"><b>' + tit + '</b>' + (a.length ? '<ul>' + a.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '<span class="dica">' + vazio + '</span>') + '</div>';
-  return '<div class="pasta-sec">' + lst('Ambientes desta pasta', A, 'Nenhum. Deixe ambientes tocando e use “Guardar”.') + lst('Pads desta pasta', F, 'Nenhum. Deixe pads em loop tocando e use “Guardar”.') + lst('Pads de disparo (ogro, esqueleto…)', R, 'Nenhum. Marque pads com a estrela na aba Pads e use “Guardar favoritos”.') + (C.fxr.length ? '<div class="acoes" style="margin:0"><button type="button" data-a="pastaFxr" data-p="' + esc(p.id) + '">' + ic('star') + 'Pôr na aba Jogar</button></div>' : '') +
+  const C = pastaCfg(p);
+  if ((C.fx.length || C.fxr.length) && !FXG.size && !pastaSecHtml.p) pastaSecHtml.p = fxCarrega().then(() => { if (aba === 'mesa') redesenha(); }).catch(() => { pastaSecHtml.p = null; });
+  if (C.amb.length && !AMB && !pastaSecHtml.a) pastaSecHtml.a = (ambP || ambCarrega()).then(() => { if (aba === 'mesa') redesenha(); }).catch(() => { pastaSecHtml.a = null; });
+  const chip = (cls, a, attr, nome, on, tit) => '<li><button type="button" class="pc ' + cls + (on ? ' on' : '') + '" data-a="' + a + '" ' + attr + ' aria-pressed="' + on + '" title="' + esc(tit) + '">' + ic(cls === 'pc-disp' ? 'star' : 'volume-2') + '<span>' + esc(nome) + '</span></button></li>';
+  const vaz = t => '<li class="dica">' + t + '</li>';
+  const aH = C.amb.map(x => { const f = AMB && ambFaixa(x.k); return f ? chip('pc-amb', 'amb', 'data-k="' + esc(x.k) + '"', f.nome, CAM.some(c => c.k === x.k), 'Ligar ou desligar este ambiente') : vaz(AMB ? 'ambiente indisponível' : 'carregando…'); });
+  const fH = C.fx.map(x => FXG.size ? (FXG.has(x.g) ? chip('pc-fx', 'pcFx', 'data-g="' + esc(x.g) + '"', fxNome(x.g), FXON.has(x.g), 'Ligar ou desligar este pad') : vaz('pad indisponível: ' + esc(x.g))) : vaz('carregando…'));
+  const rH = (C.fxr || []).map(g => FXG.size ? (FXG.has(g) ? chip('pc-disp', 'fxToca', 'data-g="' + esc(g) + '"', fxNome(g), FXON.has(g), 'Tocar este pad de disparo') : vaz('pad indisponível: ' + esc(g))) : vaz('carregando…'));
+  const lst = (tit, a, vazio) => '<div class="pasta-cfg"><b>' + tit + '</b>' + (a.length ? '<ul class="pcs">' + a.join('') + '</ul>' : '<span class="dica">' + vazio + '</span>') + '</div>';
+  return '<div class="pasta-sec">' + lst('Ambientes desta pasta', aH, 'Nenhum. Deixe ambientes tocando e use “Guardar”.') + lst('Pads desta pasta', fH, 'Nenhum. Deixe pads em loop tocando e use “Guardar”.') + lst('Pads de disparo (ogro, esqueleto…)', rH, 'Nenhum. Marque pads com a estrela na aba Pads e use “Guardar favoritos”.') + (C.fxr.length ? '<div class="acoes" style="margin:0"><button type="button" data-a="pastaFxr" data-p="' + esc(p.id) + '">' + ic('star') + 'Pôr na aba Jogar</button></div>' : '') +
     (C.cen ? '<span class="dica">Vêm do cenário e mudam com o modo Calma/Combate.</span>' : '<div class="acoes" style="margin:6px 0 0"><button type="button" data-a="pastaGuarda" data-p="' + esc(p.id) + '">' + ic('download') + 'Guardar ambientes e pads tocando agora</button><button type="button" data-a="pastaGuardaFxr" data-p="' + esc(p.id) + '">' + ic('star') + 'Guardar favoritos da aba Jogar como pads de disparo</button>' + (C.amb.length || C.fx.length || C.fxr.length ? '<button type="button" data-a="pastaLimpaCfg" data-p="' + esc(p.id) + '">' + ic('x') + 'Limpar</button>' : '') + '</div>') + '</div>';
 }
+/* atualiza o estado ligado dos botões de ambientes e pads dentro das pastas sem redesenhar */
+function pcUi(){ document.querySelectorAll('.pc[data-g]').forEach(e => { const on = FXON.has(e.dataset.g); e.classList.toggle('on', on); e.setAttribute('aria-pressed', String(on)); }); document.querySelectorAll('.pc[data-k]').forEach(e => { const on = CAM.some(c => c.k === e.dataset.k); e.classList.toggle('on', on); e.setAttribute('aria-pressed', String(on)); }); }
 function fxrImporta(p, calado){
   const C = pastaCfg(p); if (!C.fxr.length) return; const ok = () => { const novos = C.fxr.filter(g => FXG.has(g)); if (!novos.length) return; est.fxFav = [...new Set([...novos, ...est.fxFav])].slice(0, 24); salva(); if (!calado) toast('Pads de disparo na aba Jogar: ' + novos.length); desenha(); }; if (FXG.size) ok(); else fxCarrega().then(ok).catch(() => {});
 }
@@ -2066,7 +2078,7 @@ function fxCarrega(){
     .catch(() => { FXERRO = true; fxCarrega.p = null; if (est && aba === 'pads') redesenha(); }); return fxCarrega.p;
 }
 const fxSrc = (g, v) => 'sons/fx/' + v.a;
-function fxMarca(gid){ document.querySelectorAll('.pad-cel[data-g="' + gid + '"]').forEach(e => { e.classList.toggle('on', FXON.has(gid)); const b = e.querySelector('.pad'); if (b) b.setAttribute('aria-pressed', String(FXON.has(gid))); }); }
+function fxMarca(gid){ pcUi(); document.querySelectorAll('.pad-cel[data-g="' + gid + '"]').forEach(e => { e.classList.toggle('on', FXON.has(gid)); const b = e.querySelector('.pad'); if (b) b.setAttribute('aria-pressed', String(FXON.has(gid))); }); }
 /* variantes de um pad, menos as que a pessoa excluiu (sempre sobra pelo menos uma) */
 function fxVars(g){ const ex = est && est.fxVarLix && est.fxVarLix[g.id]; const l = ex && ex.length ? g.v.filter(v => !ex.includes(v.a)) : g.v; return l.length ? l : g.v.slice(0, 1); }
 function fxSorteia(g){
@@ -2116,9 +2128,11 @@ function fxLigaTim(gid){
 function fxParaTim(gid){ const st = FXTIM.get(gid); if (!st) return; clearTimeout(st.t); FXTIM.delete(gid); if (st.id) fxUmPara(st.id); if (!fxVivo(gid)) FXON.delete(gid); fxMarca(gid); fxAtivosUi(); }
 function fxAplicaCena(L){
   fxCarrega().then(() => { if (!FX) return; const quer = new Set(L.map(x => x.g).filter(g => FXG.has(g)));
-    [...FXLOOP.keys()].forEach(g => { if (!quer.has(g)) fxParaLoop(g); });
-    L.forEach(x => { if (!FXG.has(x.g)) return; if (!FXLOOP.has(x.g)) fxToca(x.g); const a = FXLOOP.get(x.g); if (a) a.dataset.v = String(x.v); }); fxAplicaVol(); if (aba === 'pads') redesenha(); });
+    [...FXLOOP.keys()].forEach(g => { if (!quer.has(g)) fxParaLoop(g); }); [...FXTIM.keys()].forEach(g => { if (!quer.has(g)) fxParaTim(g); });
+    L.forEach(x => { const g = FXG.get(x.g); if (!g) return; if (g.tipo === 'ambiente') { if (!FXLOOP.has(x.g)) fxToca(x.g); const a = FXLOOP.get(x.g); if (a) a.dataset.v = String(x.v); } else if (!FXTIM.has(x.g)) fxLigaTim(x.g); }); fxAplicaVol(); if (aba === 'pads') redesenha(); });
 }
+/* liga ou desliga um pad guardado em pasta: ambiente = loop contínuo; efeito = repete sozinho com intervalo */
+function pcFx(gid){ const g = FXG.get(gid); if (!g) return; if (g.tipo === 'ambiente') { fxToca(gid); return; } if (FXTIM.has(gid)) fxParaTim(gid); else fxLigaTim(gid); }
 function fxParaLoop(gid, redesenhar){
   const a = FXLOOP.get(gid); if (a) { try { a.pause(); } catch (e) {} FXLOOP.delete(gid); } FXON.delete(gid); fxMarca(gid); if (redesenhar && aba === 'pads') redesenha(); ambUi();
 }
@@ -2959,6 +2973,7 @@ function clique(ev){
   else if (a === 'recolher') { est.abertas = []; salva(); document.querySelectorAll('#painel details[open]').forEach(d => { if (d.matches('details.grupo,details.cat')) d.open = false; }); toast('Tudo recolhido.'); }
   else if (a === 'cfgReset') { CFG = Object.assign({}, CFG0); cfgSalva(); cfgAplica(); desenha(); toast('Configurações restauradas.'); }
   else if (a === 'fxToca') fxToca(b.dataset.g);
+  else if (a === 'pcFx') pcFx(b.dataset.g);
   else if (a === 'fxCat') { fxCat = b.dataset.c || ''; desenha(); }
   else if (a === 'fxRetry') { fxCarrega.p = null; fxCarrega(); desenha(); }
   else if (a === 'padsVis') { padsVis = b.dataset.v === 'amb' ? 'amb' : 'fx'; ambBuscaTxt = ''; fxCat = ''; desenha(); }
@@ -3564,7 +3579,7 @@ function ambCarrega(){
 function carregaCatalogo(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); $('btNovo').disabled = true;
   lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando o catálogo de músicas…</span>';
-  fetch('catalogo/musicas.json?v=20', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
+  fetch('catalogo/musicas.json?v=22', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */
