@@ -353,7 +353,7 @@ nav.abas button .ic{width:1.1em;height:1.1em}
 @media (max-width:820px){.mini-bar .ctl-c,.mini-bar .ctl-d{display:contents}}
 .card{padding:var(--e)}
 details.grupo{margin-bottom:calc(var(--e) * .625)}
-.pads-wrap{gap:24px}
+.pads-wrap{gap:24px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){.pads-wrap{grid-template-columns:minmax(0,1fr) 300px}}
 .pads,.pads.fx{grid-template-columns:repeat(auto-fill,minmax(var(--pad-min,112px),1fr));gap:calc(var(--e) * .75)}
 @media (min-width:900px){.pads,.pads.fx{--pad-min:160px}}
@@ -1081,6 +1081,7 @@ function lista(id){
   if (!ehPasta(id)) { ks = ks.filter(k => !est.rem.includes(k)); if (est.soInstr) ks = ks.filter(k => !TR.get(k).voc); if (est.emoF.length) ks = ks.filter(k => est.emoF.includes(TR.get(k).em)); }
   const pc = id.startsWith('p-') ? pastaDe(id) : null, m = pc && pc.cen ? '' : ehPasta(id) ? est.modo[id] : est.modoG;
   if (m) ks = ks.filter(k => { const md = TR.get(k).md; return !md || md === m; });
+  if (pc && pc.cen && est.soInstr) { const so = ks.filter(k => !TR.get(k).voc); if (so.length >= 4) ks = so; }
   return ks;
 }
 const emPasta = k => est.fav.includes(k) || est.pastas.some(p => p.keys.includes(k));
@@ -1405,6 +1406,7 @@ function ambClica(k){
 function ambParar(suave){ fxPara(); CAM.slice().forEach(c => camTira(c, suave === true)); camAlvo = -1; ambUi(); }
 /* aplica uma lista de camadas [{k,v,m}] (cena): mantém as que já tocam, troca as que sobram pelas novas, tira ou soma o resto */
 function camAplica(L){
+  L = L.filter(x => !est.ambLix.includes(x.k));
   const ja = CAM.filter(c => L.some(x => x.k === c.k)), sobra = CAM.filter(c => !ja.includes(c)), novas = L.filter(x => !CAM.some(c => c.k === x.k));
   L.forEach(x => { const c = CAM.find(y => y.k === x.k); if (c) { c.vol = VOL(x.v, 100); c.mudo = !!x.m; aplicaVolCam(c); if (!c.tocando && SL[c.i].pronto) { try { SL[c.i].p.playVideo(); } catch (e) {} } } });
   novas.forEach((x, j) => { const o = {vol: VOL(x.v, 100), mudo: !!x.m}; if (sobra[j]) camTroca(sobra[j], x.k, o); else camAdiciona(x.k, o); });
@@ -2125,8 +2127,9 @@ function fxLigaTim(gid){
   function agenda(){ if (FXTIM.get(gid) !== st) return; const c = fxCfg(gid), ms = Math.max(250, c.iv * 1000 * (1 + (Math.random() * 2 - 1) * c.al / 100)); st.prox = Date.now() + ms; st.t = setTimeout(roda, ms); fxAtivosUi(); }
   roda();
 }
-function fxParaTim(gid){ const st = FXTIM.get(gid); if (!st) return; clearTimeout(st.t); FXTIM.delete(gid); if (st.id) fxUmPara(st.id); if (!fxVivo(gid)) FXON.delete(gid); fxMarca(gid); fxAtivosUi(); }
+function fxParaTim(gid){ const st = FXTIM.get(gid); if (!st) return; if (!FXPAUSA) FXTV.delete(gid); clearTimeout(st.t); FXTIM.delete(gid); if (st.id) fxUmPara(st.id); if (!fxVivo(gid)) FXON.delete(gid); fxMarca(gid); fxAtivosUi(); }
 function fxAplicaCena(L){
+  L = L.filter(x => !est.fxLix.includes(x.g));
   fxCarrega().then(() => { if (!FX) return; const quer = new Set(L.map(x => x.g).filter(g => FXG.has(g)));
     [...FXLOOP.keys()].forEach(g => { if (!quer.has(g)) fxParaLoop(g); }); [...FXTIM.keys()].forEach(g => { if (!quer.has(g)) fxParaTim(g); });
     L.forEach(x => { const g = FXG.get(x.g); if (!g) return; if (g.tipo === 'ambiente') { if (!FXLOOP.has(x.g)) fxToca(x.g); const a = FXLOOP.get(x.g); if (a) a.dataset.v = String(x.v); } else { FXTV.set(x.g, x.v); if (!FXTIM.has(x.g)) fxLigaTim(x.g); } }); fxAplicaVol(); if (aba === 'pads') redesenha(); });
@@ -2570,10 +2573,11 @@ function baixaTudo(ms, fimTudo){
 }
 function tempDispara(){ tempAte = 0; $('mTemp').hidden = true; toast('Temporizador: baixando o som até parar.'); baixaTudo(20000, true); if (aba === 'cenas') redesenha(); }
 $('mTemp').onclick = () => { tempCancela(); toast('Temporizador cancelado.'); if (aba === 'cenas') desenha(); };
+let FXPAUSA = null;
 function pausaTudo(){
-  const fxl = [...FXLOOP.values()], fxPar = fxl.length && fxl.every(a => !a.paused);
-  if (tocando || ambTocando() || fxPar) { fxl.forEach(a => { try { a.pause(); } catch (e) {} }); try { if (tocando) ytp.pauseVideo(); CAM.forEach(c => { if (c.tocando) SL[c.i].p.pauseVideo(); }); } catch (e) {} }
-  else { fxl.forEach(a => { try { a.play(); } catch (e) {} }); try { if (atual && ytPronto) ytp.playVideo(); CAM.forEach(c => { if (SL[c.i].pronto) SL[c.i].p.playVideo(); }); } catch (e) {} }
+  const fxl = [...FXLOOP.values()], fxPar = (fxl.length && fxl.every(a => !a.paused)) || (!FXPAUSA && FXTIM.size > 0);
+  if (tocando || ambTocando() || fxPar) { fxl.forEach(a => { try { a.pause(); } catch (e) {} }); if (FXTIM.size) { FXPAUSA = [...FXTIM.keys()]; FXPAUSA.forEach(g => fxParaTim(g)); } try { if (tocando) ytp.pauseVideo(); CAM.forEach(c => { if (c.tocando) SL[c.i].p.pauseVideo(); }); } catch (e) {} }
+  else { fxl.forEach(a => { try { a.play(); } catch (e) {} }); if (FXPAUSA) { const l = FXPAUSA; FXPAUSA = null; l.forEach(g => { if (FXG.has(g) && !FXTIM.has(g)) fxLigaTim(g); }); } try { if (atual && ytPronto) ytp.playVideo(); CAM.forEach(c => { if (SL[c.i].pronto) SL[c.i].p.playVideo(); }); } catch (e) {} }
 }
 function setVol(v){
   est.vol = Math.max(0, Math.min(100, Math.round(v))); if (ytPronto && !RAMPA.m) ytp.setVolume(est.vol); salva();
@@ -3583,7 +3587,7 @@ function ambCarrega(){
 function carregaCatalogo(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); $('btNovo').disabled = true;
   lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando o catálogo de músicas…</span>';
-  fetch('catalogo/musicas.json?v=23', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
+  fetch('catalogo/musicas.json?v=24', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */
