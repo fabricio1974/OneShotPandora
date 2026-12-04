@@ -3648,6 +3648,7 @@ if (/debug-scroll/.test(location.hash)) {
   ['touchstart', 'touchmove', 'wheel', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { toque = performance.now(); }, {passive: true, capture: true}));
   const pd = $('painel'), des = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
   Object.defineProperty(pd, 'innerHTML', {configurable: true, get(){ return des.get.call(this); }, set(v){ quem = new Error().stack.split('\n').slice(2, 6).map(x => (x.match(/at (\w+)/) || [])[1]).join('<'); log('redesenho: ' + quem + ' y=' + (scrollY | 0) + ' h=' + document.documentElement.scrollHeight); des.set.call(this, v); }});
+  log('versão v32 · ancoramento: ' + getComputedStyle(document.body).overflowAnchor + ' · janela ' + innerWidth + 'x' + innerHeight);
   const seg = () => ((performance.now() / 1000) | 0) + 's ', prog = [], hs = [], mu = [];
   const reg = n => { prog.push(seg() + n + ' <' + new Error().stack.split('\n').slice(3, 6).map(x => (x.match(/at (\S+)/) || [])[1]).join('<')); if (prog.length > 5) prog.shift(); };
   ['scrollTo', 'scroll', 'scrollBy'].forEach(n => { const o = window[n]; window[n] = function(){ reg(n + '(' + [].slice.call(arguments).map(a => typeof a === 'object' ? JSON.stringify(a) : a).join(',') + ')'); return o.apply(this, arguments); }; });
