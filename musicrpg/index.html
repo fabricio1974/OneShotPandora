@@ -2837,8 +2837,9 @@ document.querySelector('nav.abas').addEventListener('keydown', e => {
   if (j < 0) return; e.preventDefault(); vaiPara(bs[j].dataset.aba); bs[j].focus();
 });
 const SCR = {};   // rolagem de cada aba: voltar a "Músicas" depois de ver as Cenas deixa a lista onde estava
+let gOk = 0;   /* troca de aba mexe na rolagem de propósito: a proteção contra saltos não interfere */
 function vaiPara(a){
-  if (a !== aba) SCR[aba] = scrollY;
+  gOk = performance.now(); if (a !== aba) SCR[aba] = scrollY;
   aba = a; aberto = ''; confirma = ''; cenaEd = ''; camAlvo = -1; $('painel').dataset.aba = ''; abas(); desenha(); tic();
   scrollTo(0, Math.min(SCR[a] || 0, Math.max(0, document.documentElement.scrollHeight - innerHeight)));
 }
@@ -3640,6 +3641,23 @@ $('barAbre').onclick = () => { barMin(false); $('miniNp').focus({preventScroll: 
 })();
 (() => { const b = $('miniBar'), f = () => { if (gavetaAberta || b.classList.contains('aberta') || document.documentElement.classList.contains('bar-min')) return; barFechada = b.offsetHeight; document.documentElement.style.setProperty('--barH', barFechada + 'px'); }; if (window.ResizeObserver) new ResizeObserver(f).observe(b); addEventListener('resize', f); f(); })();
 
+/* proteção: a página não deve subir de uma vez (mais de 150 px) sem que a pessoa tenha puxado para cima.
+   Se acontecer, volta ao ponto anterior no mesmo quadro, antes de pintar. Roda para cima, teclas, arrastar a barra,
+   toque e troca de aba continuam livres. */
+(() => {
+  let y0 = scrollY, tW = 0, dW = 0, tK = 0, ptr = 0;
+  const agora = () => performance.now();
+  addEventListener('wheel', e => { tW = agora(); dW = e.deltaY; }, {passive: true, capture: true});
+  addEventListener('keydown', () => { tK = agora(); }, {capture: true});
+  ['pointerdown', 'touchstart'].forEach(n => addEventListener(n, () => { ptr++; }, {passive: true, capture: true}));
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(n => addEventListener(n, () => { setTimeout(() => { ptr = Math.max(0, ptr - 1); }, 700); }, {passive: true, capture: true}));
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - y0, t = agora();
+    if (d < -150 && !ptr && t - tK > 900 && t - gOk > 900 && !(t - tW < 400 && dW < 0)) { scrollTo(0, y0); window.__guardaSalto = (window.__guardaSalto || 0) + 1; return; }
+    y0 = y;
+  }, {passive: true});
+})();
+
 /* diagnóstico: abra o site com #debug-scroll no endereço para ver na tela o que move a rolagem */
 if (/debug-scroll/.test(location.hash)) {
   const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;margin:0;padding:6px;max-height:48vh;overflow:auto;background:#000c;color:#9f9;font:11px/1.3 monospace;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(box);
@@ -3648,11 +3666,11 @@ if (/debug-scroll/.test(location.hash)) {
   ['touchstart', 'touchmove', 'wheel', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { toque = performance.now(); }, {passive: true, capture: true}));
   const pd = $('painel'), des = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
   Object.defineProperty(pd, 'innerHTML', {configurable: true, get(){ return des.get.call(this); }, set(v){ quem = new Error().stack.split('\n').slice(2, 6).map(x => (x.match(/at (\w+)/) || [])[1]).join('<'); log('redesenho: ' + quem + ' y=' + (scrollY | 0) + ' h=' + document.documentElement.scrollHeight); des.set.call(this, v); }});
-  log('versão v32 · ancoramento: ' + getComputedStyle(document.body).overflowAnchor + ' · janela ' + innerWidth + 'x' + innerHeight);
+  log('versão v33 · salvou ' + (window.__guardaSalto || 0) + ' · ancoramento: ' + getComputedStyle(document.body).overflowAnchor + ' · janela ' + innerWidth + 'x' + innerHeight);
   const seg = () => ((performance.now() / 1000) | 0) + 's ', prog = [], hs = [], mu = [];
   const reg = n => { prog.push(seg() + n + ' <' + new Error().stack.split('\n').slice(3, 6).map(x => (x.match(/at (\S+)/) || [])[1]).join('<')); if (prog.length > 5) prog.shift(); };
   ['scrollTo', 'scroll', 'scrollBy'].forEach(n => { const o = window[n]; window[n] = function(){ reg(n + '(' + [].slice.call(arguments).map(a => typeof a === 'object' ? JSON.stringify(a) : a).join(',') + ')'); return o.apply(this, arguments); }; });
-  ['scrollIntoView', 'focus'].forEach(n => { const o = Element.prototype[n]; Element.prototype[n] = function(){ reg(n + ' ' + this.nodeName + '#' + this.id + '.' + String(typeof this.className === 'string' ? this.className : '').slice(0, 18)); return o.apply(this, arguments); }; });
+  [['scrollIntoView', Element.prototype], ['focus', HTMLElement.prototype]].forEach(([n, pr]) => { const o = pr[n]; pr[n] = function(){ reg(n + ' ' + this.nodeName + '#' + this.id + '.' + String(typeof this.className === 'string' ? this.className : '').slice(0, 18)); return o.apply(this, arguments); }; });
   const sd = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollTop');
   Object.defineProperty(Element.prototype, 'scrollTop', {configurable: true, get(){ return sd.get.call(this); }, set(v){ if (this === document.documentElement || this === document.body) reg('scrollTop=' + v); sd.set.call(this, v); }});
   let hAnt = document.documentElement.scrollHeight;
