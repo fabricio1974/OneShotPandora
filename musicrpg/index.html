@@ -373,7 +373,19 @@ details.grupo{margin-bottom:calc(var(--e) * .625)}
 html:is([data-tema=pergaminho],[data-tema=aurora],[data-tema=solarizadoclaro],[data-tema=gruvboxclaro],[data-tema=latte]) .g-ic{background:hsl(var(--h) 45% 82%);color:hsl(var(--h) 55% 28%)}
 /* configurações */
 .cfg{display:grid;gap:24px;align-items:stretch;grid-template-columns:minmax(0,1fr)}
-@media (min-width:900px){.cfg{grid-template-columns:repeat(2,minmax(0,1fr))}.cfg .larga{grid-column:1/-1}}
+@media (min-width:900px){.cfg{max-width:860px;margin-inline:auto}}
+.cfg{gap:12px}.cfg .creditos{margin-top:8px}
+.cfg-nav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}.cfg-nav button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--linha);background:var(--painel);color:var(--texto);font:inherit;font-size:.9rem;cursor:pointer}
+.cfg-g{background:var(--painel);border:1px solid var(--linha);border-radius:14px;scroll-margin-top:8px}
+.cfg-g>summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;min-height:56px}.cfg-g>summary::-webkit-details-marker{display:none}
+.cfg-g>summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid var(--suave);border-bottom:2px solid var(--suave);transform:rotate(45deg);transition:transform .15s;flex:none}.cfg-g[open]>summary::after{transform:rotate(225deg)}
+.cg-i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--painel2);flex:none}.cg-i .ic{width:20px;height:20px}
+.cg-t{display:grid;gap:2px;min-width:0}.cg-t b{font:700 1.1rem/1.15 var(--serif)}.cg-t span{color:var(--suave);font-size:.84rem}
+.cg-c{padding:0 16px 8px}.cg-b{padding:14px 0;border-top:1px solid var(--linha)}.cg-b:first-child{border-top:0}
+.cfg .cg-b>h4,.cfg .cg-b>h3{font:700 1rem/1.2 var(--sans,inherit);margin:0 0 6px}
+.cg-sub{border-top:1px solid var(--linha);padding:10px 0}.cg-sub>summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center;gap:8px}.cg-sub .temas{margin-top:10px}
+.cfg-g .card{background:none;border:0;padding:0}
+@media (prefers-reduced-motion:reduce){.cfg-g>summary::after{transition:none}}
 .cfg h3{font:700 1.25rem/1.15 var(--serif);margin:0 0 4px}
 .cfg .sub{color:var(--suave);font-size:.88rem;margin:0 0 var(--e)}
 .gt{margin:14px 0 8px;font:600 .95rem/1.2 var(--sans,inherit)}.gt:first-of-type{margin-top:10px}
@@ -2827,6 +2839,7 @@ document.querySelector('nav.abas').addEventListener('click', e => { const b = e.
 $('miniNp').onclick = () => { if (gSuprime) return; abreGaveta(!gavetaAberta); }; $('mAbrir').onclick = () => abreGaveta(!gavetaAberta);
 $('mPlay').onclick = alterna; $('mProx').onclick = () => proxima(); $('mAnt').onclick = anterior;
 document.addEventListener('toggle', ev => {
+  if (ev.target.dataset && ev.target.dataset.cfggr) { const g = ev.target.dataset.cfggr, i = CFG_GR.indexOf(g); if (ev.target.open && i < 0) CFG_GR.push(g); else if (!ev.target.open && i >= 0) CFG_GR.splice(i, 1); try { localStorage.setItem('musicrpg-cfggr', JSON.stringify(CFG_GR)); } catch (e) {} return; }
   if (ev.target.id === 'detFiltros') { filtrosAb = ev.target.open; return; }
   const d = ev.target; if (!d.dataset || !d.dataset.g || !est) return;
   if (d.open) enche(d);
@@ -3023,6 +3036,7 @@ function clique(ev){
   else if (a === 'recSalvar') { if (recebida && est.cenas.length < 40) { est.cenas.push(Object.assign({id: novoIdCena()}, recebida)); toast('Cena salva: ' + recebida.nome); recebida = null; salva(); desenha(); } else toast('Limite de 40 cenas. Apague alguma antes.'); }
   else if (a === 'recDispensa') { recebida = null; desenha(); }
   else if (a === 'cenaDel') { const id = 'c-' + b.dataset.id; if (confirma !== id) { confirma = id; desenha(); } else { est.cenas = est.cenas.filter(c => c.id !== b.dataset.id); confirma = ''; salva(); desenha(); } }
+  else if (a === 'cfgIr') { const d = document.querySelector('details[data-cfggr="' + b.dataset.g + '"]'); if (d) { d.open = true; d.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); } }
   else if (a === 'pausaTudo') { pausaTudo(); setTimeout(() => { if (aba === 'jogo' || aba === 'cenas') redesenha(); }, 250); }
   else if (a === 'baixaTudo') baixaTudo(8000, false);
   else if (a === 'paraTudo') { pararSuave(); ambParar(true); }
@@ -3495,32 +3509,31 @@ function layCfgHtml(){
       return '<div class="lay-it' + (on ? '' : ' off') + '"><div class="lay-cab"><b>' + nome(id) + '</b><button type="button" class="tog" role="switch" data-a="jogoSec" data-s="' + id + '" aria-checked="' + on + '" aria-label="Mostrar ' + nome(id) + '"></button></div>' +
       '<div class="lay-corpo">' + img(id) + (MEUS.has('jogo:' + id) ? esc(id, c.esc) : '') + '</div></div>'; }).join('') + '</div><input type="file" id="layFile" accept="image/*" hidden aria-label="Escolher imagem de fundo"></section>';
 }
+const CFG_GR = JSON.parse((() => { try { return localStorage.getItem('musicrpg-cfggr') || '["perfil"]'; } catch (e) { return '["perfil"]'; } })());
 function cfgHtml(){
   const tog = (k, tit, desc) => '<div class="sw"><div><b>' + tit + '</b><span>' + desc + '</span></div><button type="button" class="tog" role="switch" data-a="cfgTog" data-k="' + k + '" aria-checked="' + !!CFG[k] + '" aria-label="' + tit + '"></button></div>';
   const seg = (c, rot, ops) => '<div class="seg" role="group" aria-label="' + rot + '">' + ops.map(o => '<button type="button" data-a="cfgOpc" data-c="' + c + '" data-v="' + o[0] + '" aria-pressed="' + (CFG[c] === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
-  return '<div class="cfg">' +
-    '<section class="card larga"><h3>Cartão de perfil</h3><p class="sub">Cor, imagem de fundo, lema e foto do seu cartão na tela inicial.</p><div class="rc-ac"><button type="button" data-a="cartaoEd">' + ic('pencil') + 'Personalizar cartão</button></div></section>' +
-    '<section class="card larga"><h3>Modo Editor</h3>' + tog('editor', 'Modo Editor', 'Mostra um botão de imagem em cada música e em cada tema da lista, para você colocar as suas imagens e enquadrar a faixa. As imagens ficam salvas no seu perfil (até 80).') + '</section>' +
-    imgsCfgHtml() +
-    layCfgHtml() +
-    '<section class="card larga"><h3>Aparência</h3><h4 class="gt">Temas do Music RPG</h4><div class="temas">' +
-      TEMAS.slice(0, 8).map(t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>').join('') + '</div><h4 class="gt">Paletas conhecidas</h4><p class="sub">Esquemas de cores populares entre quem programa e escreve, adaptados ao site.</p><div class="temas">' +
-      TEMAS.slice(8).map(t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>').join('') + '</div></section>' +
-    '<section class="card"><h3>Lista de músicas</h3>' +
-      tog('filtroRec', 'Filtros recolhíveis', 'Deixa só a busca no alto; o resto fica atrás do botão Filtros.') + '</section>' +
-    '<section class="card"><h3>Sons da interface</h3>' +
-      tog('som', 'Sons de clique', 'Liga e desliga todos os sons da interface.') +
+  const tb = t => '<button type="button" class="tema-b" data-a="cfgTema" data-t="' + t[0] + '" aria-pressed="' + (CFG.tema === t[0]) + '"><div class="amostra" data-tema="' + t[0] + '" aria-hidden="true"><i></i><i></i><i></i></div><b>' + t[1] + '</b><span>' + t[2] + '</span></button>';
+  const grupo = (id, icone, tit, dica, corpo) => '<details class="cfg-g" data-cfggr="' + id + '"' + (CFG_GR.includes(id) ? ' open' : '') + '><summary><span class="cg-i" aria-hidden="true">' + ic(icone) + '</span><span class="cg-t"><b>' + tit + '</b><span>' + dica + '</span></span></summary><div class="cg-c">' + corpo + '</div></details>';
+  const bloco = (tit, sub, corpo) => '<section class="cg-b"><h4>' + tit + '</h4>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + corpo + '</section>';
+  const perfil = '<section class="cg-b"><h4>Cartão de perfil</h4><p class="sub">Cor, imagem de fundo, lema e foto do seu cartão na tela inicial.</p><div class="rc-ac"><button type="button" data-a="cartaoEd">' + ic('pencil') + 'Personalizar cartão</button></div></section>' +
+    '<section class="cg-b"><h4>Modo Editor</h4>' + tog('editor', 'Imagens em cada música e tema', 'Mostra um botão de imagem em cada música e em cada tema da lista, para você colocar as suas imagens e enquadrar a faixa. Ficam salvas no seu perfil (até 80).') + '</section>' + imgsCfgHtml().replace('<section class="card larga"', '<section class="cg-b"');
+  const aparencia = bloco('Temas do Music RPG', '', '<div class="temas">' + TEMAS.slice(0, 8).map(tb).join('') + '</div>') +
+    '<details class="cg-sub"><summary>Paletas conhecidas <span class="chip">' + TEMAS.slice(8).length + '</span></summary><p class="sub">Esquemas de cores populares entre quem programa e escreve, adaptados ao site.</p><div class="temas">' + TEMAS.slice(8).map(tb).join('') + '</div></details>' +
+    bloco('Exibição', '', '<div class="linha-c"><label>Largura</label>' + seg('larg', 'Largura do conteúdo', [['estreita', 'Estreita'], ['', 'Padrão'], ['ampla', 'Ampla']]) + '</div><div class="linha-c"><label>Espaçamento</label>' + seg('dens', 'Espaçamento', [['', 'Confortável'], ['compacta', 'Compacto']]) + '</div>');
+  const fundos = layCfgHtml().replace('<section class="card larga"', '<section class="cg-b"') + fundosHtml().replace('<section class="card"', '<section class="cg-b"');
+  const som = bloco('Sons da interface', '', tog('som', 'Sons de clique', 'Liga e desliga todos os sons da interface.') +
       '<div class="linha-c"><label for="cfgVolSom">Volume</label><input type="range" id="cfgVolSom" min="0" max="100" value="' + CFG.volSom + '" style="--p:' + CFG.volSom + '%" aria-label="Volume dos sons da interface"></div>' +
-      '<div class="linha-c"><label>Estilo</label>' + seg('estilo', 'Estilo do som', Object.keys(ESTILOS_SOM).map(k => [k, ESTILOS_SOM[k][0]])) + '<button type="button" data-a="cfgTestar"' + (CFG.som ? '' : ' disabled title="Ligue os sons de clique para testar"') + '>Testar</button></div></section>' +
-    '<section class="card"><h3>Resposta ao clique</h3>' +
-      tog('ondas', 'Ondulação nos botões', 'Um círculo suave a partir do toque.') + '</section>' +
-    '<section class="card"><h3>Exibição</h3>' +
-      '<div class="linha-c"><label>Largura</label>' + seg('larg', 'Largura do conteúdo', [['estreita', 'Estreita'], ['', 'Padrão'], ['ampla', 'Ampla']]) + '</div>' +
-      '<div class="linha-c"><label>Espaçamento</label>' + seg('dens', 'Espaçamento', [['', 'Confortável'], ['compacta', 'Compacto']]) + '</div></section>' +
-    fundosHtml() +
-    lixHtml() +
-    offHtml() +
-    '<section class="card"><h3>Restaurar</h3><button type="button" data-a="cfgReset">' + ic('rotate-ccw') + 'Restaurar padrões</button></section>' +
+      '<div class="linha-c"><label>Estilo</label>' + seg('estilo', 'Estilo do som', Object.keys(ESTILOS_SOM).map(k => [k, ESTILOS_SOM[k][0]])) + '<button type="button" data-a="cfgTestar"' + (CFG.som ? '' : ' disabled title="Ligue os sons de clique para testar"') + '>Testar</button></div>') +
+    bloco('Toque e lista', '', tog('ondas', 'Ondulação nos botões', 'Um círculo suave a partir do toque.') + tog('filtroRec', 'Filtros recolhíveis', 'Deixa só a busca no alto da lista de músicas; o resto fica atrás do botão Filtros.'));
+  const dados = lixHtml().replace('<section class="card larga"', '<section class="cg-b"') + offHtml().replace('<section class="card larga"', '<section class="cg-b"') +
+    bloco('Restaurar', 'Volta temas, sons e exibição ao padrão. Suas músicas, pastas e cenas não são apagadas.', '<button type="button" data-a="cfgReset">' + ic('rotate-ccw') + 'Restaurar padrões</button>');
+  return '<div class="cfg"><nav class="cfg-nav" aria-label="Atalhos das configurações">' + [['perfil', 'Perfil'], ['aparencia', 'Aparência'], ['fundos', 'Fundos e layout'], ['som', 'Som e toque'], ['dados', 'Dados e offline']].map(x => '<button type="button" data-a="cfgIr" data-g="' + x[0] + '">' + x[1] + '</button>').join('') + '</nav>' +
+    grupo('perfil', 'pencil', 'Perfil e Modo Editor', 'Cartão, imagens nas músicas', perfil) +
+    grupo('aparencia', 's-sparkles', 'Aparência', 'Temas, paletas, largura e espaçamento', aparencia) +
+    grupo('fundos', 'image', 'Fundos e layout', 'Aba Jogar e fundo das músicas', fundos) +
+    grupo('som', 's-bell', 'Som e toque', 'Cliques, ondulação e filtros', som) +
+    grupo('dados', 's-chest', 'Dados e offline', 'Lixeira, modo offline e restaurar', dados) +
     '<p class="creditos">Ícones: <a href="https://lucide.dev" rel="noopener">Lucide</a> (ISC, <a href="LICENSE-lucide.txt">licença</a>). Músicas tocadas pelo YouTube.</p></div>';
 }
 /* ícone de cada som: a primeira regra que casar com o nome vence */
@@ -3594,7 +3607,7 @@ function ambCarrega(){
 function carregaCatalogo(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); $('btNovo').disabled = true;
   lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando o catálogo de músicas…</span>';
-  fetch('catalogo/musicas.json?v=26', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
+  fetch('catalogo/musicas.json?v=27', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */
