@@ -3641,13 +3641,22 @@ $('barAbre').onclick = () => { barMin(false); $('miniNp').focus({preventScroll: 
 
 /* diagnóstico: abra o site com #debug-scroll no endereço para ver na tela o que move a rolagem */
 if (/debug-scroll/.test(location.hash)) {
-  const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;margin:0;padding:6px;max-height:34vh;overflow:auto;background:#000c;color:#9f9;font:11px/1.3 monospace;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(box);
+  const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;margin:0;padding:6px;max-height:48vh;overflow:auto;background:#000c;color:#9f9;font:11px/1.3 monospace;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(box);
   const L = []; let ultY = scrollY, ultT = 0, quem = '', toque = 0;
-  const log = t => { L.push(((performance.now() / 1000) | 0) + 's ' + t); if (L.length > 14) L.shift(); box.textContent = L.join('\n'); };
+  const log = t => { L.push(((performance.now() / 1000) | 0) + 's ' + t); if (L.length > 24) L.shift(); box.textContent = L.join('\n'); };
   ['touchstart', 'touchmove', 'wheel', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { toque = performance.now(); }, {passive: true, capture: true}));
   const pd = $('painel'), des = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
   Object.defineProperty(pd, 'innerHTML', {configurable: true, get(){ return des.get.call(this); }, set(v){ quem = new Error().stack.split('\n').slice(2, 6).map(x => (x.match(/at (\w+)/) || [])[1]).join('<'); log('redesenho: ' + quem + ' y=' + (scrollY | 0) + ' h=' + document.documentElement.scrollHeight); des.set.call(this, v); }});
-  addEventListener('scroll', () => { const y = scrollY, d = y - ultY; ultY = y; if (d < -120) log('SUBIU ' + (d | 0) + ' (' + (y | 0) + ') ' + (performance.now() - toque < 400 ? 'por gesto' : 'SEM GESTO') + ' h=' + document.documentElement.scrollHeight + ' último redesenho: ' + quem); }, {passive: true});
+  const seg = () => ((performance.now() / 1000) | 0) + 's ', prog = [], hs = [], mu = [];
+  const reg = n => { prog.push(seg() + n + ' <' + new Error().stack.split('\n').slice(3, 6).map(x => (x.match(/at (\S+)/) || [])[1]).join('<')); if (prog.length > 5) prog.shift(); };
+  ['scrollTo', 'scroll', 'scrollBy'].forEach(n => { const o = window[n]; window[n] = function(){ reg(n + '(' + [].slice.call(arguments).map(a => typeof a === 'object' ? JSON.stringify(a) : a).join(',') + ')'); return o.apply(this, arguments); }; });
+  ['scrollIntoView', 'focus'].forEach(n => { const o = Element.prototype[n]; Element.prototype[n] = function(){ reg(n + ' ' + this.nodeName + '#' + this.id + '.' + String(typeof this.className === 'string' ? this.className : '').slice(0, 18)); return o.apply(this, arguments); }; });
+  const sd = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollTop');
+  Object.defineProperty(Element.prototype, 'scrollTop', {configurable: true, get(){ return sd.get.call(this); }, set(v){ if (this === document.documentElement || this === document.body) reg('scrollTop=' + v); sd.set.call(this, v); }});
+  let hAnt = document.documentElement.scrollHeight;
+  if (window.ResizeObserver) new ResizeObserver(() => { const h = document.documentElement.scrollHeight; if (h !== hAnt) { hs.push(seg() + hAnt + '>' + h); if (hs.length > 5) hs.shift(); hAnt = h; } }).observe(document.documentElement);
+  new MutationObserver(l => { l.slice(0, 3).forEach(m => { const t = m.target; mu.push(seg() + m.type + ' ' + (t.id || (t.className && typeof t.className === 'string' && t.className.slice(0, 22)) || t.nodeName)); }); while (mu.length > 6) mu.shift(); }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class', 'open']});
+  addEventListener('scroll', () => { const y = scrollY, d = y - ultY; ultY = y; if (d < -120) { log('SUBIU ' + (d | 0) + ' (' + (y | 0) + ') ' + (performance.now() - toque < 400 ? 'por gesto' : 'SEM GESTO') + ' h=' + document.documentElement.scrollHeight + ' redesenho: ' + quem); log('  alturas: ' + (hs.join('  ') || '-')); log('  chamadas: ' + (prog.join(' ; ') || '-')); log('  mutacoes: ' + (mu.join(' ; ') || '-')); } }, {passive: true});
 }
 ambCarrega(); cenCarrega(); carregaCatalogo();
 })();
