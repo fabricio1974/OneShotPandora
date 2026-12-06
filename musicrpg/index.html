@@ -2637,7 +2637,7 @@ function jogoHtml(){
   const t = atual && TR.get(atual.k), tem = tocando || ambTocando() || (FXTIM.size > 0 && !FXPAUSA) || [...FXLOOP.values()].some(x => !x.paused), algo = !!(t || CAM.length || FXLOOP.size || FXTIM.size || FXTOC.size || FXPAUSA);
   const vol = (id, ico, lab, v) => '<label>' + ic(ico) + '<span style="min-width:72px">' + lab + '</span><input type="range" id="' + id + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="Volume ' + lab.toLowerCase() + '"></label>';
   const fd = t ? fundoDe(t) : null, fb = t ? bgSep(balaoFaixa(t)) : {cls: '', sty: ''}, nmJ = t ? partesNome(t.nome) : null;
-  const temaId = t ? ((fd && GRP.has('t-' + fd.id) ? 't-' + fd.id : '') || idsCom('t-', t.k || atual.k)[0] || '') : '', temaNome = temaId && GRP.get(temaId) ? GRP.get(temaId).nome : '';
+  const temaId = t ? ((fd && obraGid(fd.id)) || idsCom('t-', t.k || atual.k)[0] || '') : '', temaNome = temaId && GRP.get(temaId) ? GRP.get(temaId).nome : '';
   const tags = t ? '<div class="j-tags">' + (temaNome ? '<span class="j-tag">' + ic('music') + esc(temaNome) + '</span>' : '') + (t.md ? '<span class="j-tag ' + (t.md === 'c' ? 'c' : 'p') + '">' + ic(MODO[t.md][1]) + MODO[t.md][0] + '</span>' : '') + (t.em ? '<span class="j-tag" style="--he:' + EMO[t.em][1] + '"><i class="pt" aria-hidden="true"></i>' + esc(EMO[t.em][0]) + '</span>' : '') + '</div>' : '';
   const agora = '<section class="card j-agora' + (fb.cls ? ' com-fundo' : '') + '" aria-label="Tocando agora"' + (fb.sty ? ' style="' + fb.sty.slice(1) + '"' : '') + '><div class="j-np"><b>' + (t ? esc(nmJ.tit) : 'Nada tocando') + '</b><span>' + (t ? esc((nmJ.art ? nmJ.art + ' · ' : '') + ctxNome(atual.ctx)) : 'Toque em Combate, Calma ou numa cena.') + '</span>' + tags + '</div>' +
     '<div class="j-ctl"><button type="button" data-a="ant" aria-label="Anterior">' + ic('skip-back', true) + '</button><button type="button" class="grande" data-a="play" aria-label="' + (tocando ? 'Pausar' : 'Tocar') + '">' + ic(tocando ? 'pause' : 'play', true) + '</button><button type="button" data-a="prox" aria-label="Próxima">' + ic('skip-forward', true) + '</button></div></section>';
@@ -3098,7 +3098,8 @@ const ajEstilo = a => 'background-position:' + a.x + '% ' + a.y + '%;transform-o
 function fundoDe(t){
   if (!FUNDOS || !t || !t.tm || CFG.fundos === false) return null;
   const id = t.tm.find(x => FUNDOS.fundos[x]); if (!id) return null; const m = t.md === 'c' ? 'c' : 'p';
-  return {id, m, key: id + ':' + m, f: fundoF(id, m, t.k)};
+  const f = fundoF(id, m, t.k) || fundoF(id, m === 'c' ? 'p' : 'c', t.k); if (!f) return null;
+  return {id, m, key: id + ':' + m, f};
 }
 const fundoSrc = d => { const o = MEUS.get(d.key); return o ? o.url : fundoUrl(d.f); };
 function aplicaAj(el, a){ el.style.backgroundPosition = a.x + '% ' + a.y + '%'; el.style.transformOrigin = a.x + '% ' + a.y + '%'; el.style.transform = 'scale(' + (a.z / 100) + ')'; }
@@ -3123,7 +3124,9 @@ function imgsCarrega(nome){
 /* classificação de uma música = obra + modo (combate/calma). As imagens colocadas em músicas da mesma classificação formam um “sorteio”:
    quem não tem imagem própria recebe uma delas (sempre a mesma para a mesma música, até a pessoa pedir para sortear de novo) */
 let POOL = null;
-const imgClasse = t => { const d = fundoDe(t); return d ? {key: d.key, rot: ((GRP.get('t-' + d.id) || {}).nome || d.id) + ' · ' + (d.m === 'c' ? 'Combate' : 'Calma')} : null; };
+function obraGid(id){ return GRP.has('t-' + id) ? 't-' + id : GRP.has('o-' + id) ? 'o-' + id : ''; }   // grupo da obra: 't-' (antigas) ou 'o-' (novas)
+function obraDeGid(gid){ return /^[to]-/.test(gid) ? gid.slice(2) : ''; }
+const imgClasse = t => { const d = fundoDe(t); return d ? {key: d.key, rot: ((GRP.get(obraGid(d.id)) || {}).nome || d.id) + ' · ' + (d.m === 'c' ? 'Combate' : 'Calma')} : null; };
 function imgPool(){
   const f = !!FUNDOS && CFG.fundos !== false; if (POOL && POOL.f === f) return POOL.m; const m = new Map();
   if (f) IMGS.forEach((o, ch) => { if (ch[0] !== 'm') return; const t = TR.get(ch.slice(2)), c = t && imgClasse(t); if (c) { if (!m.has(c.key)) m.set(c.key, []); m.get(c.key).push(ch); } });
@@ -3139,7 +3142,7 @@ function imgApaga(ch){
 function imgRotulo(ch){ const id = ch.slice(2); if (ch[0] === 'g') return (GRP.get(id) || {}).nome || id; const t = TR.get(id); return t ? partesNome(t.nome).tit : id; }
 function imgItensDe(tipo, id){
   const o = [];
-  if (tipo === 'g') { if (IMGS.has('g:' + id)) o.push('g:' + id); const obra = id.startsWith('t-') ? id.slice(2) : ''; if (obra) IMGS.forEach((v, ch) => { const t = ch[0] === 'm' && TR.get(ch.slice(2)), c = t && imgClasse(t); if (c && c.key.split(':')[0] === obra) o.push(ch); }); return o; }
+  if (tipo === 'g') { if (IMGS.has('g:' + id)) o.push('g:' + id); const obra = obraDeGid(id); if (obra) IMGS.forEach((v, ch) => { const t = ch[0] === 'm' && TR.get(ch.slice(2)), c = t && imgClasse(t); if (c && c.key.split(':')[0] === obra) o.push(ch); }); return o; }
   const t = TR.get(id), c = t && imgClasse(t); if (!c) return IMGS.has('m:' + id) ? ['m:' + id] : [];
   return imgPool().get(c.key) || [];
 }
@@ -3154,8 +3157,8 @@ function imgsCfgHtml(){
 }
 function balaoGrupo(id){
   const meu = imgBalao('g:' + id); if (meu) return meu;
-  if (!FUNDOS || CFG.fundos === false || !id.startsWith('t-') || !FUNDOS.fundos[id.slice(2)]) return '';
-  const k = id.slice(2), Lg = fundoLista(k, 'g'); return Lg.length ? balaoDe({key: k + ':g', f: Lg[gIdx(k, Lg.length)]}) : balaoDe({key: k + ':p', f: fundoF(k, 'p', k)});
+  if (!FUNDOS || CFG.fundos === false || !FUNDOS.fundos[obraDeGid(id)]) return '';
+  const k = obraDeGid(id), Lg = fundoLista(k, 'g'); return Lg.length ? balaoDe({key: k + ':g', f: Lg[gIdx(k, Lg.length)]}) : fundoF(k, 'p', k) ? balaoDe({key: k + ':p', f: fundoF(k, 'p', k)}) : balaoDe(fundoF(k, 'c', k) && {key: k + ':c', f: fundoF(k, 'c', k)});
 }
 async function fundoEscolhe(key, file){
   if (!file || !/^image\//.test(file.type)) { toast('Escolha um arquivo de imagem (JPG, PNG ou WebP).'); return; }
@@ -3187,8 +3190,8 @@ function fundoPainel(id, m){
 function fundoGira(){
   if (document.hidden || !FUNDOS || CFG.fundos === false || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   document.querySelectorAll('details.grupo.com-img[open]').forEach(d => {
-    const gid = d.dataset.g || d.dataset.gb || ''; if (!gid.startsWith('t-') || d._gx) return;
-    const k = gid.slice(2), L = fundoLista(k, 'g'); if (L.length < 2) return;
+    const gid = d.dataset.g || d.dataset.gb || ''; if (!obraDeGid(gid) || d._gx) return;
+    const k = obraDeGid(gid), L = fundoLista(k, 'g'); if (L.length < 2) return;
     const r = d.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     const ni = (gIdx(k, L.length) + 1) % L.length, f = L[ni], url = fundoUrl(f, 640), a = ajDe(k + ':g', f), css = 'url("' + url + '")', pos = a.x + '% ' + a.y + '%';
     d._gx = true; const im = new Image();
@@ -3203,14 +3206,14 @@ function fundoGira(){
 }
 setInterval(fundoGira, 22000);
 meusCarrega();
-fetch('catalogo/fundos.json?v=3', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { FUNDOS = d; fundoRefresh(); }).catch(() => {});
+fetch('catalogo/fundos.json?v=4', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { FUNDOS = d; fundoRefresh(); }).catch(() => {});
 function fundosHtml(){
   const f = FUNDOS && FUNDOS.fundos, seg = (v, r) => '<button type="button" data-a="cfgOpc" data-c="fundoInt" data-v="' + v + '" aria-pressed="' + (CFG.fundoInt === v) + '">' + r + '</button>';
   let cred = '', editor = '';
   if (f) { const ids = Object.keys(f); if (!f[fundoObra]) fundoObra = ids[0];
-    editor = '<details class="tiradas"' + (fundoEdAberto ? ' open' : '') + ' data-fed><summary>Trocar a imagem e ajustar o corte</summary><div class="linha-c"><label for="fundoObra">Obra</label><select id="fundoObra">' + ids.map(i => '<option value="' + i + '"' + (i === fundoObra ? ' selected' : '') + '>' + esc((GRP.get('t-' + i) || {nome: i}).nome) + '</option>').join('') + '</select></div>' +
-      '<div class="fa-duo">' + fundoPainel(fundoObra, 'p') + fundoPainel(fundoObra, 'c') + '</div><input type="file" id="fundoFile" accept="image/*" hidden aria-label="Escolher imagem de fundo"></details>'; }
-  if (f) { const vis = new Map(); Object.keys(f).forEach(k => ['p', 'c'].forEach(m => { const x = f[k][m]; if (!vis.has(x.arq)) vis.set(x.arq, x); }));
+    editor = '<details class="tiradas"' + (fundoEdAberto ? ' open' : '') + ' data-fed><summary>Trocar a imagem e ajustar o corte</summary><div class="linha-c"><label for="fundoObra">Obra</label><select id="fundoObra">' + ids.map(i => '<option value="' + i + '"' + (i === fundoObra ? ' selected' : '') + '>' + esc((GRP.get(obraGid(i)) || {nome: i}).nome) + '</option>').join('') + '</select></div>' +
+      '<div class="fa-duo">' + ['p', 'c'].filter(m => fundoLista(fundoObra, m).length).map(m => fundoPainel(fundoObra, m)).join('') + '</div><input type="file" id="fundoFile" accept="image/*" hidden aria-label="Escolher imagem de fundo"></details>'; }
+  if (f) { const vis = new Map(); Object.keys(f).forEach(k => ['p', 'c'].forEach(m => { const x = f[k][m]; if (x && x.arq && !vis.has(x.arq)) vis.set(x.arq, x); }));
     cred = '<details class="tiradas"><summary>Créditos das imagens (domínio público)</summary><div class="dica" style="margin:8px 0 0">' + [...vis.values()].map(x => '<div class="lin"><span>' + esc(x.autor) + ' — ' + esc(x.titulo) + '</span><a href="' + fundoPagina(x) + '" target="_blank" rel="noopener">Commons</a></div>').join('') + '</div></details>'; }
   return '<section class="card"><h3>Fundo das músicas</h3><p class="sub">Uma imagem para calma e outra para combate, por obra. As padrão são obras de domínio público.</p>' +
     '<div class="sw"><div><b>Imagens nos balões</b><span>Fundo das músicas e das obras.</span></div><button type="button" class="tog" role="switch" data-a="cfgTog" data-k="fundos" aria-checked="' + (CFG.fundos !== false) + '" aria-label="Mostrar fundo"></button></div>' +
@@ -3354,7 +3357,7 @@ function imgEditor(tipo, id, origem){
   const chave = tipo + ':' + id, ant = IMGS.get(chave), t = tipo === 'm' ? TR.get(id) : null;
   const nome = tipo === 'm' ? (t ? partesNome(t.nome).tit : 'música') : ((GRP.get(id) || {}).nome || 'tema');
   const R = tipo === 'm' ? {rec: 6.5, abe: 2.6, cls: 'fx'} : {rec: 7, abe: 1.3, cls: 'gr'};
-  const cl = t ? imgClasse(t) : (id.startsWith('t-') ? {rot: nome} : null);
+  const cl = t ? imgClasse(t) : (/^[to]-/.test(id) ? {rot: nome} : null);
   const ov = document.createElement('div'); ov.className = 'recorte'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Imagem: ' + nome);
   const prev = (rot, ar, extra) => '<p class="ie-rot">' + rot + '</p><div class="ie-prev ' + R.cls + ' ' + extra + '" style="aspect-ratio:' + ar + '" data-ie="1" tabindex="0" aria-label="Prévia ' + rot.toLowerCase() + '. Arraste para mover a imagem"><i></i><span class="ie-ov"></span><b>' + esc(nome) + '</b></div>';
   const sl = (rot, id2, mn, mx, v, extra) => '<div class="fa-l"><span>' + rot + '</span><input type="range" id="' + id2 + '" min="' + mn + '" max="' + mx + '" value="' + v + '" aria-label="' + rot + '"' + (extra || '') + '></div>';
