@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Music RPG</title>
 <meta name="theme-color" content="#0f1d19">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<meta name="application-name" content="Music RPG">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Music RPG">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <script>try{var c=JSON.parse(localStorage.getItem('musicrpg-cfg')||'{}');if(c.tema)document.documentElement.setAttribute('data-tema',c.tema);if(c.larg)document.documentElement.setAttribute('data-larg',c.larg);if(c.dens)document.documentElement.setAttribute('data-dens',c.dens)}catch(e){}</script>
 <style>
@@ -3061,7 +3069,7 @@ function clique(ev){
   else if (a === 'pstVai') pstVai(k, b.dataset.p, !!b.dataset.trocar);
   else if (a === 'amb') ambClica(k);
   else if (a === 'cfgTema') { CFG.tema = b.dataset.t; cfgSalva(); cfgAplica(); desenha(); }
-  else if (a === 'cfgTog') { CFG[k] = k === 'fundos' ? CFG[k] === false : !CFG[k]; cfgSalva(); if (k === 'fundos') fundoK = null; desenha(); if (k === 'fundos') fundoUi(); if (k === 'som' && CFG.som) somUi('ok'); }
+  else if (a === 'cfgTog') { CFG[k] = k === 'fundos' ? CFG[k] === false : !CFG[k]; cfgSalva(); if (k === 'fundos') fundoK = null; desenha(); if (k === 'fundos') fundoUi(); if (k === 'som' && CFG.som) somUi('ok'); if (k === 'wake') wakeUi(); }
   else if (a === 'cfgOpc') { CFG[b.dataset.c] = b.dataset.v; cfgSalva(); cfgAplica(); desenha(); fundoUi(); if (b.dataset.c === 'estilo' && CFG.som) somUi('clique', true); }
   else if (a === 'cfgTestar') { if (!CFG.som) return; ['clique', 'liga', 'desliga', 'pad', 'ok'].forEach((t, i) => setTimeout(() => somUi(t, true), i * 280)); }
   else if (a === 'imgPasta') { const id = b.dataset.p; recortaImg('Imagem da pasta', 'quadrado', !!est.imgs[id], url => { est.imgs[id] = url; salva(); desenha(); toast('Imagem da pasta salva.'); }, () => { delete est.imgs[id]; salva(); desenha(); }, b); }
@@ -3101,6 +3109,7 @@ function clique(ev){
   else if (a === 'triM' || a === 'triV' || a === 'triO') triMarca(a, b.dataset.v);
   else if (a === 'triX') { if (atual) lixSim(atual.k); }
   else if (a === 'triCopia') triCopia();
+  else if (a === 'instalar') instalar();
   else if (a === 'ambFav') { const i = est.ambFav.indexOf(k); if (i < 0) { if (est.ambFav.length >= 100) { toast('Limite de 100 ambientes favoritos.'); return; } est.ambFav.push(k); } else est.ambFav.splice(i, 1); salva(); desenha(); }
   else if (a === 'ambSoFav') { ambSoFav = !ambSoFav; desenha(); }
   else if (a === 'ambModo') { est.ambModo = b.dataset.m === 'um' ? 'um' : 'add'; salva(); desenha(); }
@@ -3152,7 +3161,7 @@ document.addEventListener('click', ev => { if (ev.target.id === 'modal') { modal
 /* ---------- configurações: temas, sons da interface (sintetizados, sem arquivos) e resposta ao clique ---------- */
 const TEMAS = [['floresta', 'Floresta', 'Verde escuro e latão'], ['pergaminho', 'Pergaminho', 'Claro, tom de papel'], ['aurora', 'Aurora', 'Claro, verde suave'], ['masmorra', 'Masmorra', 'Pedra e vermelho'], ['arcana', 'Arcana', 'Roxo e violeta'], ['gelo', 'Gelo', 'Azul nórdico'], ['brasa', 'Brasa', 'Forja e laranja'], ['contraste', 'Alto contraste', 'Preto e amarelo'], ['dracula', 'Dracula', 'Roxo e rosa, clássico'], ['nord', 'Nord', 'Azul gelo e cinza'], ['solarizado', 'Solarized escuro', 'Petróleo e amarelo'], ['solarizadoclaro', 'Solarized claro', 'Creme e azul'], ['gruvbox', 'Gruvbox escuro', 'Retrô, marrom e âmbar'], ['gruvboxclaro', 'Gruvbox claro', 'Retrô, papel e laranja'], ['mocha', 'Catppuccin Mocha', 'Pastel escuro, malva'], ['latte', 'Catppuccin Latte', 'Pastel claro, malva'], ['tokyo', 'Tokyo Night', 'Noite urbana, azul'], ['rosepine', 'Rosé Pine', 'Ameixa, rosa e ouro'], ['monokai', 'Monokai', 'Editor clássico, neon'], ['onedark', 'One Dark', 'Editor Atom, azul'], ['everforest', 'Everforest', 'Floresta suave, verde']];
 const ESTILOS_SOM = {suave: ['Suave', 'sine', 520], madeira: ['Madeira', 'triangle', 260], cristal: ['Cristal', 'sine', 1040], retro: ['Retrô', 'square', 440]};
-const CFG0 = {tema: 'floresta', som: true, volSom: 40, estilo: 'suave', ondas: true, larg: '', dens: '', filtroRec: false, fundos: true, fundoInt: 'media', fundoAj: {}, editor: false};
+const CFG0 = {tema: 'floresta', som: true, volSom: 40, estilo: 'suave', ondas: true, larg: '', dens: '', filtroRec: false, fundos: true, fundoInt: 'media', fundoAj: {}, editor: false, wake: false};
 let CFG = Object.assign({}, CFG0); let filtrosAb = false;
 try { Object.assign(CFG, JSON.parse(localStorage.getItem('musicrpg-cfg') || '{}')); } catch (e) {}
 if (!CFG.fundoAj || typeof CFG.fundoAj !== 'object' || Array.isArray(CFG.fundoAj)) CFG.fundoAj = {};
@@ -3626,6 +3635,7 @@ function cfgHtml(){
       '<div class="linha-c"><label>Estilo</label>' + seg('estilo', 'Estilo do som', Object.keys(ESTILOS_SOM).map(k => [k, ESTILOS_SOM[k][0]])) + '<button type="button" data-a="cfgTestar"' + (CFG.som ? '' : ' disabled title="Ligue os sons de clique para testar"') + '>Testar</button></div>') +
     bloco('Toque e lista', '', tog('ondas', 'Ondulação nos botões', 'Um círculo suave a partir do toque.') + tog('filtroRec', 'Filtros recolhíveis', 'Deixa só a busca no alto da lista de músicas; o resto fica atrás do botão Filtros.'));
   const dados = lixHtml().replace('<section class="card larga"', '<section class="cg-b"') + offHtml().replace('<section class="card larga"', '<section class="cg-b"') +
+    '<section class="cg-b"><h4>App no celular</h4><p class="sub">Instale para abrir em tela cheia, com ícone na tela inicial e sem a barra do navegador.</p><div id="cfgInst">' + instalaHtml() + '</div>' + (navigator.wakeLock ? tog('wake', 'Manter a tela ligada enquanto toca', 'Em alguns celulares o som do YouTube para quando a tela apaga. Com isto ligado a tela não apaga enquanto houver música ou ambiente tocando (gasta mais bateria).') : '') + '</section>' +
     '<section class="cg-b"><h4>Triagem de músicas</h4><p class="sub">As marcas que você faz nos botões do player. Elas ficam salvas no perfil e servem para corrigir o catálogo.</p><div id="cfgTri">' + triResumoHtml() + '</div></section>' +
     bloco('Restaurar', 'Volta temas, sons e exibição ao padrão. Suas músicas, pastas e cenas não são apagadas.', '<button type="button" data-a="cfgReset">' + ic('rotate-ccw') + 'Restaurar padrões</button>');
   return '<div class="cfg"><nav class="cfg-nav" aria-label="Atalhos das configurações">' + [['perfil', 'Perfil'], ['aparencia', 'Aparência'], ['fundos', 'Fundos e layout'], ['som', 'Som e toque'], ['dados', 'Dados e offline']].map(x => '<button type="button" data-a="cfgIr" data-g="' + x[0] + '">' + x[1] + '</button>').join('') + '</nav>' +
@@ -3653,6 +3663,29 @@ function iconeSom(...nomes){
 
 /* ---------- Media Session (título e controles no sistema) ---------- */
 let msChave = '';
+/* ===== app instalável (PWA): botão de instalar e tela ligada enquanto toca ===== */
+let instalaEv = null, wl = null;
+const emApp = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true;
+const ehIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function instalaHtml(){
+  if (emApp()) return '<p class="dica" style="margin:0">Você já está usando o app instalado.</p>';
+  if (instalaEv) return '<div class="rc-ac"><button type="button" data-a="instalar">' + ic('plus') + 'Instalar o app</button></div>';
+  return '<p class="dica" style="margin:0">' + (ehIOS() ? 'No iPhone e no iPad: abra este site no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.' : 'Abra o menu do navegador (os três pontinhos) e escolha “Instalar app” ou “Adicionar à tela inicial”. Se a opção não aparecer, abra o site no Chrome.') + '</p>';
+}
+function instalaUi(){ const el = $('cfgInst'); if (el) el.innerHTML = instalaHtml(); }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalaEv = e; instalaUi(); });
+addEventListener('appinstalled', () => { instalaEv = null; instalaUi(); toast('App instalado. Procure o ícone Music RPG na tela inicial.'); });
+function instalar(){ if (!instalaEv) return; const ev = instalaEv; try { ev.prompt(); (ev.userChoice || Promise.resolve()).then(() => {}, () => {}).then(() => { instalaEv = null; instalaUi(); }); } catch (e) { instalaEv = null; instalaUi(); } }
+/* a tela apagada pode parar o som do YouTube no celular; com esta opção a tela fica ligada enquanto algo toca */
+async function wakeUi(){
+  if (!navigator.wakeLock) return;
+  const quer = !!(CFG.wake && est && !document.hidden && (tocando || ambTocando()));
+  try {
+    if (quer && !wl) { const w = await navigator.wakeLock.request('screen'); wl = w; w.addEventListener('release', () => { if (wl === w) wl = null; }); }
+    else if (!quer && wl) { const w = wl; wl = null; await w.release(); }
+  } catch (e) { wl = null; }
+}
+document.addEventListener('visibilitychange', () => { wakeUi(); });
 function mediaSessao(){
   if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
   const ms = navigator.mediaSession, t = atual && TR.get(atual.k), a = nomeAmb();
@@ -3663,6 +3696,7 @@ function mediaSessao(){
     if (ch !== msChave) { msChave = ch; ms.metadata = new MediaMetadata({title: titulo, artist: sub, album: 'Music RPG', artwork: cap ? [{src: cap, sizes: '320x180', type: 'image/jpeg'}] : []}); }
     ms.playbackState = (tocando || ambTocando()) ? 'playing' : 'paused';
   } catch (e) {}
+  wakeUi();
 }
 function mediaAcoes(){
   if (!('mediaSession' in navigator)) return;

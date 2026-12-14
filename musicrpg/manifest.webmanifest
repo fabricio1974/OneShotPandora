@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Music RPG",
+  "short_name": "Music RPG",
+  "description": "Música, ambientes e efeitos sonoros para a mesa de RPG.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0f1d19",
+  "theme_color": "#0f1d19",
+  "categories": ["music", "games", "entertainment"],
+  "icons": [
+    {"src": "app/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "app/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "app/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "app/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
