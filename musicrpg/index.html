@@ -866,6 +866,22 @@ body.fila-arrasta,body.fila-arrasta *{cursor:grabbing!important;user-select:none
   .jogo-grade.edita>[data-jl]{overflow:hidden}
   .jl-fantasma{display:none}
   .jl-mov{cursor:default}
+  /* celular: sem espaço vazio por causa da altura do layout de computador; o conteúdo define a altura */
+  .jogo-grade:not(.edita)>[data-jl]{min-height:0}
+  /* Tocando agora em 2 colunas: título e etiquetas à esquerda, controles à direita */
+  .j-agora{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+  .j-agora .j-np{grid-column:1;grid-row:1}
+  .j-agora .j-ctl{grid-column:2;grid-row:1;margin:0;flex-direction:column;gap:6px}
+  .j-agora .j-ctl button{min-width:44px;min-height:44px}
+  .j-agora .j-ctl .grande{min-width:56px;min-height:56px}
+  .j-agora>:not(.j-np):not(.j-ctl){grid-column:1/-1}
+}
+/* botões de triagem em 2 colunas no celular */
+@media (max-width:759px){
+  .tri{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tri button{justify-content:center;border-radius:12px;min-width:0;white-space:normal;line-height:1.15;padding:6px 8px}
+  .tri .tri-av{grid-column:1/-1}
+  .tri .x{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){.jogo-grade>[data-jl]{transition:none!important}}
 .ie-tr{display:flex;gap:8px;flex-wrap:wrap}
@@ -3607,7 +3623,7 @@ function offHtml(){
     '</section>';
 }
 /* atualização do app: o service worker novo assume sozinho; a tela só troca quando a pessoa toca em Atualizar (para não cortar a música) */
-const APP_VER = '37';
+const APP_VER = '38';
 let atuReg = null, atuTinha = false, atuPronta = false, atuUltima = 0;
 function atuTxt(){ return 'Versão ' + APP_VER + (atuPronta ? ' · há versão nova pronta' : '') + (atuUltima ? ' · verificado às ' + new Date(atuUltima).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) : ''); }
 function atuUi(){ const el = $('cfgAtu'); if (el) el.innerHTML = atuHtml(); }
