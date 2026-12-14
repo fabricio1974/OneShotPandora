@@ -878,6 +878,16 @@ body.fila-arrasta,body.fila-arrasta *{cursor:grabbing!important;user-select:none
 }
 /* botões de triagem em 2 colunas no celular */
 @media (max-width:759px){
+  /* celular: a janela ocupa a largura toda (ignora a largura de computador) e os pads de efeitos ficam em 2 por linha (3 no modo compacto) */
+  .jogo-tudo.larga{width:auto;margin:0}
+  .pads.fx:not(.cmp){--pad-min:90px!important;gap:6px}
+  .pads.fx:not(.cmp) .pad{aspect-ratio:auto;min-height:0;padding:42px 4px 42px;gap:3px}
+  .pads.fx:not(.cmp) .pad-ic{width:20px;height:20px}
+  .pads.fx:not(.cmp) .pad b{font-size:.76rem;line-height:1.15}
+  .pads.fx:not(.cmp) .fxdel,.pads.fx:not(.cmp) .fxfav,.pads.fx:not(.cmp) .fxcfg{min-width:36px;min-height:36px;width:36px;height:36px;top:4px;border-radius:9px}
+  .pads.fx:not(.cmp) .fxdel{left:4px}.pads.fx:not(.cmp) .fxfav{right:4px}
+  .pads.fx:not(.cmp) .fxcfg{left:4px;bottom:4px;top:auto}
+  .pads.fx:not(.cmp) .fxvar{right:4px;bottom:4px;min-width:34px;min-height:34px;height:34px;padding:0 5px;font-size:.7rem}
   .tri{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .tri button{justify-content:center;border-radius:12px;min-width:0;white-space:normal;line-height:1.15;padding:6px 8px}
   .tri .tri-av{grid-column:1/-1}
@@ -3623,7 +3633,7 @@ function offHtml(){
     '</section>';
 }
 /* atualização do app: o service worker novo assume sozinho; a tela só troca quando a pessoa toca em Atualizar (para não cortar a música) */
-const APP_VER = '38';
+const APP_VER = '39';
 let atuReg = null, atuTinha = false, atuPronta = false, atuUltima = 0;
 function atuTxt(){ return 'Versão ' + APP_VER + (atuPronta ? ' · há versão nova pronta' : '') + (atuUltima ? ' · verificado às ' + new Date(atuUltima).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) : ''); }
 function atuUi(){ const el = $('cfgAtu'); if (el) el.innerHTML = atuHtml(); }
