@@ -463,6 +463,8 @@ html:is([data-tema=pergaminho],[data-tema=aurora],[data-tema=solarizadoclaro],[d
 .pads-lado .vols{margin:10px 0}
 .np.carregando #npSub::after{content:' · carregando…'}
 .toast{transition:opacity .2s}
+#atuBanner{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--barra);color:var(--texto);border:1px solid var(--linha);box-shadow:0 4px 16px #0006;border-radius:10px;padding:8px 12px;max-width:min(92vw,560px);font-size:.9rem}
+#atuBanner button{min-height:36px}
 .toast.sai{opacity:0}
 .faixa>.mini{align-self:stretch}
 .corpo>.faixas>li.faixa{content-visibility:auto;contain-intrinsic-size:auto 50px}
@@ -3110,6 +3112,10 @@ function clique(ev){
   else if (a === 'triX') { if (atual) lixSim(atual.k); }
   else if (a === 'triCopia') triCopia();
   else if (a === 'instalar') instalar();
+  else if (a === 'atuVer') atuVerifica(true);
+  else if (a === 'atuAgora') atuAgora();
+  else if (a === 'atuForca') atuForca();
+  else if (a === 'atuDepois') { const b = document.getElementById('atuBanner'); if (b) b.remove(); }
   else if (a === 'ambFav') { const i = est.ambFav.indexOf(k); if (i < 0) { if (est.ambFav.length >= 100) { toast('Limite de 100 ambientes favoritos.'); return; } est.ambFav.push(k); } else est.ambFav.splice(i, 1); salva(); desenha(); }
   else if (a === 'ambSoFav') { ambSoFav = !ambSoFav; desenha(); }
   else if (a === 'ambModo') { est.ambModo = b.dataset.m === 'um' ? 'um' : 'add'; salva(); desenha(); }
@@ -3600,8 +3606,34 @@ function offHtml(){
     '<button type="button" class="perigo" data-a="offApaga"' + (OFF.baixando || !OFF.n ? ' disabled' : '') + '>' + ic('trash') + 'Apagar guardados</button></div>' +
     '</section>';
 }
+/* atualização do app: o service worker novo assume sozinho; a tela só troca quando a pessoa toca em Atualizar (para não cortar a música) */
+const APP_VER = '37';
+let atuReg = null, atuTinha = false, atuPronta = false, atuUltima = 0;
+function atuTxt(){ return 'Versão ' + APP_VER + (atuPronta ? ' · há versão nova pronta' : '') + (atuUltima ? ' · verificado às ' + new Date(atuUltima).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) : ''); }
+function atuUi(){ const el = $('cfgAtu'); if (el) el.innerHTML = atuHtml(); }
+function atuHtml(){ return '<p class="estado">' + atuTxt() + '</p><div class="rc-ac"><button type="button" data-a="atuVer">Verificar atualizações</button>' + (atuPronta ? '<button type="button" data-a="atuAgora">Atualizar agora</button>' : '') + '<button type="button" data-a="atuForca" title="Apaga o cache do site e recarrega. Perfis, pastas e efeitos baixados não são apagados.">Recarregar do zero</button></div>'; }
+function atuAviso(){
+  atuPronta = true; atuUi();
+  if (document.getElementById('atuBanner')) return;
+  const b = document.createElement('div'); b.id = 'atuBanner'; b.setAttribute('role', 'status');
+  b.innerHTML = '<span>Nova versão do Music RPG pronta.</span><button type="button" data-a="atuAgora">Atualizar</button><button type="button" data-a="atuDepois" aria-label="Depois">Depois</button>';
+  b.addEventListener('click', e => { const t = e.target.closest('button[data-a]'); if (!t) return; if (t.dataset.a === 'atuAgora') atuAgora(); else b.remove(); });
+  document.body.appendChild(b);
+}
+function atuVerifica(manual){
+  if (!atuReg) { if (manual) toast('Atualizações só funcionam com o site aberto pela internet (https).'); return; }
+  atuReg.update().then(() => { atuUltima = Date.now(); atuUi(); if (manual) toast(atuPronta ? 'Há uma versão nova. Toque em Atualizar.' : 'Você está na versão mais recente (' + APP_VER + ').'); }).catch(() => { if (manual) toast('Não consegui verificar agora. Sem internet?'); });
+}
+function atuAgora(){ location.reload(); }
+function atuForca(){
+  (window.caches ? caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('musicrpg-shell-')).map(k => caches.delete(k)))) : Promise.resolve()).catch(() => {}).then(() => { try { (atuReg ? atuReg.unregister() : Promise.resolve()).catch(() => {}).then(() => location.reload()); } catch (e) { location.reload(); } });
+}
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { OFF.sw = 'ativo'; if (aba === 'cfg' && est) redesenha(); }).catch(() => { OFF.sw = 'sem'; });
+  navigator.serviceWorker.register('sw.js').then(r => { atuReg = r; return navigator.serviceWorker.ready; }).then(() => { OFF.sw = 'ativo'; atuVerifica(false); if (aba === 'cfg' && est) redesenha(); }).catch(() => { OFF.sw = 'sem'; });
+  if (navigator.serviceWorker.controller) atuTinha = true;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (atuTinha) atuAviso(); atuTinha = true; });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) atuVerifica(false); });
+  setInterval(() => atuVerifica(false), 30 * 60 * 1000);
 } else OFF.sw = 'sem';
 addEventListener('offline', () => { toast('Sem internet. Efeitos e loops locais guardados continuam funcionando; YouTube não.'); if (est && aba === 'cfg') redesenha(); });
 addEventListener('online', () => { toast('Internet de volta.'); if (est && aba === 'cfg') redesenha(); });
@@ -3635,6 +3667,7 @@ function cfgHtml(){
       '<div class="linha-c"><label>Estilo</label>' + seg('estilo', 'Estilo do som', Object.keys(ESTILOS_SOM).map(k => [k, ESTILOS_SOM[k][0]])) + '<button type="button" data-a="cfgTestar"' + (CFG.som ? '' : ' disabled title="Ligue os sons de clique para testar"') + '>Testar</button></div>') +
     bloco('Toque e lista', '', tog('ondas', 'Ondulação nos botões', 'Um círculo suave a partir do toque.') + tog('filtroRec', 'Filtros recolhíveis', 'Deixa só a busca no alto da lista de músicas; o resto fica atrás do botão Filtros.'));
   const dados = lixHtml().replace('<section class="card larga"', '<section class="cg-b"') + offHtml().replace('<section class="card larga"', '<section class="cg-b"') +
+    '<section class="cg-b"><h4>Atualizações</h4><p class="sub">O app procura versão nova ao abrir, ao voltar para ele e a cada 30 minutos. Quando houver, aparece um aviso para você atualizar quando quiser, sem cortar a música.</p><div id="cfgAtu">' + atuHtml() + '</div></section>' +
     '<section class="cg-b"><h4>App no celular</h4><p class="sub">Instale para abrir em tela cheia, com ícone na tela inicial e sem a barra do navegador.</p><div id="cfgInst">' + instalaHtml() + '</div>' + (navigator.wakeLock ? tog('wake', 'Manter a tela ligada enquanto toca', 'Em alguns celulares o som do YouTube para quando a tela apaga. Com isto ligado a tela não apaga enquanto houver música ou ambiente tocando (gasta mais bateria).') : '') + '</section>' +
     '<section class="cg-b"><h4>Triagem de músicas</h4><p class="sub">As marcas que você faz nos botões do player. Elas ficam salvas no perfil e servem para corrigir o catálogo.</p><div id="cfgTri">' + triResumoHtml() + '</div></section>' +
     bloco('Restaurar', 'Volta temas, sons e exibição ao padrão. Suas músicas, pastas e cenas não são apagadas.', '<button type="button" data-a="cfgReset">' + ic('rotate-ccw') + 'Restaurar padrões</button>');
