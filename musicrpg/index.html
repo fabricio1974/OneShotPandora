@@ -1077,9 +1077,9 @@ function montaCatalogo(d){
 const pastaDe = id => est.pastas.find(p => p.id === id);
 /* ========== CENÁRIOS: catálogo de pastas importáveis, cada uma com modo Calma e modo Combate ========== */
 const MAXPASTAS = 120;
-let CEN = null, CENM = new Map();
+let CEN = null, CENM = new Map(), cenP = null, cenLink = null;
 function cenCarrega(){
-  return fetch('catalogo/cenarios.json?v=3', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (!d || !Array.isArray(d.cenarios)) return; CEN = d; CENM = new Map(d.cenarios.map(c => [c.id, c])); if (est) redesenha(); }).catch(() => {});
+  return fetch('catalogo/cenarios.json?v=4', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (!d || !Array.isArray(d.cenarios)) return; CEN = d; CENM = new Map(d.cenarios.map(c => [c.id, c])); if (est) redesenha(); }).catch(() => {});
 }
 const pastaCen = id => { const p = typeof id === 'string' && id.startsWith('p-') && est ? pastaDe(id) : null; return p && p.cen && CENM.has(p.cen) ? p : null; };
 const cenModoDe = p => est.cenModo && est.cenModo[p.id] === 'c' ? 'c' : 'p';
@@ -1237,7 +1237,7 @@ function lixHtml(){
 async function mostraPerfis(){
   pararTudo(); ambParar(); tempCancela(); hist = []; perfil = null; est = null; clearInterval(tTic); fechaGaveta();
   filaEd = null; barMin(false); $('app').hidden = true; $('miniBar').hidden = true; $('fixas').hidden = true; $('fixas').innerHTML = ''; fixasHtmlAnt = ''; $('eu').hidden = true; $('telaPerfis').hidden = false; $('avisoPerfil').textContent = '';
-  $('painel').innerHTML = ''; $('painel').dataset.aba = ''; cenaEd = ''; linkCena = null; recebida = null; $('notaLink').hidden = !/^#cena-/.test(hashPend);
+  $('painel').innerHTML = ''; $('painel').dataset.aba = ''; cenaEd = ''; linkCena = null; recebida = null; cenLink = null; $('notaLink').hidden = !/^#cena/.test(hashPend);
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando perfis…</span>'; $('btNovo').disabled = false; $('btNovo').textContent = 'Criar e entrar';
   try {
     const l = await rpc('rpg_perfis_listar', {}, 7000); if (!Array.isArray(l)) throw new Error('resposta inválida');
@@ -2472,7 +2472,7 @@ function cenasHtml(){
   const hi = '<div class="card"><h3>Tocadas há pouco</h3>' + (rec.length ? '<ul class="rec">' + rec.map(r => '<li class="faixa" style="grid-template-columns:1fr;--h:' + ctxHue(r.ctx) + '" data-ctx="' + esc(r.ctx) + '" data-k="' + esc(r.k) + '"><button type="button" class="tocar" data-a="tocar"><span class="ico">' + icoUm(false) + '</span><span class="t"><b>' + esc(TR.get(r.k).nome) + '</b><span>' + esc(ctxNome(r.ctx)) + '</span></span></button></li>').join('') + '</ul>' : '<p class="dica" style="margin:0">As músicas que você tocar aparecem aqui, para voltar a elas rápido.</p>') + '</div>';
   const at = [['Espaço', 'tocar ou pausar a música'], ['N / P', 'próxima / anterior'], ['J / L', 'voltar / avançar 10 s'], ['+ / −', 'volume da música'], ['M', 'silenciar a música'], ['A', 'parar todas as camadas de ambiente'], ['C / T', 'música de combate / tranquila na hora'], ['1 a 9', 'aplicar a cena de mesmo número'], ['?', 'mostrar esta lista']];
   const atalhos = '<details class="tiradas"><summary>Atalhos de teclado</summary><dl class="atalhos">' + at.map(x => '<dt><kbd>' + x[0] + '</kbd></dt><dd style="margin:0">' + x[1] + '</dd>').join('') + '</dl></details>';
-  return '<div class="rapido">' + recebidaHtml() + agora + cenas + prontasHtml() + backupHtml() + tr + hi + atalhos + '</div>';
+  return '<div class="rapido">' + cenLinkHtml() + recebidaHtml() + agora + cenas + prontasHtml() + backupHtml() + tr + hi + atalhos + '</div>';
 }
 const novoIdCena = () => 'c-' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36) + Math.floor(Math.random() * 1000).toString(36);
 function salvaCena(nome){
@@ -2685,6 +2685,10 @@ function copiaLink(silencio){
   const ok = () => toast('Link copiado.'), falha = () => { if (i) { i.focus(); i.select(); } toast(silencio ? 'Selecione o link abaixo e copie.' : 'Não consegui copiar sozinho: selecione o link e copie.'); };
   try { navigator.clipboard.writeText(linkCena.url).then(ok, falha); } catch (e) { falha(); }
 }
+function cenLinkHtml(){
+  const c = cenLink && CENM.get(cenLink); if (!c) return '';
+  return '<div class="card destaque" id="cartaoCenLink"><h3>' + esc(c.nome) + '</h3><p class="dica" style="margin:4px 0 8px">' + esc(c.desc || '') + '</p><div class="acoes"><button type="button" data-a="cenTocar" data-m="p" data-id="' + esc(c.id) + '">' + ic('leaf', true) + 'Calma</button><button type="button" data-a="cenTocar" data-m="c" data-id="' + esc(c.id) + '">' + ic('swords', true) + 'Combate</button><button type="button" data-a="cenLinkFecha">' + ic('x') + 'Fechar</button></div></div>';
+}
 function recebidaHtml(){
   if (!recebida) return '';
   const t = recebida.k && TR.get(recebida.k), f = nomesAmb(camadasValidas(recebida)).join(' + ');
@@ -2692,14 +2696,17 @@ function recebidaHtml(){
 }
 function limpaHash(){ try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
 function procuraHash(){
-  const h = hashPend; hashPend = ''; $('notaLink').hidden = true; if (!/^#cena-/.test(h) || !est) return;
+  const h = hashPend; hashPend = ''; $('notaLink').hidden = true;
+  const mc = /^#cenario-([a-z0-9-]{1,40})$/.exec(h);
+  if (mc && est) { (cenP || Promise.resolve()).then(() => { limpaHash(); const c = CENM.get(mc[1]); if (!c) { toast('O cenário deste link não existe mais no catálogo.'); return; } cenLink = c.id; aba = 'cenas'; abas(); desenha(); toast(c.nome + ': escolha Calma ou Combate.'); }); return; }
+  if (!/^#cena-/.test(h) || !est) return;
   ambP.then(() => {
     const r = cenaDeCodigo(h.slice(1)); limpaHash();
     if (!r) { toast('Link de cena inválido, incompleto ou com algo que não existe mais no catálogo.'); return; }
     recebida = r; aba = 'cenas'; abas(); desenha(); toast('Você recebeu uma cena. Ela está na aba Cenas.');
   });
 }
-addEventListener('hashchange', () => { if (/^#cena-/.test(location.hash)) { hashPend = location.hash; if (est) procuraHash(); } });
+addEventListener('hashchange', () => { if (/^#cena/.test(location.hash)) { hashPend = location.hash; if (est) procuraHash(); } });
 /* temporizador de sono */
 function tempIni(min){ tempAte = Date.now() + min * 60000; toast('Temporizador: tudo baixa em ' + min + ' minutos.'); tempTick(); desenha(); }
 function tempCancela(){ if (!tempAte) return; tempAte = 0; $('mTemp').hidden = true; }
@@ -3169,6 +3176,7 @@ function clique(ev){
   else if (a === 'preTodas') { let n = 0; PRONTAS.forEach(p => { if (adicionaPronta(p.id, true)) n++; }); if (n) { salva(); desenha(); toast(n + ' cena(s) adicionada(s).'); } else toast(AMB ? 'Todas já estão nas suas cenas.' : 'Os ambientes ainda estão carregando.'); }
   else if (a === 'bkExp') backupBaixa();
   else if (a === 'bkImp') $('bkFile').click();
+  else if (a === 'cenLinkFecha') { cenLink = null; desenha(); }
   else if (a === 'recTocar') { const r = recebida; recebida = null; if (r) aplicaObj(r); }
   else if (a === 'recSalvar') { if (recebida && est.cenas.length < 40) { est.cenas.push(Object.assign({id: novoIdCena()}, recebida)); toast('Cena salva: ' + recebida.nome); recebida = null; salva(); desenha(); } else toast('Limite de 40 cenas. Apague alguma antes.'); }
   else if (a === 'recDispensa') { recebida = null; desenha(); }
@@ -3633,7 +3641,7 @@ function offHtml(){
     '</section>';
 }
 /* atualização do app: o service worker novo assume sozinho; a tela só troca quando a pessoa toca em Atualizar (para não cortar a música) */
-const APP_VER = '39';
+const APP_VER = '40';
 let atuReg = null, atuTinha = false, atuPronta = false, atuUltima = 0;
 function atuTxt(){ return 'Versão ' + APP_VER + (atuPronta ? ' · há versão nova pronta' : '') + (atuUltima ? ' · verificado às ' + new Date(atuUltima).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) : ''); }
 function atuUi(){ const el = $('cfgAtu'); if (el) el.innerHTML = atuHtml(); }
@@ -3863,7 +3871,7 @@ if (/debug-scroll/.test(location.hash)) {
   new MutationObserver(l => { l.slice(0, 3).forEach(m => { const t = m.target; mu.push(seg() + m.type + ' ' + (t.id || (t.className && typeof t.className === 'string' && t.className.slice(0, 22)) || t.nodeName)); }); while (mu.length > 6) mu.shift(); }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class', 'open']});
   addEventListener('scroll', () => { const y = scrollY, d = y - ultY; ultY = y; if (d < -120) { log('SUBIU ' + (d | 0) + ' (' + (y | 0) + ') ' + (performance.now() - toque < 400 ? 'por gesto' : 'SEM GESTO') + ' h=' + document.documentElement.scrollHeight + ' redesenho: ' + quem); log('  alturas: ' + (hs.join('  ') || '-')); log('  chamadas: ' + (prog.join(' ; ') || '-')); log('  mutacoes: ' + (mu.join(' ; ') || '-')); } }, {passive: true});
 }
-ambCarrega(); cenCarrega(); carregaCatalogo();
+ambCarrega(); cenP = cenCarrega(); carregaCatalogo();
 })();
 </script>
 </body>
