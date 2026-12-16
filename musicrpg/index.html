@@ -2702,6 +2702,11 @@ const mstSalva = () => { try { localStorage.setItem(LS_MESTRE, JSON.stringify({c
 function mstAplica(c){
   if (!c || typeof c !== 'object') return;
   MST.ult = c;
+  // Em segundo plano o navegador congela os temporizadores: sem fade, a música entra direto no volume certo.
+  const trAntes = est.trans; if (document.hidden) est.trans = 0;
+  try { mstAplica2(c); } finally { est.trans = trAntes; }
+}
+function mstAplica2(c){
   if (c.acao === 'parar') { pararSuave(); fxPara(); camAplica([]); }
   else if (c.acao === 'baixar') baixaTudo(6000, false);
   else if (c.acao === 'cena' && typeof c.cen === 'string') {
@@ -3689,7 +3694,7 @@ function offHtml(){
     '</section>';
 }
 /* atualização do app: o service worker novo assume sozinho; a tela só troca quando a pessoa toca em Atualizar (para não cortar a música) */
-const APP_VER = '41';
+const APP_VER = '42';
 let atuReg = null, atuTinha = false, atuPronta = false, atuUltima = 0;
 function atuTxt(){ return 'Versão ' + APP_VER + (atuPronta ? ' · há versão nova pronta' : '') + (atuUltima ? ' · verificado às ' + new Date(atuUltima).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) : ''); }
 function atuUi(){ const el = $('cfgAtu'); if (el) el.innerHTML = atuHtml(); }
