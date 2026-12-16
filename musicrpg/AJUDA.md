@@ -145,3 +145,7 @@ Cada pad de efeito mostra uma tag com o número de variantes (ex.: "15 var."). T
 - **Jogar:** com um cenário ativo aparece o seletor Calma/Combate, que troca playlist, ambientes e pads.
 - **Cenas → Cenas prontas:** 12 cenas já configuradas (música, ambientes e efeitos).
 - **Combate:** +331 faixas em Temática (Combate · Obras / Regiões e países / Estilos gerais). Duração, canal e áudio não foram conferidos; algumas podem ser longas ou fora do tom.
+
+
+## Trilha do Mestre (tempo real)
+Abra o Music RPG com o link `#mestre-<canal>` (ex.: `…/musicrpg/#mestre-icaro`), entre no seu perfil e toque em **Ligar**. A cada 3 segundos o app confere o canal (tabela `rpg_trilha` no Supabase, leitura por `rpg_trilha_ler`) e toca o cenário, o modo (Calma/Combate) ou a faixa que o Mestre mandou. Só o Mestre escreve no canal (`rpg_trilha_mandar`, sem acesso público). Deixe a aba aberta e a tela ligada: no celular, com a aba em segundo plano, o navegador pode atrasar ou pausar.
