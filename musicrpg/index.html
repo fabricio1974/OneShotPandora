@@ -2712,10 +2712,24 @@ const mstVolta = () => { const g = mstGuardado(); return g.on === true && /^[a-z
 const MSTID = Math.random().toString(36).slice(2); let mstBC = null;
 try { mstBC = new BroadcastChannel('musicrpg-mestre'); mstBC.onmessage = e => { if (e.data && e.data.liga && e.data.liga !== MSTID && MST.on) { MST.on = false; clearInterval(tMst); clearTimeout(tVig); mstBloq(false); if (est) { baixaTudo(400, true); toast('A trilha do Mestre passou para outra janela.'); desenha(); } mstMini(); } }; } catch (e) {}
 /* Vigia: depois de cada pedido, confere se o som saiu mesmo. Se não saiu, tenta de novo; se o navegador bloqueou, mostra um botão grande. */
+/* Chão de som: um ambiente local em laço (arquivo do site, não YouTube). O Android deixa tocar em segundo plano,
+   e, com ele tocando, a aba continua acordada e acompanha as trocas de cena. */
+const CHAO = {'icaro-kythira': 'fs-254125', 'icaro-mar': 'fs-483355', 'icaro-porto-kagio': 'fs-483355', 'icaro-tainaron': 'fs-254125', 'icaro-lar': 'fs-414767', 'icaro-vathia': 'fs-459675', 'icaro-bigorna': 'fs-474851', 'icaro-diros': 'fs-553080', 'icaro-mystras': 'fs-405601', 'icaro-taygetos': 'fs-405601', 'icaro-monemvasia': 'fs-578072', 'icaro-areopoli': 'fs-578072'};
+let chao = null, chaoId = '';
+function chaoVol(){ if (chao && est) chao.volume = Math.max(0, Math.min(1, est.vol / 100 * (tocando ? .25 : .9))); }
+function chaoPara(){ if (chao) { try { chao.pause(); } catch (e) {} } chaoId = ''; }
+function chaoToca(){
+  const u = MST.ult, id = MST.on && !pausou && u && u.acao === 'cena' && CHAO[u.cen] || '';
+  if (!id) { chaoPara(); return; }
+  if (!chao) { chao = new Audio(); chao.loop = true; }
+  if (chaoId !== id) { chaoId = id; chao.src = 'sons/fx/' + id + '.mp3'; }
+  chaoVol(); if (chao.paused) { const q = chao.play(); if (q) q.then(() => mstSinal(true)).catch(e => { if (e && e.name === 'NotAllowedError') mstBloq(true); }); }
+  try { if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title: ((CENM.get(u.cen) || {}).nome || 'Trilha do Mestre'), artist: 'Music RPG'}); } catch (e) {}
+}
 let tVig = 0, bloq = false, vigN = 0, pausou = false;   // pausou: foi a pessoa que pausou, não o navegador
 function mstBloq(v){ bloq = v; let b = document.getElementById('mstBloq'); if (!v) { if (b) b.remove(); return; } if (b) return;
   b = document.createElement('button'); b.id = 'mstBloq'; b.type = 'button'; b.textContent = '▶ Toque aqui para a música tocar'; b.onclick = mstLibera; document.body.appendChild(b); }
-function mstLibera(){ mstBloq(false); vigN = 0; if (!atual && MST.ult) mstAplica(MST.ult); else { try { if (ytp && ytPronto) { ytp.setVolume(est.vol); ytp.playVideo(); } CAM.forEach(c => { if (SL[c.i].pronto) SL[c.i].p.playVideo(); }); } catch (e) {} } mstVigia(); }
+function mstLibera(){ mstBloq(false); vigN = 0; pausou = false; chaoToca(); if (!atual && MST.ult) mstAplica(MST.ult); else { try { if (ytp && ytPronto) { ytp.setVolume(est.vol); ytp.playVideo(); } CAM.forEach(c => { if (SL[c.i].pronto) SL[c.i].p.playVideo(); }); } catch (e) {} } mstVigia(); }
 function mstVigia(){
   clearTimeout(tVig); if (!MST.on || !MST.ult || MST.ult.acao === 'parar' || MST.ult.acao === 'baixar') return;
   tVig = setTimeout(() => { if (!MST.on || tocando) return;
@@ -2727,7 +2741,7 @@ function mstVigia(){
 let sinAnt = '', sinT = 0;
 function mstSinal(ja){
   if (MST.canal !== 'icaro' || !est || location.hostname === 'localhost') return;
-  const t = atual && TR.get(atual.k), d = {on: MST.on, tocando: !!tocando, bloqueado: bloq, oculta: document.hidden, seq: MST.seq, cen: MST.ult && MST.ult.cen || '', modo: MST.ult && MST.ult.modo || '', faixa: t ? t.nome : '', onde: EMBUTIDO ? 'mesa' : 'app', ver: APP_VER}, sig = JSON.stringify(d);
+  const t = atual && TR.get(atual.k), d = {on: MST.on, tocando: !!tocando, chao: !!(chao && !chao.paused), bloqueado: bloq, oculta: document.hidden, seq: MST.seq, cen: MST.ult && MST.ult.cen || '', modo: MST.ult && MST.ult.modo || '', faixa: t ? t.nome : '', onde: EMBUTIDO ? 'mesa' : 'app', ver: APP_VER}, sig = JSON.stringify(d);
   if (sig === sinAnt && !(Date.now() - sinT > 60000)) return; if (!ja && Date.now() - sinT < 4000) return;
   sinAnt = sig; sinT = Date.now(); d.at = new Date().toISOString();
   fetch(SB + '/rest/v1/gmrpg_docs?on_conflict=path', {method: 'POST', headers: Object.assign({Prefer: 'resolution=merge-duplicates,return=minimal'}, H), body: JSON.stringify([{path: 'sync/musica', data: d}])}).catch(() => {});
@@ -2745,7 +2759,7 @@ function mstMini(){
   poe('mmF', !est ? 'Carregando…' : MST.erro ? 'Sem conexão, tentando de novo' : t ? (tocando ? '♫ ' : '⏸ ') + t.nome : MST.on ? 'Preparando a música…' : 'Desligada');
   poe('mmP', tocando ? '⏸' : '▶'); const v = document.getElementById('mmV'); if (est && document.activeElement !== v) v.value = est.vol;
 }
-setInterval(() => { if (bloq && tocando) mstBloq(false); if (est && MST.canal) mstSinal(false); mstMini(); }, 1000);
+setInterval(() => { if (bloq && tocando) mstBloq(false); if (chaoId || chao && !chao.paused) { if (!MST.on || pausou) chaoPara(); else chaoVol(); } if (est && MST.canal) mstSinal(false); mstMini(); }, 1000);
 function mstAplica(c){
   if (!c || typeof c !== 'object') return;
   MST.ult = c;
@@ -2754,11 +2768,11 @@ function mstAplica(c){
   try { mstAplica2(c); } finally { est.trans = trAntes; }
 }
 function mstAplica2(c){
-  if (c.acao === 'parar') { pararSuave(); fxPara(); camAplica([]); }
-  else if (c.acao === 'baixar') baixaTudo(6000, false);
+  if (c.acao === 'parar') { chaoPara(); pararSuave(); fxPara(); camAplica([]); }
+  else if (c.acao === 'baixar') { chaoPara(); baixaTudo(6000, false); }
   else if (c.acao === 'cena' && typeof c.cen === 'string') {
     const pp = cenImporta(c.cen);
-    if (!pp) { toast('O Mestre pediu um cenário que não está no catálogo.'); return; }
+    chaoToca(); if (!pp) { toast('O Mestre pediu um cenário que não está no catálogo.'); return; }
     cenAplica(pp, c.modo === 'c' ? 'c' : 'p', !c.faixa);
     if (c.faixa && TR.has(c.faixa)) tocar(pp.id, c.faixa);
   }
@@ -2777,17 +2791,18 @@ async function mstConfere(primeira){
 function mstLiga(canal){
   const v = (typeof canal === 'string' && canal || $('mestreCanal') && $('mestreCanal').value || MST.canal).trim().toLowerCase();
   if (!/^[a-z0-9-]{3,32}$/.test(v)) { toast('Canal inválido (letras, números e hífen).'); return; }
-  MST.canal = v; MST.on = true; MST.seq = 0; mstSalva();
+  MST.canal = v; MST.on = true; MST.seq = 0; pausou = false; mstSalva();
+  if (!chao) { chao = new Audio('sons/fx/fs-254125.mp3'); chao.loop = true; chao.volume = 0; const q = chao.play(); if (q) q.catch(() => {}); }
   if (!ytp && !ytPend) carregaYT();   // o toque em "Ligar" libera o som no navegador
   clearInterval(tMst); tMst = setInterval(() => mstConfere(false), 3000);
   toast('Ouvindo o Mestre no canal ' + v + '. Deixe esta aba aberta.'); mstConfere(true); desenha();
   try { if (mstBC) mstBC.postMessage({liga: MSTID}); } catch (e) {}
 }
-function mstDesliga(){ MST.on = false; clearInterval(tMst); clearTimeout(tVig); mstBloq(false); mstSalva(); mstSinal(true); toast('Parou de ouvir o Mestre.'); desenha(); }
+function mstDesliga(){ MST.on = false; chaoPara(); clearInterval(tMst); clearTimeout(tVig); mstBloq(false); mstSalva(); mstSinal(true); toast('Parou de ouvir o Mestre.'); desenha(); }
 /* No celular o navegador pausa o YouTube quando a pessoa troca de app: na volta, confere a cena e retoma sozinho. */
 document.addEventListener('visibilitychange', () => {
   if (document.hidden || !MST.on) return; mstConfere(false);
-  setTimeout(() => { if (MST.on && !pausou && !tocando && atual && MST.ult && MST.ult.acao === 'cena') { mstLibera(); } }, 1200);
+  setTimeout(() => { if (MST.on && !pausou && !tocando && MST.ult && MST.ult.acao === 'cena') { mstLibera(); } }, 1200);
 });
 function mestreHtml(){
   const u = MST.ult, desc = !u ? 'esperando a primeira cena' : u.acao === 'parar' ? 'silêncio' : u.acao === 'baixar' ? 'baixando o som' : u.acao === 'cena' ? ((CENM.get(u.cen) || {}).nome || u.cen) + ' · ' + (u.modo === 'c' ? 'Combate' : 'Calma') : 'faixa escolhida';
@@ -3747,7 +3762,7 @@ function offHtml(){
     '</section>';
 }
 /* atualização do app: o service worker novo assume sozinho; a tela só troca quando a pessoa toca em Atualizar (para não cortar a música) */
-const APP_VER = '43';
+const APP_VER = '44';
 let atuReg = null, atuTinha = false, atuPronta = false, atuUltima = 0;
 function atuTxt(){ return 'Versão ' + APP_VER + (atuPronta ? ' · há versão nova pronta' : '') + (atuUltima ? ' · verificado às ' + new Date(atuUltima).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) : ''); }
 function atuUi(){ const el = $('cfgAtu'); if (el) el.innerHTML = atuHtml(); }
