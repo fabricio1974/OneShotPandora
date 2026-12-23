@@ -148,4 +148,4 @@ Cada pad de efeito mostra uma tag com o número de variantes (ex.: "15 var."). T
 
 
 ## Trilha do Mestre (tempo real)
-Abra o Music RPG com o link `#mestre-<canal>` (ex.: `…/musicrpg/#mestre-icaro`), entre no seu perfil e toque em **Ligar**. A cada 3 segundos o app confere o canal (tabela `rpg_trilha` no Supabase, leitura por `rpg_trilha_ler`) e toca o cenário, o modo (Calma/Combate) ou a faixa que o Mestre mandou. Só o Mestre escreve no canal (`rpg_trilha_mandar`, sem acesso público). Deixe a aba aberta e a tela ligada: no celular, com a aba em segundo plano, o navegador pode atrasar ou pausar.
+Abra o Music RPG com o link `#mestre-<canal>` (ex.: `…/musicrpg/#mestre-icaro`), ele entra no último perfil e liga sozinho. O site da mesa (GMRPG) também tem o player embutido no botão ♪. A cada 3 segundos o app confere o canal (tabela `rpg_trilha` no Supabase, leitura por `rpg_trilha_ler`) e toca o cenário, o modo (Calma/Combate) ou a faixa que o Mestre mandou. Só o Mestre escreve no canal (`rpg_trilha_mandar`, sem acesso público). Deixe a aba aberta e a tela ligada: no celular, com a aba em segundo plano, o navegador pode atrasar ou pausar.

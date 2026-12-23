@@ -913,6 +913,11 @@ body.fila-arrasta,body.fila-arrasta *{cursor:grabbing!important;user-select:none
 .fx-vars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .fx-vars .faixa{display:flex;align-items:center;gap:8px;padding:6px 8px;min-height:48px}
 .fx-vn{flex:1;min-width:0;display:grid}.fx-vn b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fx-vn small{color:var(--suave)}
+#mstBloq{position:fixed;left:50%;bottom:calc(var(--barH,86px) + 16px);transform:translateX(-50%);z-index:9999;padding:16px 22px;border-radius:14px;border:0;background:#e0b27a;color:#241505;font:600 17px/1.2 inherit;font-size:17px;box-shadow:0 8px 30px rgba(0,0,0,.5);cursor:pointer;max-width:92vw}
+#mstMini{position:fixed;inset:0;z-index:9990;background:#12252e;color:#efe6d6;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px 14px}
+#mstMini .mm-t{display:flex;flex-direction:column;min-width:0}#mstMini .mm-t b,#mstMini .mm-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mstMini .mm-t span{font-size:13px;color:#c9b48f}
+#mstMini .mm-b{display:flex;gap:8px;align-items:center}#mstMini .mm-b button{min-height:40px;min-width:44px;border-radius:9px;border:1px solid rgba(224,178,122,.5);background:rgba(224,178,122,.14);color:#efe6d6;font-size:15px;padding:0 10px}#mstMini input{flex:1;min-width:60px;accent-color:#e0b27a}
+#mstMini~#mstBloq,body:has(#mstMini) #mstBloq{bottom:auto;top:0;left:0;right:0;height:100%;width:100%;max-width:none;transform:none;border-radius:0}
 </style>
 </head>
 <body>
@@ -1324,6 +1329,7 @@ async function entrar(nome, exibicao){
   status(offline ? 'só neste aparelho (sem conexão)' : 'salvo no perfil', offline);
   aba = 'jogo'; busca = ''; abas(); desenha(); aoMudar();   // abre na mesa de jogo
   clearInterval(tTic); tTic = setInterval(tic, 500);
+  { const v = !/^#(mestre|cena)/.test(hashPend) && !MST.on && mstVolta(); if (v) (cenP || Promise.resolve()).then(() => mstLiga(v)); }
   procuraHash();
 }
 function entrando(b){ document.querySelectorAll('#listaPerfis button, #btNovo').forEach(x => { x.disabled = true; }); if (b) { const sm = b.querySelector('small'); if (sm) sm.textContent = 'entrando…'; } else $('btNovo').textContent = 'Entrando…'; }
@@ -1775,7 +1781,7 @@ function anterior(){
 function fim(){ if (est.rep === 'faixa') { ytp.seekTo(0, true); ytp.playVideo(); } else proxima(true); }
 function pararTudo(){ preLimpa(); plano = null; paraRampa('m'); musSobe = false; carregaMus = false; clearTimeout(tCarrega); atual = null; tocando = false; try { if (ytp && ytPronto) { ytp.stopVideo(); ytp.setVolume(est ? est.vol : 70); } } catch (e) {} aoMudar(); }
 function pararSuave(){ if (tocando && ytPronto && transMs() > 0) { const t = atual; rampa('m', ytp.getVolume(), 0, transMs() / 2, () => { if (atual === t) pararTudo(); }); } else pararTudo(); }
-function alterna(){ if (!ytPronto || !atual) return; if (tocando) ytp.pauseVideo(); else ytp.playVideo(); }
+function alterna(){ if (!ytPronto || !atual) return; pausou = tocando; if (tocando) ytp.pauseVideo(); else ytp.playVideo(); }
 function pula(s){ if (!ytPronto || !atual) return; try { ytp.seekTo(Math.max(0, ytp.getCurrentTime() + s), true); } catch (e) {} }
 function baixaAosPoucos(){
   if (!ytPronto || !atual || !tocando) return;
@@ -2698,7 +2704,48 @@ function recebidaHtml(){
 const LS_MESTRE = 'musicrpg-mestre';
 let MST = {canal: '', on: false, seq: 0, ult: null, erro: false}, tMst = 0;
 try { const g = JSON.parse(localStorage.getItem(LS_MESTRE) || 'null'); if (g && typeof g.canal === 'string') MST.canal = g.canal; } catch (e) {}
-const mstSalva = () => { try { localStorage.setItem(LS_MESTRE, JSON.stringify({canal: MST.canal})); } catch (e) {} };
+const EMBUTIDO = (() => { try { return self !== top; } catch (e) { return true; } })();
+const mstGuardado = () => { try { return JSON.parse(localStorage.getItem(LS_MESTRE) || '{}') || {}; } catch (e) { return {}; } };
+const mstSalva = () => { try { localStorage.setItem(LS_MESTRE, JSON.stringify({canal: MST.canal, on: MST.on, at: Date.now()})); } catch (e) {} };
+const mstVolta = () => { const g = mstGuardado(); return g.on === true && /^[a-z0-9-]{3,32}$/.test(g.canal || '') && Date.now() - (g.at || 0) < 12 * 36e5 ? g.canal : ''; };   // estava ligado há pouco: religa sozinho
+/* Só uma janela toca de cada vez (a aba do Music RPG ou o player dentro do site da mesa). */
+const MSTID = Math.random().toString(36).slice(2); let mstBC = null;
+try { mstBC = new BroadcastChannel('musicrpg-mestre'); mstBC.onmessage = e => { if (e.data && e.data.liga && e.data.liga !== MSTID && MST.on) { MST.on = false; clearInterval(tMst); clearTimeout(tVig); mstBloq(false); if (est) { baixaTudo(400, true); toast('A trilha do Mestre passou para outra janela.'); desenha(); } mstMini(); } }; } catch (e) {}
+/* Vigia: depois de cada pedido, confere se o som saiu mesmo. Se não saiu, tenta de novo; se o navegador bloqueou, mostra um botão grande. */
+let tVig = 0, bloq = false, vigN = 0, pausou = false;   // pausou: foi a pessoa que pausou, não o navegador
+function mstBloq(v){ bloq = v; let b = document.getElementById('mstBloq'); if (!v) { if (b) b.remove(); return; } if (b) return;
+  b = document.createElement('button'); b.id = 'mstBloq'; b.type = 'button'; b.textContent = '▶ Toque aqui para a música tocar'; b.onclick = mstLibera; document.body.appendChild(b); }
+function mstLibera(){ mstBloq(false); vigN = 0; if (!atual && MST.ult) mstAplica(MST.ult); else { try { if (ytp && ytPronto) { ytp.setVolume(est.vol); ytp.playVideo(); } CAM.forEach(c => { if (SL[c.i].pronto) SL[c.i].p.playVideo(); }); } catch (e) {} } mstVigia(); }
+function mstVigia(){
+  clearTimeout(tVig); if (!MST.on || !MST.ult || MST.ult.acao === 'parar' || MST.ult.acao === 'baixar') return;
+  tVig = setTimeout(() => { if (!MST.on || tocando) return;
+    if (!atual) { if (++vigN <= 3 && CENM.get(MST.ult.cen)) { mstAplica(Object.assign({}, MST.ult, {nota: ''})); return; } } else { try { if (ytPronto) ytp.playVideo(); } catch (e) {} }
+    tVig = setTimeout(() => { if (MST.on && !tocando) mstBloq(true); mstSinal(true); }, 5000);
+  }, 7000);
+}
+/* Sinal de volta: o Mestre consegue ver se a música está tocando de verdade. */
+let sinAnt = '', sinT = 0;
+function mstSinal(ja){
+  if (MST.canal !== 'icaro' || !est || location.hostname === 'localhost') return;
+  const t = atual && TR.get(atual.k), d = {on: MST.on, tocando: !!tocando, bloqueado: bloq, oculta: document.hidden, seq: MST.seq, cen: MST.ult && MST.ult.cen || '', modo: MST.ult && MST.ult.modo || '', faixa: t ? t.nome : '', onde: EMBUTIDO ? 'mesa' : 'app', ver: APP_VER}, sig = JSON.stringify(d);
+  if (sig === sinAnt && !(Date.now() - sinT > 60000)) return; if (!ja && Date.now() - sinT < 4000) return;
+  sinAnt = sig; sinT = Date.now(); d.at = new Date().toISOString();
+  fetch(SB + '/rest/v1/gmrpg_docs?on_conflict=path', {method: 'POST', headers: Object.assign({Prefer: 'resolution=merge-duplicates,return=minimal'}, H), body: JSON.stringify([{path: 'sync/musica', data: d}])}).catch(() => {});
+}
+/* Player pequeno, para quando o app está dentro do site da mesa. */
+function mstMini(){
+  if (!EMBUTIDO) return; let m = document.getElementById('mstMini');
+  if (!m) { m = document.createElement('div'); m.id = 'mstMini'; m.innerHTML = '<div class="mm-t"><b id="mmC">Trilha do Mestre</b><span id="mmF"></span></div><div class="mm-b"><button type="button" id="mmP" aria-label="Tocar ou pausar"></button><button type="button" id="mmN" aria-label="Outra música">⏭</button><input type="range" id="mmV" min="0" max="100" aria-label="Volume"><button type="button" id="mmX">Desligar</button></div>'; document.body.appendChild(m);
+    document.getElementById('mmP').onclick = () => { if (!MST.on) mstLiga(MST.canal || 'icaro'); else if (!atual) mstLibera(); else pausaTudo(); };
+    document.getElementById('mmN').onclick = () => { if (atual) proxima(false); };
+    document.getElementById('mmV').oninput = e => { if (est) setVol(+e.target.value); };
+    document.getElementById('mmX').onclick = () => { mstDesliga(); baixaTudo(600, true); try { parent.postMessage({musicrpg: 'desligou'}, location.origin); } catch (e) {} }; }
+  const u = MST.ult, t = atual && TR.get(atual.k), poe = (i, x) => { const e = document.getElementById(i); if (e.textContent !== x) e.textContent = x; };
+  poe('mmC', u && u.cen ? ((CENM.get(u.cen) || {}).nome || u.cen).split(' — ')[0] + (u.modo === 'c' ? ' · Combate' : ' · Calma') : 'Trilha do Mestre');
+  poe('mmF', !est ? 'Carregando…' : MST.erro ? 'Sem conexão, tentando de novo' : t ? (tocando ? '♫ ' : '⏸ ') + t.nome : MST.on ? 'Preparando a música…' : 'Desligada');
+  poe('mmP', tocando ? '⏸' : '▶'); const v = document.getElementById('mmV'); if (est && document.activeElement !== v) v.value = est.vol;
+}
+setInterval(() => { if (bloq && tocando) mstBloq(false); if (est && MST.canal) mstSinal(false); mstMini(); }, 1000);
 function mstAplica(c){
   if (!c || typeof c !== 'object') return;
   MST.ult = c;
@@ -2717,26 +2764,31 @@ function mstAplica2(c){
   }
   else if (c.acao === 'faixa' && typeof c.faixa === 'string' && TR.has(c.faixa)) tocar(est.cenAtivo || 'q-p', c.faixa);
   if (c.nota) toast('Mestre: ' + String(c.nota).slice(0, 80));
-  desenha();
+  mstVigia(); desenha();
 }
 async function mstConfere(primeira){
   if (!MST.on || !est) return;
   try {
     const r = await rpc('rpg_trilha_ler', {p_canal: MST.canal, p_desde: primeira ? 0 : MST.seq}, 8000);
     MST.erro = false;
-    if (r && typeof r.seq === 'number' && r.seq > MST.seq) { MST.seq = r.seq; mstAplica(r.cmd); }
+    if (r && typeof r.seq === 'number' && r.seq > MST.seq) { MST.seq = r.seq; vigN = 0; pausou = false; mstAplica(r.cmd); }
   } catch (e) { if (!MST.erro) { MST.erro = true; desenha(); } }
 }
-function mstLiga(){
-  const v = ($('mestreCanal') && $('mestreCanal').value || MST.canal).trim().toLowerCase();
+function mstLiga(canal){
+  const v = (typeof canal === 'string' && canal || $('mestreCanal') && $('mestreCanal').value || MST.canal).trim().toLowerCase();
   if (!/^[a-z0-9-]{3,32}$/.test(v)) { toast('Canal inválido (letras, números e hífen).'); return; }
   MST.canal = v; MST.on = true; MST.seq = 0; mstSalva();
   if (!ytp && !ytPend) carregaYT();   // o toque em "Ligar" libera o som no navegador
   clearInterval(tMst); tMst = setInterval(() => mstConfere(false), 3000);
   toast('Ouvindo o Mestre no canal ' + v + '. Deixe esta aba aberta.'); mstConfere(true); desenha();
+  try { if (mstBC) mstBC.postMessage({liga: MSTID}); } catch (e) {}
 }
-function mstDesliga(){ MST.on = false; clearInterval(tMst); toast('Parou de ouvir o Mestre.'); desenha(); }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && MST.on) mstConfere(false); });
+function mstDesliga(){ MST.on = false; clearInterval(tMst); clearTimeout(tVig); mstBloq(false); mstSalva(); mstSinal(true); toast('Parou de ouvir o Mestre.'); desenha(); }
+/* No celular o navegador pausa o YouTube quando a pessoa troca de app: na volta, confere a cena e retoma sozinho. */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !MST.on) return; mstConfere(false);
+  setTimeout(() => { if (MST.on && !pausou && !tocando && atual && MST.ult && MST.ult.acao === 'cena') { mstLibera(); } }, 1200);
+});
 function mestreHtml(){
   const u = MST.ult, desc = !u ? 'esperando a primeira cena' : u.acao === 'parar' ? 'silêncio' : u.acao === 'baixar' ? 'baixando o som' : u.acao === 'cena' ? ((CENM.get(u.cen) || {}).nome || u.cen) + ' · ' + (u.modo === 'c' ? 'Combate' : 'Calma') : 'faixa escolhida';
   if (MST.on) return '<div class="card destaque" id="cartaoMestre"><h3>' + ic('swords') + ' Ouvindo o Mestre</h3><p class="dica" style="margin:4px 0 8px">Canal <b>' + esc(MST.canal) + '</b> · agora: <b>' + esc(desc) + '</b>' + (MST.erro ? ' · <b>sem conexão</b>' : '') + '. A trilha muda sozinha enquanto o Mestre narra. Deixe esta aba aberta e a tela ligada.</p><div class="acoes"><button type="button" data-a="mestreDesliga">' + ic('x') + 'Parar de ouvir</button></div></div>';
@@ -2747,7 +2799,7 @@ function limpaHash(){ try { history.replaceState(null, '', location.pathname + l
 function procuraHash(){
   const h = hashPend; hashPend = ''; $('notaLink').hidden = true;
   const mm = /^#mestre-([a-z0-9-]{3,32})$/.exec(h);
-  if (mm && est) { limpaHash(); MST.canal = mm[1]; mstSalva(); aba = 'cenas'; abas(); desenha(); toast('Toque em Ligar para ouvir a trilha do Mestre.'); return; }
+  if (mm && est) { limpaHash(); aba = 'cenas'; abas(); (cenP || Promise.resolve()).then(() => mstLiga(mm[1])); return; }
   const mc = /^#cenario-([a-z0-9-]{1,40})$/.exec(h);
   if (mc && est) { (cenP || Promise.resolve()).then(() => { limpaHash(); const c = CENM.get(mc[1]); if (!c) { toast('O cenário deste link não existe mais no catálogo.'); return; } cenLink = c.id; aba = 'cenas'; abas(); desenha(); toast(c.nome + ': escolha Calma ou Combate.'); }); return; }
   if (!/^#cena-/.test(h) || !est) return;
@@ -2781,7 +2833,8 @@ function tempDispara(){ tempAte = 0; $('mTemp').hidden = true; toast('Temporizad
 $('mTemp').onclick = () => { tempCancela(); toast('Temporizador cancelado.'); if (aba === 'cenas') desenha(); };
 function pausaTudo(){
   const fxl = [...FXLOOP.values()], fxPar = (fxl.length && fxl.every(a => !a.paused)) || (!FXPAUSA && FXTIM.size > 0);
-  if (tocando || ambTocando() || fxPar) { fxl.forEach(a => { try { a.pause(); } catch (e) {} }); if (FXTIM.size) { FXPAUSA = [...FXTIM.keys()]; FXPAUSA.forEach(g => fxParaTim(g)); } try { if (tocando) ytp.pauseVideo(); CAM.forEach(c => { if (c.tocando) SL[c.i].p.pauseVideo(); }); } catch (e) {} }
+  pausou = !!(tocando || ambTocando() || fxPar);
+  if (pausou) { fxl.forEach(a => { try { a.pause(); } catch (e) {} }); if (FXTIM.size) { FXPAUSA = [...FXTIM.keys()]; FXPAUSA.forEach(g => fxParaTim(g)); } try { if (tocando) ytp.pauseVideo(); CAM.forEach(c => { if (c.tocando) SL[c.i].p.pauseVideo(); }); } catch (e) {} }
   else { fxl.forEach(a => { try { a.play(); } catch (e) {} }); if (FXPAUSA) { const l = FXPAUSA; FXPAUSA = null; l.forEach(g => { if (FXG.has(g) && !FXTIM.has(g) && !FXLOOP.has(g) && !est.fxLix.includes(g)) fxLigaTim(g); }); } try { if (atual && ytPronto) ytp.playVideo(); CAM.forEach(c => { if (SL[c.i].pronto) SL[c.i].p.playVideo(); }); } catch (e) {} }
 }
 function setVol(v){
@@ -3694,7 +3747,7 @@ function offHtml(){
     '</section>';
 }
 /* atualização do app: o service worker novo assume sozinho; a tela só troca quando a pessoa toca em Atualizar (para não cortar a música) */
-const APP_VER = '42';
+const APP_VER = '43';
 let atuReg = null, atuTinha = false, atuPronta = false, atuUltima = 0;
 function atuTxt(){ return 'Versão ' + APP_VER + (atuPronta ? ' · há versão nova pronta' : '') + (atuUltima ? ' · verificado às ' + new Date(atuUltima).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) : ''); }
 function atuUi(){ const el = $('cfgAtu'); if (el) el.innerHTML = atuHtml(); }
@@ -3858,10 +3911,17 @@ function ambCarrega(){
   ambP = fetch('catalogo/ambientes.json?v=3', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { AMB = d; if (est && (aba === 'cen' || aba === 'pads')) redesenha(); }).catch(() => { AMBERRO = true; if (est && (aba === 'cen' || aba === 'pads')) redesenha(); });
   return ambP;
 }
+/* Veio pelo link do Mestre (ou a trilha estava ligada há pouco): entra direto no último perfil, sem passar pela tela de perfis. */
+function mstPerfilAuto(){
+  if (!/^#mestre-/.test(hashPend) && !mstVolta()) return null;
+  let u = null; try { u = JSON.parse(localStorage.getItem(LS_ULT)); } catch (e) {}
+  if (u && typeof u.nome === 'string' && typeof u.exibicao === 'string') return u;
+  return EMBUTIDO ? {nome: 'mesa', exibicao: 'Mesa'} : null;
+}
 function carregaCatalogo(){
   const lp = $('listaPerfis'); lp.setAttribute('aria-busy', 'true'); $('btNovo').disabled = true;
   lp.innerHTML = '<div class="esq" aria-hidden="true"><i></i><i></i></div><span class="estado">Carregando o catálogo de músicas…</span>';
-  fetch('catalogo/musicas.json?v=30', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; mostraPerfis(); })
+  fetch('catalogo/musicas.json?v=30', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { montaCatalogo(d); $('btNovo').disabled = false; const u = mstPerfilAuto(); if (u) entrar(u.nome, u.exibicao).catch(() => mostraPerfis()); else mostraPerfis(); })
     .catch(e => { lp.setAttribute('aria-busy', 'false'); lp.innerHTML = '<div class="erro-box" role="alert"><b>Não consegui carregar o catálogo de músicas.</b><span>' + esc(e && e.message || e) + '. Verifique a conexão e tente de novo.</span><button type="button" data-retry="catalogo">Tentar de novo</button></div>'; });
 }
 /* altura da barra inferior (varia com o celular): o conteúdo e os avisos se ajustam a ela */
