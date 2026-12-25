@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Music RPG · trilha da cena (teste)</title>
+<link rel="icon" href="../app/icone.svg">
+<style>
+  :root { color-scheme: dark; --bg:#101410; --card:#181e18; --line:#2c352c; --txt:#e9e7df; --mut:#a3aa9f; --acc:#d9a441; --tom:#8a8f99; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--txt); }
+  main { max-width:760px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; } .sub { color:var(--mut); margin:0 0 20px; font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  #ligar { width:100%; padding:16px; font:700 18px/1.2 inherit; font-family:inherit; border:0; border-radius:10px; background:var(--acc); color:#1a1408; cursor:pointer; }
+  #ligar.on { background:transparent; color:var(--txt); border:1px solid var(--line); font-weight:500; font-size:15px; padding:11px; }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  .linha { color:var(--mut); font-size:14px; margin:10px 0 0; }
+  .cena { display:flex; gap:16px; align-items:flex-start; } .cena > div { min-width:0; flex:1; }
+  .cena h2 { font-size:22px; line-height:1.25; margin:0; overflow-wrap:anywhere; }
+  .tom { display:inline-block; font-size:13px; padding:2px 10px; border-radius:99px; border:1px solid var(--tom); color:var(--txt); margin-bottom:8px; transition:border-color 1.5s; }
+  #fotos { display:flex; gap:8px; flex-wrap:wrap; } #fotos img { width:96px; height:120px; object-fit:cover; object-position:center top; border-radius:8px; display:block; }
+  #fotos figure { margin:0; width:96px; } #fotos figcaption { font-size:12px; color:var(--mut); margin-top:4px; overflow-wrap:anywhere; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin:0 0 14px; font-size:15px; } dt { color:var(--mut); } dd { margin:0; text-align:right; }
+  label { display:block; font-size:14px; color:var(--mut); margin-bottom:6px; } input[type=range] { width:100%; accent-color:var(--acc); }
+  #aviso { color:#eab0a0; font-size:14px; margin:12px 0 0; }
+  .manual { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .manual button { background:transparent; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 11px; cursor:pointer; font:14px/1.3 inherit; font-family:inherit; }
+  .manual button[aria-pressed=true] { border-color:var(--acc); color:var(--acc); }
+  summary { cursor:pointer; color:var(--mut); font-size:14px; }
+  /* O YouTube pede que o vídeo fique visível enquanto toca. */
+  .video { position:relative; width:100%; max-width:356px; height:200px; margin:0 auto; background:#000; border-radius:8px; overflow:hidden; }
+  .video > div, .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  #q_a, #q_b { z-index:1; } #q_a.frente, #q_b.frente { z-index:2; }
+  .mini main { padding:10px; } .mini h1, .mini .sub, .mini .so-cheio { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Trilha da cena</h1>
+  <p class="sub">Parte de teste do Music RPG. Deixe esta aba aberta no computador: o som muda sozinho quando a narração muda de cena.</p>
+
+  <section class="card">
+    <button id="ligar" type="button">Ligar o som</button>
+    <p class="linha" id="estado" role="status">Aperte uma vez, para o navegador deixar tocar.</p>
+    <p id="aviso" role="alert" hidden></p>
+  </section>
+
+  <section class="card cena" aria-live="polite">
+    <div><span class="tom" id="tom">Esperando</span><h2 id="titulo">Esperando a narração</h2><p class="linha" id="nota"></p></div>
+    <div id="fotos" style="flex:none;max-width:310px"></div>
+  </section>
+
+  <section class="card">
+    <dl><dt>Música</dt><dd id="tMus">nenhuma</dd><dt>Ambiente</dt><dd id="tAmb">nenhum</dd></dl>
+    <label for="vol">Volume geral</label><input id="vol" type="range" min="0" max="100" value="80">
+  </section>
+
+  <section class="card so-cheio"><div class="video"><div id="q_a"><div id="p_a"></div></div><div id="q_b"><div id="p_b"></div></div></div></section>
+
+  <section class="card so-cheio">
+    <details><summary>Ouvir uma cena na mão</summary>
+      <p class="linha">Serve para experimentar. Na próxima mudança de cena, a narração volta a mandar.</p>
+      <div class="manual" id="manual"></div>
+    </details>
+  </section>
+</main>
+<script src="trilhas.js?v=1"></script>
+<script src="motor.js?v=1"></script>
+<script src="pagina.js?v=1"></script>
+</body>
+</html>
