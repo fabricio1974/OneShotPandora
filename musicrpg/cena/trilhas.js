@@ -27,14 +27,48 @@
     lapis:    {nome: 'Lapis Philosophorum', obra: 'Fullmetal Alchemist', ids: ['zVzAjjJ5Sfc', 'OaHfBOnmazg']},
     lagrimas: {nome: 'City of Tears', obra: 'Hollow Knight', ids: ['MJDn70jh1V0', 'tefRNESy4p0']},
     cristal:  {nome: 'Crystal Peak', obra: 'Hollow Knight', ids: ['DWKKsB0rD40']},
-    zorba:    {nome: 'Zorba’s Dance', obra: 'Zorba, o Grego', ids: ['Xsen9Jh-TPo', '6CvVgTPygt0', 'nq0jE512XUk']}
+    zorba:    {nome: 'Zorba’s Dance', obra: 'Zorba, o Grego', ids: ['Xsen9Jh-TPo', '6CvVgTPygt0', 'nq0jE512XUk']},
+    /* mais lutas das obras que ele já aprovou */
+    godrick:  {nome: 'Godrick the Grafted', obra: 'Elden Ring', ids: ['FVEjVzjOneI', 'RlMRMK_IL2Y']},
+    margit:   {nome: 'Margit, the Fell Omen', obra: 'Elden Ring', ids: ['HlV_4Jv3dao', 'dVtd0phmahI']},
+    maliketh: {nome: 'Maliketh, the Black Blade', obra: 'Elden Ring', ids: ['4k1XSk9Fndo']},
+    dragao:   {nome: 'Dragon Smasher', obra: 'Frieren', ids: ['__dQcNsxhTI']},
+    spiegel:  {nome: 'Spiegel Fight', obra: 'Frieren', ids: ['6tlh30iYEpQ']},
+    demonio:  {nome: 'Demon Bane', obra: 'Frieren', ids: ['RPonpSoxQRI']},
+    mantis:   {nome: 'Mantis Lords', obra: 'Hollow Knight', ids: ['Lp5M2BAXwSo']},
+    grimm:    {nome: 'Nightmare King Grimm', obra: 'Hollow Knight', ids: ['Lnisee4NQrM']},
+    asfodelo: {nome: 'Through Asphodel', obra: 'Hades', ids: ['m_wYKZtrelg']},
+    estige:   {nome: 'Mouth of Styx', obra: 'Hades', ids: ['8eF64hPN2K0']},
+    liberdade:{nome: 'Freedom Fighters', obra: 'Two Steps From Hell', ids: ['zpZKsTSt6T4']},
+    nero:     {nome: 'Nero', obra: 'Two Steps From Hell', ids: ['kmrmHEzUQRs']},
+    homunculo:{nome: 'Versus Homunculus', obra: 'Fullmetal Alchemist', ids: ['AS4MvLL6ZrM']},
+    scherzo:  {nome: 'Battle Scherzo', obra: 'Fullmetal Alchemist', ids: ['Obmd6Z0K3mg']},
+    alquimistas:{nome: 'Clash of the Alchemists', obra: 'Fullmetal Alchemist', ids: ['eksvmp7RtSQ']},
+    artorias: {nome: 'Knight Artorias', obra: 'Dark Souls', ids: ['Eg4mvKnbYTs']},
+    gundyr:   {nome: 'Iudex Gundyr', obra: 'Dark Souls', ids: ['h5PP1zeK0_I']},
+    arlequim: {nome: 'Arlecchino the Blood Artist', obra: 'Lies of P', ids: ['AFe8HBFLZ1Y']},
+    guardiao: {nome: 'Anguished Guardian of the Ruins', obra: 'Lies of P', ids: ['DHua-vbHu-Y']},
+    /* combate naval */
+    pirata:   {nome: 'He’s a Pirate', obra: 'Piratas do Caribe', ids: ['n1KyvyrTWiM', 'O9QdlB21UI8', 'BuYf0taXoNw']},
+    medalhao: {nome: 'The Medallion Calls', obra: 'Piratas do Caribe', ids: ['uqE8deCknKY']},
+    barbossa: {nome: 'Barbossa Is Hungry', obra: 'Piratas do Caribe', ids: ['ykczGq6oaXA']},
+    bandeira: {nome: 'Raise the Black Flag', obra: 'Black Flag', ids: ['v-kv0kNoZE4']},
+    eldorado: {nome: 'El Dorado', obra: 'Black Flag', ids: ['B1Xvz5GXuqY']},
+    caveiras: {nome: 'Black Skulls', obra: 'Antti Martikainen', ids: ['ZRybDNTvYzg']},
+    semmapa:  {nome: 'Uncharted', obra: 'Antti Martikainen', ids: ['eWzaAd1yILw']},
+    ondas:    {nome: 'Overtaken', obra: 'One Piece', ids: ['XAA6JHuNDR4']}
   };
-  /* reserva: se o YouTube não abrir a música, toca a próxima da lista. amb/av: ambiente e volume. mus/mv: música e volume (0 a 100). tom: cor na tela. */
+  /* conj: grupos de faixas, um por obra. Cada luta nova pega o grupo seguinte; dentro da luta, as faixas do grupo se revezam.
+     mus é a primeira música da primeira vez. reserva: se o YouTube não abrir nada do grupo. amb/av: ambiente e volume. mus/mv: música e volume (0 a 100). tom: cor na tela. */
   const CENAS = {
     estrada:  {nome: 'Na estrada',          amb: 'serra',   av: 55, mus: 'jornada',  mv: 45, tom: 'calma'},
     encontro: {nome: 'Alguém no caminho',   amb: 'serra',   av: 40, mus: null,       mv: 0,  tom: 'tensa'},
-    luta:     {nome: 'Luta',                amb: 'serra',   av: 18, mus: 'malenia',  mv: 85, tom: 'luta', reserva: ['protetores', 'zoltraak']},
-    chefe:    {nome: 'Grande inimigo',      amb: 'vento',   av: 15, mus: 'gwyn',     mv: 85, tom: 'luta', reserva: ['malenia', 'protetores']},
+    luta:     {nome: 'Luta',                amb: 'serra',   av: 18, mus: 'malenia',  mv: 85, tom: 'luta', reserva: ['protetores', 'zoltraak'],
+               conj: [['malenia', 'godrick', 'margit', 'maliketh'], ['zoltraak', 'dragao', 'spiegel', 'demonio'], ['hornet', 'mantis', 'grimm'], ['protetores', 'liberdade', 'nero'], ['homunculo', 'scherzo', 'alquimistas'], ['tartaro', 'asfodelo', 'estige']]},
+    chefe:    {nome: 'Grande inimigo',      amb: 'vento',   av: 15, mus: 'gwyn',     mv: 85, tom: 'luta', reserva: ['malenia', 'protetores'],
+               conj: [['gwyn', 'artorias', 'gundyr'], ['arlequim', 'guardiao']]},
+    naval:    {nome: 'Combate naval',       amb: 'mar',     av: 35, mus: 'pirata',   mv: 85, tom: 'luta', reserva: ['protetores'],
+               conj: [['pirata', 'medalhao', 'barbossa'], ['ondas'], ['bandeira', 'eldorado'], ['caveiras', 'semmapa']]},
     depois:   {nome: 'Depois da luta',      amb: 'serra',   av: 60, mus: 'jornada',  mv: 35, tom: 'calma'},
     misterio: {nome: 'Lugar antigo',        amb: 'caverna', av: 50, mus: 'lagrimas', mv: 40, tom: 'tensa', reserva: ['cristal']},
     climax:   {nome: 'Momento decisivo',    amb: null,      av: 0,  mus: 'lapis',    mv: 75, tom: 'luta', reserva: ['protetores']},

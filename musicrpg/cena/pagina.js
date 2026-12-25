@@ -1,7 +1,7 @@
 /* Página da trilha da cena: liga o motor ao YouTube, aos ambientes locais e à linha que o narrador grava. */
 (() => {
   const SB = 'https://bfommmrznwqhxnkpfjla.supabase.co', KEY = 'sb_publishable_U3KwXKnyb92OQyEjYwSBHA_qs9nfImW';
-  const LINHA = 'duet/cena', PRESETS = 'duet/presets', SINAL = 'sync/duet-musica', VER = 3;   // só lê a narração à parte; nunca as linhas oficiais
+  const LINHA = 'duet/cena', PRESETS = 'duet/presets', SINAL = 'sync/duet-musica', VER = 4;   // só lê a narração à parte; nunca as linhas oficiais
   const FOTOS = 'https://fabricio1974.github.io/GMRPG/duet/';
   const T = TRILHAS, $ = id => document.getElementById(id), H = {apikey: KEY, Authorization: 'Bearer ' + KEY};
   const CORES = {calma: '#6f9fcf', tensa: '#c98b4a', luta: '#d0564c', nada: '#8a8f99'};
@@ -64,10 +64,11 @@
 
   /* ---------- cena ---------- */
   let atual = null, sig = '', linhaCrua = null, rede = true, mao = '';
+  const LR = 'musicrpg-cena-rodizio', rodizio = new MOTOR.Rodizio({le: () => { try { return JSON.parse(localStorage.getItem(LR) || '{}') || {}; } catch (e) { return {}; } }, poe: c => { try { localStorage.setItem(LR, JSON.stringify(c)); } catch (e) {} }});
   function mostra(r, chave) {
-    atual = r; poe('tom', r.nome); $('tom').style.setProperty('--tom', CORES[r.tom] || CORES.nada); $('tom').style.borderColor = CORES[r.tom] || CORES.nada;
+    r = rodizio.escolhe(chave, r); atual = r; poe('tom', r.nome); $('tom').style.setProperty('--tom', CORES[r.tom] || CORES.nada); $('tom').style.borderColor = CORES[r.tom] || CORES.nada;
     poe('tMus', r.mus ? nomeMus(r.mus) : 'nenhuma'); poe('tAmb', r.amb ? T.AMB[r.amb].nome : 'nenhum');
-    document.querySelectorAll('#manual button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === chave)));
+    document.querySelectorAll('#manual button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === String(chave).split('+')[0])));
     motor.aplica(r);
   }
   function fotos(l) {
@@ -75,11 +76,13 @@
     const s = JSON.stringify(ok); if ($('fotos').dataset.s === s) return; $('fotos').dataset.s = s; $('fotos').textContent = '';
     ok.forEach(x => { const f = document.createElement('figure'), i = new Image(), c = document.createElement('figcaption'); i.alt = String(x.cap || ''); i.src = FOTOS + x.img; i.onerror = () => f.remove(); c.textContent = i.alt; f.append(i, c); $('fotos').append(f); });
   }
+  /* Mesma chave = mesma cena continuando (mudou só a foto, o texto ou o volume). */
+  const chaveDe = d => { const s = d.som, o = s && typeof s === 'object' ? s : {}; return [typeof s === 'string' ? s : o.cena || d.cena || '', o.mus || '', o.obra || ''].filter(Boolean).join('+'); };
   function recebe(linhas) {
     const de = p => (linhas.find(l => l.path === p) || {}).data; MOTOR.junta(T, de(PRESETS)); const d = de(LINHA); if (!d) return;
     const s = JSON.stringify([d, de(PRESETS) || null]); if (s === sig) return; sig = s; linhaCrua = d;
     poe('titulo', String(d.titulo || 'Na cena')); poe('nota', String(d.nota || '')); fotos(d.imagens);
-    const r = MOTOR.resolver(d, T); if (r) { mao = ''; if (/não abriu/.test(avisoTxt)) avisa(''); mostra(r, typeof d.som === 'string' ? d.som : d.cena); } else avisa('A narração pediu uma cena que esta página não conhece. O som continua como estava.');
+    const r = MOTOR.resolver(d, T); if (r) { mao = ''; if (/não abriu/.test(avisoTxt)) avisa(''); mostra(r, chaveDe(d)); } else avisa('A narração pediu uma cena que esta página não conhece. O som continua como estava.');
     if (r && /não conhece/.test(avisoTxt)) avisa('');
   }
 
@@ -120,6 +123,6 @@
   const lv = 'musicrpg-cena-vol'; try { const v = localStorage.getItem(lv); if (v !== null && v !== '' && isFinite(+v)) $('vol').value = v; } catch (e) {}
   const volume = () => { motor.volume($('vol').value / 100); try { localStorage.setItem(lv, $('vol').value); } catch (e) {} };
   $('vol').oninput = volume; volume();
-  Object.entries(T.CENAS).forEach(([k, c]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = c.nome; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { mao = k; mostra(MOTOR.resolver({cena: k}, T), k); }; $('manual').append(b); });
+  Object.entries(T.CENAS).forEach(([k, c]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = c.nome; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { mao = k; rodizio.chave = null; mostra(MOTOR.resolver({cena: k}, T), k); }; $('manual').append(b); });
   window.CENA = {motor, amb, yt};   // para conferir no console
 })();
