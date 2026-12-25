@@ -30,60 +30,95 @@
     Object.entries(pr.cenas || {}).forEach(([k, v]) => { if (ok(k) && v && typeof v === 'object') T.CENAS[k] = Object.assign({}, T.CENAS[k] || {}, v); });
   }
 
+  /* Regras para a música nunca parar no meio de uma cena:
+     1. ao ligar, os dois tocadores tocam um instante sem volume: um tocador que nunca tocou pode não começar com a aba em segundo plano;
+     2. perto do fim, o outro tocador ensaia a faixa sem volume, e só assume se estiver tocando de verdade;
+     3. se o ensaio não vingar, o mesmo tocador volta ao começo antes de a faixa acabar;
+     4. o vigia mede se o tempo da faixa anda (não só o estado) e insiste: tocar, recarregar, trocar de tocador, outro vídeo. */
+  const AB = ['a', 'b'], dois = v => ({a: v, b: v});
   class Motor {
-    constructor({a, b, amb, agora, T, aviso}) {
-      this.p = {a, b}; this.amb = amb; this.agora = agora || (() => Date.now()); this.T = T; this.aviso = aviso || (() => {});
-      this.alvo = {a: 0, b: 0}; this.atual = {a: 0, b: 0}; this.id = {a: null, b: null}; this.mus = {a: null, b: null}; this.n = {a: 0, b: 0};
-      this.parado = {a: 0, b: 0}; this.frente = 'a'; this.mestre = .8; this.ligado = false; this.pedido = null; this.emendaAte = 0; this.vez = 0; this.falhou = new Map();
+    constructor({a, b, amb, agora, T, aviso, anota}) {
+      this.p = {a, b}; this.amb = amb; this.agora = agora || (() => Date.now()); this.T = T; this.aviso = aviso || (() => {}); this.anota = anota || (() => {});
+      this.alvo = dois(0); this.atual = dois(0); this.id = dois(null); this.mus = dois(null); this.n = dois(0);
+      this.prog = dois(0); this.pos = dois(-1); this.desde = dois(0); this.acao = dois(0); this.ja = dois(false); this.aquece = dois(false);
+      this.ensaio = null; this.mergulho = false; this.tent = 0; this.frente = 'a'; this.mestre = .8; this.ligado = false; this.pedido = null; this.vez = 0; this.procura = 0; this.falhou = new Map();
     }
     outro(k) { return k === 'a' ? 'b' : 'a'; }
     volume(v) { this.mestre = v; this.amb.mestre(v); this.poe('a'); this.poe('b'); }
     poe(k) { this.p[k].vol(Math.round(this.atual[k] * this.mestre)); }
-    carrega(k, mus, i) { this.mus[k] = mus; this.n[k] = i || 0; this.id[k] = this.T.MUS[mus].ids[this.n[k]]; this.atual[k] = 0; this.parado[k] = 0; this.p[k].vol(0); this.p[k].load(this.id[k]); }
-    liga() { this.ligado = true; if (this.pedido) this.aplica(this.pedido); }
-    desliga() { this.ligado = false; ['a', 'b'].forEach(k => { this.alvo[k] = this.atual[k] = 0; this.mus[k] = this.id[k] = null; this.p[k].vol(0); this.p[k].pause(); }); this.amb.toca(null, 0); }
-    /* Música que não abriu fica de lado por 5 minutos e depois ganha outra chance. */
-    ruim(m) { const t = this.falhou.get(m); if (t === undefined) return false; if (this.agora() - t < 300000) return true; this.falhou.delete(m); return false; }
+    zera(k) { this.prog[k] = this.desde[k] = this.acao[k] = this.agora(); this.pos[k] = -1; }
+    carrega(k, mus, i) { this.aquece[k] = false; if (this.ensaio === k) this.ensaio = null; this.mus[k] = mus; this.n[k] = i || 0; this.id[k] = this.T.MUS[mus].ids[this.n[k]]; this.atual[k] = 0; this.zera(k); this.p[k].vol(0); this.p[k].load(this.id[k]); }
+    solta(k) { this.alvo[k] = this.atual[k] = 0; this.id[k] = this.mus[k] = null; this.aquece[k] = false; if (this.ensaio === k) this.ensaio = null; this.p[k].vol(0); this.p[k].pause(); }
+    liga() {
+      this.ligado = true; this.vez = 0; if (this.pedido) this.aplica(this.pedido);
+      for (const k of AB) if (!this.ja[k] && !this.id[k]) { const m = this.musica() || Object.keys(this.T.MUS)[0]; this.carrega(k, m); this.aquece[k] = true; }
+    }
+    desliga() { this.ligado = false; AB.forEach(k => this.solta(k)); this.amb.toca(null, 0); }
+    /* Música que não abriu fica de lado por 2 minutos e depois ganha outra chance. */
+    ruim(m) { const t = this.falhou.get(m); if (t === undefined) return false; if (this.agora() - t < 120000) return true; this.falhou.delete(m); return false; }
     escolhe(r) { return r.mus ? [r.mus].concat(r.reserva || []).find(m => !this.ruim(m)) || null : null; }
     aplica(r) {
       this.pedido = r; if (!this.ligado) return;
       this.amb.toca(r.amb, r.av);
-      const f = this.frente, t = this.outro(f);
-      const mus = this.escolhe(r);
+      const f = this.frente, t = this.outro(f), mus = this.escolhe(r), dono = k => this.id[k] && !this.aquece[k] && this.ensaio !== k;
+      if (dono(f) && this.mus[f] === mus) { this.alvo[f] = r.mv; this.alvo[t] = 0; return; }        // mesma faixa: só ajusta o volume
+      if (this.ensaio) this.solta(this.ensaio);
       if (!mus) { this.alvo.a = this.alvo.b = 0; return; }
-      if (this.mus[f] === mus) { this.alvo[f] = r.mv; this.alvo[t] = 0; return; }        // mesma faixa: só ajusta o volume
-      if (this.mus[t] === mus) { this.frente = t; this.alvo[t] = r.mv; this.alvo[f] = 0; return; }   // ainda estava saindo: volta
-      this.alvo[f] = 0; this.carrega(t, mus); this.alvo[t] = r.mv; this.frente = t;
+      if (dono(t) && this.mus[t] === mus) { this.frente = t; this.alvo[t] = r.mv; this.alvo[f] = 0; return; }   // ainda estava saindo: volta
+      this.alvo[f] = 0; this.carrega(t, mus); this.alvo[t] = r.mv; this.frente = t; this.tent = 0;
     }
     /* O vídeo não abriu: tenta outro vídeo da mesma música, depois a música de reserva da cena; sem nada, fica só o ambiente. */
     erro(k) {
       const m = this.mus[k]; if (!m) return;
-      if (this.n[k] + 1 < this.T.MUS[m].ids.length) { this.carrega(k, m, this.n[k] + 1); return; }
-      this.falhou.set(m, this.agora()); this.mus[k] = this.id[k] = null; this.alvo[k] = this.atual[k] = 0;
+      if (this.aquece[k] || this.ensaio === k) { this.solta(k); return; }
+      this.anota('erro ' + this.id[k]); this.tent = 0;
+      if (this.n[k] + 1 < this.T.MUS[m].ids.length) { const v = this.alvo[k]; this.carrega(k, m, this.n[k] + 1); this.alvo[k] = v; return; }
+      this.falhou.set(m, this.agora()); this.solta(k);
       const r = this.pedido, outra = r ? this.escolhe(r) : null; this.aviso(m, outra); if (r && this.ligado && k === this.frente) this.aplica(r);
     }
+    /* Passa a faixa da frente para o outro tocador, do começo. */
+    passa(f) { const o = this.outro(f), m = this.mus[f], n = this.n[f], v = this.alvo[f]; this.solta(f); this.carrega(o, m, n); this.alvo[o] = v; this.frente = o; this.tent++; this.anota('trocou para ' + o); }
+    volta(k) { this.p[k].seek(0); this.p[k].play(); this.zera(k); }
+    vivo(k) { return this.prog[k] > this.desde[k] && this.agora() - this.prog[k] < 2500; }
     /* Chamado umas 5 vezes por segundo; usa o relógio, então funciona mesmo se o navegador atrasar. */
     tick() {
       const t = this.agora(), dt = this.vez ? Math.min(2, (t - this.vez) / 1000) : 0; this.vez = t; if (!this.ligado) return;
-      const f = this.frente;
-      if (this.id[f] && this.alvo[f] > 0 && t > this.emendaAte) {
-        const d = this.p[f].dur(), falta = d - this.p[f].tempo();
-        if (d > 20 && falta < 8) { const o = this.outro(f), v = this.alvo[f]; this.carrega(o, this.mus[f], this.n[f]); this.alvo[o] = v; this.alvo[f] = 0; this.frente = o; this.emendaAte = t + 15000; }
+      const st = {};
+      for (const k of AB) {
+        if (!this.id[k]) continue; st[k] = this.p[k].estado(); const x = this.p[k].tempo();
+        if (st[k] === 1 && t - this.desde[k] > 600 && x > 0 && x !== this.pos[k]) { if (this.pos[k] >= 0) { this.prog[k] = t; if (!this.ja[k]) { this.ja[k] = true; this.anota('primeiro som em ' + k); } } this.pos[k] = x; }
+        if (this.aquece[k] && (this.vivo(k) || t - this.desde[k] > 20000)) this.solta(k);
       }
-      for (const k of ['a', 'b']) {
-        const passo = 22 * dt, de = this.atual[k], ate = this.alvo[k];
+      this.mergulho = false; const f = this.frente;
+      if (this.id[f] && this.alvo[f] > 0) { this.vigia(f, st[f], t); if (this.frente === f && this.id[f]) this.emenda(f, t); }
+      else if (this.pedido && this.pedido.mus && !this.id[f] && t - this.procura > 5000) { this.procura = t; if (this.escolhe(this.pedido)) this.aplica(this.pedido); }
+      for (const k of AB) {
+        const passo = 22 * dt, de = this.atual[k], ate = this.alvo[k] * (this.mergulho && k === this.frente ? .15 : 1);
         if (de !== ate) { this.atual[k] = de < ate ? Math.min(ate, de + passo) : Math.max(ate, de - passo); this.poe(k); }
-        if (!this.id[k]) continue;
-        if (this.alvo[k] === 0) { if (this.atual[k] === 0) { this.p[k].pause(); this.id[k] = this.mus[k] = null; } continue; }
-        const st = this.p[k].estado();               // 1 tocando, 3 carregando, 0 acabou, 2 pausado, -1/5 parado
-        if (st === 1 || st === 3) { this.parado[k] = 0; continue; }
-        this.parado[k] += dt;
-        if (this.parado[k] >= 2) { this.parado[k] = 0; if (st === 0) { this.p[k].load(this.id[k]); } else this.p[k].play(); }
+        if (this.id[k] && this.alvo[k] === 0 && this.atual[k] === 0 && !this.aquece[k] && this.ensaio !== k) this.solta(k);
       }
       this.amb.tick();
     }
-    musica() { return this.mus[this.frente]; }
-    tocando() { const f = this.frente; return !!this.id[f] && this.p[f].estado() === 1; }
+    emenda(f, t) {
+      const d = this.p[f].dur(), falta = d - this.p[f].tempo(); if (!(d > 30) || t - this.desde[f] < 15000 || !this.vivo(f)) return;
+      const o = this.outro(f);
+      if (falta < 14 && falta > 7 && !this.ensaio && this.alvo[o] === 0 && this.atual[o] === 0) { this.carrega(o, this.mus[f], this.n[f]); this.ensaio = o; }
+      if (this.ensaio && falta < 6 && this.vivo(this.ensaio)) { this.ensaio = null; this.volta(o); this.alvo[o] = this.alvo[f]; this.alvo[f] = 0; this.frente = o; this.anota('emendou em ' + o); return; }
+      if (falta < 5) this.mergulho = true;
+      if (falta < 2) { if (this.ensaio) this.solta(this.ensaio); this.volta(f); this.anota('voltou ao começo em ' + f); }
+    }
+    vigia(f, st, t) {
+      const o = this.outro(f), real = t - this.prog[f], mudo = st === 1 && this.ja[f] && real > 2500 ? Math.max(2501, real / 2) : real;   // se o YouTube diz que toca, espera o dobro antes de mexer
+      if (mudo < 2500) { if (this.tent && t - this.desde[f] > 5000 && this.vivo(f)) this.tent = 0; return; }
+      if (mudo > 4000 && !this.ja[f] && this.ja[o] && !this.tent) { this.passa(f); return; }              // este tocador nunca tocou: usa o que já provou que toca
+      if (mudo > 18000) { if (this.tent >= 2) { this.anota('desistiu do vídeo'); this.erro(f); } else this.passa(f); return; }
+      if (t - this.acao[f] < 2500) return; const antes = mudo - (t - this.acao[f]); this.acao[f] = t;
+      if (st === 0) this.p[f].seek(0);
+      if (mudo > 9000 && antes <= 9000) { this.p[f].load(this.id[f]); this.anota('recarregou ' + f + ' estado ' + st); }
+      else if (st !== 3) { this.p[f].play(); if (antes <= 0) this.anota('parado em ' + f + ' estado ' + st); }
+    }
+    musica() { const f = this.frente; return this.id[f] && !this.aquece[f] && this.alvo[f] > 0 ? this.mus[f] : null; }
+    tocando() { const f = this.frente; return !!this.musica() && this.p[f].estado() === 1 && this.vivo(f); }
   }
   const M = {Motor, resolver, junta};
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else raiz.MOTOR = M;
