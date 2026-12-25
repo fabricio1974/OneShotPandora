@@ -20,7 +20,7 @@
   }
   function limpa(r, T) {
     const amb = tem(T.AMB, r.amb) ? r.amb : null, mus = tem(T.MUS, r.mus) ? r.mus : null;
-    return {nome: String(r.nome || 'Cena').slice(0, 60), tom: r.tom || 'nada', amb, av: amb ? vol(r.av, 50) : 0, mus, mv: mus ? vol(r.mv, 60) : 0};
+    return {nome: String(r.nome || 'Cena').slice(0, 60), tom: r.tom || 'nada', amb, av: amb ? vol(r.av, 50) : 0, mus, mv: mus ? vol(r.mv, 60) : 0, reserva: mus && Array.isArray(r.reserva) ? r.reserva.filter(k => tem(T.MUS, k)) : []};
   }
   /* Acrescenta faixas e cenas gravadas em duet/presets, se houver. Só aceita códigos de vídeo válidos. */
   function junta(T, pr) {
@@ -34,7 +34,7 @@
     constructor({a, b, amb, agora, T, aviso}) {
       this.p = {a, b}; this.amb = amb; this.agora = agora || (() => Date.now()); this.T = T; this.aviso = aviso || (() => {});
       this.alvo = {a: 0, b: 0}; this.atual = {a: 0, b: 0}; this.id = {a: null, b: null}; this.mus = {a: null, b: null}; this.n = {a: 0, b: 0};
-      this.parado = {a: 0, b: 0}; this.frente = 'a'; this.mestre = .8; this.ligado = false; this.pedido = null; this.emendaAte = 0; this.vez = 0; this.falhou = new Set();
+      this.parado = {a: 0, b: 0}; this.frente = 'a'; this.mestre = .8; this.ligado = false; this.pedido = null; this.emendaAte = 0; this.vez = 0; this.falhou = new Map();
     }
     outro(k) { return k === 'a' ? 'b' : 'a'; }
     volume(v) { this.mestre = v; this.amb.mestre(v); this.poe('a'); this.poe('b'); }
@@ -42,20 +42,25 @@
     carrega(k, mus, i) { this.mus[k] = mus; this.n[k] = i || 0; this.id[k] = this.T.MUS[mus].ids[this.n[k]]; this.atual[k] = 0; this.parado[k] = 0; this.p[k].vol(0); this.p[k].load(this.id[k]); }
     liga() { this.ligado = true; if (this.pedido) this.aplica(this.pedido); }
     desliga() { this.ligado = false; ['a', 'b'].forEach(k => { this.alvo[k] = this.atual[k] = 0; this.mus[k] = this.id[k] = null; this.p[k].vol(0); this.p[k].pause(); }); this.amb.toca(null, 0); }
+    /* Música que não abriu fica de lado por 5 minutos e depois ganha outra chance. */
+    ruim(m) { const t = this.falhou.get(m); if (t === undefined) return false; if (this.agora() - t < 300000) return true; this.falhou.delete(m); return false; }
+    escolhe(r) { return r.mus ? [r.mus].concat(r.reserva || []).find(m => !this.ruim(m)) || null : null; }
     aplica(r) {
       this.pedido = r; if (!this.ligado) return;
       this.amb.toca(r.amb, r.av);
       const f = this.frente, t = this.outro(f);
-      if (!r.mus || this.falhou.has(r.mus)) { this.alvo.a = this.alvo.b = 0; return; }
-      if (this.mus[f] === r.mus) { this.alvo[f] = r.mv; this.alvo[t] = 0; return; }        // mesma faixa: só ajusta o volume
-      if (this.mus[t] === r.mus) { this.frente = t; this.alvo[t] = r.mv; this.alvo[f] = 0; return; }   // ainda estava saindo: volta
-      this.alvo[f] = 0; this.carrega(t, r.mus); this.alvo[t] = r.mv; this.frente = t;
+      const mus = this.escolhe(r);
+      if (!mus) { this.alvo.a = this.alvo.b = 0; return; }
+      if (this.mus[f] === mus) { this.alvo[f] = r.mv; this.alvo[t] = 0; return; }        // mesma faixa: só ajusta o volume
+      if (this.mus[t] === mus) { this.frente = t; this.alvo[t] = r.mv; this.alvo[f] = 0; return; }   // ainda estava saindo: volta
+      this.alvo[f] = 0; this.carrega(t, mus); this.alvo[t] = r.mv; this.frente = t;
     }
-    /* O vídeo não abriu: tenta a reserva; sem reserva, fica só o ambiente e avisa. */
+    /* O vídeo não abriu: tenta outro vídeo da mesma música, depois a música de reserva da cena; sem nada, fica só o ambiente. */
     erro(k) {
       const m = this.mus[k]; if (!m) return;
       if (this.n[k] + 1 < this.T.MUS[m].ids.length) { this.carrega(k, m, this.n[k] + 1); return; }
-      this.falhou.add(m); this.mus[k] = this.id[k] = null; this.alvo[k] = 0; this.aviso(m);
+      this.falhou.set(m, this.agora()); this.mus[k] = this.id[k] = null; this.alvo[k] = this.atual[k] = 0;
+      const r = this.pedido, outra = r ? this.escolhe(r) : null; this.aviso(m, outra); if (r && this.ligado && k === this.frente) this.aplica(r);
     }
     /* Chamado umas 5 vezes por segundo; usa o relógio, então funciona mesmo se o navegador atrasar. */
     tick() {
@@ -77,6 +82,7 @@
       }
       this.amb.tick();
     }
+    musica() { return this.mus[this.frente]; }
     tocando() { const f = this.frente; return !!this.id[f] && this.p[f].estado() === 1; }
   }
   const M = {Motor, resolver, junta};

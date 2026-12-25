@@ -29,15 +29,15 @@
     cristal:  {nome: 'Crystal Peak', obra: 'Hollow Knight', ids: ['DWKKsB0rD40']},
     zorba:    {nome: 'Zorba’s Dance', obra: 'Zorba, o Grego', ids: ['Xsen9Jh-TPo', '6CvVgTPygt0', 'nq0jE512XUk']}
   };
-  /* amb/av: ambiente e volume. mus/mv: música e volume (0 a 100). tom: cor na tela. */
+  /* reserva: se o YouTube não abrir a música, toca a próxima da lista. amb/av: ambiente e volume. mus/mv: música e volume (0 a 100). tom: cor na tela. */
   const CENAS = {
     estrada:  {nome: 'Na estrada',          amb: 'serra',   av: 55, mus: 'jornada',  mv: 45, tom: 'calma'},
     encontro: {nome: 'Alguém no caminho',   amb: 'serra',   av: 40, mus: null,       mv: 0,  tom: 'tensa'},
-    luta:     {nome: 'Luta',                amb: 'serra',   av: 18, mus: 'malenia',  mv: 85, tom: 'luta'},
-    chefe:    {nome: 'Grande inimigo',      amb: 'vento',   av: 15, mus: 'gwyn',     mv: 85, tom: 'luta'},
+    luta:     {nome: 'Luta',                amb: 'serra',   av: 18, mus: 'malenia',  mv: 85, tom: 'luta', reserva: ['protetores', 'zoltraak']},
+    chefe:    {nome: 'Grande inimigo',      amb: 'vento',   av: 15, mus: 'gwyn',     mv: 85, tom: 'luta', reserva: ['malenia', 'protetores']},
     depois:   {nome: 'Depois da luta',      amb: 'serra',   av: 60, mus: 'jornada',  mv: 35, tom: 'calma'},
-    misterio: {nome: 'Lugar antigo',        amb: 'caverna', av: 50, mus: 'lagrimas', mv: 40, tom: 'tensa'},
-    climax:   {nome: 'Momento decisivo',    amb: null,      av: 0,  mus: 'lapis',    mv: 75, tom: 'luta'},
+    misterio: {nome: 'Lugar antigo',        amb: 'caverna', av: 50, mus: 'lagrimas', mv: 40, tom: 'tensa', reserva: ['cristal']},
+    climax:   {nome: 'Momento decisivo',    amb: null,      av: 0,  mus: 'lapis',    mv: 75, tom: 'luta', reserva: ['protetores']},
     festa:    {nome: 'Festa',               amb: 'taverna', av: 40, mus: 'zorba',    mv: 55, tom: 'calma'},
     vila:     {nome: 'Na vila',             amb: 'vila',    av: 55, mus: null,       mv: 0,  tom: 'calma'},
     noite:    {nome: 'Noite',               amb: 'noite',   av: 55, mus: null,       mv: 0,  tom: 'calma'},

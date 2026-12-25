@@ -1,7 +1,7 @@
 /* Página da trilha da cena: liga o motor ao YouTube, aos ambientes locais e à linha que o narrador grava. */
 (() => {
   const SB = 'https://bfommmrznwqhxnkpfjla.supabase.co', KEY = 'sb_publishable_U3KwXKnyb92OQyEjYwSBHA_qs9nfImW';
-  const LINHA = 'duet/cena', PRESETS = 'duet/presets', SINAL = 'sync/duet-musica', VER = 1;   // só lê a narração à parte; nunca as linhas oficiais
+  const LINHA = 'duet/cena', PRESETS = 'duet/presets', SINAL = 'sync/duet-musica', VER = 2;   // só lê a narração à parte; nunca as linhas oficiais
   const FOTOS = 'https://fabricio1974.github.io/GMRPG/duet/';
   const T = TRILHAS, $ = id => document.getElementById(id), H = {apikey: KEY, Authorization: 'Bearer ' + KEY};
   const CORES = {calma: '#6f9fcf', tensa: '#c98b4a', luta: '#d0564c', nada: '#8a8f99'};
@@ -54,7 +54,7 @@
   const nomeMus = m => T.MUS[m] ? T.MUS[m].nome + ' · ' + T.MUS[m].obra : '';
   let avisoTxt = '', quer = false;
   const avisa = x => { avisoTxt = x; $('aviso').hidden = !x; $('aviso').textContent = x; };
-  motor = new MOTOR.Motor({a: tocador('a'), b: tocador('b'), amb, T, aviso: m => avisa('A música “' + nomeMus(m) + '” não abriu no YouTube. Fica só o ambiente nesta cena.')});
+  motor = new MOTOR.Motor({a: tocador('a'), b: tocador('b'), amb, T, aviso: (m, outra) => avisa('A música “' + nomeMus(m) + '” não abriu no YouTube. ' + (outra ? 'Toca “' + nomeMus(outra) + '” no lugar.' : 'Fica só o ambiente nesta cena.'))});
   window.onYouTubeIframeAPIReady = () => ['a', 'b'].forEach(k => { yt[k] = new YT.Player('p_' + k, {width: '100%', height: '100%', playerVars: {controls: 1, playsinline: 1, rel: 0, origin: location.origin}, events: {
     onReady: () => { pronto[k] = true; if (pronto.a && pronto.b && quer) comeca(); }, onError: () => motor.erro(k)}}); });
   const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = () => avisa('Não consegui carregar o YouTube. O ambiente toca, mas a música não.'); document.head.appendChild(sc);
@@ -79,7 +79,7 @@
     const de = p => (linhas.find(l => l.path === p) || {}).data; MOTOR.junta(T, de(PRESETS)); const d = de(LINHA); if (!d) return;
     const s = JSON.stringify([d, de(PRESETS) || null]); if (s === sig) return; sig = s; linhaCrua = d;
     poe('titulo', String(d.titulo || 'Na cena')); poe('nota', String(d.nota || '')); fotos(d.imagens);
-    const r = MOTOR.resolver(d, T); if (r) { mao = ''; mostra(r, typeof d.som === 'string' ? d.som : d.cena); } else avisa('A narração pediu uma cena que esta página não conhece. O som continua como estava.');
+    const r = MOTOR.resolver(d, T); if (r) { mao = ''; if (/não abriu/.test(avisoTxt)) avisa(''); mostra(r, typeof d.som === 'string' ? d.som : d.cena); } else avisa('A narração pediu uma cena que esta página não conhece. O som continua como estava.');
     if (r && /não conhece/.test(avisoTxt)) avisa('');
   }
 
@@ -96,14 +96,15 @@
   function quadro() {
     ['a', 'b'].forEach(k => $('q_' + k).classList.toggle('frente', motor.frente === k));
     if (++voltas % 5) return;
-    poe('estado', !quer ? 'Aperte uma vez, para o navegador deixar tocar.' : !rede ? 'Sem conexão com a narração. O som continua, e eu tento de novo.' : !motor.ligado ? 'Preparando o YouTube…' : atual && atual.mus && !motor.falhou.has(atual.mus) && !motor.tocando() ? 'Carregando a música…' : 'Som ligado, seguindo a narração.');
+    const m = quer && motor.ligado ? motor.musica() : atual && atual.mus; poe('tMus', atual && atual.mus && m ? nomeMus(m) : 'nenhuma');
+    poe('estado', !quer ? 'Aperte uma vez, para o navegador deixar tocar.' : !rede ? 'Sem conexão com a narração. O som continua, e eu tento de novo.' : !motor.ligado ? 'Preparando o YouTube…' : motor.musica() && !motor.tocando() ? 'Carregando a música…' : 'Som ligado, seguindo a narração.');
     sinal();
   }
   /* Conta ao narrador se está tocando de verdade. */
   let sAnt = '', sT = 0;
   function sinal() {
     if (location.hostname !== 'fabricio1974.github.io' || (!quer && !sAnt)) return;
-    const d = {ligado: quer, cena: linhaCrua && linhaCrua.cena || '', mao, musica: atual && atual.mus || '', tocando: motor.tocando(), ambiente: amb.tocando(), aviso: avisoTxt, ver: VER}, s = JSON.stringify(d);
+    const d = {ligado: quer, cena: linhaCrua && linhaCrua.cena || '', mao, musica: motor.musica() || '', tocando: motor.tocando(), ambiente: amb.tocando(), aviso: avisoTxt, ver: VER}, s = JSON.stringify(d);
     if (Date.now() - sT < 4000 || (s === sAnt && (!quer || Date.now() - sT < 60000))) return; sAnt = s; sT = Date.now(); d.at = new Date().toISOString();
     fetch(SB + '/rest/v1/gmrpg_docs?on_conflict=path', {method: 'POST', headers: Object.assign({'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal'}, H), body: JSON.stringify([{path: SINAL, data: d}])}).catch(() => {});
   }
